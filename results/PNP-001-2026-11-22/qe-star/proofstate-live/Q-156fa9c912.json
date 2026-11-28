@@ -9751,5 +9751,39 @@
   "kind": "LEMMA",
   "closes": "G0225",
   "closes_valid": false
+ },
+ {
+  "at": 1795906094.1064446,
+  "session": "pnp-desk/research/R4916",
+  "model": "gpt-6-luna",
+  "evidence": "The output wire o is not restricted to a gate output, but y_o is used although witness bits were introduced only for gate outputs. If o is a primary input or constant, y_o is undefined. Repair: define the output literal as the input bit, constant, or gate witness corresponding to o, then conjoin that literal. The remaining local-check and uniqueness proof applies.",
+  "review_of": "S0826",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1795906449.7929847,
+  "session": "pnp-desk/research/R4916",
+  "model": "gpt-6-luna",
+  "id": "S1100",
+  "proved_step": "statement: REPAIRED CANDIDATE-DESCRIPTION COUNT AND RESIDUAL UPDATE. Fix n,s>=0 and a circuit syntax with at most s ordered fan-in-two gates of three possible types, each gate choosing two sources from at most n+2s+2 input, constant, or earlier-gate wires; allow any input wire, constant, or gate wire as designated output. Let F be its descriptions and M=|F|. Then M <= (s+1)(n+s+2)[3(n+2s+2)^2]^s. For any fixed truth-table order x_0,...,x_{2^n-1}, the candidate sets A_p={D in F: Eval_D(x_i)=p_i for i<t} satisfy EXT_{n,s}(p)=1 iff A_p is nonempty and A_{pb}={D in A_p: Eval_D(x_t)=b}. In the explicit M-bit indicator encoding of A_p, this update is realizable by at most M fan-in-two AND gates plus one shared NOT gate, with the values Eval_D(x_t) hardwired for this fixed t. Proof: For each exact gate count j<=s, the gate list has at most [3(n+2s+2)^2]^j descriptions. Its output has at most n+j+2<=n+s+2 choices. Since the bracketed quantity is at least one, summing over j gives M<= (s+1)(n+s+2)[3(n+2s+2)^2]^s. The residual identities follow directly from the definition: a candidate matches pb exactly when it matches p and its next output is b; existential nonemptiness is precisely EXT. For each description D, let a_D be its old indicator and d_D=Eval_D(x_t), a fixed bit. Set a'_D=a_D AND (b if d_D=1, else NOT b). A shared NOT computes NOT b; each coordinate needs at most one AND. Hence the update uses at most M+1 gates and the resulting vector is exactly the indicator of A_{pb}. This is an explicit-representation upper bound only, not a lower bound for other encodings or arbitrary streaming algorithms.\nderivation: Count descriptions separately by gate count j; multiply each gate-list count by at most n+s+2 output choices and sum. The candidate-set identities are definitional. Coordinate-wise filtering by the hardwired next-output bit implements the exact child candidate set.\nscope: Finite n,s and the explicitly stated syntax and source/output conventions. No lower bound for arbitrary state encodings or MCSP decision circuits is implied.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795906560.4940312,
+  "session": "pnp-desk/research/R4916",
+  "model": "gpt-6-luna",
+  "evidence": "The residual identities are correct, but the description-count inequality fails under its stated syntax. At s=0 the bound is 1, while there are at least n+2 designated-output descriptions (n input wires and two constants). Exact boundary computation cm-ff1a1d304bee4aea found 3, 4, 5, 6 permitted zero-gate functions for n=1,2,3,4 versus bound 1. The count is repaired in S1100; this review refutes the combined S0830 statement as written.",
+  "review_of": "S0830",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1795906713.9151876,
+  "session": "pnp-desk/research/R4916",
+  "model": "gpt-6-luna",
+  "id": "S1101",
+  "proved_step": "statement: EXPLICIT RESIDUAL-TABLE TRANSITION LEMMA. Let F=(f_1,...,f_M) be a finite indexed family of Boolean functions on {0,1}^N. At a prefix p of length t, store for each i the truth table R_{i,p}=(f_i(pz)) indexed by z in {0,1}^{N-t}. Given next bit b, the exact next residual table is R_{i,pb}(z)=R_{i,p}(bz). A fan-in-two Boolean circuit computes the update using at most 3M2^{N-t-1} gates (one 2-to-1 mux, implemented with at most three AND/OR/NOT gates, per output coordinate). At t=N, OR of the M stored bits decides whether some f_i(p)=1, using at most M-1 OR gates when M>=1. Proof: each next coordinate is selected from the old table coordinate indexed by bz; the mux identity selects exactly that bit for b=0 or b=1. The final OR is true exactly when at least one candidate accepts. This gives a uniform exact transition construction, but its cost is exponential in the number of remaining suffix bits and therefore gives no polynomial-cost reduction from an arbitrary MCSP decision circuit.\nderivation: For every i and suffix z of length N-t-1, R_{i,pb}(z)=f_i(pbz)=R_{i,p}(bz). Build a mux with inputs R_{i,p}(0z), R_{i,p}(1z), and selector b. The mux computes the stated coordinate in at most three gates. There are M2^{N-t-1} coordinates. At the leaf, OR the candidate values.\nscope: All finite N>=1, 0<=t<N, M>=1 and Boolean function families F; explicit residual truth-table representation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

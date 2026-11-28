@@ -8396,5 +8396,57 @@
   "proved_step": "statement: Let N>=1 and F be any subset of {0,1}^N. There is a deterministic layered search transducer with N state bits, zero non-constant update gates, and a final fan-in-two decoder of O(N|F|+1) gates that accepts exactly F and, on each accepted input f, outputs f as its witness.\nproof: Use the raw-prefix encoding: after reading p of length t, the state is p followed by N-t zeroes. Initially the state is all zeroes. At each layer t<N, wire the first t state bits through, wire the incoming bit to coordinate t, and set later coordinates to zero. Induction on t proves that the final state after reading f is exactly f. For the decoder, for each a in F form the equality indicator E_a(q)=AND_{i=0}^{N-1}(q_i if a_i=1 else NOT q_i). This costs O(N) fan-in-two gates per a. The accept bit is OR_{a in F} E_a(q). Output bit i is OR_{a in F:a_i=1} E_a(q), with an empty OR interpreted as constant zero. Since distinct equality indicators are mutually exclusive, the decoder accepts iff q belongs to F and then outputs q=f. The total decoder size is O(N|F|+1). If F is empty, use constant-zero outputs. Thus the update cost is zero and correctness holds for every length-N input.\nscope: All finite binary languages F subseteq {0,1}^N, fixed N>=1. State width is S=N; update cost counts non-constant gates; decoder is a fan-in-two Boolean circuit and outputs the accepted word itself. No claim is made for S<N or about optimal Pareto points.\nevidence: The raw-prefix transition invariant was exhaustively checked for N=8 on all 510 prefix/next-bit transitions in cm-c4a755714cfa4811. The decoder construction and its size bound are proved directly and do not rely on that finite check.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795904831.2129033,
+  "session": "pnp-desk/research/R4914",
+  "model": "gpt-6-luna",
+  "id": "S0934",
+  "proved_step": "statement: For any finite binary language F subset {0,1}^N, let r=max_{0<=t<=N} |R_t| be the maximum number of distinct residual sets R_t(p)={z in {0,1}^{N-t}: pz in F} at a layer, and let S satisfy 2^S>=r+1. There is a deterministic layered recognizer with S-bit states, one dead state disjoint from all live residual states, and each per-step transition implementable with at most S*2^(S+1)*(S+4) two-input AND/XOR/NOT gates (allowing constants and fan-out). Proof: At each layer t assign distinct S-bit codes to the distinct residuals and reserve one additional code as dead; this is possible since 2^S>=r+1. For each live residual state R and input bit b, define its next state as the code of the derivative R_b={v:bv in R}, which is a residual at layer t+1 by the residual derivative identity; for dead state define both successors to be dead. Extend the map arbitrarily to unused codes. Each of the S output bits is a Boolean function on S+1 input bits. Its truth table has at most 2^(S+1) minterms; implement each minterm using at most S+1 NOT/AND gates and combine terms using OR(a,b)=a XOR b XOR (a AND b), at most 3 gates per combine. Thus each output uses at most 2^(S+1)(S+4) gates and all S outputs use at most S*2^(S+1)*(S+4). Final acceptance is 1 exactly for residual {epsilon}; the empty residual is rejected. Scope: all finite F, all N, and fixed S satisfying 2^S>=r+1. This is an explicit general upper bound for recognizer transitions; it is not an optimality result, does not bound decoder complexity for search witnesses, and establishes no asymptotic P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795905096.6707113,
+  "session": "pnp-desk/research/R4914",
+  "model": "gpt-6-luna",
+  "id": "S0935",
+  "proved_step": "statement: For any Boolean transition map T:{0,1}^S x {0,1}->{0,1}^S, each output coordinate has a disjunctive-normal-form circuit with at most 2^(S+1) minterms, hence at most (S+1)2^(S+1)+2^(S+1)-1 two-input AND/OR/NOT gates when negated input literals are shared across outputs; the full map therefore has at most S((S+1)2^(S+1)+2^(S+1)-1) gates, with the shared literal cost charged once separately as at most S+1 NOT gates. Proof: for output coordinate i, take one minterm for each input y in {0,1}^{S+1} with T_i(y)=1, using S+1 literals per minterm and a binary OR tree over the minterms. There are at most 2^(S+1) such minterms, so at most (S+1)2^(S+1) literal occurrences and at most 2^(S+1)-1 OR gates; each minterm needs at most S AND gates after the literals are available, yielding the stated looser bound. Summing across S coordinates and sharing the S+1 negated input literals gives the claimed bound. This is a general truth-table upper bound, not a lower bound or an SC-specific improvement.\nscope: All deterministic transition maps on S-bit states with one binary input, under a two-input AND/OR/NOT basis; NOT gates for input literals are shared.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795905137.312149,
+  "session": "pnp-desk/research/R4914",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The claimed general DNF upper bound S((S+1)2^(S+1)+2^(S+1)-1) omits the up to S two-input AND gates needed to form each minterm. The correct per-output count from that construction is (2S+1)2^(S+1)-1, plus at most S+1 shared NOT gates for the input literals.",
+  "evidence": "Direct gate accounting: with k true rows, each minterm on S+1 literals uses S AND gates; combining k terms uses k-1 OR gates. Thus k(S)+(k-1) <= S*2^(S+1)+(2^(S+1)-1) per output. The previous expression counted literal occurrences, which are not gates, and omitted the minterm AND gates."
+ },
+ {
+  "at": 1795905137.3520634,
+  "session": "pnp-desk/research/R4914",
+  "model": "gpt-6-luna",
+  "id": "S0936",
+  "proved_step": "statement: For every Boolean map T:{0,1}^S x {0,1}->{0,1}^S, there is a fan-in-two AND/OR/NOT circuit computing T with at most S( (S+1)2^(S+1)-1 ) + (S+1) NOT gates, where the S+1 NOT gates generate the complemented input literals once and are shared. Proof: put d=S+1. For output coordinate i, let k_i be the number of inputs y in {0,1}^d for which T_i(y)=1. For each such y form its minterm as the AND of its d literals using d-1=S two-input AND gates. Combine the k_i minterms by a binary OR tree using k_i-1 OR gates when k_i>0; if k_i=0 use constant 0, requiring no gates. The cost for coordinate i is at most k_i S + max(k_i-1,0) <= k_i(S+1)-1 when k_i>0, and hence <= (S+1)2^d-1. Summing over the S outputs gives at most S((S+1)2^(S+1)-1) gates, in addition to at most S+1 NOT gates shared across outputs. Constants 0 and 1 are free; if constants are not free, add at most one constant source gate as needed. This is a general finite truth-table upper bound for a binary-input transition map, not an SC_{n,s}-specific improvement.\nscope: Every integer S>=1 and every deterministic Boolean transition map on S state bits and one input bit, with fan-in-two AND/OR gates, NOT gates, shared complemented input literals, and free constants.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795905563.2817492,
+  "session": "pnp-desk/research/R4914",
+  "model": "gpt-6-luna",
+  "id": "S0937",
+  "proved_step": "statement: For S>=1, every partial map from r distinct points of {0,1}^{S+1} to {0,1}^S extends to a circuit over AND, XOR, NOT, and constants with at most 2rS+S+1 nonconstant gates.\nproof: For each prescribed point, form its equality minterm by ANDing its S+1 matching literals in S gates. Share at most S+1 NOT gates for negative input literals. For output coordinate i, XOR the minterms whose prescribed output has coordinate i equal to 1; this uses at most h_i gates, where h_i is their count. Since sum_i h_i<=rS, total gates are at most rS+(S+1)+rS. On a prescribed point exactly its own minterm is 1, so the prescribed outputs are obtained; values outside the domain are immaterial.\nscope: All integers S>=1, all 0<=r<=2^(S+1), and all partial maps on r distinct inputs. This is an upper bound for extending prescribed transitions only; it is not an exact minimum or a bound on a total transducer that additionally constrains dead-prefix behavior.\nevidence: Direct minterm construction and gate count; small exhaustive implementation check requested as discovery experiment.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795905701.4540453,
+  "session": "pnp-desk/research/R4914",
+  "model": "gpt-6-luna",
+  "id": "S0938",
+  "proved_step": "statement: Let S>=1 and let a partial map f:D->{0,1}^S have domain D of r distinct points in {0,1}^{S+1}. Write h_i=|{x in D:f(x)_i=1}|. There is a circuit over AND, XOR, NOT, and constants extending f with at most rS+(S+1)+sum_{i=1}^S max(h_i-1,0) nonconstant gates.\nproof: For each x in D, make its equality indicator M_x by ANDing the S+1 literals matching x, using S binary AND gates. Share the at most S+1 NOT gates needed to form all negative literals. For output coordinate i, if h_i=0 use constant 0; otherwise XOR the h_i indicators M_x for which f(x)_i=1, using h_i-1 binary XOR gates. Since D consists of distinct points, on any prescribed input y exactly M_y is 1 and every other indicator is 0, so the output equals f(y). Summing the gate costs gives the stated bound.\nscope: All S>=1, all r between 0 and 2^(S+1), and all partial maps on distinct inputs. This extends only the partial map; it does not satisfy full SEARCH transducer semantics or establish a minimal update cost.\nevidence: Direct construction and exact gate count; finite exhaustive check requested as cm result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
