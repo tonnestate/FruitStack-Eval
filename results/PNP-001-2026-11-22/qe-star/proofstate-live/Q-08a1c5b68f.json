@@ -8348,5 +8348,53 @@
   "proved_step": "statement: REPAIR OF S0928 (corrected gate count). Let a deterministic layered transition be specified on k distinct live S-bit codes and one distinct dead S-bit code, mapping each listed code and input bit to an S-bit next code. For S>=1, it has an AND/XOR/NOT circuit using at most S+(k+1)(S-1)+1+2(k+1)+S(2(k+1)-1) nonconstant gates, with fan-in two for AND and XOR and free fan-out. Proof: Compute NOT of each of the S state-bit inputs, costing at most S gates; these provide all complemented literals needed below. For each of the k+1 listed codes, AND its S matching literals in a chain, costing S-1 AND gates (when S=1, the literal itself is the indicator). This gives equality indicators at cost (k+1)(S-1). Compute NOT of the input bit b once. For each listed code c, form e_c AND b and e_c AND NOT(b), costing 2(k+1) AND gates total. These indicators are mutually disjoint and exactly select the listed state/input pairs; assign both transitions from the dead code to the dead code. For each output coordinate, XOR the indicators whose prescribed next-code bit is 1. On the specified domain exactly one indicator is active, so this gives the prescribed output bit. If r indicators are included, at most max(r-1,0) fan-in-two XOR gates suffice, hence at most 2(k+1)-1 per coordinate. Constants and fan-out are free. Summing these costs proves the bound. This is a constructive upper bound only; it does not establish a minimum G_max or a lower bound for SC_{n,s}.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795900280.9488275,
+  "session": "pnp-desk/research/R4906",
+  "model": "gpt-6-luna",
+  "id": "S0930",
+  "proved_step": "statement: Residual-class lower bound (decision scope). Let F be any subset of {0,1}^N. For 0<=t<=N and prefix p of length t, define R_t(p)={z in {0,1}^{N-t}: pz in F}. In any deterministic layered recognizer whose accept/reject output is determined by its state after N bits, prefixes p,q at layer t reaching the same state must satisfy R_t(p)=R_t(q). Hence the number of states at layer t is at least the number of distinct sets R_t(p). Proof: from a shared state, processing any common suffix z follows identical transitions and gives the same final state, so pz is accepted iff qz is accepted. This holds for every z, which is precisely equality of the residual sets. Thus each state class contains prefixes with one residual set, proving the bound. This is a decision-recognition statement only; it does not bound transition gates or witness-decoder size.\nscope: Every finite F subseteq {0,1}^N and every deterministic layered recognizer with final-state accept/reject output. No claim about G_max or witness-output transducers.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1795900558.1523886,
+  "session": "pnp-desk/research/R4906",
+  "model": "gpt-6-luna",
+  "id": "S0931",
+  "proved_step": "statement: For a finite binary search language F subseteq {0,1}^N, let P_t be the set of length-t prefixes that extend to an element of F and L_t=|P_t|. In any deterministic layered transducer satisfying full-search semantics at layer t (distinct live prefixes have distinct states, and every dead prefix has a state distinct from every live-prefix state), the number M_t of layer-t states is at least L_t + [L_t < 2^t]. Hence a fixed-width S-bit layer must satisfy 2^S >= L_t + [L_t < 2^t], or S >= ceil(log2(L_t + [L_t < 2^t])). Proof: There are exactly 2^t length-t prefixes. If L_t=2^t, all are live, and pairwise distinctness gives M_t>=L_t. If L_t<2^t, choose a dead prefix d. Full-search semantics gives each of the L_t live prefixes a state different from every other live prefix and gives d a state different from all of them. These are L_t+1 distinct states, so M_t>=L_t+1. An S-bit state has at most 2^S possible values, yielding the bit bound. Scope: state-count necessity under the stated full-search semantics only; it asserts no update-gate cost, decoder-size bound, or Pareto optimality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1795900558.226686,
+  "session": "pnp-desk/research/R4906",
+  "model": "gpt-6-luna",
+  "gap": "Still open: determine certified Pareto-optimal (S,G_max,D) points for Lemma M, beginning with SC_{3,1} and controls under identical fixed budgets with S<N; provide a complete bounded SAT/SMT search and checkable UNSAT certificate for any claimed minimal G_max. Prior dead-separation encodings timed out, and reported zero-gate constructions do not establish the owner-required fixed (S,D) Pareto minima. This lemma only supplies the necessary state-count floor and does not shrink the update-gate or decoder part of this gap.",
+  "evidence": "Binding spec PNP-001-LEMMA-M-EXPERIMENT-2026-11-21.md page 2 requires Pareto points (S,G_max,D) on fixed S,D frames with S<N and says timeouts are not UNSAT. The recorded Q-08a1c5b68f iterations report full dead-separation encodings timing out at n=3 and zero-gate constructions that lack measured decoder cost; hence no certified G_max optimum is established.",
+  "gap_id": "G0204"
+ },
+ {
+  "at": 1795900826.1503162,
+  "session": "pnp-desk/research/R4906",
+  "model": "gpt-6-luna",
+  "id": "S0932",
+  "proved_step": "statement: For every stream length N>=1, the raw-prefix encoding with S=N state bits admits a deterministic layered update using zero non-constant gates: at layer t<N, retain coordinates 0,...,t-1, write the incoming bit into coordinate t, and set coordinates t+1,...,N-1 to zero. After reading any prefix p of length t, the state is p followed by N-t zeroes.\nproof: Induct on t. At t=0 the state is all zeroes, which encodes the empty prefix. Suppose the state after prefix p of length t is (p_0,...,p_{t-1},0,...,0). The prescribed update wires each of the first t state coordinates to itself, the input bit b to coordinate t, and constants zero to all later coordinates. The resulting state is (p_0,...,p_{t-1},b,0,...,0), exactly the encoding of prefix pb. Thus the invariant holds at every layer through N. Each next-state coordinate is a wire or constant, so the update uses zero non-constant gates.\nscope: All binary streams of fixed length N>=1, raw-prefix state encoding, S=N; transition update cost only. This gives no decoder-size bound and no Pareto result for S<N.\nevidence: Independent explicit transition check at N=8 covered all sum_{t=0}^{7} 2^t*2=510 prefix/bit transitions; experiment cm-c4a755714cfa4811. The general result follows from the induction proof, not the finite check.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795900939.5018778,
+  "session": "pnp-desk/research/R4906",
+  "model": "gpt-6-luna",
+  "id": "S0933",
+  "proved_step": "statement: Let N>=1 and F be any subset of {0,1}^N. There is a deterministic layered search transducer with N state bits, zero non-constant update gates, and a final fan-in-two decoder of O(N|F|+1) gates that accepts exactly F and, on each accepted input f, outputs f as its witness.\nproof: Use the raw-prefix encoding: after reading p of length t, the state is p followed by N-t zeroes. Initially the state is all zeroes. At each layer t<N, wire the first t state bits through, wire the incoming bit to coordinate t, and set later coordinates to zero. Induction on t proves that the final state after reading f is exactly f. For the decoder, for each a in F form the equality indicator E_a(q)=AND_{i=0}^{N-1}(q_i if a_i=1 else NOT q_i). This costs O(N) fan-in-two gates per a. The accept bit is OR_{a in F} E_a(q). Output bit i is OR_{a in F:a_i=1} E_a(q), with an empty OR interpreted as constant zero. Since distinct equality indicators are mutually exclusive, the decoder accepts iff q belongs to F and then outputs q=f. The total decoder size is O(N|F|+1). If F is empty, use constant-zero outputs. Thus the update cost is zero and correctness holds for every length-N input.\nscope: All finite binary languages F subseteq {0,1}^N, fixed N>=1. State width is S=N; update cost counts non-constant gates; decoder is a fan-in-two Boolean circuit and outputs the accepted word itself. No claim is made for S<N or about optimal Pareto points.\nevidence: The raw-prefix transition invariant was exhaustively checked for N=8 on all 510 prefix/next-bit transitions in cm-c4a755714cfa4811. The decoder construction and its size bound are proved directly and do not rely on that finite check.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

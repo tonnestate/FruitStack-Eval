@@ -9712,5 +9712,44 @@
   "proved_step": "statement: SUFFIX-BITVECTOR RESIDUAL UPDATE LEMMA. Let L be any subset of {0,1}^N. For a prefix p of length t, define v_p in {0,1}^{2^{N-t}} by v_p[z]=1 iff pz is in L, with coordinates indexed by z in lexicographic order. After reading b in {0,1}, v_{pb}[z']=v_p[bz'] for every z' in {0,1}^{N-t-1}; hence the child residual is exactly the b-indexed half of v_p, reindexed by deleting its first coordinate bit. Proof: By definition, v_{pb}[z']=1 iff pbz' is in L iff v_p[bz']=1. This representation stores exactly 2^{N-t} bits and the update is coordinate selection/reindexing, requiring no Boolean gates if wires may be selected and reindexed without charge. For L=Im(Eval_{n,s}), it represents the residual of the full circuit family and does not use a verifier for one fixed circuit or provide polynomial workspace.\nderivation: Coordinatewise equality from the residual definition; explicit state size and update operation.\nscope: All finite binary languages, all prefix lengths t<N; zero gate cost assumes free coordinate selection/reindexing, while state size is exponential in remaining suffix length.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795901593.1606455,
+  "session": "pnp-desk/research/R4908",
+  "model": "gpt-6-luna",
+  "id": "S1097",
+  "proved_step": "statement: FINITE EXPLICIT-CANDIDATE PREFIX UPDATE LEMMA. Let N,k>=1 and let F=(f_1,...,f_k) be an explicitly supplied list of strings in {0,1}^N, allowing repetitions. Define EXT_F(p)=1 iff some f_j has prefix p. There is a deterministic streaming representation with k state bits u_j, initialized to 1, where after reading p of length t, u_j=1 exactly when f_j[1..t]=p; acceptance is OR_j u_j. On reading b in {0,1}, update u_j'=u_j AND [f_j[t+1]=b] for every j. Thus each transition uses O(k) Boolean gates, and the representation recognizes EXT_F exactly at every prefix length 0..N. Proof: At t=0 the empty prefix agrees with every candidate, so the invariant holds. If it holds at length t, then u_j' is 1 iff f_j[1..t]=p and f_j[t+1]=b, equivalent to f_j[1..t+1]=pb. Induction proves the invariant. OR_j u_j is 1 exactly when some listed string begins with the current prefix. At t=N this is membership in F. The list occupies kN bits; this gives no polynomial-in-(n,s) update bound for the unrestricted size-s circuit image unless k and access costs are suitably bounded.\nderivation: Track one live bit per explicit candidate and clear it when the newly read symbol disagrees with that candidate at the current position. Induction on prefix length proves the invariant; OR gives exact extendability.\nscope: All finite N,k and explicitly supplied F subseteq {0,1}^N; gate count is for a transition given the next-symbol constants from F. This does not bound transition cost for the unrestricted size-s circuit image.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795901909.3995273,
+  "session": "pnp-desk/research/R4908",
+  "model": "gpt-6-luna",
+  "id": "S1098",
+  "proved_step": "statement: TRIE-WIDTH STREAMING UPDATE LEMMA. Let N\u22651 and let F be an explicitly listed nonempty subset of {0,1}^N. For 0\u2264t\u2264N let P_t be the set of length-t prefixes of members of F, and let W=max_t |P_t|. There is a deterministic, depth-dependent one-pass automaton recognizing F with at most W+1 state bits and at most 2W+2 fan-in-two Boolean gates per transition. At depth t, use one-hot bits q_u for u\u2208P_t and a dead bit d. For each v\u2208P_{t+1}, set q'_v=q_parent(v) AND [b equals the final bit of v]. Set d'=d OR the disjunction of q_u over those u for which ub\u2209P_{t+1}. Each child has a unique parent, so the live-prefix indicators cost |P_{t+1}| AND gates; the dead-bit update costs at most |P_t|+1 gates. Thus the total is at most 2W+1, hence at most 2W+2. Initialize at the root. Induction on the input prefix shows the state is its unique trie vertex while that prefix extends to a word in F, and dead otherwise. At depth N, a live vertex is exactly a member of F, proving exact recognition. The empty family is recognized by an always-dead state.\nderivation: Use a one-hot state for the current trie layer plus a dead bit. Each next-layer vertex has one parent, and its indicator is the parent indicator AND the input-bit test for its edge. The dead bit accumulates exactly those live nodes whose extension by the input bit is absent. The gate count is bounded by the two layer widths plus a constant; induction proves the represented prefix and final acceptance are exact.\nscope: All finite N and explicitly listed F\u2286{0,1}^N; nonuniform depth-dependent transition circuits; words of length exactly N. No uniform circuit-generation bound, and no conclusion for implicit or exponentially large families such as Im(Eval_{n,s}).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795902393.6027274,
+  "session": "pnp-desk/research/R4908",
+  "model": "gpt-6-luna",
+  "gap": "Finish a correct fan-in-two gate count for the guarded dead transition, prove exact recognition by prefix induction, then submit the repaired general claim for independent validation.",
+  "refuted_approach": "S1098's 2W+2 gate accounting omits the input-bit guard on each missing trie edge. The dead transition requires q_u AND NOT b for an absent 0-edge, or q_u AND b for an absent 1-edge.",
+  "evidence": "Direct inspection of the stated transition: an unguarded disjunction sends a live prefix to dead even when the absent edge bit was not read. The earlier checker cm-76ca1aef0aac4dc7 failed with SyntaxError and is not evidence.",
+  "gap_id": "G0225"
+ },
+ {
+  "at": 1795902490.4790108,
+  "session": "pnp-desk/research/R4908",
+  "model": "gpt-6-luna",
+  "evidence": "General gate-count proof above; finite corroboration only: cm-dcb691afb4b549c2 checked 65,808 nonempty families through length 4 under a guarded-edge cost model and observed the candidate bound. The earlier S1098 bound 2W+2 is refuted because its missing-edge update omitted input guards.",
+  "id": "S1099",
+  "proved_step": "statement: TRIE-WIDTH STREAMING UPDATE LEMMA (repaired). Let N\u22651 and let F be an explicitly listed nonempty subset of {0,1}^N. For each t, let P_t be the length-t prefixes of words in F, and let W=max_t |P_t|. A deterministic depth-dependent one-pass automaton recognizes F exactly using at most W+1 state bits and at most 3W+1 fan-in-two AND/OR/NOT gates per transition. At depth t<N, store one-hot bits q_u for u\u2208P_t and a dead bit d. For each v\u2208P_{t+1}, set q'_v=q_parent(v) AND [b is the final bit of v]. For each absent edge (u,b), form q_u AND [input=b]; set d' to d OR all such guarded terms. Since each u\u2208P_t has at least one child, at most one of its two edges is absent, so the number k of absent edges is at most |P_t|\u2264W. The live updates use |P_{t+1}|\u2264W AND gates. The guarded missing-edge terms use k AND gates, and combining them with d uses k OR gates (or zero gates if k=0). One shared NOT gate forms the input complement. Total \u2264W+2k+1\u22643W+1. Initialize at the root with d=0. Inductively, after reading a prefix, its unique trie bit is live and d=0 if the prefix extends to a word of F; otherwise all live bits are zero and d=1. Thus at depth N, a live bit is present exactly for words in F.\nderivation: For every layer t<N, each trie vertex represents a prefix of some member of F and therefore has at least one child. Hence at most one outgoing edge per vertex is missing, giving k\u2264|P_t|\u2264W. Existing-child indicators cost one AND each, for |P_{t+1}| gates. Each missing edge contributes the guarded term q_u\u2227[input=edge-label], costing k AND gates; OR these terms with the previous dead bit using k OR gates. Share one NOT gate for the input complement. This gives |P_{t+1}|+2k+1\u22643W+1. The transition preserves exactly the live trie vertex while the read prefix has an extension in F, and otherwise sets the absorbing dead bit; induction over t proves exact recognition.\nscope: All finite N\u22651 and explicitly listed nonempty F\u2286{0,1}^N; nonuniform depth-dependent transitions. The gate basis is fan-in-two AND/OR/NOT, with the input and its complement shared within each transition. No claim about uniform generation or implicit/exponentially large families.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0225",
+  "closes_valid": false
  }
 ]
