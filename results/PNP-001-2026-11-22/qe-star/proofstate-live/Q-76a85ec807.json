@@ -1,0 +1,128 @@
+[
+ {
+  "at": 1795881897.5687506,
+  "session": "pnp-desk/research/R4869",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "statement: For each n>=1, define Inc_n:{0,1}^n -> {0,1}^n by adding one modulo 2^n in little-endian binary. For every integer t>=0 and every x in {0,1}^n, Inc_n^t(x) is the n-bit representation of (val(x)+t) mod 2^n. Proof: Induct on t. At t=0 it is immediate. If the identity holds at t, Inc_n adds one modulo 2^n by its carry rule: bit i toggles exactly when all lower bits are 1, which is precisely binary addition of one with wraparound. Hence val(Inc_n^{t+1}(x))=(val(x)+t+1) mod 2^n, completing the induction.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795881972.4681926,
+  "session": "pnp-desk/research/R4869",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "statement: For every n>=1 and t>=0, the iterate Inc_n^t has a fan-in-2 Boolean circuit of at most 4n gates constructible from (n,t) in O(n+log(t+1)) bit operations. Here Inc_n is n-bit addition by 1 modulo 2^n. Proof: By induction on t, Inc_n^t(x)=x+c mod 2^n, where c=t mod 2^n. Add c to x from least significant bit upward. Set carry_0=0. For each i, output y_i=x_i XOR c_i XOR carry_i and carry_{i+1}=majority(x_i,c_i,carry_i). Since c_i is a known constant, this carry function is x_i AND carry_i if c_i=0 and x_i OR carry_i if c_i=1. Each output uses at most two XOR gates and each carry at most one AND/OR gate, for at most 3n gates (hence at most 4n). Discarding the final carry implements reduction modulo 2^n. Computing c and emitting the circuit takes O(n+log(t+1)) bit operations. Thus every iterate has an explicit O(n)-size representation. This does not assert hierarchy-hardness of the family.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795882195.177615,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0001: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The latest proposed proof still needs kernel verification. Earlier attempts were rejected, so I cannot report a verified Lean theorem.\n\nHOST NOTE - tool calls written beside this FINAL; the F (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1795882565.981214,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: For an abelian group W, maps A:U\u2192U, B:W\u2192W, and h:U\u2192W, define F(u,v)=(A(u), B(v)+h(A(u))-B(h(u))). For every integer T\u22650, F^T(u,v)=(A^T(u), B^T(v-h(u))+h(A^T(u))). Proof: Define H(u,v)=(u,v-h(u)), with inverse H^{-1}(u,w)=(u,w+h(u)). Substitution gives H(F(u,v))=(A(u), B(v)-B(h(u)))=(A(u), B(v-h(u)))=(A\u00d7B)(H(u,v)). Thus H\u2218F=(A\u00d7B)\u2218H, and induction gives H\u2218F^T=(A^T\u00d7B^T)\u2218H for all T\u22650. Applying H^{-1} yields the claimed formula; T=0 also follows directly.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795882622.6911955,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "statement: Let U\u2286{0,1}^a and W\u2286{0,1}^b be encodings of an abelian group W, with circuits for its group operation and inverse of total size at most g. Let A:U\u2192U, B:W\u2192W, h:U\u2192W, and define F(u,v)=(A(u),B(v)+h(A(u))-B(h(u))). If A^T, B^T, and h have circuits of sizes a_T,b_T,h_0, then F^T has a fan-in-2 Boolean circuit of size at most a_T+b_T+2h_0+3g+O(1). If the component circuits can be constructed in times c_A(T), c_B(T), and c_h, the circuit for F^T can be constructed in O(c_A(T)+c_B(T)+c_h+g+a_T+b_T+h_0) time. Proof: The coboundary identity gives F^T(u,v)=(A^T(u),B^T(v-h(u))+h(A^T(u))). Compute h(u), subtract it from v, apply B^T, compute A^T(u), apply h to A^T(u), then add the W-valued terms. This uses circuits for A^T and B^T, two copies of h, and at most three group operations, yielding the size bound. Concatenation yields the construction-time bound. Thus if a_T+b_T+h_0+g and the component construction costs are T^{o(1)}, then this triangular composition has T^{o(1)} representation size and finding cost. This is conditional on explicit component circuits and group-operation circuits; it does not establish such bounds for a hierarchy-hard family.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795882841.3445706,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0003: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: THEOREM: `counterexample`\n\nRELATION: REFUTES \u2014 the kernel accepted a concrete counterexample within the stated domain: \\(U=\\mathrm{PUnit}\\), \\(W=\\mathbb Z\\), \\(A(u)=u\\), \\(B(v)=v^2\\), and \\(h(u)=1\\).  (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1795882865.6278641,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "statement: Let W be a group, B:W\u2192W an endomorphism, U a set, and A:U\u2192U, h:U\u2192W maps. Define F(u,v)=(A(u), B(v h(u)^\u22121) h(A(u))). For every integer T\u22650, F^T(u,v)=(A^T(u), B^T(v h(u)^\u22121) h(A^T(u))). Proof: H(u,v)=(u,v h(u)^\u22121) is bijective with inverse H^\u22121(u,w)=(u,w h(u)). Direct substitution gives H(F(u,v))=(A(u),B(v h(u)^\u22121))=(A\u00d7B)(H(u,v)). Thus H\u2218F=(A\u00d7B)\u2218H. Induction gives H\u2218F^T=(A^T\u00d7B^T)\u2218H; applying H^\u22121 yields the formula, including T=0. This is a noncommutative extension of the additive shear identity; it makes no hierarchy-hardness or resource-bound claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795882918.90283,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "statement: Let W be a group, B:W\u2192W an endomorphism, U a set, A:U\u2192U and h:U\u2192W maps, and F(u,v)=(A(u),B(vh(u)^\u22121)h(A(u))). Suppose the A-orbit of u and B-orbit of w=vh(u)^\u22121 have least preperiods \u03bc_A, \u03bc_B and least eventual periods \u03bb_A, \u03bb_B. Then the F-orbit of (u,v) has least preperiod max(\u03bc_A,\u03bc_B) and least eventual period lcm(\u03bb_A,\u03bb_B). Proof: H(u,v)=(u,vh(u)^\u22121) conjugates F to A\u00d7B, as verified in S0005. For the product orbit, both coordinates are periodic from time max(\u03bc_A,\u03bc_B), and the pair repeats after their periods' least common multiple. Conversely, any eventual period of the pair is an eventual period of each coordinate, so it is divisible by both \u03bb_A and \u03bb_B and hence by their least common multiple. If the pair became periodic earlier than max(\u03bc_A,\u03bc_B), both coordinate orbits would be periodic from that earlier time, contradicting the coordinate with larger least preperiod. Conjugacy preserves orbit equalities, so the same parameters hold for F. This is a structural consequence and makes no hierarchy-hardness or compressed-representation claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795882963.5676906,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0007",
+  "proved_step": "statement: Let F(u,v)=(A(u),B(vh(u)^\u22121)h(A(u))) on U\u00d7W, where W is a group and B is an endomorphism. For every T\u22650, any Boolean circuit computing F^T yields a circuit of no greater size computing A^T, by projecting its first output block. Hence circuit-size(F^T) \u2265 circuit-size(A^T). Proof: the first-coordinate identity F^T(u,v)=A^T(u) follows from the defining first coordinate by induction on T (base T=0 is identity; step applies A once). Projection of the output wires adds no gates, so a circuit for F^T computes A^T. Therefore this triangular composition cannot compress a hierarchy-hard first component below its circuit complexity. This is an unconditional representation lower bound, not a P\u2260NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795883016.7620268,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0008",
+  "proved_step": "statement: Let F(u,v)=(A(u),B(vh(u)^\u22121)h(A(u))) on U\u00d7W, with W a group and B an endomorphism. Fix u0\u2208U. Suppose group multiplication circuits have size at most g. For every T\u22650, size(B^T)\u2264size(F^T)+2g on the stated encodings. Proof: Given w\u2208W, set v=w h(u0), compute F^T(u0,v), and call its second output z. By the iterate formula in S0005, z=B^T(vh(u0)^\u22121)h(A^T(u0))=B^T(w)h(A^T(u0)). Multiply z on the right by the fixed element h(A^T(u0))^\u22121 to obtain B^T(w). The two multiplications by fixed constants each use at most g gates by specializing the group-operation circuit. Hence the resulting circuit has size at most size(F^T)+2g. This bound does not assume an efficient method to find the constants.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795883124.6796143,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0005: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: the previous check with `Units (ZMod 5)` failed because `norm_num` was unavailable, so it did not produce an accepted proof. I have not yet checked a corrected Lean file. (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1795883140.1629505,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: Let X_0,...,X_T and Y_0,...,Y_T be sets; let F_t:X_{t-1}->X_t and G_t:Y_{t-1}->Y_t be maps, and H_t:X_t->Y_t bijections. If H_t o F_t = G_t o H_{t-1} for each t=1,...,T, then F_T o ... o F_1 = H_T^{-1} o (G_T o ... o G_1) o H_0. Proof: By induction on t, H_t o (F_t o ... o F_1)=(G_t o ... o G_1) o H_0. For t=1 this is the hypothesis. If it holds at t-1, then H_t o F_t o (F_{t-1} o ... o F_1)=G_t o H_{t-1} o (F_{t-1} o ... o F_1)=G_t o (G_{t-1} o ... o G_1) o H_0. At t=T, compose on the left with H_T^{-1}. If each G_t,H_t,H_T^{-1} has a circuit of the corresponding size, the identity gives a circuit for the full composition of size at most sum_t size(G_t)+sum_{t=0}^T size(H_t)+size(H_T^{-1}), up to wiring. This is only a composition identity and size accounting; it does not establish hierarchy-hardness or a sub-T bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795883247.3775623,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0010",
+  "proved_step": "statement: Endpoint-cost composition lemma. Let X_0,...,X_T and Y_0,...,Y_T be finite bit-string domains. For t=1,...,T let F_t:X_{t-1}->X_t and G_t:Y_{t-1}->Y_t be maps, and let H_t:X_t->Y_t be bijections satisfying H_t o F_t=G_t o H_{t-1}. Then F_T o ... o F_1=H_T^{-1} o (G_T o ... o G_1) o H_0. Consequently, if fan-in-2 circuits for G_1,...,G_T,H_0,H_T^{-1} have sizes g_1,...,g_T,h_0,h_Tinv, then the composed map has a fan-in-2 circuit of size at most sum_{t=1}^T g_t+h_0+h_Tinv+O(T) for composition wiring; no circuit for intermediate H_t is needed in the output. Proof: Inductively, H_t o F_t o ... o F_1=G_t o ... o G_1 o H_0. At t=1 this is the hypothesis. From t-1, substitute H_t o F_t=G_t o H_{t-1} to obtain the identity at t. At t=T, apply H_T^{-1}. The circuit bound follows by composing only the circuits for G_t and the endpoint maps. This remains conditional on those circuits and the layerwise conjugacy identities; it gives no hierarchy-hard family or sub-T resource bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795883429.37114,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0011",
+  "proved_step": "statement: Reverse endpoint-transfer lemma. Let X_0,...,X_T and Y_0,...,Y_T be finite bit-string domains. Let F_t:X_{t-1}->X_t, G_t:Y_{t-1}->Y_t be maps and H_t:X_t->Y_t bijections satisfying H_t o F_t=G_t o H_{t-1} for every t=1,...,T. Put F=F_T o ... o F_1 and G=G_T o ... o G_1. If F has a fan-in-2 Boolean circuit of size s, H_0^{-1} has one of size a, and H_T has one of size b, then G has one of size at most s+a+b+O(1). Proof: Composing the layer identities gives F=H_T^{-1} o G o H_0. Since H_T and H_0 are bijections, rearrange to G=H_T o F o H_0^{-1}. Compose the three supplied circuits in this order; gate counts add, with constant wiring overhead. This is the reverse transfer to the endpoint representation bound: hardness of F transfers to G up to endpoint costs. It does not construct the hierarchy-hard family required by Q-76a85ec807.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795883490.0408678,
+  "session": "pnp-desk/research/R4871",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "statement: Quantitative endpoint lower-bound transfer. Let F=F_T o ... o F_1 and G=G_T o ... o G_1 satisfy H_t o F_t=G_t o H_{t-1}, with each H_t bijective. Let C(K) be minimum fan-in-2 circuit size. If H_0,H_0^{-1},H_T,H_T^{-1} each have size at most r, then |C(F)-C(G)|<=2r+O(1). Hence C(F)>=L implies C(G)>=L-2r-O(1). Proof: Composing the layer identities gives F=H_T^{-1} o G o H_0, so C(F)<=C(G)+2r+O(1). Rearranging gives G=H_T o F o H_0^{-1}, so C(G)<=C(F)+2r+O(1). Combining the inequalities proves the absolute-difference bound and the stated lower-bound transfer. This does not construct a hierarchy-hard family or establish small endpoint circuits for one.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ }
+]

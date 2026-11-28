@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 18930 entries from 6042 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 18995 entries from 6054 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -23,12 +23,12 @@ CITED from the literature (not machine-checked here):
   - Kabanets-Koroth-Lu-Myrisiotis-Oliveira CCC 2020 (arXiv 2002.08533, ECCC TR20-018) Thm 34: if MCSP (threshold l as input) is in FORMULA[s] o XOR then s = Omega~(N^2); proof needs l = n^{Omega(1)}; fixed-threshold MCSP[N^beta] version not stated. (arXiv 2002.085
   - Chen-Jin-Williams, Sharp Threshold Results for Computational Complexity, ECCC TR20-065 / STOC 2020 (local copy literature/sources/eccc-TR20-065), Thm 1.6: for every alpha in (0,1) and eps > 0, MCSP[n^alpha] has no probabilistic n^{2+alpha-eps}-size formulas (f
 HYPOTHESES on file, not proved:
+  - For stationary bijective state encodings, a pair of transitions can both have identity encoded updates exactly when both original transitions are identities.
   - For a reduction family with N(T)=T^alpha times a subpolynomial factor, the exact boundary alpha*k=1 is governed by the combined logarithmic and subpolynomial factors; a solver bound O(N^k/(log N)^q) alone implies o(T/log T) only when those factors jointly yiel
   - For some explicit non-affine computation model with T-step trajectories, there may exist an exact fingerprint with description size o(T), efficient local verification of its update rule, and a decoding algorithm for the final state.
   - For fixed encodings, transitions changing t states with total codeword Hamming movement H admit extensions controlled by changed-state prefix geometry plus H; the explicit bound in S0888 may be asymptotically tight for some code/support geometries.
   - For every finite transition system with injective S-bit state encoding, the prefix-trie construction extends the transition to a total Boolean map with fan-in-two AND/NOT size O(S+T+H), where T is the changed-state prefix-trie size and H is the sum of Hamming 
   - For support A of size t under the same product restriction, if t*((1+p)/2)^m is small, Markov's inequality gives a small upper bound on the probability that any satisfying point survives. This may support a YES-side elimination bound only if the restriction al
-  - For fixed c>=1, if every cofactor after fixing k coordinates has circuit size below (m-k)^c, this reconstruction method preserves the original threshold only when 2^k((m-k)^c)+3(2^k-1)+k < m^c. Determine whether this inequality admits a growing k in the AF/P1/
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -43,7 +43,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3476 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3479 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
   - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is
