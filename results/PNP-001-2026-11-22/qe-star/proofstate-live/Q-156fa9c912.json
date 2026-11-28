@@ -9656,5 +9656,32 @@
   "kind": "LEMMA",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1795893941.2105098,
+  "session": "pnp-desk/research/R4892",
+  "model": "gpt-6-luna",
+  "id": "S1091",
+  "proved_step": "statement: PREFIX REGISTER EXACTNESS AND COST-SEPARATION LEMMA. Let N be a positive integer and L be any subset of {0,1}^N. For each t and prefix p in {0,1}^t, define R_p={z in {0,1}^{N-t}: pz in L}. Encode p by an N-bit register whose first t bits equal p and whose remaining bits are zero, together with a binary encoding of t. On reading b, update the register by retaining the first t bits, writing b in position t+1, and leaving later bits zero; update the length to t+1. The new encoding represents R_{pb} exactly, since for every z of length N-t-1, z is in R_{pb} iff bz is in R_p. The representation uses N+ceil(log2(N+1)) bits. In a register machine where this write/append operation is primitive, it is one transition. In a fan-in-two Boolean next-state circuit model, this argument supplies no gate bound beyond the explicit implementation cost of computing the updated encoding. Therefore exact residual representation alone implies neither a compact-state bound nor a transition-cost lower bound for arbitrary MCSP decision circuits.\nderivation: The register contents and length uniquely recover p. For any suffix z of the child length, pbz is in L exactly when bz belongs to the parent residual by definition. The padded register update writes the next prefix bit and maintains zero padding, so it represents precisely R_{pb}. The cost distinction follows from the model definition: a primitive register write is not a Boolean-circuit gate bound.\nscope: All finite N and L subset {0,1}^N; explicit padded-prefix representation. The lemma is only an exactness and state-size statement; no circuit complexity or P-vs-NP consequence is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795893989.4578948,
+  "session": "pnp-desk/research/R4892",
+  "model": "gpt-6-luna",
+  "id": "S1092",
+  "proved_step": "statement: EXPLICIT BOOLEAN TRANSITION FOR THE PREFIX REGISTER. Let N\u22651 and L\u2286{0,1}^N. A prefix p of length t is represented by N data bits q, with q_i=p_i for i\u2264t and q_i=0 for i>t, and a binary counter t. There is a fan-in-two Boolean next-state circuit of O(N log(N+1)) gates that, on input b when t<N, updates this representation to the padded encoding of pb and counter t+1. The represented residual is therefore updated exactly. Proof: For each position i\u2208{1,\u2026,N}, compute e_i=[t=i\u22121] by comparing the counter with the constant i\u22121, using O(log(N+1)) fan-in-two gates. Set q'_i=q_i OR (b AND e_i). Since the old q is zero past position t, this preserves its first t bits, writes b at position t+1, and leaves all later positions zero. Incrementing the counter costs O(log(N+1)) gates. Thus the total is O(N log(N+1)); by the residual definition, the new representation denotes R_{pb}={z:pbz\u2208L}. This is a transition upper bound for this explicit O(N)-bit encoding, not a lower bound for more compact encodings or arbitrary MCSP decision circuits.\nderivation: Use the counter to decode the unique next position, conditionally write the new bit there, preserve earlier data bits, and rely on zero padding for later bits. Each of N equality tests costs O(log(N+1)); the counter increment is O(log(N+1)). Exact residual update follows from R_{pb}(z)=1 iff R_p(bz)=1.\nscope: All finite N\u22651 and L\u2286{0,1}^N; padded-prefix encoding and fan-in-two Boolean next-state circuits. The bound is an explicit O(N log(N+1)) implementation; it implies no lower bound for EXT or arbitrary MCSP circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795894163.514626,
+  "session": "pnp-desk/research/R4892",
+  "model": "gpt-6-luna",
+  "id": "S1093",
+  "proved_step": "statement: ONE-HOT DEPTH PREFIX TRANSITION LEMMA. For every N\u22651 and every language L\u2286{0,1}^N, encode a prefix p\u2208{0,1}^t by data bits q_1,\u2026,q_N, where q_i=p_i for i\u2264t and q_i=0 for i>t, and a one-hot depth vector r_0,\u2026,r_N with r_t=1 and all other r_j=0. On an input bit b when t<N, define q'_i=q_i OR (b AND r_{i\u22121}) for 1\u2264i\u2264N, and r'_0=0, r'_i=r_{i\u22121} for 1\u2264i\u2264N. These next-state functions have a fan-in-two Boolean circuit of O(N) gates, and the updated state encodes the child prefix pb. Consequently its exact residual is R_{pb}={z\u2208{0,1}^{N\u2212t\u22121}: pbz\u2208L}. Proof: Since r has its sole 1 at t, the term b AND r_{i\u22121} is nonzero only for i=t+1, so q' preserves p in positions 1,\u2026,t, places b at position t+1, and leaves all later zero padded. The shifted one-hot vector r' has its sole 1 at t+1. Each q'_i uses at most two gates and each r'_i is a wire or constant, giving O(N) total gates. For every suffix z, z\u2208R_{pb} iff pbz\u2208L iff bz\u2208R_p by definition of residuals. This is a transition upper bound for the stated 2N+1-bit encoding, not a lower bound for compact encodings or arbitrary MCSP decision circuits.\nderivation: Use one-hot depth to select the unique next data position. Gate each data bit with the selected depth bit and input b, OR with its old value; shift the depth vector by one. Reachable padded states remain valid, and residual exactness follows directly from the definition.\nscope: All N\u22651 and L\u2286{0,1}^N; fan-in-two next-state circuits on reachable states of the explicit padded-prefix plus one-hot-depth encoding. State size 2N+1 bits and transition size O(N). No claim about optimality or arbitrary MCSP circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

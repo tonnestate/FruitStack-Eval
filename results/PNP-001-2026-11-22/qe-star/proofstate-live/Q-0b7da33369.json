@@ -7961,5 +7961,40 @@
   "proved_step": "statement: Trie-and-Hamming transition extension bound. Let |Q|=m>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. Let D={q:delta(q)!=q}; let T be the number of non-root nodes in the prefix trie of psi(D); and let H=sum_{q in D} d_H(psi(q),psi(delta(q))). The encoded transition on psi(Q) has a total extension computed by O(S+T+H) fan-in-two AND/NOT gates.\nproof: For every non-root trie node, compute the conjunction testing its prefix by extending its parent's conjunction with the next matching input literal; shared input negations cost O(S). This yields e_q(x)=[x=psi(q)] at each changed state's leaf using O(T+S) gates. For output coordinate j, let D_j={q in D: psi(q)_j differs from psi(delta(q))_j}; OR the indicators e_q for q in D_j, using at most |D_j| gates, and XOR that OR with x_j using a constant-size AND/NOT circuit. At a valid unchanged state all indicators vanish. At a valid changed state injectivity makes precisely its own indicator true, so the output toggles exactly the coordinates needed to become psi(delta(q)). These formulas define a total map on all S-bit strings. Since sum_j |D_j|=H by counting each changed state once for each differing coordinate, total cost is O(T+S+H).",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795895082.2705677,
+  "session": "pnp-desk/research/R4894",
+  "model": "gpt-6-luna",
+  "evidence": "Finite independent verification requested via physalis_code_run in this session; pending experiment result. The proof is general and does not depend on S0712 or other claimed steps.",
+  "id": "S0897",
+  "proved_step": "FIXED-POINT INVOLUTION ENCODING. For every involution \u03b4 on an m-element set Q, m\u22651, write p for its number of transposition pairs and f=m\u22122p for its fixed points, and let S=ceil(log2 m). There is an injection \u03c8:Q\u2192{0,1}^S such that \u03c8\u03b4\u03c8^{-1} on \u03c8(Q) extends to a total S-bit map computed with O(S) fan-in-two AND/NOT gates. Proof: Enumerate the transposition pairs (a_i,b_i), i=0,\u2026,p\u22121, and assign \u03c8(a_i)=binary(2i), \u03c8(b_i)=binary(2i+1). Assign the f fixed points distinct codes 2p,\u2026,m\u22121. These are all distinct and lie in [0,m), hence fit in S bits. Define F on every S-bit string x by interpreting its integer value z: if z<2p, output z XOR 1; otherwise output z. Since 2p is even, z<2p iff floor(z/2)<p; on each assigned pair this swaps its two codes, and on all assigned fixed-point codes it is identity. A comparator for the S-bit integer floor(z/2) against p, together with a conditional toggle of the low bit, computes F using O(S) fan-in-two AND/NOT gates (binary comparison and control distribution use O(S) gates). Thus F is a total extension with the required action.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795895157.112427,
+  "session": "pnp-desk/research/R4894",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite verification cm-63d1007cfc7048c5 matched the prediction: the pair-index/tag-bit map correctly realizes every involution on labeled sets of sizes 1 through 10, checking 126,919 state transitions across all such involutions. This is finite sanity evidence only; the general O(log m) bound follows from the explicit comparator construction in S0897."
+ },
+ {
+  "at": 1795895515.7694757,
+  "session": "pnp-desk/research/R4894",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct construction and gate accounting in the statement. The corollary is an upper bound for stationary injective encodings only; it does not close the open amortized or one-to-many/time-varying recoding obligation.",
+  "id": "S0898",
+  "proved_step": "statement: SPARSE-TRANSITION EXPLICIT TRIE COROLLARY. Let Q be a finite set of m>=1 states, S=ceil(log2 m), psi:Q->{0,1}^S be injective, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). There is a total fan-in-two AND/NOT circuit extending psi delta psi^{-1} with O(S + t(S-floor(log2 t))+H) gates for t>=1, and O(S) gates for t=0. Proof: Build the prefix trie of the t distinct strings psi(D). At depth d it has at most min(t,2^d) nodes, so its number of non-root nodes T is at most sum_{d=1}^S min(t,2^d). With k=floor(log2 t), the first k levels contribute at most 2^(k+1)-2<=2t-2 and the remaining S-k levels at most t(S-k), hence T<=t(S-k)+2t-2. Compute all prefix conjunctions recursively, sharing each input literal; this uses O(T+S) gates and gives an equality indicator e_q for each q in D. For output coordinate j, let A_j={q in D: psi(q)_j differs from psi(delta(q))_j}; form g_j=OR_{q in A_j} e_q (constant 0 if empty), and output x_j XOR g_j, using constant-size AND/NOT implementations of OR/XOR. On an encoded fixed state no e_q is true, so output is x; on psi(q) for q in D injectivity makes exactly e_q true, so the output toggles exactly the differing coordinates and equals psi(delta(q)). This defines a total map on all S-bit strings. The OR cost summed over coordinates is at most sum_j |A_j|=H. Thus total cost O(S+T+H), giving the stated bound. For t=0 use the identity circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795895635.2188292,
+  "session": "pnp-desk/research/R4894",
+  "model": "gpt-6-luna",
+  "id": "S0899",
+  "proved_step": "statement: ARBITRARY TRANSITION DNF UPPER BOUND. For m>=2, let Q have m states, S=ceil(log2 m), let e:Q->{0,1}^S be injective, and let delta:Q->Q. The encoded transition has a fan-in-two AND/OR/NOT circuit with at most S(mS-1) gates on valid codes. For each output bit, OR the minterms for valid codes whose successor has that bit set. Each minterm costs at most S-1 AND gates; combining at most m minterms costs at most m-1 OR gates. Summing over S outputs gives S(m(S-1)+(m-1))=S(mS-1). Empty ORs are constant 0; behavior on unused codes is arbitrary. This is only an upper bound for one transition.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
