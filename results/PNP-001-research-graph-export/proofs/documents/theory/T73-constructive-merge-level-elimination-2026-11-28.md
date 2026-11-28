@@ -17,13 +17,13 @@ Tags: [U] proved on paper here, [V] checked by script in `verify-T73/`, [?] open
 - Soundness (all remaining first bits 1 ⇒ T has a size-≤s circuit): root output matches T on all N bits. Unchanged.
 - The removed gates are exactly those whose interval length is ≤ b; every one of them succeeds on every T (the mux is a witness), so their first bits are the constant 1 and dropping them from the final AND changes nothing. Elimination is exact, not a heuristic.
 
-**Remaining depth with rounding.** Layers over N/b = 2^{n−k} leaves: h = ⌈log_d(N/b)⌉ (d ≤ d_max = ℓ/(100 s log s)); to avoid padding choose d' = 2^{⌈(n−k)/h⌉} ≤ d_max, ℓ' = 100 d' s log s so that d'^h = N/b exactly. Success bits: the final AND ranges over the remaining gates only; the leaf layer contributes none.
+**[REFUTED as stated (Codex audit 2026-11-28): the exact rounding d'=2^{⌈(n−k)/h⌉} with d'^h=N/b does not hold in general (d' can exceed d_max); see Corrections block C73. Mux-elimination core unaffected.]** **Remaining depth with rounding.** Layers over N/b = 2^{n−k} leaves: h = ⌈log_d(N/b)⌉ (d ≤ d_max = ℓ/(100 s log s)); to avoid padding choose d' = 2^{⌈(n−k)/h⌉} ≤ d_max, ℓ' = 100 d' s log s so that d'^h = N/b exactly. Success bits: the final AND ranges over the remaining gates only; the leaf layer contributes none.
 
 ## 2. Accounting [U for the identity, V numerics, hypothesis explicit]
 
 Model: merge function of cost F(ℓ') (De Morgan leaves for one output bit), unfolded tree costs F^h per top bit; total Σ_i (N/(b d'^i)) F^{i−1}F_1 ≈ F^h when F > d'. **No assumption that F is small: F(ℓ) = ℓ^a is a parameter, a hypothesis not a property of H.**
 
-**Prop 2.1 [U].** With F = ℓ^a, d'^h = N/b: F^h = (100 s log s)^{ah}·(N/b)^a. The old tree (b = 1): (100 s log s)^{ah₀}·N^a. At equal h the direct blocks save exactly the factor b^a (≈ (s/4)^a); if h < h₀ they additionally save (100 s log s)^{a(h₀−h)}.
+**[CONDITIONAL on the exact-arity claim of line 20; see C73 (nonuniform arities restore the statement up to constant factors)]** **Prop 2.1 [U].** With F = ℓ^a, d'^h = N/b: F^h = (100 s log s)^{ah}·(N/b)^a. The old tree (b = 1): (100 s log s)^{ah₀}·N^a. At equal h the direct blocks save exactly the factor b^a (≈ (s/4)^a); if h < h₀ they additionally save (100 s log s)^{a(h₀−h)}.
 **Reading [V, `architecture.py`].** In the exponent of N for s = N^ε the gain is ≈ aε at equal h (more only if h drops) — e.g. (n=200, ε=0.1, c=6, a=2): 2.939 → 2.759; (n=400, ε=0.05, c=6, a=2): 2.774 → 2.699; gain 0 when rounding keeps h and d' unchanged (e.g. n=200, ε=0.05, c=3). Levels drop by 1–2 only when ℓ ≈ s² (c = 2), where the absolute exponent (≈ 8–9) is far outside the CJW budget. For s = poly(n) the gain is a factor poly(n) = polylog N. **Conclusion: the elimination is real and exact, but it shifts the exponent of the unfolding criterion by O(aε); the threshold of Prop 7.2 (merge must be ≈ quadratic in ℓ) is unchanged as ε→0.**
 **Partial evaluation [U].** The level-1 gate sees d'·b free table bits (wiring bits are constants); restriction never increases De Morgan size, so F_1 ≤ F(ℓ'). The restricted function is exactly "∃ circuit of size ≤ s agreeing with T on aligned windows of length d'b" = Window-MCSP on d'b ≈ ℓ'/(400 log s) bits: the same problem on a shorter input, not a simpler one. For a power law the extra gain is ≤ (400 log s)^a (polylog), not credited above.
 
@@ -53,7 +53,7 @@ T52 / T48 / T72 / weighted XOR / structural composition act on a merge function 
 
 ## 7. Explicit revised architecture and CJW20
 
-Φ_s(T) = ⋀_{i=1}^{h} ⋀_{j=1}^{N/(b d'^i)} first(G^i_j), leaves of layer 0 = mux blocks B_j (table bits only), unfolded size S_new = Σ_{i=1}^{h} (N/(b d'^i))·F_1·F^{i−1}, with h = ⌈log_{d_max}(N/b)⌉, d'^h = N/b, F = F(100 d' s log s). Relative to the unblocked tree it is smaller by b^a at equal h (§2). **Applicability to CJW20 gap/decision MCSP:** requires F(ℓ) ≈ ℓ^{2+β−o(1)}·(1+o(1))-type bound for the merge function (Prop 7.2 criterion, now with N/b). Not established; the Håstad–Tal sub-cube observation of T72 §7 (an Andreev-type function of formula size ℓ^{3−o(1)} embedded in the merge) is untouched [?]. Relativizing: both Lemma 1.1 and the induction relativize; the barrier remains.
+**[same caveat as line 20: "d'^h=N/b" holds only with nonuniform arities, see C73]** Φ_s(T) = ⋀_{i=1}^{h} ⋀_{j=1}^{N/(b d'^i)} first(G^i_j), leaves of layer 0 = mux blocks B_j (table bits only), unfolded size S_new = Σ_{i=1}^{h} (N/(b d'^i))·F_1·F^{i−1}, with h = ⌈log_{d_max}(N/b)⌉, d'^h = N/b, F = F(100 d' s log s). Relative to the unblocked tree it is smaller by b^a at equal h (§2). **Applicability to CJW20 gap/decision MCSP:** requires F(ℓ) ≈ ℓ^{2+β−o(1)}·(1+o(1))-type bound for the merge function (Prop 7.2 criterion, now with N/b). Not established; the Håstad–Tal sub-cube observation of T72 §7 (an Andreev-type function of formula size ℓ^{3−o(1)} embedded in the merge) is untouched [?]. Relativizing: both Lemma 1.1 and the induction relativize; the barrier remains.
 
 ## 8. Status
 
@@ -69,3 +69,9 @@ T52 / T48 / T72 / weighted XOR / structural composition act on a merge function 
 | T07 old form withdrawn (unfolding false, function-level unproved); r' path lemma | [U,V] |
 | Greedy weighted XOR tree analytic proof | [U,V] |
 | Merge formula small enough for CJW20 | [?] open; no assumption made |
+
+## CORRECTIONS (Codex audit 2026-11-28) — block C73
+**Status: line 20 "d'=2^{⌈(n−k)/h⌉} ≤ d_max with d'^h = N/b exactly" is REFUTED (not merely incomplete): with N/b = 2^{n−k} and h=⌈log_{d_max}(N/b)⌉, the integer ⌈(n−k)/h⌉ can give 2^{⌈(n−k)/h⌉} > d_max (e.g. when d_max is not a power of two and (n−k)/h rounds up past log2 d_max).**
+**Repair (nonuniform arities, statement weakened to constants):** write n−k = Σ_{i=1}^{h} e_i with e_i ∈ {⌊(n−k)/h⌋, ⌈(n−k)/h⌉}; layer i has arity d_i = 2^{e_i}. Choose h = ⌈(n−k)/⌊log2 d_max⌋⌉ so that every e_i ≤ ⌊log2 d_max⌋ and hence d_i ≤ d_max, with ∏ d_i = 2^{n−k} = N/b exactly. Layer-i candidate length ℓ_i = 100 d_i s log s ≤ ℓ. Unfolded size Σ_i (N/(b∏_{j≤i}d_j))·F_1·∏_{j<i}F(100 d_j s log s)·… is then bounded by the uniform-arity expression with F evaluated at ℓ_max=ℓ for all layers: S_new ≤ Σ_{i=1}^{h}(N/(b d_min^{i}))·F_1·F(ℓ)^{i−1} (upper bound), but the "exactly saves b^a" statement of Prop 2.1 holds only as ≤ up to the arity-rounding constants and with equal h. Number of layers can increase by at most 1 relative to the real-valued h.
+**What is NOT affected:** the elimination of the bottom merge levels by direct mux blocks (success bits ≡ 1 on blocks of width ≤ b) — it does not use the arity rounding.
+**Labels:** Prop 2.1 → CONDITIONAL on the above repair (author-checked only); Remaining items unchanged. No new numerical claim. See status ledger T85.

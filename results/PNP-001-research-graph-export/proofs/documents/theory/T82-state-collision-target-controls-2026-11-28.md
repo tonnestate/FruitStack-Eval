@@ -56,3 +56,6 @@ Goodness of a is checkable in PSPACE (enumerate pairs of size-s descriptions, co
 
 ## 11. Scope note (owner order 'Singleton Isolation', 2026-11-28; see T84)
 Everything in §3–§10 with two compact colliding inputs is the PROMISE target C_s^{promise}. MMW's problem is total (T84 §1), so C_s^{total} (one compact input, other arbitrary) is also a valid target for A_H. Fingerprint/linear/Q-world-fingerprint examples are counterexamples to C^{promise} only; linear states are never total-exact (T84 Thm 3); for C^{total} the Q-world counter-model is the relativised MMW algorithm itself. No statement in §3–§10 is retracted.
+
+## NOTE 2026-11-28 (owner correction F1; see T84 §10)
+The "[CORRECTED …]" lines in §9.2/§9.4 (replacing the "s^c" claim) concern the PERSISTENT boundary configuration (Õ(s) bits at completed block boundaries). They do not bound total workspace, which under H is not claimed ≤ Õ(s). Read §9.2/§9.4 together with T84 §10.

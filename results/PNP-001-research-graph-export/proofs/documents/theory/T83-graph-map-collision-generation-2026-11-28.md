@@ -56,3 +56,6 @@ Hyp(A,R_0): ∃ SLPs G≠G' with ≤R_0 nodes (8nR_0≤s) and f_G≠f_{G'} such 
 
 ## 7. Audit scope for the independent (other-family) verifier — items 18–24
 18 P1 proof (activation/OR-merge, constants 8n, constant lengths, subtraction/comparison cost, terminals). 19 P2 counting factor 4n and the claim 'worse than prefix'. 20 P3 inequalities: (K−1)2^{-S}<1, K(K−1)<2^{S+1}, K(K−1)/2 distinct differences. 21 P4 injectivity argument (level in key; overflow) and the exhaustive n=4 check. 22 P5 time-dependence/intertwining statement and ones-count test. 23 P6 linear SLP Gauss (full column rank, complexity ≈16nS). 24 §4(d) doubling-chain classification and §5 hypothesis.
+
+## NOTE 2026-11-28 (owner correction F1; see T84 §10)
+The P4 correction (retraction of s^c) refers to the persistent boundary configuration only (Õ(s)); total workspace of an oracle-free simulation under H is not claimed bounded. See T84 §10.
