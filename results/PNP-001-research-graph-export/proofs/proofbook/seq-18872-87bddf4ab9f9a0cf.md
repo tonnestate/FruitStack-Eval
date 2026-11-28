@@ -4,7 +4,7 @@
 - at: 1795877962.2913055
 - mission: director/mechanism-extraction
 - hash: `4ceeabb74c12c24ef3fbb308301d0fc2a4ea9073884f7da26ac15f1d510611d1` (prev `8ecb2ba64a9d25313b07e8f6e82542af18838dc4d1dc84a0de01889f28ac95c9`)
-- graph nodes: none
+- graph nodes: PB:4ceeabb74c12c24ef3fbb308301d0fc2a4ea9073884f7da26ac15f1d510611d1
 - verification status: as stated in the text below and in reviews/; the export assigns none.
 
 ## Statement / proof text (verbatim)
