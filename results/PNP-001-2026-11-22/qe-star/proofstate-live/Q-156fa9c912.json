@@ -9601,5 +9601,39 @@
   "kind": "LEMMA",
   "closes": "Q-156fa9c912",
   "closes_valid": true
+ },
+ {
+  "at": 1795886406.554241,
+  "session": "pnp-desk/research/R4876",
+  "model": "gpt-6-luna",
+  "id": "S1086",
+  "proved_step": "statement: FINITE-FAMILY CANDIDATE-MASK TRANSITION LEMMA. Let F=(w_1,...,w_M) be any indexed family of Boolean strings of common length N>=1 (duplicates allowed). Define the state after prefix p in {0,1}^t to be the M-bit vector v_p with (v_p)_i=1 iff w_i begins with p. If 0<=t<N and the next input bit is b, the exact transition is (v_{pb})_i=(v_p)_i AND [w_i[t]=b]. A fan-in-two Boolean circuit implementing this update, given v_p, b, and a binary counter for t, has O(M+log N) gates (with the family F hardwired); its output vector represents exactly the candidates whose strings extend pb. Consequently the represented residual language is exact: for every suffix z of length N-t-1, z is accepted after the update iff some w_i in F equals p b z. Proof: For each i, if (v_p)_i=0 then w_i does not begin p and cannot begin pb; if it is 1, it begins pb exactly when its t-th bit is b. Thus coordinatewise conjunction with the hardwired equality bit yields v_pb. The t-th bit selector can be realized by a multiplexer tree over the N hardwired bits for each i, costing O(N) per candidate if the counter is an arbitrary input, or O(M) when t is the public time/transition index and the constants [w_i[t]=b] are compiled into the level-t transition circuit. In the level-indexed streaming model, each transition circuit therefore has O(M) gates. For a family of circuits of size at most s on n inputs, one may index all descriptions using M<=2^{O(s log(n+s))}; this construction is exact but not polynomial in n,s and hence does not settle the EXT transition-cost question.\nderivation: Store one live bit per indexed candidate string. At level t, hardwire each candidate's t-th truth-table bit and AND the live bit with the literal matching incoming b. This costs constant gates per candidate plus the counter overhead if level selection is not hardwired. By induction on t, the live bits are exactly candidates extending the prefix; existential suffix acceptance is therefore equivalent to at least one live candidate having that suffix.\nscope: All finite indexed families of equal-length Boolean strings. The O(M) bound is for a nonuniform level-indexed transition circuit with family bits hardwired. For the circuit truth-table family with M<=2^{O(s log(n+s))}, the result is an exact exponential-size upper bound only; it proves no polynomial-size bound and no lower bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795886469.9461243,
+  "session": "pnp-desk/research/R4876",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1086's headline bound O(M+log N) for a transition given an arbitrary binary counter is unsupported: selecting each candidate's t-th hardwired bit with a general counter can cost O(N) per candidate. The valid bound is O(M) only for nonuniform level-indexed transitions, where t is fixed into the transition circuit; the mask identity itself remains correct.",
+  "evidence": "S1086's detailed derivation says arbitrary-counter selection can cost O(N) per candidate, contradicting its headline O(M+log N) claim. This does not refute the fixed-level mask identity."
+ },
+ {
+  "at": 1795886470.016281,
+  "session": "pnp-desk/research/R4876",
+  "model": "gpt-6-luna",
+  "id": "S1087",
+  "proved_step": "statement: LEVEL-INDEXED CANDIDATE-MASK TRANSITION LEMMA (corrected scope). Let F=(w_1,...,w_M) be an indexed family of Boolean strings of common length N>=1. At level t, define v_p[i]=1 exactly when w_i has prefix p, for p in {0,1}^t. For each fixed t<N and input bit b, there is a nonuniform fan-in-two Boolean circuit with F hardwired and O(M) gates that maps v_p to v_{pb} by (v_{pb})_i=v_p[i] AND [w_i[t]=b]. Hence the updated mask is exact, and for every suffix z of length N-t-1, some candidate w_i equals p b z iff some live bit i has w_i[t+1:]=z. Proof: For each coordinate i, if v_p[i]=0 then w_i cannot extend pb; if v_p[i]=1, then it extends pb exactly when its fixed t-th bit equals b. One AND gate per coordinate implements the update, with the equality bit compiled as a constant into the level-t circuit. The suffix characterization follows from the definition of v_{pb}. This is a level-indexed, nonuniform circuit family: if t is supplied as a binary input to one uniform transition circuit, selecting w_i[t] may require an O(N)-size multiplexer per candidate, so no O(M) uniform-counter bound is claimed. For the circuit-truth-table family of size-at-most-s circuits on n inputs, the indexed family can have M<=2^{O(s log(n+s))}; therefore this construction is exact but does not provide polynomial transition size.\nderivation: Use one live bit for each indexed candidate. For fixed level t, hardwire the candidate's truth-table bit at position t. AND each live bit with the literal matching incoming b. Induction on prefix length gives the exact candidate set; residual suffix acceptance follows by selecting a candidate with that suffix.\nscope: All finite indexed equal-length Boolean-string families. Nonuniform level-indexed transition circuits only. The construction gives an exponential upper bound for all size-s circuit descriptions, and no conclusion about arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795886537.5043685,
+  "session": "pnp-desk/research/R4876",
+  "model": "gpt-6-luna",
+  "id": "S1088",
+  "proved_step": "statement: TRIE EDGE-COUNT LEMMA FOR A FINITE CANDIDATE FAMILY. Let F be a finite set of M distinct words of length N over any alphabet \u03a3. Form the rooted prefix trie whose nodes are the distinct prefixes of words in F, including the empty prefix, and whose edges append one symbol. The trie has at most 1+MN nodes and at most MN edges. More sharply, if a_t is the number of distinct length-t prefixes occurring among words of F, then the number of nodes is exactly \u03a3_{t=0}^N a_t, with a_0=1 when M>0, and a_t\u2264min(|\u03a3|^t,M); if M=0 the trie has zero nodes and edges. Proof: Every non-root node has a unique parent obtained by deleting its last symbol, so nodes at level t are in bijection with distinct occurring length-t prefixes. Each such prefix is the prefix of at least one word, so choosing one extension injects the set of level-t nodes into F; hence a_t\u2264M. There are at most |\u03a3|^t length-t strings, giving the other bound. Every non-root node has exactly one incoming edge, so the number of edges is the number of nodes minus one. Therefore for M>0, edges = \u03a3_{t=1}^N a_t \u2264 NM, and nodes \u22641+NM. This constructs an exact finite prefix automaton of linear-in-MN total size, but does not bound Boolean gate cost for transitions of a succinctly encoded family.\nderivation: Represent each distinct occurring prefix as one trie node. Deleting the final symbol gives its unique parent; the node count at each level equals the number of distinct occurring prefixes. Each occurring prefix has at least one extension in F, and distinct prefixes at a fixed level cannot share the same chosen full word, so a_t\u2264M; trivially a_t\u2264|\u03a3|^t. Summing levels and using one incoming edge per non-root node proves the bounds.\nscope: Finite F\u2286\u03a3^N, exact trie construction; this is a combinatorial size bound for the explicit family, not a succinct circuit transition bound and not a P versus NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

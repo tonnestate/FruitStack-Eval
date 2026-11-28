@@ -32,5 +32,44 @@
   "proved_step": "Koopman-indexed grouped-CNF cut-rank lemma. Let k be a field, let F be a CNF with m clauses over variables partitioned as X|Y, and suppose its satisfying indicator has an exact grouped expansion 1_F(x,y)=sum_{i=1}^q c_i u_i(x)v_i(y), where c_i in k and u_i,v_i are side indicators. Let g_t(x,y)=sum_{j=1}^d a_j(t)h_j(x,y), where every X|Y cut matrix of h_j has rank at most r_j over k. Then for every t, rank(g_t o 1_F)<=q sum_{j=1}^d r_j<=2^m sum_{j=1}^d r_j. If r_j<=r, this is at most qdr<=2^m dr. If additionally a(t)=LK^t z_0 for supplied d-dimensional matrices/vectors K,L,z_0 over k, then a(t) can be computed in O(d^omega log(t+1)) field operations using fast matrix powering (or O(d^2 log(t+1)) with ordinary powering applied to a vector). Proof: Distribute the two finite sums: g_t o 1_F=sum_{i=1}^q sum_{j=1}^d c_i a_j(t) [h_j o (u_i v_i)]. The cut matrix of (x,y)\u21a6u_i(x)v_i(y) is an outer product and has rank at most one. The Hadamard rank inequality rank(A o B)<=rank(A)rank(B) gives rank(h_j o (u_i v_i))<=r_j. Multiplying by a scalar cannot increase rank, and rank subadditivity across the qd summands gives q sum_j r_j. The grouped expansion has q<=2^m because it is obtained by grouping at most 2^m clause subsets in inclusion-exclusion. Finally compute K^t by repeated squaring and apply it to z_0 and L; fast matrix multiplication gives the stated bound. The result bounds only matrix rank and coefficient generation, not construction of F's grouped expansion, the h_j or Koopman data, nor evaluation/materialization of every entry of g_t o 1_F. It does not improve the worst-case exponential dependence on m.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795885623.9810789,
+  "session": "pnp-desk/research/R4875",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "Crossing-clause cut-rank bound. Let F be any CNF over Boolean variables partitioned as X|Y, and let c be the number of clauses of F containing at least one variable from each side. Over any field k, the matrix M_F indexed by assignments x to X and y to Y with entries 1[F(x,y)] has rank at most 2^c. Consequently, if G is any same-sized matrix over k of rank r, then the entrywise product G o M_F has rank at most r 2^c. Proof: Factor the indicator of all clauses wholly in X into a row multiplier a(x), and all clauses wholly in Y into a column multiplier b(y). The remaining indicator is for the c crossing clauses. For each subset S of crossing clauses, the indicator that all clauses in S are falsified factors as u_S(x)v_S(y): each clause's falsification is a conjunction of fixed literal values, so the selected requirements split by side; contradictory requirements make one factor identically zero. Inclusion\u2013exclusion gives the crossing-clause indicator as the sum over the 2^c subsets S of (-1)^|S|u_S(x)v_S(y), hence rank at most 2^c. Multiplication by a(x)b(y) rescales rows and columns and cannot increase rank. Finally rank(G o M_F) <= rank(G)rank(M_F) by the Hadamard rank inequality, giving r2^c. Boundary cases c=0 and either empty side are included: the first bound is rank at most one, since the indicator is a product of a row and a column factor (or a one-dimensional vector). This argument is independent of the earlier claimed Q-13 steps. Barrier diagnostic: relativizing\u2014no oracle model is used; natural\u2014no property/constructivity criterion is asserted; algebrizing\u2014no oracle/algebraic relativization argument is used; localizing\u2014no proof-localization model is used. Circumvention tests: not claimed to bypass any barrier, and this finite structural rank lemma gives no P-vs-NP progress. Exact status: CLAIMED pending independent review.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795885931.7439706,
+  "session": "pnp-desk/research/R4875",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "Grouped crossing-pattern rank bound. Let F be a CNF on Boolean variables partitioned X|Y. For each crossing clause C, let A_C(x) be the indicator that all its X-side literals are false under x. Partition the crossing clauses into equivalence classes under equality of the functions A_C; let d be the number of classes. Then, over every field, the satisfying-indicator cut matrix M_F has rank at most 2^d. Proof: Clauses contained wholly in X and wholly in Y contribute row and column multipliers. For one class g, let A_g be its common X-side falsification indicator and let q_g(y) be the product of the Y-side clause satisfaction indicators in g. The combined satisfaction factor for the class is (1-A_g(x))+A_g(x)q_g(y). This is a sum of two products, each separating an X-function from a Y-function. Multiplying these expressions over the d classes expands into at most 2^d separated products, each giving a rank-one matrix. The wholly-X and wholly-Y factors only rescale rows and columns and cannot increase rank. Hence rank(M_F) <= 2^d over every field. This can improve 2^c when crossing clauses share X-side falsification functions; it does not assert d is small or efficiently useful. Boundary cases d=0 and empty sides are covered by the same factorization. Exact status: CLAIMED pending independent review.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795886013.4484715,
+  "session": "pnp-desk/research/R4875",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "Active grouped-pattern rank bound. Let F be a finite Boolean CNF split across X|Y. Group crossing clauses by equality of their X-side falsification indicators A_g(x), and define q_g(y) as the product of the Y-side clause satisfaction indicators in group g. Call g active when both A_g and q_g are nonconstant Boolean functions. If h groups are active, then over every field rank(M_F) <= 2^h. Proof: The group factor is (1-A_g(x))+A_g(x)q_g(y). For an inactive group, if A_g is constant 0 its factor is 1; if A_g is constant 1 its factor is q_g(y); if q_g is constant 1 its factor is 1; and if q_g is constant 0 its factor is 1-A_g(x). Thus every inactive factor depends on at most one side and contributes only a row or column multiplier. Each active factor is a sum of two separated products, so its cut matrix has rank at most 2. Multiplying all h active factors expands into at most 2^h separated products, each rank at most one. The inactive factors and wholly one-sided clauses only rescale rows or columns, which cannot increase rank. Therefore rank(M_F) <= 2^h. This sharpens S0005's exponent d by deleting groups whose combined contribution does not couple both sides. The argument is independent of prior unreviewed steps; exact status CLAIMED pending independent review.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795887992.7663398,
+  "session": "pnp-desk/research/R4881",
+  "model": "gpt-6-luna",
+  "evidence": "Exact rank computation over GF(2) for c=1,...,8 on the explicit satisfying matrices, independently generated from the clause definition; expected rank 2 throughout. The proof gives the identity over every field and all c>=1.",
+  "id": "S0007",
+  "proved_step": "statement: Shared-literal crossing-CNF exact-rank lemma. Let c>=1, let X={x}, Y={y_1,...,y_c}, and F_c(x,y)=AND_{i=1}^c (x OR y_i). Its satisfying-indicator cut matrix M_c, over every field, has rank exactly 2. Proof: the row indexed by x=1 is the all-ones vector u. The row indexed by x=0 is the vector v supported only on y=(1,...,1). Since c>=1, u and v are linearly independent over every field: choose any y != (1,...,1), giving coordinates (u_y,v_y)=(1,0), and at y=(1,...,1) the pair is (1,1). Thus row rank is two. Each of the c clauses crosses the cut, so the generic 2^c upper bound from the crossing-clause lemma is exponentially loose on this family. The zero-clause boundary c=0 has the all-ones 1-by-1 matrix of rank one.\nproof: As stated: the two rows are u and v. For c>=1 there exists y' != 1^c. A linear relation alpha*u+beta*v=0 evaluated at y' gives alpha=0; evaluated at 1^c then gives beta=0. Hence row rank is two. Every clause contains x and y_i, establishing c crossing clauses. No claim about general CNFs or efficient rank computation is made.\nbarrier_diagnostic: Relativizing: no oracle model used. Natural: no natural property or learner is asserted. Algebrizing: no algebraic-oracle reasoning used. Localizing: no proof-localization model used. Circumvention tests: no barrier circumvention claimed. This is a finite structural identity for an explicit CNF family and implies no P-vs-NP progress.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "S0004",
+  "closes_valid": false
  }
 ]
