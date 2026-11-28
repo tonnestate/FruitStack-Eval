@@ -8290,5 +8290,36 @@
   "proved_step": "statement: For any finite F subseteq {0,1}^N, define p~_t q iff for every suffix z in {0,1}^{N-t}, (pz in F iff qz in F). Any deterministic layered transducer that decides membership in F and whose acceptance depends only on its final state must use at least r_t states at layer t, where r_t is the number of ~_t classes among all length-t prefixes. Conversely, the residual-class construction uses exactly r_t states and decides F. Hence r_t is the exact minimum layer width for decision, independently of the transition gate basis or update cost.\nproof: For the lower bound, suppose p and q from different ~_t classes reach the same state. By definition of a different class, there is a suffix z such that exactly one of pz,qz lies in F. From the same layer state, deterministic processing of the same z reaches the same final state, so the final decoder must give the same acceptance answer on both, a contradiction. Thus different classes require different states. For the upper bound, store the equivalence class [p]_t. The transition on b is well-defined: if p~_t q then for every suffix z, p(bz)\u2208F iff q(bz)\u2208F, so pb~_{t+1}qb. Accept at t=N exactly the class whose unique completed word belongs to F. This realizes exactly r_t states at every layer.\nscope: Finite binary languages F, layered deterministic membership transducers with final-state-only acceptance; exact state width per layer. This says nothing about witness output or transition gate complexity.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795888981.6445577,
+  "session": "pnp-desk/research/R4882",
+  "model": "gpt-6-luna",
+  "id": "S0924",
+  "proved_step": "statement: For every finite language F subseteq {0,1}^N, let P_t be its live length-t prefixes and L=max_t |P_t|. There is a layered deterministic transducer using S=L+1 state bits: each live prefix has a one-hot code on |P_t| coordinates, padded to L, and dead prefixes use the zero vector. The transition from layer t to t+1 uses at most |P_{t+1}|+1 nonconstant fan-in-2 AND/XOR/NOT gates (zero if P_{t+1} is empty). Proof: For each q in P_{t+1}, let p be its length-t prefix and b its last bit. Set the output coordinate for q to x_p AND u when b=1, and x_p AND NOT u when b=0, where x_p is the current one-hot coordinate and u is the next input bit. The terms are exactly the live next-prefix indicators: each q has a unique predecessor and bit, and the current live code is one-hot. A shared NOT supplies NOT u when needed. Padded outputs are constants. From the zero dead code every such term is zero, so dead prefixes remain dead. Initialize with the empty-prefix code if F is nonempty, otherwise zero; the terminal decoder accepts the live codes and rejects zero. Thus the gate count is at most |P_{t+1}|+1, including the shared complement; if P_{t+1} is empty, all outputs are constant zero. This is an upper bound, not a minimum or an S<N Pareto result.\nscope: All finite binary languages F subseteq {0,1}^N; layered deterministic transducers; unreachable state-input pairs are don't-cares; fan-in-2 AND/XOR/NOT/constants; S=L+1, where L=max_t |P_t|.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1795889085.1666596,
+  "session": "pnp-desk/research/R4882",
+  "model": "gpt-6-luna",
+  "id": "S0925",
+  "proved_step": "statement: Fix a cut t in a deterministic layered search transducer with a final-state-only decoder. If a set B of accepted length-t prefixes all reach the same state, then for every suffix z either every completion pz (p in B) is rejected, or every completion pz is accepted and the intersection of their valid-witness sets is nonempty.\nproof: Starting from the common state at layer t and reading the same suffix z gives the same final state for every p in B by determinism. The final-state-only decoder therefore gives the same result on all completions. Correctness rules out a mixture of accepted and rejected completions in the block. If the common result is rejection, all are rejected. If it is a witness w, soundness on each accepted completion implies w belongs to every valid-witness set W(pz), hence to their intersection.\nscope: All finite search languages, cuts t, and deterministic layered transducers with final-state-only decoding, correct rejection behavior, and sound witness outputs. Necessary condition on each same-state block; no update-gate bound is asserted.\nevidence: A three-set boundary example in which every pair intersects but the total intersection is empty shows why pairwise compatibility does not suffice.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-d25720b26b",
+  "closes_valid": true
+ },
+ {
+  "at": 1795889149.4647868,
+  "session": "pnp-desk/research/R4882",
+  "model": "gpt-6-luna",
+  "id": "S0926",
+  "proved_step": "statement: Let p_1,...,p_k be accepted prefixes at one cut of a deterministic layered transducer with a final-state-only decoder. If for every distinct i,j there is a suffix z_ij such that both p_i z_ij and p_j z_ij are accepted and their valid-witness sets are disjoint, then these prefixes reach k distinct states at that cut.\nproof: Assume two prefixes p_i,p_j in the family reach the same state. By determinism, processing their common suffix z_ij reaches the same final state. The final-state-only decoder returns the same output on both completions. Since both are accepted and the decoder is sound, that output must be a valid witness for each completion. This contradicts that their valid-witness sets are disjoint. Therefore every pair reaches distinct states, giving at least k states.\nscope: Finite search languages, fixed cut, deterministic layered transitions, final-state-only decoding, and sound outputs on accepted inputs. The pairwise common-suffix/disjoint-witness condition is an explicit hypothesis. This is a state lower bound, not an update-gate lower bound.\nevidence: Direct finite argument from determinism and soundness; no computational evidence is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-d25720b26b",
+  "closes_valid": true
  }
 ]

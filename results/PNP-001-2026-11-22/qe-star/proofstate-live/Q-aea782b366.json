@@ -16,5 +16,23 @@
   "proved_step": "statement: Lexicographic selector lemma. Let R(x,w) be any relation with witnesses w in {0,1}^b, and suppose at least one witness exists for a fixed x. Define E(x,p)=1 exactly when some R-witness extends prefix p. The lexicographically least R-witness can be found using at most b queries to E and O(b) additional bit operations. Start with the empty prefix p. At each position query E(x,p0); append 0 if it is 1, and append 1 otherwise. Proof: Inductively, p has at least one witness extension. If E(x,p0)=1, every witness extending p0 precedes every witness extending p1, so the least witness extending p also extends p0. If E(x,p0)=0, all witness extensions of p extend p1, so the least one does too. Thus after each query p remains a prefix of the lexicographically least witness. After b queries p has length b and equals that witness. Consequently, if E is decidable in time T per query, canonical witness search takes at most bT+O(b) time, excluding the cost of supplying x and any cost not included in E. This gives a precise search-to-extension reduction but alone gives no bound on E for canonical Search-MCSP witnesses.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795890463.3642826,
+  "session": "pnp-desk/research/R4885",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "Resource accounting for canonical decoding. Let R(x,w) be a relation with witness strings w of length b, and let E(x,p) decide whether some R-witness extends prefix p. Suppose each E-query on the fixed input x takes at most T steps, including all costs charged to that query, and each prefix update takes at most c steps. A procedure that constructs a witness by making one E-query per bit and then outputs the resulting b-bit string uses at most b(T+c)+O(b) steps, in addition to any input preparation not included in T. In particular, if this procedure is part of a streaming algorithm whose per-symbol update budget is U, the decoding can be charged to that budget only if the decoding work is actually performed during those updates and its charged work per symbol is at most U; a total-time bound b(T+c)+O(b) by itself gives no per-symbol update-time bound. Proof: There are exactly b query rounds. Each costs at most T for the query and c for processing its answer and updating the prefix, so the rounds cost at most b(T+c). Writing the b output bits and fixed loop overhead costs O(b). The streaming conclusion follows from the definition of a worst-case per-symbol update bound: total work over b rounds does not imply that any individual round respects U unless the work is scheduled and bounded per round. Thus uniqueness or canonicality alone supplies no update-time saving; the extension-query implementation and its schedule must be accounted for separately.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795890562.3794599,
+  "session": "pnp-desk/research/R4885",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "Decoder scheduling lemma (unit-work jobs). Let J be a finite set of jobs, each requiring one indivisible unit of work and having an integer release slot r_j and deadline d_j, where 0 <= r_j <= d_j < H. A schedule assigns each job to a distinct slot t_j in [r_j,d_j]. Such a schedule exists iff for every integer interval [a,b] subseteq {0,...,H-1}, the number of jobs with r_j >= a and d_j <= b is at most b-a+1. Proof: Necessity follows because every such job must be assigned a slot in [a,b]. For sufficiency, form a bipartite graph from jobs to eligible slots. By Hall's theorem, a matching covering all jobs exists iff every subset X of jobs has at least |X| neighbors. Suppose the interval condition holds. For any X, let N(X) be its eligible slots, a union of disjoint maximal integer intervals I_1,...,I_k. Every job in X has its entire eligible window contained in one I_i: its window is an interval and is contained in N(X). Assign each job to that component. For each I_i=[a_i,b_i], the interval condition bounds the number of jobs assigned to it by |I_i|. Summing gives |X| <= sum_i |I_i| = |N(X)|. Hall's condition follows, proving a matching and hence a feasible schedule. Scope: discrete, unit, nonpreemptive jobs with release times and deadlines. Decoder computations of unequal lengths require splitting into unit tasks with precedence constraints; this lemma alone does not certify such schedules or bound prefix-extension query cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

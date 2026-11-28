@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 19067 entries from 6064 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 19096 entries from 6071 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -23,12 +23,12 @@ CITED from the literature (not machine-checked here):
   - Transfer theorem (Chen-Tal-Wang Lemma 3.8, from Bathie-Williams ITCS 2024 Thm 3.7 + Section 3.3 and the 2-query PCPP of Chen-Williams 2019 Lemma 25): for every alpha > 1, if CAPP with error o(1) for O(n^alpha)-size XOR_2 o THR o THR circuits is solvable in 2^n
   - Chen-Tal-Wang (2026-03-14): there is f in E^NP that requires n^{2.5-eps}-size THR o THR circuits for every eps > 0, via a 2^{n-n^{Omega(eps)}}-time algorithm estimating the acceptance probability of an XOR of two n^{2.5-eps}-size THR o THR circuits and William
 HYPOTHESES on file, not proved:
+  - For EXT_{n,s}, a uniform lower bound on the maximum residual diversity D_t over some layer could prove a state-bit lower bound for every exact deterministic streaming representation, but cannot by itself imply high transition cost.
   - For SC_{3,1}, residual-class encodings may have much smaller worst-layer update circuits than generic truth-table DNF bounds; the gap may depend more on residual transition structure than on the number of live prefixes.
   - The optimal stationary recoding cost for involutions with f fixed points may be O((f+1)log m), as suggested by the explicit fixed-point-sensitive construction; optimality is not proved.
   - For stationary bijective state encodings, a pair of transitions can both have identity encoded updates exactly when both original transitions are identities.
   - For a reduction family with N(T)=T^alpha times a subpolynomial factor, the exact boundary alpha*k=1 is governed by the combined logarithmic and subpolynomial factors; a solver bound O(N^k/(log N)^q) alone implies o(T/log T) only when those factors jointly yiel
   - For some explicit non-affine computation model with T-step trajectories, there may exist an exact fingerprint with description size o(T), efficient local verification of its update rule, and a decoding algorithm for the final state.
-  - For fixed encodings, transitions changing t states with total codeword Hamming movement H admit extensions controlled by changed-state prefix geometry plus H; the explicit bound in S0888 may be asymptotically tight for some code/support geometries.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -38,17 +38,17 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> None
   - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3482 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3486 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
   - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is
   - Q-99bf5bbf32 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 simultaneous reference elimination on the MMW merge architecture (T72 sec.6). Collapse all affine regions of the Stream-Merge circuit simultaneously ((I+A)^{-1}, path-parity cancellat
-  - Q-9854c8f7f3 [MISSING_PROOF, OPEN] UNIFORM-QE (owner 2026-11-26) REGEX-001 derivative update (T72 sec.1). The Nerode index of alive prefixes is <= 2^{O(s log s)}, so space is not the issue; the obligation is the poly(s) update class(u)->class(ub) without 
+  - Q-9854c8f7f3 [MISSING_PROOF, PURSUED] UNIFORM-QE (owner 2026-11-26) REGEX-001 derivative update (T72 sec.1). The Nerode index of alive prefixes is <= 2^{O(s log s)}, so space is not the issue; the obligation is the poly(s) update class(u)->class(ub) without 
   - Q-040e7e3854 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 reference elimination for the R10 x CJW20 bridge (T72). Arden/Kleene elimination removes recursion but the expression-tree (formula) size duplicates shared results (T72 sec.2d, comple
 STOPPED BRANCHES (no new information after a bounded escalation; reopen only under the stated condition):
   - RECON-REMAINDER Case E (owner 2026-11-23, target (8)): recover proofs left unextracted in FINAL outputs (research R*.json, proofbook FINAL entries); list statem -> reopen if: None
