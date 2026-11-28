@@ -1,0 +1,44 @@
+[
+ {
+  "at": 1795880596.232652,
+  "session": "pnp-desk/research/R4867",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "statement: For any finite deterministic transition system (Q,\u03a3,\u03b4), initial state q0, field K, and observation g:Q\u2192K, define H[u,v]=g(\u03b4*(q0,uv)). For finite prefix and suffix sets U,V, rank_K H[U,V] is at most the number of distinct states \u03b4*(q0,u), u\u2208U.\nproof: Let A[u,q]=1 iff \u03b4*(q0,u)=q and 0 otherwise, and let B[q,v]=g(\u03b4*(q,v)). Then H[U,V]=AB entrywise by determinism and the definition of extension to words. Therefore rank(H[U,V])\u2264rank(A)\u2264number of distinct represented prefix states.\nscope: All finite deterministic transition systems, all fields K, all finite U,V\u2282\u03a3*.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795880683.7412338,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0001: OPEN_UNPROVEN - no counterexample found; formal proof attempt NOT_FORMALIZED: GIVE_UP: I found no existing verified proof in the ledger, and I could not produce a self-contained Lean file formalizing the full claim. The required `physalis_math_verify` call was not made, so no L (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1795880847.2146702,
+  "session": "pnp-desk/research/R4867",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "statement: For a finite deterministic transition system (Q,\u03a3,\u03b4), initial state q0, field K, and observation g:Q\u2192K, let R be the set of states reachable from q0 and define r_q(v)=g(\u03b4*(q,v)) for q\u2208R, v\u2208\u03a3*. The rank of the full reachable Hankel matrix H[u,v]=g(\u03b4*(q0,uv)), defined as the supremum of ranks of finite submatrices, equals dim_K span{r_q:q\u2208R}. Proof: each row H[u,*] is r_{\u03b4*(q0,u)}, so the row span is contained in the residual span. Conversely, if d reachable residuals are linearly independent as functions on \u03a3*, their evaluation vectors over suffixes span K^d: if not, a nonzero coefficient vector annihilates every suffix evaluation, giving a nontrivial linear combination of the d functions identically zero. Thus d suffixes have an invertible d\u00d7d evaluation matrix, which together with prefixes reaching the chosen states gives a finite Hankel submatrix of rank d. Taking maximal d yields equality. Scope: finite deterministic systems and arbitrary fields K; no complexity bound for producing the witnessing suffixes is asserted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795880888.3844125,
+  "session": "pnp-desk/research/R4867",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: Let (Q,\u03a3,\u03b4) be a finite deterministic transition system, q0 an initial state, K a field, and g:Q\u2192K. Let R be the states reachable from q0, and let r_q:\u03a3*\u2192K be r_q(v)=g(\u03b4*(q,v)). Suppose there are states q_1,\u2026,q_d in R and suffixes v_1,\u2026,v_d in \u03a3* such that r_{q_i}(v_j)=0 whenever i\u2260j and r_{q_i}(v_i)\u22600 for every i. Then the reachable Hankel matrix H[u,v]=g(\u03b4*(q0,uv)) has rank at least d (rank defined as the supremum over finite submatrices). Proof: For each i choose a prefix u_i with \u03b4*(q0,u_i)=q_i, possible by reachability. The d\u00d7d Hankel submatrix with rows u_i and columns v_j has entries H[u_i,v_j]=g(\u03b4*(q_i,v_j))=r_{q_i}(v_j). By hypothesis this matrix is diagonal with nonzero diagonal entries. A diagonal matrix with all diagonal entries nonzero is invertible over K, so its rank is d. Therefore the supremum of finite Hankel submatrix ranks is at least d. This gives a concrete certificate for a lower bound on observation-space dimension; no claim is made that such witnesses exist for the BINGO2-A universal step map.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795881048.2864249,
+  "session": "pnp-desk/research/R4867",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "statement: Let (Q,\u03a3,\u03b4) be a finite deterministic transition system, q0\u2208Q, and K a field. For each a\u2208\u03a3 define the right-derivative operator T_a on functions h:Q\u2192K by (T_a h)(q)=h(\u03b4(q,a)). Let g:Q\u2192K and W=span_K{T_w g:w\u2208\u03a3*}, where T_w=T_{a_k}\u22efT_{a_1} for w=a_1\u22efa_k (and T_\u03b5 is identity). Then W is invariant under every T_a, dim W\u2264|Q|, and the observed word function f(w)=g(\u03b4*(q0,w)) has an exact linear representation of dimension dim W: choose a basis b_1,\u2026,b_d of W, write coordinate column [T_w g]_B, and define M_a by [T_a h]_B=M_a[h]_B. With row vector \u03bb selecting the coordinates of g and column \u03b3 given by \u03b3_i=b_i(q0), one has f(w)=\u03bb M_{a_k}\u22efM_{a_1}\u03b3. Proof: T_w g(q)=g(\u03b4*(q,w)) by induction on |w|. Thus W is spanned by at most |Q| functions and is invariant since T_a(T_wg)=T_{wa}g under the stated convention. Each T_wg has a unique coordinate vector in the chosen basis. Evaluation at q0 is the linear functional h\u21a6h(q0), represented by \u03b3^T in column-coordinate convention; to avoid orientation ambiguity, define \u03b1 as the row of this functional on basis vectors and obtain f(w)=\u03b1[T_wg]_B. Repeated coordinate updates give f(a_1\u2026a_k)=\u03b1 M_{a_k}\u2026M_{a_1}[g]_B. Scope: finite deterministic systems and arbitrary fields; this is an exact algebraic representation, with no bound on basis construction cost and no lower bound for the BINGO2-A map.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ }
+]

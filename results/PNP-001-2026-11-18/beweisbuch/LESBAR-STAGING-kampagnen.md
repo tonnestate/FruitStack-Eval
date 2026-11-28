@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 18873 entries from 6028 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 18930 entries from 6042 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -39,17 +39,17 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> None
   - None -> EXHAUSTED: TURN_LIMIT
-  - None -> EXHAUSTED: MODEL_SUPPLY_SILENT
   - None -> None
-NUMERICAL EVIDENCE on file: 3474 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3476 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
-  - Q-a8685241cd [MISSING_PROOF, OPEN] COMPRESS-O (owner 2026-11-28) OUTER-CONTROL INVARIANT after SAT discharge (T71). SAT subroutines are certified uniformly (Prop 2) and compose exactly (Thm 3/4), but this relativizes and removes no obstruction. Isolate th
-  - Q-c9e6185770 [MISSING_PROOF, OPEN] COMPRESS-N (owner 2026-11-28) ALGEBRAIC RESIDUAL CONSERVATION (T70). Inner-product obstruction is chart-dependent (Prop 1) and removed by Phi (Prop 3); residual transport q_{i+1}(F_i z)=M_i(z)q_i(z) exists iff inductive 
-  - Q-f549967f29 [MISSING_PROOF, OPEN] COMPRESS-M (owner 2026-11-28) MASKED RELATIONAL INVARIANTS (T69). Fixed-partition fixpoint is settled (Thm 1/Prop 2); Prop 3 shows the class equals all circuit invariants, so the open object is the MASK PARTITION. CONSTR
-  - Q-d5f6aa74be [MISSING_PROOF, OPEN] COMPRESS-L (owner 2026-11-28) DOMAIN-RESTRICTED CLOSURE for the diagonal machine (T67 sec.7). Prop 7.1 shows the global observable dimension of any universal step function is exponential (halting observation, T66 Thm 9.3
-  - Q-2aad0fa1df [MISSING_PROOF, OPEN] COMPOSE (owner 2026-11-28, pure composition) CONSTRUCT local-certificate composition for T68 O2: combine mechanisms from the research, knowledge and transfer graphs (affine reconstruction, signed cancellation, functional
+  - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
+  - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is
+  - Q-99bf5bbf32 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 simultaneous reference elimination on the MMW merge architecture (T72 sec.6). Collapse all affine regions of the Stream-Merge circuit simultaneously ((I+A)^{-1}, path-parity cancellat
+  - Q-9854c8f7f3 [MISSING_PROOF, OPEN] UNIFORM-QE (owner 2026-11-26) REGEX-001 derivative update (T72 sec.1). The Nerode index of alive prefixes is <= 2^{O(s log s)}, so space is not the issue; the obligation is the poly(s) update class(u)->class(ub) without 
+  - Q-040e7e3854 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 reference elimination for the R10 x CJW20 bridge (T72). Arden/Kleene elimination removes recursion but the expression-tree (formula) size duplicates shared results (T72 sec.2d, comple
 STOPPED BRANCHES (no new information after a bounded escalation; reopen only under the stated condition):
   - RECON-REMAINDER Case E (owner 2026-11-23, target (8)): recover proofs left unextracted in FINAL outputs (research R*.json, proofbook FINAL entries); list statem -> reopen if: None
   - RECON-REMAINDER Route G (owner 2026-11-23, target (8)): PIT, GCT, permanent/determinant, algebraic natural proofs, Williams-type transfers, algebraic vs Boolean -> reopen if: A source-checked polynomial-size conversion preserving the Boolean-cube identity predicate, together with a transfer theorem matching its ex
