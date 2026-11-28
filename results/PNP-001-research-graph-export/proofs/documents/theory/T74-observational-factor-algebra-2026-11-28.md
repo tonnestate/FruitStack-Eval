@@ -39,3 +39,8 @@ Faktorkompression = quotient F/O^⊥; Beobachtungsraumreduktion = choice of dual
 RegEx derivatives = backward propagation of observations through transitions (observability of the weighted automaton); residual reconstruction = recovering required observations.
 Caveats: MIN/MAX and (min,+) are not linear over a field (no duals) → remain outside OFA; checked i64/i128 arithmetic and SQL NULL are not linear and need the exact guards already used in RustedDuck;
 over Z the pairing is not perfect (O^⊥⊥ may be larger than O) → Prop 1 over Z needs saturation. No PNP obligation is touched by this note.
+
+## 7. Correction after literature check (T75, 2026-11-28)
+- Prop 1 is KNOWN: backward completeness in abstract interpretation (Giacobazzi-Ranzato-Scozzari 2000), Koopman closure T38 O1-O5, observable space of multiplicity tree automata (Kiefer-Marusic-Worrell 2017). The "novelty not claimed" statement stands and is now sharper: no novelty.
+- Prop 2 as stated (total F_Y) is sufficient but too strong for real computations; the correct working condition is reachable-relative: B(O_X^perp, <R_Y>) in O_Z^perp (KMW reachable/observable pair). Lemma 3 (coordinate ideals) is a statement about total factor spaces only; compression comes from small reachable spaces (verify-T75 B2, C).
+- The "open: efficient construction of small O" item: poly-time under unit-cost arithmetic over Q for multilinear steps (KMW), PIT-hard in the bit model; over semirings minimality can be PSPACE-hard.
