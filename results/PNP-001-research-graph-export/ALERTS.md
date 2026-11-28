@@ -119,3 +119,27 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 0500c67493, seq 18980)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-11-28T18:42:33+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19049`
+- finding: RETRACTION recorded: ab5110f6d6b3e05f
+- significance: a claim is withdrawn; dependents must be reconsidered
+- affected: ab5110f6d6b3e05f
+- proofbook ids: [19049]
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit b3c4e33972, seq 19057)
+- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
+
+## 2026-11-28T18:42:33+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19050`
+- finding: RETRACTION recorded: 1128bc23d0caae30
+- significance: a claim is withdrawn; dependents must be reconsidered
+- affected: 1128bc23d0caae30
+- proofbook ids: [19050]
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit b3c4e33972, seq 19057)
+- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
+
+## 2026-11-28T18:42:33+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19051`
+- finding: RETRACTION recorded: 7f451d03963dd557
+- significance: a claim is withdrawn; dependents must be reconsidered
+- affected: 7f451d03963dd557
+- proofbook ids: [19051]
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit b3c4e33972, seq 19057)
+- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
