@@ -8051,5 +8051,41 @@
   "proved_step": "statement: TRIE-REFINED SPARSE TRANSITION EXTENSION. Fix an injection psi:Q->{0,1}^S for |Q|=m>=2, S=ceil(log2 m), and a map delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). A total extension of psi delta psi^{-1} to {0,1}^S can be computed by fan-in-two AND/NOT gates using O(S+t(S-floor(log2 t))+H) gates when t>=1; if t=0, the identity extension uses wires alone. Proof: Let A={psi(q):q in D}. Its prefix trie has at most sum_{d=1}^S min(t,2^d) non-root nodes. Put k=floor(log2 t). Levels 1 through k contain at most sum_{d=1}^k 2^d=2^{k+1}-2<=2t-2 nodes, and the remaining S-k levels contain at most t nodes each. Thus the trie has at most 2t-2+t(S-k) nodes. As in the changed-coordinate construction, compute the prefix conjunctions and hence each indicator e_q(x)=[x=psi(q)] for q in D. For each bit j let D_j={q in D: psi(q)_j != psi(delta(q))_j}, form E_j=OR_{q in D_j} e_q (zero for empty D_j), and output x_j XOR E_j. At a valid code psi(q), precisely its own indicator is active if q is changed, and none is active if q is fixed; therefore the output is psi(delta(q)). The formulas define outputs on every bit string, including unused codes. The trie costs O(S+t(S-k)); the XORs and aggregation cost O(S+sum_j max(0,|D_j|-1))=O(S+H), since sum_j|D_j|=H. Adding gives the claimed bound. This is an upper bound for a fixed encoding, not a representation-invariant lower bound.\nproof: The trie level bound and the changed-coordinate extension argument give the stated circuit and correctness on all valid codes; unused codes receive the total Boolean outputs defined by the same formulas.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795921975.8330646,
+  "session": "pnp-desk/research/R4942",
+  "model": "gpt-6-luna",
+  "id": "S0906",
+  "proved_step": "INVOLUTION TRANSITION EXTENSION WITH FIXED POINTS. Let Q be a finite set of size m>=2, and let \u03b4:Q\u2192Q satisfy \u03b4(\u03b4(q))=q for every q. Write p for the number of 2-cycles and f=m\u22122p for the number of fixed points. With S=ceil(log\u2082m), there is an injective encoding \u03c8:Q\u2192{0,1}^S for which \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 extends to a total Boolean map computable by O(S) fan-in-two AND/NOT gates. Proof: Assign the two states in each 2-cycle the codes 2i and 2i+1 for i=0,\u2026,p\u22121. Assign the f fixed points distinct codes from {2p,\u2026,2^S\u22121}; this is possible since 2p+f=m\u22642^S. On an S-bit input x, let P(x)=[x<2p], and define F(x) by toggling the least significant bit exactly when P(x)=1, leaving every other bit unchanged. The comparison x<2p is computable with O(S) fan-in-two AND/NOT gates: scan bits from most significant to least significant, maintaining the prefix-equality flag and the less-than flag, updating each with constant-size Boolean formulas. Toggling the least significant bit conditionally also costs O(1) gates. On pair codes 2i and 2i+1, P is true and the toggle exchanges the pair; on each assigned fixed-point code P is false and F is the identity. Thus F agrees with \u03b4 on every encoded state. Its formula defines a total map on all S-bit strings, including unused codes. The argument also covers p=0 (then F is identity on the assigned codes).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795922220.1112053,
+  "session": "pnp-desk/research/R4942",
+  "model": "gpt-6-luna",
+  "id": "S0907",
+  "proved_step": "statement: Threshold comparator lemma: for every S>=1 and integer t with 0<=t<=2^S, the Boolean function LT_t(x)=[x<t] on x in {0,1}^S has a total fan-in-two AND/NOT circuit of O(S) gates.\nproof: Read input bits x_{S-1},...,x_0 and fixed threshold bits t_{S-1},...,t_0. Maintain flags E_i (processed i-bit prefix equals the threshold prefix) and L_i (processed prefix is smaller). Initialize E_0=1, L_0=0. At bit i, set E_{i+1}=E_i AND [x_i=t_i], and L_{i+1}=L_i OR (E_i AND [t_i=1] AND [x_i=0]). Since t_i is constant, each update uses O(1) fan-in-two AND/NOT gates (OR is De Morgan); by induction, E_i and L_i have their stated meanings. Thus L_S=[x<t] using O(S) gates. For t=0 the output is constantly 0; for t=2^S it is constantly 1 on the S-bit domain, handled as a constant endpoint. The circuit is total on every S-bit input.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795922443.465245,
+  "session": "pnp-desk/research/R4942",
+  "model": "gpt-6-luna",
+  "id": "S0908",
+  "proved_step": "Let m>=2, S=ceil(log2 m), psi:Q->{0,1}^S be injective, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, H=sum_{q in D} dist_H(psi(q),psi(delta(q))). For t>=1, the encoded transition has a total fan-in-two AND/NOT circuit extension of size O(S + t(S-floor(log2 t))+H); for t=0 the identity extension has size 0. Proof: Form the prefix trie on A={psi(q):q in D}. At each non-root trie node, its prefix indicator is computed from its parent indicator and one input literal, sharing input negations, so all indicators cost O(S+T), where T is the number of non-root trie nodes. For each coordinate j, let D_j={q in D: psi(q)_j != psi(delta(q))_j}; OR the leaf indicators for D_j and XOR this OR with input bit x_j. On a valid encoded q in D, injectivity makes exactly its leaf indicator active, so the output bit toggles exactly when required; on q outside D all indicators vanish and the output is x. This defines a total extension. The OR/XOR logic costs O(sum_j |D_j|)=O(H), since sum_j |D_j|=H. At depth d the trie has at most min(t,2^d) nodes, whence T<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2. Combining gives the bound. When t=0, delta is identity on Q and the identity map on all codes is an extension with no gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795922443.5321383,
+  "session": "pnp-desk/research/R4942",
+  "model": "gpt-6-luna",
+  "id": "S0909",
+  "proved_step": "Let m>=2, S=ceil(log2 m), psi:Q->{0,1}^S be injective, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, H=sum_{q in D} dist_H(psi(q),psi(delta(q))). For t>=1, the encoded transition has a total fan-in-two AND/NOT circuit extension of size O(S + t(S-floor(log2 t))+H); for t=0 the identity extension has size 0. Proof: Form the prefix trie on A={psi(q):q in D}. At each non-root trie node, its prefix indicator is computed from its parent indicator and one input literal, sharing input negations, so all indicators cost O(S+T), where T is the number of non-root trie nodes. For each coordinate j, let D_j={q in D: psi(q)_j != psi(delta(q))_j}; OR the leaf indicators for D_j and XOR this OR with input bit x_j. On a valid encoded q in D, injectivity makes exactly its leaf indicator active, so the output bit toggles exactly when required; on q outside D all indicators vanish and the output is x. This defines a total extension. The OR/XOR logic costs O(sum_j |D_j|)=O(H), since sum_j |D_j|=H. At depth d the trie has at most min(t,2^d) nodes, whence T<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2. Combining gives the bound. When t=0, delta is identity on Q and the identity map on all codes is an extension with no gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

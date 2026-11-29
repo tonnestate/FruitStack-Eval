@@ -73,5 +73,40 @@
   "kind": "LEMMA",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1795924400.0158696,
+  "session": "pnp-desk/research/R4947",
+  "model": "gpt-6-luna",
+  "refuted_approach": "Do not infer global potential decrease from this restriction: it removes r input dimensions, may alter promise densities, and says nothing about non-affine gates or the encoding cost of the remaining coordinates.",
+  "evidence": "The proof directly establishes simultaneous constancy and DAG substitution for the stated affine-gate subclass. A finite exhaustive check was requested for matrices of dimensions at most 3, all basepoints, and affine constants; its result should be treated only as a sanity check, not as the proof. This shrinks the gate-freezing part of G0001 but does not prove promise preservation or quantitative potential decrease.",
+  "id": "S0007",
+  "proved_step": "statement: Affine-gate freezing lemma (restricted circuit model). Let C be a finite fan-in-2 circuit on inputs x in F_2^k, and let q designated gate nodes compute affine forms g_i(x)=c_i+<w_i,x> over F_2. Let W have rows w_i and rank r. For any a in F_2^k, on H=a+ker(W), all q designated gates are constant. Replacing those nodes by their constants yields a circuit computing C restricted to H with at least q fewer gates, regardless of fan-out. A basis parameterization of H has k-r free bits. This lemma makes no claim about an external promise or a W-potential.\nproof: For each v in ker(W), every row w_i satisfies <w_i,v>=0. Thus g_i(a+v)=c_i+<w_i,a> for every i, so each designated node has a fixed constant value on H. Substitute these q constants simultaneously into the circuit DAG. In topological order, keep every other gate and its operation, using the substituted constants on outgoing wires. The resulting circuit agrees with C at every input in H. No gates are added and the q distinct designated nodes are removed, so the size decreases by at least q. By rank-nullity, dim ker(W)=k-r, giving a parameterization with k-r free bits. Fan-out does not obstruct substitution because each outgoing wire carries the same fixed value.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1795924516.9629152,
+  "session": "pnp-desk/research/R4947",
+  "model": "gpt-6-luna",
+  "id": "S0008",
+  "proved_step": "statement: Affine freezing with charged reparameterization. Let C be a fan-in-2 Boolean circuit of size s on k input bits, and let q distinct designated nodes compute affine forms g_i(x)=c_i+<w_i,x> over F_2. Let W have rank r, d=k-r, and H=a+ker(W). Fix any basis matrix B in F_2^{k x d} for ker(W). There is a fan-in-2 circuit C_H on d input bits that computes C(a+Bz) for every z in F_2^d and has size at most s-q+kd. Here NOT and XOR are gates of fan-in at most two counted as one; wires and constants are free. The bound concerns the restricted function only and implies no promise preservation.\nproof: The affine freezing lemma gives that each designated node g_i is constant on H, so substitute its value and delete all q distinct nodes. This leaves at most s-q gates. Under x=a+Bz, each original input x_j is the affine form a_j + sum_{t:B_{jt}=1} z_t. Build each form using at most d gates: at most d-1 XOR gates to combine multiple variables, plus at most one NOT for a constant 1 (or fewer when the form is a single variable or constant). For d=0 every coordinate is constant and costs zero. Feed these k forms into the remaining DAG. Its output is C(a+Bz) by substitution, and size is at most s-q+kd. This proof does not establish that H intersects or preserves any external promise, nor that a potential involving promise densities decreases.\nevidence: Constructive symbolic gate accounting extending S0007; no finite table is used as proof. The independent finite accounting experiment cm-8c55d152fc0946ed covered 7,848 small parameter cases and matched the predicted bound, but did not test promise preservation.\nrefuted_approach: Do not claim a W-potential decrease from gate savings alone: reparameterization costs up to kd gates, and restriction can change promise densities. This lemma only resolves the syntactic re-encoding charge for one affine restriction.\nbarrier_labels: {'relativizing': 'diagnostic only: Boolean circuit substitution; no oracle separation or nonrelativizing ingredient claimed', 'natural': 'diagnostic only: no truth-table property or largeness/usefulness argument involved', 'algebrizing': 'diagnostic only: F_2 linear algebra chooses coordinates, but no algebraic-oracle extension or lower-bound argument claimed', 'localizing': 'diagnostic only: no locality or proof-complexity method claimed', 'circumvention_tests': 'Not assessed pending the required cross-field specification'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1795924715.9390545,
+  "session": "pnp-desk/research/R4947",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: Let P\u2286F\u2082^k have density \u03b4, and let W\u2208F\u2082^{r\u00d7k} have rank r. Some coset H=a+ker(W) satisfies |P\u2229H|/|H|\u2265\u03b4. If q distinct circuit nodes compute affine forms whose coefficient rows are rows of W, all q nodes are constant on H. For a size-s circuit with fan-in-two XOR and NOT at unit cost, the restricted function on d=k\u2212r variables has a circuit of size at most s\u2212q+kd.\nproof: The 2^r cosets of ker(W) partition F\u2082^k into equal sets of size 2^{k\u2212r}. Their relative P-densities average to |P|/2^k=\u03b4, so one coset H has density at least \u03b4. Write H=a+ker(W) and choose a basis matrix B for ker(W). For each designated affine form with coefficient row w, wv=0 for every v\u2208ker(W), so its value on H is constant. Substitute these q constants and delete the q distinct nodes, leaving at most s\u2212q gates. Parameterize H by x=a+Bz. Each old input coordinate is an affine form in d variables and can be implemented with at most d fan-in-two XOR/NOT gates (zero gates if d=0). Thus the reparameterized circuit has at most s\u2212q+kd gates and computes the restriction exactly.\nevidence: Exact equal-coset averaging, the kernel identity, and explicit circuit gate accounting.\nrefuted_approach: This does not show s\u2212q+kd<s or a decrease of the full potential; density preservation is relative, not an absolute-count guarantee.\nbarrier_labels: {'relativizing': 'No lower-bound ingredient; finite averaging and substitution only.', 'natural': 'No natural-property argument.', 'algebrizing': 'F\u2082 linear algebra is used only for coordinates; no algebrizing lower bound.', 'localizing': 'No locality-based lower-bound argument.', 'circumvention_tests': 'Reversible computing: erasure is uncharged. Strassen: arithmetic cancellation is irrelevant. Barrington: no width lower bound. Catalytic space: not modeled. Mass production: sharing may reduce the upper bound.'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]

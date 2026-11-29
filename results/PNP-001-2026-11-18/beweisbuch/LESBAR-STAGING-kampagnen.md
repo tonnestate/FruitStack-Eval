@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 19343 entries from 6133 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 19836 entries from 6145 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -12,6 +12,9 @@ CONDITIONAL (verified steps resting on open assumptions):
   - NEW DERIVATIONS (own, instance-verified; novelty vs literature unchecked). (1) h is a Boolean-pivot algebraic-Morse contraction: on the region b_i f_i the constraint f_i is a unit so the pair cancels; elsewhere f_i=0 and e_i survives; critical cells exist only
   - ELEMENTARY IDENTITIES (verified independently; not cited, not claimed new). R=F2[x]/(x_i^2-x_i) is a Boolean ring (every element idempotent). D=prod(1-f_i) is the indicator of V(f), idempotent; E=1-D idempotent; DE=0; R=DR+ER; b_i=prod_{j<i}(1-f_j) gives b_i-b
 CITED from the literature (not machine-checked here):
+  - Marker sentence number 0 of the synthetic service check carries no mathematics. Marker sentence number 1 of the synthetic service check carries no mathematics. Marker sentence number 2 of the synthetic service check carries no mathematics. Marker sentence numb
+  - Marker sentence number 0 of the synthetic service check carries no mathematics. Marker sentence number 1 of the synthetic service check carries no mathematics. Marker sentence number 2 of the synthetic service check carries no mathematics. Marker sentence numb
+  - Marker sentence number 0 of the synthetic service check carries no mathematics. Marker sentence number 1 of the synthetic service check carries no mathematics. Marker sentence number 2 of the synthetic service check carries no mathematics. Marker sente. Depend
   - Provenance semirings: N[X] is the universal commutative semiring and semiring homomorphisms commute with positive relational algebra; hypergraph categories; factor graphs; FAQ InsideOut O~(N^faqw) (Green-Karvounarakis-Tannen 10.1145/1265530.1265535 (Crossref o
   - KNOWN_COROLLARY (owner novelty check): gap multiway decomposition - independent aligned blocks f_j, local exact tests C(f_j)<=s+c combined by AND, decides Gap-MCSP[s,t] when t>d(s+c+1); direct consequence of Shannon decomposition and monotonicity of circuit co
   - Nilpotent groups: a language is recognised by non-uniform automata over a nilpotent group of class m and exponent q iff by a degree-m polynomial over Z_q^k (subword counting); no AND at any size; equivalent length O(n^m). Our unitriangular degree lemma is the 
@@ -19,16 +22,13 @@ CITED from the literature (not machine-checked here):
   - Weighted XOR-tree optimisation min sum w_i 2^{d_i} with the greedy merge of the two smallest into 2(a+b) is the exponential-cost generalisation of Huffman coding (prior art). Our T72 Thm 7.1 / T73 6.4 proofs are re-derivations; greedy = optimum over all binary
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
-  - Liu-Pass Thm 1.2: one-way functions exist if and only if boundary-MINrK^poly is not in ioBPP (randomized time-bounded Kolmogorov complexity, boundary promise version). Thm 1.1: assuming E not in ioSIZE[2^{eps n}] for some eps > 0, the same holds for plain boun
-  - Transfer theorem (Chen-Tal-Wang Lemma 3.8, from Bathie-Williams ITCS 2024 Thm 3.7 + Section 3.3 and the 2-query PCPP of Chen-Williams 2019 Lemma 25): for every alpha > 1, if CAPP with error o(1) for O(n^alpha)-size XOR_2 o THR o THR circuits is solvable in 2^n
-  - Chen-Tal-Wang (2026-03-14): there is f in E^NP that requires n^{2.5-eps}-size THR o THR circuits for every eps > 0, via a 2^{n-n^{Omega(eps)}}-time algorithm estimating the acceptance probability of an XOR of two n^{2.5-eps}-size THR o THR circuits and William
 HYPOTHESES on file, not proved:
+  - For minimum-witness canonicalization, a prefix-extension predicate that omits the witness objective can return a non-optimal witness. A selector for minimum hitting sets must require an extension of size exactly k, the optimum.
   - For tensor products of unipotent Jordan shifts, the nilpotence index reaches the additive upper bound in characteristic zero, while positive characteristic can lower it through coefficient cancellation.
   - For any family of (F,g) systems whose relevant invariant observable spaces compose as tensor products and whose component unipotent transition indices are r_1,...,r_m, the composed tensor transition index is at most 1+sum_i(r_i-1), hence polynomial if that sum
   - Under the explicit full-binary-tree and constant-folding model, the linear residual-node bound E|R| <= 1+2(pL+sum_g f_g q_g) is valid; a quadratic P2' bound would need additional structure beyond these marginal survival probabilities.
   - The delayed-coalescence condition need not hold for every finite deterministic binary transition system.
   - For a streaming layer whose only constrained transition inputs are the 2L_t pairs arising from L_t injectively encoded live prefixes and their next bits, an extension exists with at most 4L_tS+S+1 gates.
-  - For some circuit families F with structured residual derivatives, the generic S*2^(S+1)*(S+4) truth-table transition bound can be reduced to poly(S) while retaining a residual-state encoding with one reserved dead code.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -36,14 +36,14 @@ REFUTED:
   - D6 (seq 16770) counting claim: 'reused gates with d_g <= N^{1-beta-eta} contribute <= N^{-2eta}, so only wide reused gates survive the restriction' - REFUTED. The per-gate bound Pr <= p^2 d_g^2/2 is right; the number of narrow reused gates is not bounded. Coun
 APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
-  - None -> EXHAUSTED: MODEL_SUPPLY_SILENT
   - None -> None
   - None -> None
   - None -> None
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3512 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3518 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
   - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is

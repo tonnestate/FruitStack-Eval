@@ -16,5 +16,34 @@
   "proved_step": "statement: Let X,Y,Z be transition systems with initial sets I_X,I_Y,I_Z and accepting sets A_X,A_Y,A_Z. Let R\u2286X\u00d7Y and S\u2286Y\u00d7Z. Assume (1) for every x\u2208I_X there exists y\u2208I_Y with (x,y)\u2208R, and for every y\u2208I_Y there exists z\u2208I_Z with (y,z)\u2208S; (2) for each (x,y)\u2208R and transition x\u2192X x\u2032, there exists y\u2032 with y\u2192Y y\u2032 and (x\u2032,y\u2032)\u2208R, and for each (y,z)\u2208S and transition y\u2192Y y\u2032, there exists z\u2032 with z\u2192Z z\u2032 and (y\u2032,z\u2032)\u2208S; (3) (x,y)\u2208R and x\u2208A_X imply y\u2208A_Y, and (y,z)\u2208S and y\u2208A_Y imply z\u2208A_Z. Then R\u2218S relates every initial X-state to an initial Z-state, lifts every X-transition to a Z-transition, and transfers acceptance from X to Z. Proof: For x\u2208I_X choose y\u2208I_Y related by R, then z\u2208I_Z related to y by S. For (x,z)\u2208R\u2218S choose witness y. Given x\u2192X x\u2032, apply (2) first to R to obtain y\u2032 with y\u2192Y y\u2032 and (x\u2032,y\u2032)\u2208R, then to S to obtain z\u2032 with z\u2192Z z\u2032 and (y\u2032,z\u2032)\u2208S; hence (x\u2032,z\u2032)\u2208R\u2218S. If x\u2208A_X, (3) gives y\u2208A_Y and then z\u2208A_Z. These are the three asserted properties.\nscope: Pure relational composition for transition systems with initial and accepting predicates under the exact hypotheses stated. It proves no compact-certificate representation, size bound, or applicability to T68 O2.\nevidence: Direct witness-chaining proof for initial states, transitions, and acceptance; no computation is used.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795923125.989217,
+  "session": "pnp-desk/research/R4945",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: For Boolean circuits R(x,y) and S(y,z) with a shared d-bit interface y, relational composition is computed by the ordinary circuit C(x,z)=OR_{a in {0,1}^d}(R(x,a) AND S(a,z)), of size O(2^d(|R|+|S|+1)). This is polynomial size when d=O(log(|R|+|S|)). Under the transition-lifting hypotheses of S0001, the composed relation is inductive by witness chaining.\nproof: For each assignment a to y, substitute a into R and S and form R(x,a) AND S(a,z); OR these terms over all 2^d assignments. The result is true exactly when there exists y satisfying R(x,y) and S(y,z), which is relational composition. Each term costs O(|R|+|S|+1), and the OR costs O(2^d), giving the stated bound. For inductiveness, take a witness y for C(x,z), lift x->x' through R to y->y' with R(x',y'), then lift y->y' through S to z->z' with S(y',z'); y' witnesses C(x',z').\nscope: Ordinary Boolean circuits; the interface width d is explicit. No claim that this meets T68 O2's representation language, whose specification was not retrieved. No general compact bound for superlogarithmic d.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795923206.719466,
+  "session": "pnp-desk/research/R4945",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "statement: For k Boolean circuits R_i(y_{i-1},y_i), with internal interface widths d_1,...,d_{k-1} and D=sum_j d_j, the relational composition has an ordinary Boolean circuit of size O(2^D sum_i(|R_i|+1)); hence it is polynomial size when D=O(log sum_i(|R_i|+1)). Proof: enumerate all 2^D assignments a to the internal interfaces. For each a form the conjunction of R_i(a_{i-1},a_i), leaving the outer variables free, and OR these conjunctions. The circuit accepts exactly when there exists a compatible internal sequence, which is the definition of relational composition. Each term costs O(sum_i(|R_i|+1)) gates, and the OR costs O(2^D), yielding the bound. The independent quantitative finite check is not used in the proof.\nevidence: Direct construction and existential-semantics proof. Finite DISCOVERY computation cm-61e0c4aa2d114b87 enumerated 4096 chains of three binary relations and observed zero mismatches; finite evidence only, not part of the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795923338.9543982,
+  "session": "pnp-desk/research/R4945",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "statement: Let R(x,y) be the graph of a total Boolean function g:{0,1}^n->{0,1}^d, and let S(y,z) be a Boolean circuit. Then exists y [R(x,y) AND S(y,z)] iff S(g(x),z), and the composed relation has a circuit of size O(|g|+|S|) under direct substitution with shared output wires. Proof: for each x, total functionality gives exactly one y satisfying R(x,y), namely g(x). Therefore the existential statement holds exactly when S(g(x),z) holds. Connect the d output wires of g to the corresponding inputs of S; the resulting circuit computes the composition and uses the gates of g and S.\nevidence: Direct uniqueness-of-witness argument and circuit substitution. This is a structural special case of composition; no finite computation is needed for the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
