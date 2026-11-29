@@ -39,3 +39,6 @@ Not checked (local literature search not performed for this theorem). Related cl
 
 ## 8. Status
 Theorem §2: CONDITIONAL-as-derived (PI line-by-line, same family, finite checks); not VERIFIED. Corollary §4: CONDITIONAL on Q1. Fail-fast (a): INCOMPLETE (sketch). (b): REFUTES transfer to non-triangular for fixed-P-with-knowledge-of-f; (c)(ii): precise counter-construction (state size). (d): INCOMPLETE. Exact limit of the model: oblivious triangular products with entries depending on one bit; not general register machines, not state-dependent updates; the isolation premise is Q1.
+
+## STATUS NOTE 2026-11-29 (Codex audit 4; append-only)
+T88 VERIFIED within its model (oblivious upper-triangular products over F2, entries affine in one input bit, matrices fixed before a; no state-dependent or non-triangular updates). The streaming corollary stays CONDITIONAL (output determined by the counted final state; all f_a are YES instances at the selected size threshold).

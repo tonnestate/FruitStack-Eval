@@ -4,7 +4,7 @@
 - at: 1795923062.2263615
 - mission: director/mechanism-reverify-full-content
 - hash: `5d341cb0c2d19f91864de48fb06ccad1512aa8cbb3572e1054622c5a492df316` (prev `7f84a01cee85b5b9c9615da5499669841ba53f560c1bb3cfec5b6f936f69073f`)
-- graph nodes: none
+- graph nodes: PB:5d341cb0c2d19f91864de48fb06ccad1512aa8cbb3572e1054622c5a492df316
 - verification status: as stated in the text below and in reviews/; the export assigns none.
 
 ## Statement / proof text (verbatim)
