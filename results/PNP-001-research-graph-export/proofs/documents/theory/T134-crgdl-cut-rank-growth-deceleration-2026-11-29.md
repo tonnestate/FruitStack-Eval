@@ -9,6 +9,12 @@ Status: **PROVED in the explicit rank-one-update model R1 (exact characterizatio
 - Sprouting: a_V, a_E (set differences), a_ρ(k) = ρ_{k+1} − ρ_k, a_obs = dim(U_{k+1}/(U_k ∩ U_{k+1})) (T132 `innovation_eq_quot`).
 - Cost models, stated explicitly: **R1** one op = add a rank-one matrix to the cut matrix; **EF** one op = flip one entry; **NE** one op = insert one node or edge. Stage cost T*_M(k) = minimal number of ops of model M from A_k to A_{k+1}.
 
+## 1a. Scope of the exact cost theorem (owner approval 2026-11-29, point 8)
+
+- T*_R1(k) = rank(Δ_k) holds **only** in model R1, where one operation may add an **arbitrary** rank-one matrix u vᵀ (over F₂: XOR-toggle of an arbitrary combinatorial rectangle) to the cut matrix. The minimal number of XOR rectangles equals the F₂ rank (KNOWN).
+- It does **not** transfer automatically to single edge operations: in EF/NE one op changes one entry, cost = |supp Δ_k| ≥ rank Δ_k, strict e.g. all-ones d×d (rank 1, cost d²).
+- It does **not** transfer to semantically constrained intermediate states (e.g. every intermediate graph must be a valid stage, stay monotone, or respect an OR/navigation view): a minimal rank-one decomposition may pass through invalid states, so the constrained cost is only ≥ rank Δ_k; no matching upper bound is claimed.
+
 ## 2. Results
 
 | Item | Statement | Status | Lean (formal/cutrank/CutRank.lean) / check |

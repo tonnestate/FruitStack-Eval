@@ -504,6 +504,126 @@ theorem allOnes_rank_le (d : ℕ) [DecidableEq (Fin d)] :
 
 end CRGDL
 
+/-! ## URMGL (T135): OR aggregation and exact navigation overlay -/
+section URMGL
+
+def Aor : Matrix (Fin 4) (Fin 3) (ZMod 2) := !![1,0,1;0,1,1;1,0,1;0,1,1]
+def Aor' : Matrix (Fin 3) (Fin 3) (ZMod 2) := !![1,1,1;1,0,1;0,1,1]
+
+/-- L07: OR of the first two rows of `Aor` gives `Aor'` (entrywise max over {0,1}). -/
+theorem Aor'_is_or : (∀ j, Aor' 0 j = max (Aor 0 j).val (Aor 1 j).val) ∧ (∀ i : Fin 2, ∀ j, Aor' i.succ j = Aor (i.succ.succ) j) := by
+  constructor <;> decide
+
+theorem Aor'_rank : Aor'.rank = 3 := by
+  have h : Aor'.det = 1 := by simp [Aor', Matrix.det_fin_three]
+  rw [rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (by rw [h]; exact isUnit_one))]; simp
+
+theorem Aor_rank_le : Aor.rank ≤ 2 := by
+  have e : Aor = (!![1,0;0,1;1,0;0,1] : Matrix (Fin 4) (Fin 2) (ZMod 2)) * (!![1,0,1;0,1,1] : Matrix (Fin 2) (Fin 3) (ZMod 2)) := by decide
+  rw [e]; exact (rank_mul_le_left _ _).trans (by simpa using rank_le_card_width (!![1,0;0,1;1,0;0,1] : Matrix (Fin 4) (Fin 2) (ZMod 2)))
+
+/-- L07: the coarser OR-aggregated matrix has strictly larger F₂ rank. -/
+theorem or_aggregation_raises_rank : Aor.rank < Aor'.rank := by rw [Aor'_rank]; have := Aor_rank_le; omega
+
+/-- Entrywise OR over F₂: a ∨ b = a + b + a·b. -/
+def orv {ι : Type*} (a b : ι → ZMod 2) : ι → ZMod 2 := a + b + a * b
+
+/-- General OR-rank theorem (row space form): replacing rows a, b by a ∨ b raises the rank by at most 1. -/
+theorem or_merge_le {ι : Type*} [Fintype ι] (a b : ι → ZMod 2) (S : Set (ι → ZMod 2)) :
+    finrank (ZMod 2) (span (ZMod 2) (insert (orv a b) S)) ≤ finrank (ZMod 2) (span (ZMod 2) (insert a (insert b S))) + 1 := by
+  rw [Submodule.span_insert]
+  have h1 : finrank (ZMod 2) (span (ZMod 2) ({orv a b} : Set (ι → ZMod 2))) ≤ 1 :=
+    (finrank_span_le_card ({orv a b} : Set (ι → ZMod 2))).trans (by simp)
+  have h2 : span (ZMod 2) S ≤ span (ZMod 2) (insert a (insert b S)) :=
+    span_mono ((Set.subset_insert _ _).trans (Set.subset_insert _ _))
+  have := Submodule.finrank_add_le_finrank_add_finrank (span (ZMod 2) ({orv a b} : Set (ι → ZMod 2))) (span (ZMod 2) S)
+  have := Submodule.finrank_mono h2; omega
+
+/-- Disjoint supports: OR = XOR is linear, so the merge cannot raise the rank. -/
+theorem or_merge_disjoint {ι : Type*} [Fintype ι] (a b : ι → ZMod 2) (S : Set (ι → ZMod 2)) (h : a * b = 0) :
+    finrank (ZMod 2) (span (ZMod 2) (insert (orv a b) S)) ≤ finrank (ZMod 2) (span (ZMod 2) (insert a (insert b S))) := by
+  apply Submodule.finrank_mono; rw [span_le]
+  intro x hx
+  rcases hx with rfl | hx
+  · rw [orv, h, add_zero]
+    exact add_mem (subset_span (Set.mem_insert _ _)) (subset_span (Set.mem_insert_of_mem _ (Set.mem_insert _ _)))
+  · exact subset_span (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ hx))
+
+end URMGL
+
+/-- Weighted reachability with exact cost: `Reach R x y c` iff some walk from x to y has total weight c. -/
+inductive Reach {V : Type*} (R : V → V → ℕ → Prop) : V → V → ℕ → Prop
+  | refl (x : V) : Reach R x x 0
+  | step {x y z : V} {w c : ℕ} : R x y w → Reach R y z c → Reach R x z (w + c)
+
+theorem Reach.trans {V : Type*} {R : V → V → ℕ → Prop} {x y z : V} {a b : ℕ} (h1 : Reach R x y a) (h2 : Reach R y z b) :
+    Reach R x z (a + b) := by
+  revert h2
+  induction h1 with
+  | refl x => intro h2; simpa using h2
+  | step e _ ih => intro h2; rw [add_assoc]; exact .step e (ih h2)
+
+theorem Reach.mono {V : Type*} {R S : V → V → ℕ → Prop} (h : ∀ x y w, R x y w → S x y w) {x y : V} {c : ℕ}
+    (r : Reach R x y c) : Reach S x y c := by
+  induction r with
+  | refl x => exact .refl x
+  | step e _ ih => exact .step (h _ _ _ e) ih
+
+section Overlay
+variable {V ι : Type*} (E : V → V → ℕ → Prop) (cell : V → ι) (B : Set V)
+
+/-- Edges inside one cell of the partition `cell`. -/
+def inCell (k : ι) : V → V → ℕ → Prop := fun u v w => E u v w ∧ cell u = k ∧ cell v = k
+
+/-- L11 overlay: cross-cell edges kept; inside each cell, boundary-to-boundary shortcuts of every internal walk cost. -/
+def overlay : V → V → ℕ → Prop := fun u v w =>
+  (E u v w ∧ cell u ≠ cell v) ∨ (u ∈ B ∧ v ∈ B ∧ cell u = cell v ∧ Reach (inCell E cell (cell u)) u v w)
+
+theorem inCell_end {k : ι} {x y : V} {w : ℕ} (r : Reach (inCell E cell k) x y w) (hx : cell x = k) : cell y = k := by
+  revert hx
+  induction r with
+  | refl _ => exact id
+  | step e _ ih => intro _; exact ih e.2.2
+
+theorem overlay_sound {x y : V} {w : ℕ} (r : Reach (overlay E cell B) x y w) : Reach E x y w := by
+  induction r with
+  | refl x => exact .refl x
+  | step o _ ih =>
+    rcases o with ⟨e, _⟩ | ⟨_, _, _, ri⟩
+    · exact .step e ih
+    · exact (Reach.mono (fun _ _ _ h => h.1) ri).trans ih
+
+theorem overlay_complete_aux (hB : ∀ u v w, E u v w → cell u ≠ cell v → u ∈ B ∧ v ∈ B) {x t : V} {c : ℕ}
+    (r : Reach E x t c) (ht : t ∈ B) :
+    ∃ b c1 c2, Reach (inCell E cell (cell x)) x b c1 ∧ b ∈ B ∧ Reach (overlay E cell B) b t c2 ∧ c = c1 + c2 := by
+  revert ht
+  induction r with
+  | refl x => intro ht; exact ⟨x, 0, 0, .refl x, ht, .refl x, rfl⟩
+  | @step x y z w c' e _ ih =>
+    intro ht
+    obtain ⟨b, c1, c2, hi, hb, ho, rfl⟩ := ih ht
+    by_cases hc : cell x = cell y
+    · exact ⟨b, w + c1, c2, .step ⟨e, rfl, hc.symm⟩ (by rw [hc]; exact hi), hb, ho, by ring⟩
+    · obtain ⟨hx, hy⟩ := hB _ _ _ e hc
+      have hcb : cell b = cell y := inCell_end E cell hi rfl
+      refine ⟨x, 0, w + (c1 + c2), .refl x, hx, ?_, by ring⟩
+      have o1 : overlay E cell B x y w := Or.inl ⟨e, hc⟩
+      have o2 : overlay E cell B y b c1 := Or.inr ⟨hy, hb, hcb.symm, hi⟩
+      exact .step o1 (by simpa using (Reach.step o2 (Reach.refl b)).trans ho)
+
+/-- L11 (URMGL-9): for a partition whose boundary B contains every endpoint of a cross-cell edge, the overlay has
+exactly the same walk costs between boundary nodes as the original graph (both directions); hence equal distances. -/
+theorem overlay_exact (hB : ∀ u v w, E u v w → cell u ≠ cell v → u ∈ B ∧ v ∈ B) {s t : V} {c : ℕ}
+    (hs : s ∈ B) (ht : t ∈ B) : Reach E s t c ↔ Reach (overlay E cell B) s t c := by
+  constructor
+  · intro r
+    obtain ⟨b, c1, c2, hi, hb, ho, rfl⟩ := overlay_complete_aux E cell B hB r ht
+    have hcb : cell b = cell s := inCell_end E cell hi rfl
+    simpa using (Reach.step (Or.inr ⟨hs, hb, hcb.symm, hi⟩ : overlay E cell B s b c1) (Reach.refl b)).trans ho
+  · exact overlay_sound E cell B
+
+end Overlay
+
 end PNP001.CutRank
 #print axioms PNP001.CutRank.finrank_eq_add_quot
 #print axioms PNP001.CutRank.finrank_sup_eq_add_quot
@@ -552,3 +672,12 @@ end PNP001.CutRank
 #print axioms PNP001.CutRank.slowdown_suff
 #print axioms PNP001.CutRank.lower_bound_not_slowdown
 #print axioms PNP001.CutRank.allOnes_rank_le
+#print axioms PNP001.CutRank.Aor'_is_or
+#print axioms PNP001.CutRank.Aor'_rank
+#print axioms PNP001.CutRank.Aor_rank_le
+#print axioms PNP001.CutRank.or_aggregation_raises_rank
+#print axioms PNP001.CutRank.or_merge_le
+#print axioms PNP001.CutRank.or_merge_disjoint
+#print axioms PNP001.CutRank.Reach.trans
+#print axioms PNP001.CutRank.overlay_sound
+#print axioms PNP001.CutRank.overlay_exact
