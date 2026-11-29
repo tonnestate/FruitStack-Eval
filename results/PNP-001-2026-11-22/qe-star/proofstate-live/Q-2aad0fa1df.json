@@ -207,5 +207,34 @@
   "proved_step": "statement: Let R(x,y) and S(y,z) be Boolean relations represented by circuits, and let g_1,...,g_L be circuits with the following witness-coverage property: for every (x,z), every y satisfying R(x,y) and S(y,z) equals g_i(x,z) for some i in {1,...,L}. Then C(x,z) := exists y [R(x,y) and S(y,z)] is represented exactly by OR_{i=1}^L (R(x,g_i(x,z)) AND S(g_i(x,z),z)). Its circuit size is O(sum_i |g_i| + L(|R|+|S|+1)). Proof: If C(x,z) holds, choose a valid witness y. By coverage y=g_i(x,z) for some i, so the i-th disjunct is true. Conversely, if a disjunct is true, g_i(x,z) itself satisfies both relations, hence witnesses C(x,z). For the size bound, make one substituted copy of each relation circuit for each i, include the g_i circuits, and combine the L conjunctions with a binary OR tree. The stated bound follows. This shrinks unrestricted relational composition to the subproblem of constructing a short list of circuits covering all valid intermediate witnesses; it does not establish that such a list exists for T68 O2.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795992204.7114222,
+  "session": "pnp-desk/research/R5045",
+  "model": "gpt-6-luna",
+  "id": "S0021",
+  "proved_step": "statement: Let R subseteq {0,1}^a x {0,1}^d and S subseteq {0,1}^d x {0,1}^b be Boolean circuit relations. Their composition C(x,z)=OR_{y in {0,1}^d}(R(x,y) AND S(y,z)) is represented by an ordinary Boolean circuit of size O(2^d(|R|+|S|+1)). Proof: enumerate each of the 2^d boundary strings y, substitute y into R and S, conjoin the resulting circuits, and disjoin the conjunctions. The output is true exactly when a shared witness y satisfies both relations, hence exactly when (x,z) belongs to R composed with S. Each conjunction costs O(|R|+|S|+1), and the disjunction costs O(2^d).\nscope: Ordinary Boolean circuits; explicit interface width d. Gives polynomial size when d=O(log(|R|+|S|)); makes no compact-representation claim for larger interfaces or T68 O2.\nproof: As stated above.\nevidence: Direct construction; not relying on finite search.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795992286.446725,
+  "session": "pnp-desk/research/R5045",
+  "model": "gpt-6-luna",
+  "id": "S0022",
+  "proved_step": "statement: Functional-interface composition lemma. Let D:{0,1}^a->{0,1} and h:{0,1}^a->{0,1}^d be Boolean circuits, and let S be a Boolean circuit on d+b input bits. Define R(x,y)=D(x) AND [y=h(x)]. Then C(x,z)=exists y in {0,1}^d: R(x,y) AND S(y,z) is computed by C(x,z)=D(x) AND S(h(x),z). In the fan-out-allowed Boolean circuit model, C has size O(|D|+|h|+|S|+d).\nscope: All input lengths a,b,d and all Boolean circuits D,h,S; no claim that a T68 O2 certificate has this functional form.\nproof: Fix x,z. If D(x)=0, R(x,y)=0 for every y, so the existential composition is false; the displayed circuit is also false. If D(x)=1, R(x,y) holds exactly for y=h(x), so the existential statement is equivalent to S(h(x),z). Thus the expressions agree for every x,z. Construct the circuit by using D and h once, connecting h's d output wires to the corresponding inputs of S, retaining z as the remaining S inputs, and ANDing S's output with D. In a fan-out-allowed circuit this adds O(d) connection overhead and one AND gate, giving the stated size bound.\nevidence: Direct proof by splitting on D(x) and uniqueness of the witness y; no computation is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795993055.2348309,
+  "session": "pnp-desk/research/R5047",
+  "model": "gpt-6-luna",
+  "id": "S0023",
+  "proved_step": "Let R(x,y) be a relation represented by a Boolean circuit D(x) and q total Boolean circuits g_1(x),...,g_q(x), each outputting d bits, such that R(x,y) iff D(x) AND OR_{j=1}^q [y=g_j(x)]. Let S(y,z) be any Boolean circuit. Then R\u2218S is represented exactly by C(x,z)=D(x) AND OR_{j=1}^q S(g_j(x),z). Its size is O(|D| + sum_j (|g_j|+|S|+d) + q), under a standard fan-in-2 Boolean circuit encoding. Proof: For fixed x,z, C holds iff D(x) holds and some j has S(g_j(x),z). By the representation hypothesis, this is equivalent to existence of y with R(x,y) and S(y,z): any such y equals some g_j(x), and any successful listed g_j(x) is such a y. To construct C, wire each g_j output into a copy of S, retain z as common inputs, test equality only if the circuit encoding requires an explicit equality predicate (cost O(d) per j), OR the q results, and AND with D. Summing these costs yields the bound. Scope: ordinary Boolean circuits and explicit selector-list representations only; no claim that a T68 O2 relation has such a representation, that the representation can be found efficiently, or that composition preserves any additional inductiveness property.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
  }
 ]

@@ -8305,5 +8305,32 @@
   "proved_step": "SINGLE-CYCLE-PLUS-FIXED-POINTS TRANSITION. Let m>=2 and let delta be a permutation of an m-element set whose non-fixed states form exactly one cycle of length t>=1, with all other states fixed. Put S=ceil(log2 m). There exists an injective encoding into {0,1}^S such that the encoded transition extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Encode the cycle states by 0,...,t-1 and the fixed points by t,...,m-1 in binary. Let B(x)=x+1 mod 2^S, A(x)=[x<t], E(x)=[x=t-1]. For each bit j define F_j(x)=NOT E(x) AND (x_j XOR (A(x) AND (B_j(x) XOR x_j))). Constant-threshold comparisons have O(S)-gate circuits; B uses O(S) gates via shared carry-prefix conjunctions; XOR, AND, NOT cost O(1) per use, so all output bits cost O(S). For a valid cycle code x<t-1, E=0 and A=1, giving F(x)=B(x)=x+1. At x=t-1, E=1 and F(x)=0, the cycle wrap. For any fixed-point code x>=t, A=E=0, so F(x)=x. The formula defines outputs on unused codes as well, hence is a total extension. This proves the stated bound, including t=1 where the designated cycle state is fixed.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795992342.0776172,
+  "session": "pnp-desk/research/R5046",
+  "model": "gpt-6-luna",
+  "id": "S0931",
+  "proved_step": "INVOLUTION HYPERCUBE-EDGE ENCODING. Let \u03b4 be an involution on m\u22651 states with p two-cycles and f fixed points, m=2p+f, and S=ceil(log2 m). There is an injective stationary encoding into {0,1}^S such that the encoded transition extends to a total Boolean map computable by O(S) fan-in-two AND/NOT gates. Proof: write codes as (y,b) with y of length S\u22121. Since p\u22642^(S\u22121), assign each two-cycle to codes (i,0),(i,1) for distinct i=0,...,p\u22121. Assign the f fixed points to unused codes; enough remain because m\u22642^S. Define F(y,b)=(y,b XOR [y<p]) on all codes. The comparator [y<p] has an O(S)-gate fan-in-two AND/NOT circuit. It toggles exactly the pair codes and fixes every fixed-point code. If p=0, take the identity map. Thus F extends the encoded transition and has O(S) gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795992616.3621962,
+  "session": "pnp-desk/research/R5046",
+  "model": "gpt-6-luna",
+  "id": "S0932",
+  "proved_step": "SPARSE-TRANSITION EXTENSION BOUND. Let Q be finite, let \u03c8:Q\u2192{0,1}^S be injective, and let \u03b4:Q\u2192Q. Define D={q:\u03b4(q)\u2260q}, k=|D|, and H=\u03a3_{q\u2208D} dist_H(\u03c8(q),\u03c8(\u03b4(q))). If k\u22651, the encoded transition has a total extension on {0,1}^S computable with O(S+k(S\u2212\u230alog\u2082k\u230b)+H) fan-in-two AND/NOT gates; if k=0, the identity extension uses wires only. Proof: Form the prefix trie of the k distinct strings \u03c8(q) for q\u2208D. At each leaf compute the equality indicator e_q(x)=[x=\u03c8(q)] by conjunctions along the trie, sharing prefix conjunctions and the S input negations. At coordinate j, let A_j={q\u2208D:\u03c8(q)_j\u2260\u03c8(\u03b4(q))_j}, compute g_j=OR_{q\u2208A_j} e_q (constant 0 if empty), and set F_j(x)=x_j XOR g_j. At a valid code \u03c8(q) with q\u2209D every indicator is zero, hence F(\u03c8(q))=\u03c8(q)=\u03c8(\u03b4(q)). At \u03c8(q) with q\u2208D, injectivity makes exactly e_q true, so F_j flips precisely the coordinates where \u03c8(q) and \u03c8(\u03b4(q)) differ; hence F(\u03c8(q))=\u03c8(\u03b4(q)). These formulas define F on every input, so F is a total extension. If T is the number of non-root trie nodes, at depth d there are at most min(k,2^d) nodes. With r=\u230alog\u2082k\u230b, summing depths 1..r contributes at most 2^(r+1)\u22122\u22642k\u22122, and the remaining S\u2212r depths contribute at most k each. Thus T\u2264k(S\u2212r)+2k\u22122. Trie construction costs O(S+T); the output ORs cost \u03a3_j max(0,|A_j|\u22121)\u2264\u03a3_j|A_j|=H; the coordinate XORs cost O(S) with fan-in-two AND/NOT gates. Combining yields O(S+k(S\u2212\u230alog\u2082k\u230b)+H). For k=0 take F(x)=x.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795992703.3197808,
+  "session": "pnp-desk/research/R5046",
+  "model": "gpt-6-luna",
+  "id": "S0933",
+  "proved_step": "SPARSE SUPPORT COROLLARY (conditional on the fixed encoding). Let \u03c8:Q\u2192{0,1}^S be injective, let \u03b4:Q\u2192Q, and define k=|{q:\u03b4(q)\u2260q}| and H=\u03a3_{\u03b4(q)\u2260q} dist_H(\u03c8(q),\u03c8(\u03b4(q))). For k\u22651, if k\u2264m^\u03b1 and H\u2264m^\u03b2 for fixed \u03b1,\u03b2\u22650, then the encoded transition has a total fan-in-two AND/NOT circuit of size O(S + m^\u03b1(S\u2212floor(log\u2082 k)) + m^\u03b2). Proof: Apply the sparse-transition extension construction: the prefix trie of the k changed source codes has at most k(S\u2212floor(log\u2082k))+2k\u22122 non-root nodes; equality indicators at leaves identify changed inputs, and output coordinate j is x_j XOR the OR of indicators for changed transitions that flip j. This agrees with \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 on every valid code and is total on the full cube. Substitute k\u2264m^\u03b1 and H\u2264m^\u03b2 into its size bound O(S+k(S\u2212floor(log\u2082k))+H). This is conditional for encodings with sparse changed support and bounded total Hamming displacement; it does not establish such an encoding for arbitrary \u03b4.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
