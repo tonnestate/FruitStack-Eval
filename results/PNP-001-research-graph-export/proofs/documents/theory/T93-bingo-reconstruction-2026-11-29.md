@@ -210,3 +210,5 @@ agreement only on {0,1}^n would equal a Boolean circuit lower bound for HAM (ref
   O-ML of 16.6 = T50 MT. Not a new direction. Continued in T118.
 
 ## 17. Rooted rank-two determinant transfer -> see T119 (identity verified; rank-1/rank-2 = matching/HC; model bound K_m; hypotheses H119.1-3).
+## 18. HC-set-indicator control, overlap transfer, quantifier obligation QT -> see T120. [HC] Thm 1.1 read in the original: the owner's bound
+exp(c (log N)^2/(loglog N)^2) for degree-component border size is CORRECT (supersedes "unverified" in 16 and T118 sec. 1).
