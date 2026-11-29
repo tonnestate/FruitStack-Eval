@@ -40,3 +40,7 @@ Not transferred: M is not the merge observation; restricted observations, observ
 
 ## 6. Outcome
 Rigorous (precisely scoped): exact rank K of the full compatibility matrix; unconditional constant-depth obstruction; exact-local gap deficit. No constructive implication and no obstruction for the actual MMW merge matrix or for the MMW route as a whole. OBL-R10-CJW-BRIDGE untouched.
+
+## Anhang 2026-11-29 (Owner-Herleitung, PI-Logikcheck; CLAIMED, nicht unabhängig geprüft; Zuordnung zu Φ[g,ctx] ungeprüft)
+Zwei-Block-Erfolgsmatrix M[f,g]=1[CC(h_{f,g})<=s], h_{f,g}(b,x)=b?g(x):f(x), Zeilen/Spalten = Funktionen mit CC<=s0, s=(1+δ)s0, s0>=s0(δ) (gilt für s0=Θ(L/ℓ) mit Lupanov wie für kleines s0=polylog). Diagonale =1 (h_{f,f}=f). Verschiedene (f,g) ergeben verschiedene h, also #Einsen <= #{h: CC(h)<=s} = 2^{(1+δ+o(1)) s0 log s0}. Mit R=#Zeilen=2^{(1-o(1)) s0 log s0}: Turán (α >= R²/(R+2E)) liefert Teilmenge der Größe >= R^{1-δ-o(1)} ohne Kanten, darauf M=Einheitsmatrix => rank(M) >= R^{1-δ-o(1)} über jedem Körper.
+Einordnung: rank = Anzahl unterscheidbarer Zustände (2^{Θ(s0 log s0)}); entspricht der trivialen oberen Schranke #Zeilen. Gleichheitsindikator hat kleine nichtlineare Darstellung (Vergleich von Kennungen). Keine Zeitschranke. Offen: ob Φ[g,ctx] aus §1 mit dieser M übereinstimmt.
