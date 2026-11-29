@@ -8283,5 +8283,27 @@
   "proved_step": "statement: SHARED-TRIE EXTENSION FOR TWO TRANSITIONS. Let Q have m>=2 states, let S=ceil(log2 m), and let psi:Q->{0,1}^S be injective. For i=1,2 let delta_i:Q->Q, let D_i={q:delta_i(q)!=q}, and let U=D_1 union D_2. Let T be the number of non-root nodes in the prefix trie of {psi(q):q in U}, and let H_i=sum_{q in D_i} dist_H(psi(q),psi(delta_i(q))). Then the two encoded transitions each have a total S-bit Boolean extension, and both extensions together are computed by O(S+T+H_1+H_2) fan-in-two AND/NOT gates. In particular, since |U|<=m and T<=sum_{d=1}^S min(|U|,2^d)=O(m), the joint cost is O(m+H_1+H_2), hence O(mS). Proof: Compute shared prefix conjunctions for the trie nodes of U, with one input literal per edge and shared input negations. Each leaf gives the equality indicator e_q(x)=[x=psi(q)]. For each i and coordinate j, OR the indicators e_q over q in D_i whose encoded successor differs from psi(q) in coordinate j; use 0 if the set is empty. XOR this OR with input bit x_j to define output coordinate j. For an encoded state q with delta_i(q)=q, no changed-state indicator is active, so output is psi(q). For q in D_i, injectivity makes e_q the unique active indicator, and the toggled coordinates are exactly those in which psi(delta_i(q)) differs, so output is psi(delta_i(q)). These formulas define total Boolean maps. The shared trie costs O(S+T); aggregation and XOR for transition i cost O(S+H_i), because the total number of indicator occurrences across its coordinates is H_i and each OR of r terms costs at most r binary gates. Summing proves the stated joint bound. The trie estimate is the depth bound from S0711; for t=|U|<=m, its sum is O(m).",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795987840.1824281,
+  "session": "pnp-desk/research/R5038",
+  "model": "gpt-6-luna",
+  "evidence": "The construction is proved directly for all even m\u22652, including p=1; the saved finite check even_involution_one_gate_check also reported zero failures for m=2,4,6,8,10 (experiment cm-8253c839fd674206), as sanity evidence only. This lemma uses ceil(log2 p)+1 bits, which equals ceil(log2 m) for even m, so its encoding width matches the assigned stationary model.",
+  "id": "S0929",
+  "proved_step": "statement: FIXED-POINT-FREE INVOLUTION ONE-GATE UPDATE. For every even m=2p>=2 and every fixed-point-free involution \u03b4 on an m-element set Q, there is an injective encoding \u03c8:Q\u2192{0,1}^{ceil(log2 p)+1} such that the encoded transition on \u03c8(Q) extends to a total Boolean map computed with one NOT gate. Proof: partition Q into the p two-element orbits {u_i,v_i}, for i=0,...,p-1, and encode u_i as (bin(i),0) and v_i as (bin(i),1), using ceil(log2 p) bits for bin(i) (zero bits when p=1). Define the total map F(z,b)=(z,NOT b) on every bit string of this width. It uses one NOT gate and wires. Since \u03b4 swaps u_i and v_i in every orbit, F(\u03c8(q))=\u03c8(\u03b4(q)) for every q\u2208Q. Thus F is the required total extension.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795988331.2163768,
+  "session": "pnp-desk/research/R5038",
+  "model": "gpt-6-luna",
+  "gap": "This construction treats only one cycle of moved states plus fixed points. The general permutation case with multiple nontrivial cycles and a bound depending on their number or support remains open; no lower-bound transfer follows.",
+  "evidence": "Direct construction and gate accounting in the proof; no computation used.",
+  "gap_id": "G0220",
+  "id": "S0930",
+  "proved_step": "SINGLE-CYCLE-PLUS-FIXED-POINTS TRANSITION. Let m>=2 and let delta be a permutation of an m-element set whose non-fixed states form exactly one cycle of length t>=1, with all other states fixed. Put S=ceil(log2 m). There exists an injective encoding into {0,1}^S such that the encoded transition extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Encode the cycle states by 0,...,t-1 and the fixed points by t,...,m-1 in binary. Let B(x)=x+1 mod 2^S, A(x)=[x<t], E(x)=[x=t-1]. For each bit j define F_j(x)=NOT E(x) AND (x_j XOR (A(x) AND (B_j(x) XOR x_j))). Constant-threshold comparisons have O(S)-gate circuits; B uses O(S) gates via shared carry-prefix conjunctions; XOR, AND, NOT cost O(1) per use, so all output bits cost O(S). For a valid cycle code x<t-1, E=0 and A=1, giving F(x)=B(x)=x+1. At x=t-1, E=1 and F(x)=0, the cycle wrap. For any fixed-point code x>=t, A=E=0, so F(x)=x. The formula defines outputs on unused codes as well, hence is a total extension. This proves the stated bound, including t=1 where the designated cycle state is fixed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

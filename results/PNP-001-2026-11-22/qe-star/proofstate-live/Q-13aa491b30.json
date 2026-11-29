@@ -179,5 +179,65 @@
   "proved_step": "Grouped-intersection coefficient-matrix bound. Let R_i=A_i\u00d7B_i (i=1,\u2026,t) be distinct nonempty crossing-falsification rectangles of a finite Boolean CNF cut. For S\u2286[t], put A_S=\u2229_{i\u2208S}A_i and B_S=\u2229_{i\u2208S}B_i, with empty intersections the full assignment sets. Let U,V be incidence matrices of the distinct sets A_S and B_S. Over a field k, define C_{A,B}=\u03a3_{S:A_S=A, B_S=B}(-1)^|S|. The crossing-clause satisfaction matrix M factors as U C V^T, so rank_k(M)\u2264rank_k(C). Proof: expand \u220f_{i=1}^t(1\u22121_{A_i}1_{B_i}^T)=\u03a3_{S\u2286[t]}(\u22121)^|S|1_{A_S}1_{B_S}^T and group terms with identical ordered intersection pairs. Internal-clause row and column factors are diagonal multiplications and cannot increase rank. Thus this refines the 2^t term bound, with no P-vs-NP consequence.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795987496.4144533,
+  "session": "pnp-desk/research/R5037",
+  "model": "gpt-6-luna",
+  "id": "S0020",
+  "proved_step": "statement: Footprint-sensitive cut-rank lemma. Let F be a Boolean CNF partitioned across variable sets X and Y, with c clauses containing variables from both sides. Let U subseteq X and V subseteq Y be the variables appearing in those crossing clauses. Let M_F be the 0/1 matrix indexed by assignments to X and Y, with M_F(x,y)=1 iff F(x,y) is satisfied. Then rank_Q(M_F) <= min(2^|U|, 2^|V|, 2^c). For any matrix G of rational rank r, rank_Q(M_F o G) <= r min(2^|U|, 2^|V|, 2^c). Proof: Satisfaction indicators of clauses contained wholly in X multiply rows by 0/1 factors; clauses contained wholly in Y multiply columns. The remaining crossing-clause indicator depends only on assignments to U and V, so it has at most 2^|U| distinct rows and 2^|V| distinct columns. Its rank is therefore at most each of these quantities. For the third bound, write each crossing-clause satisfaction indicator as 1 minus its falsification indicator. Expanding the product over the c crossing clauses by inclusion-exclusion yields at most 2^c terms. Each term is the indicator that a selected set of clauses is falsified; because each selected clause's falsification condition is a conjunction of literals on X and Y, its indicator factors as a row function times a column function, hence gives a rank-at-most-one matrix. The sum has rank at most 2^c. Row and column multipliers cannot increase rank. Finally, the Hadamard rank inequality rank(A o B) <= rank(A) rank(B) gives the assertion for G.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "S0004",
+  "closes_valid": false
+ },
+ {
+  "at": 1795987763.3836534,
+  "session": "pnp-desk/research/R5037",
+  "model": "gpt-6-luna",
+  "id": "S0021",
+  "proved_step": "statement: Distinct-falsification-rectangle rank lemma. Let F be a finite CNF over variables partitioned X|Y, over any field k. Associate to each clause C its falsification rectangle R_C(x,y)=[x falsifies every literal of C on X] [y falsifies every literal of C on Y], with a contradictory side requirement interpreted as the zero function. Let kappa be the number of distinct nonzero functions R_C among clauses of F. Then the cut matrix M_F(x,y)=[F(x,y)] has rank at most 2^kappa. For every same-sized field matrix G of rank r, rank(G o M_F) <= r*2^kappa. Proof: clauses with identical falsification functions have identical satisfaction indicators, so deleting duplicate clauses preserves F. Any clause whose falsification function is identically zero is tautological and can also be deleted. The remaining CNF has kappa clauses. Expanding its satisfying indicator as the product over clauses of (1-R_C) gives a sum over subsets S of these kappa rectangles, with 2^kappa terms. Each product over S is again a rectangle: its X factor is the product of the X-side falsification indicators, and its Y factor is the analogous product; if either is zero, the term is zero. Every rectangle matrix has rank at most one, so rank subadditivity gives rank(M_F)<=2^kappa. The Hadamard rank inequality gives rank(G o M_F)<=rank(G)rank(M_F)<=r*2^kappa. This improves the clause-occurrence bound when clauses repeat or are tautological; it does not generally improve the exponential bound for distinct rectangles.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795988041.9245245,
+  "session": "pnp-desk/research/R5037",
+  "model": "gpt-6-luna",
+  "id": "S0022",
+  "proved_step": "statement: Side-pattern cut-rank lemma. Let F be a finite CNF on Boolean variables partitioned X|Y, and let M_F be its satisfying-indicator matrix over any field k. For each clause C define u_C(x)=1 iff every literal of C whose variable lies in X is false; an empty set of such literals is treated as all false. Let p_X be the number of distinct vectors (u_C(x))_{C in F} attained by assignments x to X. Define p_Y symmetrically. Then rank_k(M_F) <= min(p_X,p_Y). For every same-sized matrix G over k, rank_k(G o M_F) <= rank_k(G) min(p_X,p_Y). Proof: For fixed x, each clause with u_C(x)=0 is already satisfied on the X side; each clause with u_C(x)=1 requires its Y literals to satisfy the clause. Hence the row M_F(x,.) is determined entirely by the vector (u_C(x))_C. There are at most p_X distinct rows, so rank is at most p_X. Symmetrically there are at most p_Y distinct columns. Apply the Hadamard rank inequality rank(A o B) <= rank(A)rank(B) to G and M_F.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795988708.0067453,
+  "session": "pnp-desk/research/R5039",
+  "model": "gpt-6-luna",
+  "id": "S0023",
+  "proved_step": "statement: Impulse-product strictness lemma. Let K be any field and, for each integer p>=0, define e_p:N_0->K by e_p(t)=1 when t=p and 0 otherwise. Let H(a) be the infinite Hankel matrix (a_{i+j})_{i,j>=0}. Then rank_K H(e_p)=p+1. For p!=q, e_p pointwise-multiplied by e_q is the zero sequence, so rank_K H(e_p e_q)=0, strictly below rank_K H(e_p) rank_K H(e_q)=(p+1)(q+1). Proof: Rows i>p of H(e_p) vanish, so its rank is at most p+1. In the submatrix with 0<=i,j<=p, entry (i,j) is 1 exactly when i+j=p; this is the (p+1)-by-(p+1) anti-identity permutation matrix, whose determinant is +1 or -1 and is nonzero in every field (in characteristic two both signs equal 1). Hence rank is at least p+1. If p!=q, no t can equal both p and q, so e_p(t)e_q(t)=0 for every t; the zero Hankel matrix has rank zero. Since p,q>=0, (p+1)(q+1)>0. This proves strictness over every field and gives an unbounded family of strict drops by taking p arbitrarily large and q=p+1.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795988828.7225034,
+  "session": "pnp-desk/research/R5039",
+  "model": "gpt-6-luna",
+  "id": "S0024",
+  "proved_step": "statement: Distinct-rectangle CNF cut-rank lemma. Let F be a Boolean CNF on variables partitioned as X|Y. For every crossing clause C, let U_C be the assignments to X falsifying its X-literals and V_C the assignments to Y falsifying its Y-literals, so C is falsified exactly on U_C x V_C. Let d be the number of distinct rectangles U_C x V_C among crossing clauses. Over any field k, the cut matrix M_F(x,y)=1[F(x,y)] has rank at most 2^d. Consequently, for any same-sized matrix G over k of rank r, rank(G o M_F)<=r 2^d. Proof: Clauses wholly in X and wholly in Y contribute row and column diagonal multipliers, respectively, so it suffices to consider crossing clauses. Repeated identical falsifying rectangles impose the same Boolean constraint and can be deleted. For each of the d distinct rectangles R_j=U_j x V_j, its clause-satisfaction matrix is 1-u_j(x)v_j(y). Their conjunction has matrix equal to the entrywise product over j of these factors. Expanding the product gives a sum over subsets S of [d] of (-1)^|S| (product_{j in S}u_j(x))(product_{j in S}v_j(y)); every summand is an outer product and has rank at most one. Thus rank(M_F)<=2^d. Row/column diagonal multiplication cannot increase rank. The Hadamard rank inequality gives rank(G o M_F)<=rank(G)rank(M_F)<=r 2^d. This is a structural bound; it supplies no general sublinear bound on d and no construction-time improvement.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-13aa491b30",
+  "closes_valid": true
+ },
+ {
+  "at": 1795989242.744785,
+  "session": "pnp-desk/research/R5039",
+  "model": "gpt-6-luna",
+  "id": "S0025",
+  "proved_step": "statement: Consistent-subset cut-rank lemma. Let F be a finite CNF with variables partitioned X|Y, and let N(F) be the number of subsets S of its crossing clauses whose combined falsification requirements are consistent. Over any field k, rank_k(M_F) <= N(F), where M_F(x,y)=1[F(x,y)]. Hence for any same-sized matrix G, rank_k(G o M_F) <= rank_k(G) N(F). Proof: Clauses wholly in X or Y give row or column multipliers, which cannot increase rank. For each subset S of crossing clauses, simultaneous falsification factors as u_S(x)v_S(y); if requirements conflict, the term is zero. Inclusion-exclusion expresses the crossing-clause satisfying indicator as the signed sum over consistent subsets only. Each term is an outer product and has rank at most one, so rank subadditivity gives rank(M_F)<=N(F). The Hadamard rank inequality yields the product bound for G o M_F. Exact scope: finite Boolean CNFs, fixed variable cut, arbitrary field.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-13aa491b30",
+  "closes_valid": true
  }
 ]
