@@ -146,5 +146,49 @@
   "kind": "LEMMA",
   "closes": "Q-2aad0fa1df",
   "closes_valid": true
+ },
+ {
+  "at": 1795945562.7304838,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0016",
+  "proved_step": "statement: Fixed-matrix affine-fiber selector lemma. Let A be a fixed m\u00d7n matrix over F2, and let b(x)=Bx+c be an affine map from {0,1}^q to F2^m. For each x with nonempty fiber F_x={y\u2208F2^n: Ay=b(x)}, choose any y_x\u2208F_x. Then F_x=y_x+ker(A), so the list h_v(x)=y_x+v for v\u2208ker(A) covers the fiber; its size is 2^r where r=n-rank(A). A Boolean relation S(y,z) composes exactly with the affine relation Ay=b(x) by OR over these selectors: \u2203y[Ay=b(x)\u2227S(y,z)] iff \u2228_{v\u2208ker(A)}S(y_x+v,z). The selector list is uniform and efficiently constructible when a right-inverse on im(A) and a basis of ker(A) are fixed: compute y_x by that right-inverse when b(x)\u2208im(A), and use an empty list otherwise. The circuit size is O(2^r(|A|+|B|+|S|+poly(n,q))). In particular, r=O(log n+log q) gives polynomial size. Proof: For any two solutions y,y_x, A(y\u2212y_x)=0, hence y\u2212y_x\u2208ker(A); conversely A(y_x+v)=b(x) for every v in the kernel. Thus the displayed selectors enumerate exactly the fiber, and existential substitution is equivalent to the OR. Gaussian elimination on the fixed A constructs the stated kernel basis and right-inverse; each selector uses addition of n-bit vectors.\nevidence: An exact finite VERIFICATION was requested: independent brute-force fibers versus all kernel translations, with existential composition checked against selector substitution over all small Boolean S tables. It is pending host execution. Scope is fixed A, affine RHS; no claim is made that T68 O2 has this form or logarithmic nullity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795945876.4323394,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0017",
+  "proved_step": "statement: Guarded fixed-matrix affine-fiber composition lemma. Let A be a fixed m-by-n matrix over F2, let b(x)=Bx+c for x in {0,1}^q, and let S(y,z) be any Boolean relation. Choose a linear right inverse L on im(A), extended linearly to F2^m, and a basis v_1,...,v_r of ker(A), r=n-rank(A). Put y0(x)=L(Bx+c) and I(x)=[Bx+c in im(A)]. Then exists y [Ay=Bx+c and S(y,z)] iff I(x) and OR over lambda in {0,1}^r of S(y0(x)+sum_j lambda_j v_j,z). Proof: if I(x)=0 the fiber is empty and the guarded RHS is false. If I(x)=1, A y0(x)=Bx+c and the solutions are exactly y0(x)+ker(A), which are exactly the displayed selectors. A fixed L, kernel basis, and image-membership circuit are constructible by Gaussian elimination for fixed A, giving circuit size O(2^r(|A|+|B|+|S|+poly(n,q))); hence polynomial size for r=O(log n+log q). This corrects S0016's undefined y_x/empty-list case. It does not establish applicability to T68 O2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795946141.7916176,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0018",
+  "proved_step": "statement: Guarded affine-fiber selector composition lemma (corrected statement). For fixed A in F_2^{m\u00d7n}, b(x)=Bx+c, and any Boolean relation S(y,z), choose a linear extension L:F_2^m\u2192F_2^n of a right inverse on im(A), and let v_1,...,v_r be a basis of ker(A). Put y_0(x)=L(Bx+c) and I(x)=1 iff Bx+c\u2208im(A). Then \u2203y[Ay=Bx+c \u2227 S(y,z)] iff I(x) \u2227 OR_{\u03bb\u2208F_2^r} S(y_0(x)+\u03a3_j \u03bb_jv_j,z). If I=0 both sides are false; if I=1, the fiber is exactly y_0+ker(A), proving the equivalence. Gaussian elimination constructs L, the kernel basis, and an image-membership circuit. The circuit size is O(2^r(|A|+|B|+|S|+poly(m,n,q))); it is polynomial when r=O(log n+log q).\nevidence: The algebraic proof is complete by the fiber-coset identity. The earlier finite exhaustive verification failed (cm-2ad751d590a547ee) and the corrected truth-table enumeration timed out (cm-5569c33d722b4ce7), so neither is evidence for or against this lemma. The new set-identity verification is pending host execution. T68 O2 applicability is not established.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795946190.00719,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0019",
+  "proved_step": "statement: Sequential guarded affine-fiber composition bound. For i=1,...,k, let A_i be a fixed binary matrix with n_i columns and kernel dimension r_i, and let R_i(y_{i-1},y_i,z) be a Boolean relation. Suppose each transition constraint is A_i y_i = B_i y_{i-1}+C_i z+c_i, with affine right-hand side. Eliminating y_1,...,y_k by the guarded selector construction yields an equivalent Boolean relation on (y_0,z) represented by at most 2^(sum_i r_i) substitutions into R_1,...,R_k, together with image-membership guards. In particular, if sum_i r_i=O(log N) and the input matrices, relations, and affine maps have total description size poly(N), the resulting circuit has size poly(N). Proof: for each i, choose a linear extension L_i of a right inverse on im(A_i), a kernel basis V_i, and guard I_i=[B_i y_{i-1}+C_i z+c_i in im(A_i)]. The one-step fiber is empty if I_i=0; if I_i=1, its elements are exactly L_i(B_i y_{i-1}+C_i z+c_i)+V_i lambda_i for lambda_i in F_2^{r_i}. Substitute this expression into the next relation recursively. The conjunction of guards excludes precisely branches whose relevant fiber is empty, while every satisfying chain selects one lambda_i per nonempty fiber. There are product_i 2^{r_i}=2^(sum_i r_i) selector tuples. Each tuple requires only polynomial-size affine substitutions and relation copies, giving the stated size bound. This is a conditional representation lemma; it does not show T68 O2 transitions meet its affine hypotheses or summed-nullity bound.\nevidence: Proof by repeated application of the guarded affine-fiber coset identity, with branches indexed by the Cartesian product of the kernel-coordinate spaces. Finite check cm-ee3973969ea74bf2 verifies the one-step fiber-set identity on 100,909 finite instances; it is not evidence for the general sequential statement or its applicability to T68 O2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
  }
 ]

@@ -10003,5 +10003,41 @@
   "kind": "LEMMA",
   "closes": "G0227",
   "closes_valid": false
+ },
+ {
+  "at": 1795943262.4493701,
+  "session": "pnp-desk/research/R4980",
+  "model": "gpt-6-luna",
+  "id": "S1122",
+  "proved_step": "statement: Explicit suffix-enumeration viability construction. Let F=(f_1,...,f_M) be Boolean circuits on N bits, each of fan-in at most two and size at most s. For a prefix p of length t<N and next bit b, define A_{p,b}={i: exists z in {0,1}^{N-t-1} with f_i(pb z)=1}. A circuit computing the M-bit characteristic vector of A_{p,b} can be constructed with O(M s 2^{N-t-1}) fan-in-two gates. Proof: For each i and each suffix z of length N-t-1, instantiate a copy of f_i with its first t+1 inputs fixed to pb and its remaining inputs fixed to z. This copy has at most s gates and outputs f_i(pb z). OR all 2^{N-t-1} outputs; the resulting bit is 1 exactly when a witnessing suffix exists. Repeat independently for each of the M circuits. A binary OR tree costs at most 2^{N-t-1}-1 gates per i (and for the zero-length suffix there is one output and no OR gate). Thus the total gate count is at most M(s+1)2^{N-t-1}, which is O(M(s+1)2^{N-t-1}); equivalently O(M s 2^{N-t-1}) when s>=1. Combining this mask with a supplied characteristic vector of B_p uses M additional AND gates by the previously stated set identity, but the construction here does not assume that mask-generation cost is free. This is an exponential-in-remaining-length upper bound, not a compact transition bound.\nderivation: Enumerate every possible suffix, evaluate each candidate circuit on the corresponding fixed input by a separate circuit copy, and OR the outputs. The output for index i is exactly the existential suffix predicate defining membership in A_{p,b}. Summing the evaluation and OR costs gives the stated bound.\nscope: All finite N>=1, 0<=t<N, M>=1 and fan-in-two circuit size s>=1; ordinary Boolean circuits with p,b hardwired. No claim of polynomial dependence on N or compactness.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795943435.389974,
+  "session": "pnp-desk/research/R4980",
+  "model": "gpt-6-luna",
+  "id": "S1123",
+  "proved_step": "statement: BOUNDED-WITNESS PROJECTION CIRCUIT. Let H(x,y) be a Boolean function with x in {0,1}^u and y in {0,1}^q, computed by an ordinary fan-in-two Boolean circuit of size s. The projected function G(x)=1 iff there exists y in {0,1}^q with H(x,y)=1 has a fan-in-two circuit of size at most 2^q s + (2^q-1), assuming constants may be wired freely. Proof: For each y in {0,1}^q, take a separate copy H_y of the circuit for H and hardwire its y-inputs to that string. Each H_y computes x \u21a6 H(x,y) and uses at most s gates. Combine the 2^q outputs with a binary OR tree using at most 2^q-1 OR gates. The output is 1 exactly when at least one witness y makes H(x,y)=1, which is precisely G(x). The construction uses at most 2^q s + 2^q-1 gates. This is an upper bound for explicit witness elimination, not a lower bound or a compact representation result.\nderivation: Enumerate all witness assignments, specialize a copy of H to each assignment, and OR all specialized outputs. Circuit specialization does not increase gate count; the OR aggregation has 2^q leaves and at most 2^q-1 gates.\nscope: All finite u,q>=0 and fan-in-two Boolean circuits H of size s>=0; constants are free. The bound may be exponential in q and gives no polynomial-time algorithm when q grows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795943552.368062,
+  "session": "pnp-desk/research/R4980",
+  "model": "gpt-6-luna",
+  "id": "S1124",
+  "proved_step": "statement: UNIQUE-EVALUATION PROJECTION BOUND FOR A CIRCUIT VERIFIER. Let C be an ordinary fan-in-two Boolean circuit with N input bits and h gates, and let H_C(x,y) be the local-verifier circuit that accepts exactly when y is the consistent gate evaluation of C on x and C(x)=1. Fix a prefix p of length t<N. The function E_C(p)=1 iff there exist z in {0,1}^{N-t} and y with H_C(pz,y)=1 has a fan-in-two circuit of size at most 2^{N-t}(h+1)-1, assuming constants are free. Proof: For each suffix z in {0,1}^{N-t}, make a copy of C with input pz hardwired; it has at most h gates and outputs C(pz). OR the 2^{N-t} outputs using at most 2^{N-t}-1 gates. The resulting output is 1 iff some suffix z satisfies C(pz)=1. By the defining correctness of H_C, for each fixed input pz there is exactly one consistent gate evaluation y, and H_C(pz,y)=1 iff C(pz)=1. Therefore this OR computes exactly E_C(p). This avoids enumerating the h witness bits separately; it is still exponential in N-t and gives no compact transition-cost bound.\nderivation: A fan-in-two deterministic circuit has a unique gate-value assignment for each input, obtained in topological order. Thus existential quantification over the verifier's gate variables is equivalent to evaluating C on each candidate suffix and existentially ORing the outputs. The copy-and-OR construction has the stated gate count.\nscope: All finite N>t>=0 and circuits C with h>=0 fan-in-two gates; constants are free. The bound is for the specified canonical local verifier and is exponential in remaining suffix length.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795943602.5153854,
+  "session": "pnp-desk/research/R4980",
+  "model": "gpt-6-luna",
+  "id": "S1125",
+  "proved_step": "statement: UNIQUE-EVALUATION PROJECTION BOUND FOR A CIRCUIT VERIFIER. Let C be an ordinary fan-in-two Boolean circuit with N input bits and h gates, and let H_C(x,y) be the local-verifier circuit that accepts exactly when y is the consistent gate evaluation of C on x and C(x)=1. Fix a prefix p of length t<N. The function E_C(p)=1 iff there exist z in {0,1}^{N-t} and y with H_C(pz,y)=1 has a fan-in-two circuit of size at most 2^{N-t}(h+1)-1, assuming constants are free. Proof: For each suffix z in {0,1}^{N-t}, make a copy of C with input pz hardwired; it has at most h gates and outputs C(pz). OR the 2^{N-t} outputs using at most 2^{N-t}-1 gates. The resulting output is 1 iff some suffix z satisfies C(pz)=1. By the defining correctness of H_C, for each fixed input pz there is exactly one consistent gate evaluation y, and H_C(pz,y)=1 iff C(pz)=1. Therefore this OR computes exactly E_C(p). This avoids enumerating the h witness bits separately; it is still exponential in N-t and gives no compact transition-cost bound.\nderivation: A fan-in-two deterministic circuit has a unique gate-value assignment for each input, obtained in topological order. Thus existential quantification over the verifier's gate variables is equivalent to evaluating C on each candidate suffix and existentially ORing the outputs. The copy-and-OR construction has the stated gate count.\nscope: All finite N>t>=0 and circuits C with h>=0 fan-in-two gates; constants are free. The bound is for the specified canonical local verifier and is exponential in remaining suffix length.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

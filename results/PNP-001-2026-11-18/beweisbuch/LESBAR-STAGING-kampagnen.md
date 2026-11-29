@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20039 entries from 6189 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20065 entries from 6197 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -23,12 +23,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - Some T68 O2 block-certificate interfaces may admit a fixed linear map A with affine input-dependent right-hand side and nullity O(log n), enabling polynomial-size selector composition by the fixed-matrix affine-fiber lemma.
+  - For the canonical local verifier H_C of a deterministic fan-in-two circuit C, eliminating the verifier's gate-value witness by separately enumerating witness strings is unnecessary: existential projection over (suffix, gate values) has an explicit circuit of s
   - For SC_{n,s} witness-output transducers, the final-state cardinality bound alone does not imply a per-step update-gate lower bound; any such implication would need an additional constraint linking the fixed (S,D) encoding to transition complexity.
   - For L=Im(Eval_{n,s}) with k distinct circuit truth tables, its exact depth-tagged prefix automaton admits a state encoding of ceil(log2((N+1)(k+1))) bits, hence O(log N+s log(n+s)) bits under the standard circuit-count upper bound k<=2^{O(s log(n+s))}; this en
   - For some T68 O2 local-certificate relations, both consecutive-block invariants may admit Boolean rectangle factorizations with polynomially many terms and a polynomial-time computable compatibility matrix G_ab.
   - Some T68 O2 block certificates may expose, for each outer state x in their domain, a polynomial-size explicit list of polynomially many possible interface states y=g_j(x), making composition with a following circuit relation polynomial-size by bounded-list sub
-  - In some local invariant encodings, one side of a round-block interface may be represented by a partial function (domain predicate plus computed interface state), allowing exact composition with any following relation without enumerating interface assignments. 
-  - For some invariant languages arising in T68 O2, the intermediate witnesses for composed certificates may admit polynomial-size selector lists h_i(x,z) satisfying the coverage property, even when the first relation is not a total function.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -43,7 +43,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
-NUMERICAL EVIDENCE on file: 3534 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3536 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
   - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is
