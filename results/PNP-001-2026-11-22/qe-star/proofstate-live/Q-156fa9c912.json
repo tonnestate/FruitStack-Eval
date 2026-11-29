@@ -9946,5 +9946,62 @@
   "proved_step": "statement: NONEMPTY PREFIX RESIDUAL RECURRENCE. Let L be a finite subset of {0,1}^N. For a prefix p of length t<N, define R_p={z in {0,1}^{N-t}: pz in L}. Then R_p is nonempty iff R_{p0} or R_{p1} is nonempty. Proof: every z in R_p has a first bit b and a remaining suffix z', so z=bz' and pz=(pb)z', implying z' in R_{pb}; conversely any z' in R_{pb} gives bz' in R_p. Therefore R_p nonempty exactly when at least one child residual is nonempty. This gives a bottom-up Boolean recurrence for acceptance in the explicit prefix trie of L, but does not bound construction or transition cost from a succinct description of L such as EXT or H_C.\nderivation: For t<N every suffix z has a first bit b\u2208{0,1}, so R_p= {0z':z'\u2208R_{p0}} \u222a {1z':z'\u2208R_{p1}} under the natural suffix-length identification. Thus R_p is empty exactly when both child residuals are empty.\nscope: All finite binary languages of fixed word length N and all prefixes of length t<N.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795937791.5073946,
+  "session": "pnp-desk/research/R4972",
+  "model": "gpt-6-luna",
+  "gap": "Need determine whether EXT prefix transitions for Im(Eval_{n,s}) admit a bounded number of ordinary real-gate operations on H_C that would yield a useful transition-cost bound for arbitrary MCSP decision circuits. The explicit expansion recorded here is exponential in the number of remaining input and witness bits; it does not settle that question.",
+  "evidence": "Direct finite-disjunction derivation included in the step. Independent exact evaluation requested in this turn; no computation result received yet.",
+  "gap_id": "G0227",
+  "id": "S1118",
+  "proved_step": "statement: EXPLICIT COFACTOR-AND-OR CIRCUIT FOR A PREFIX PROJECTION. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be represented by a Boolean circuit of g gates. For a prefix p of length t, define E_H(p)=1 iff there exist z\u2208{0,1}^{N\u2212t} and y\u2208{0,1}^r with H(pz,y)=1. For any b\u2208{0,1}, E_H(pb) is computed by a circuit formed from 2^{N\u2212t\u22121} copies of H, substituting pb and each fixed suffix z\u2032\u2208{0,1}^{N\u2212t\u22121}, and OR-ing their outputs over all y assignments is NOT required: each copy retains y as inputs and an existential y remains. Thus this construction only computes the relation (z\u2032,y)\u21a6H(pb z\u2032,y); to compute the Boolean value E_H(pb), additionally OR over all 2^r assignments y, giving at most 2^{N\u2212t\u22121+r} copies of H and O(2^{N\u2212t\u22121+r}(g+1)) gates, with binary OR trees. Proof: Expand the definition as a finite disjunction over every pair (z\u2032,y); each disjunct is H evaluated at the fixed input bits pbz\u2032 and fixed witness bits y. Substitution does not increase the g gate count. A binary tree combines K=2^{N\u2212t\u22121+r} outputs using at most K\u22121 OR gates. This is an explicit ordinary-circuit upper bound for a single child-existence bit, not a polynomial transition bound and not a lower bound for arbitrary MCSP decision circuits.\nderivation: Enumerate every suffix z\u2032 and witness y; substitute those bits into a copy of H, then OR all outputs. The disjunction has exactly 2^{N\u2212t\u22121+r} terms, and a binary OR tree adds fewer than that many gates. The formula is exactly the existential quantification in the definition.\nscope: All finite N,r and t<N; standard Boolean circuits with fan-in-two AND/OR and NOT; H has g gates. No bound is asserted for shared multi-step transitions, the EXT automaton, or arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795938049.8884616,
+  "session": "pnp-desk/research/R4972",
+  "model": "gpt-6-luna",
+  "gap": "This width bound does not resolve G0227: it gives no bound on computing child residuals or their canonical encodings. Next need a representation whose next-state computation has a proved cost, or an exact obstruction for the fixed-verifier route.",
+  "gap_note_on": [
+   "G0227"
+  ],
+  "id": "S1119",
+  "proved_step": "statement: DESCRIPTION-COUNT RESIDUAL-WIDTH BOUND. Fix integers n>=1 and s>=0, and encode fan-in-two Boolean circuits over n input bits with at most s gates in a topological order using AND/OR/NOT gates and one designated output wire. Let L_{n,s} be the set of their truth tables, viewed as binary strings of length N=2^n in a fixed input order. For every t in {0,...,N}, the number of distinct nonempty residuals R_p={z in {0,1}^{N-t}: pz in L_{n,s}}, over prefixes p in {0,1}^t, is at most min(2^t, M(n,s)), where M(n,s)=(s+1)(n+s)[3(n+s)^2]^s; including the empty residual adds at most one. Proof: A circuit with exactly j<=s ordered gates is specified by a gate type (at most 3 choices) and two source wires (at most n+s choices each) for each gate, plus one output wire (at most n+s choices). Thus the number of descriptions is at most (n+s)[3(n+s)^2]^j. Summing j=0,...,s and upper-bounding each term by the j=s bound gives at most M(n,s) descriptions; every description determines one truth table, so |L_{n,s}|<=M(n,s). At fixed t there are 2^t prefixes. Also, for every prefix with nonempty residual choose one word pz_p in L_{n,s}; distinct prefixes yield distinct words, so the number of such prefixes is at most |L_{n,s}|. Distinct nonempty residuals cannot outnumber prefixes with nonempty residuals. Combine the bounds and add at most one empty residual. This bounds width only; it gives no efficient procedure for finding a next residual or for deciding whether a residual is empty.\nderivation: Count ordered circuit descriptions gate-by-gate, map descriptions onto truth tables, then inject prefixes with nonempty residual into L_{n,s}; no transition algorithm is invoked.\nscope: All n>=1,s>=0, fixed truth-table ordering, ordered fan-in-two circuits with AND/OR/NOT and at most s gates; state-count upper bound only, not transition cost or a P vs NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795938419.6407516,
+  "session": "pnp-desk/research/R4972",
+  "model": "gpt-6-luna",
+  "id": "S1120",
+  "proved_step": "statement: FINITE EXPLICIT-CANDIDATE TRANSITION LEMMA. Let F=(f_1,...,f_M) be an explicitly supplied indexed family of Boolean functions on {0,1}^N, and suppose their values f_i(x) are available for every x in {0,1}^N. After reading a prefix p of length t, store the M-bit vector v_p with (v_p)_i=1 iff f_i agrees with p on its first t positions. On reading b at position t+1, set (v_{pb})_i=(v_p)_i AND [f_i(x_{t+1})=b], where x_{t+1} is the (t+1)-st input in the fixed ordering of {0,1}^N. This update is exact and uses at most M two-input AND gates, given the M output bits at that position. Across all N positions, storing the full output table costs MN bits and constructing it by evaluating every function on every input costs M times the per-evaluation cost. Proof: By induction on t, (v_p)_i=1 exactly when f_i's first t output bits equal p: this is true for the empty prefix, and the update appends precisely the test that the next output bit equals b. Thus v_{pb} has exactly the candidate indices whose truth tables extend pb. Each coordinate requires one AND of the old candidate bit with the supplied equality bit. The table has M entries per position, so its storage is MN bits; evaluating all M functions on all N inputs gives the stated preprocessing cost. This is an explicit-description representation result only; it does not establish polynomial cost in n,s for the family of all circuits of size at most s, because M and the table can be exponential.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0227",
+  "closes_valid": false
+ },
+ {
+  "at": 1795938493.1893535,
+  "session": "pnp-desk/research/R4972",
+  "model": "gpt-6-luna",
+  "gap": "G0227 remains open: the explicit-list update uses M AND gates only when each candidate's next output bit is supplied. This construction does not bound the cost of generating child viability information for EXT_{n,s}, nor give a polynomial transition cost for arbitrary MCSP decision circuits.",
+  "evidence": "The candidate-mask lemma was recorded as S1120, but closes_valid=false. Its hypotheses include an explicit finite candidate family and available output bits; those do not establish the required EXT transition bound.",
+  "gap_note_on": [
+   "G0227"
+  ]
+ },
+ {
+  "at": 1795938562.6042678,
+  "session": "pnp-desk/research/R4972",
+  "model": "gpt-6-luna",
+  "id": "S1121",
+  "proved_step": "statement: EXACT RESIDUAL-TABLE RESTRICTION LEMMA. Let L be any subset of {0,1}^N. For a prefix p of length t, define R_p:{0,1}^{N-t}->{0,1} by R_p(z)=1 iff pz is in L. Store the complete truth table of R_p in lexicographic suffix order, using 2^{N-t} bits. If t<N and the next input bit is b, the next state table is R_{pb}, whose entry indexed by z in {0,1}^{N-t-1} is copied from the old table entry indexed by bz. Thus each transition is computed by selecting a fixed half of the old table and wiring those entries to the new table; it requires zero Boolean gates with unbounded-fanout wires, or at most 2^{N-t-1} copy buffers under a one-use wire convention. Correctness: for every suffix z, R_{pb}(z)=1 iff pbz is in L iff R_p(bz)=1, so the selected entries equal the exact child residual at every coordinate. At t=N the residual is the single membership bit of p in L. Applied to L=Im(Eval_{n,s}), this is an exact EXT prefix automaton with exponential state capacity up to 2^N bits; it gives a constant/linear wiring transition only by storing the full residual and therefore does not imply polynomial space or a compact transition for arbitrary MCSP decision circuits.\nderivation: For every z of length N-t-1, the definition gives R_{pb}(z)=1 iff pbz\u2208L. The old table's entry at the length-(N-t) string bz is R_p(bz)=1 iff pbz\u2208L. Hence R_{pb}(z)=R_p(bz) coordinatewise. The child table is exactly the subarray indexed by suffixes beginning with b. The gate and buffer counts follow from implementing this subarray selection by wires, or by one copy buffer per selected entry if direct copying is disallowed.\nscope: All N\u22651, all finite languages L\u2286{0,1}^N and all prefixes of length t<N. Transition circuit model explicitly uses fixed input/output wire selection; no bound on state bits polynomial in n,s is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0227",
+  "closes_valid": false
  }
 ]

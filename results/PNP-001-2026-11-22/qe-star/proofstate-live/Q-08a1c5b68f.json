@@ -8506,5 +8506,92 @@
   "proved_step": "statement: For integers k,S>=1, let c_1,...,c_k be distinct S-bit codes and let T assign an arbitrary S-bit successor to each pair (c_i,b), b in {0,1}. There is a layered transition circuit over AND, XOR, NOT, and constants that agrees with T on all 2k prescribed inputs and uses at most 10k(S+1) non-constant gates. Other state/input pairs may be assigned arbitrarily. Proof: First compute NOT q_j for each of the S state bits (S gates). For each code c_i, form its equality indicator e_i by ANDing the S appropriate literals in a chain, using S-1 AND gates; when S=1 the literal itself is e_i. Form h_{i,0}=e_i AND NOT b and h_{i,1}=e_i AND b, using 2k AND gates and one shared NOT b. For output coordinate j, let A_j be the indicators whose prescribed successor has coordinate 1. If A_j is empty, output constant 0; otherwise OR its indicators by negating each h once globally, ANDing the corresponding negated indicators, then negating the result. This uses at most 2k NOT gates for h negations and at most S(2k+1) gates for output reductions. On input (c_i,b), exactly h_{i,b}=1, so the output is the prescribed successor. Total gates are at most S+k(S-1)+2k+1+2k+S(2k+1) <= 10k(S+1).\nscope: Finite transition tables on k distinct reachable S-bit state codes with binary input; exact agreement is required only on the 2k prescribed pairs. Basis AND, XOR, NOT, constants; fan-out is free. This is an upper bound only, not a lower bound or optimal (S,G_max,D) result.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795936103.4792445,
+  "session": "pnp-desk/research/R4969",
+  "model": "gpt-6-luna",
+  "id": "S0945",
+  "proved_step": "statement: Let N>=0 and F be any subset of {0,1}^N. For 0<=t<=N and p in {0,1}^t define R_t(p)={z in {0,1}^{N-t}: pz in F}, and let C_t={R_t(p):p in {0,1}^t}. There is a deterministic layered recognizer for F whose layer-t states are exactly C_t, whose transition on b sends R_t(p) to {z:bz in R_t(p)}=R_{t+1}(pb), and whose final accepting states are precisely those residuals containing the empty word. Hence it uses |C_t| states at layer t and at most sum_{t=0}^N |C_t| states in total.\nproof: Construct layer t as C_t, with initial state R_0(empty). For a state A in C_t and bit b, define delta_t(A,b)={z in {0,1}^{N-t-1}: bz in A}. This is well-defined from A alone. If A=R_t(p), then z is in delta_t(A,b) iff bz is in R_t(p), iff p(bz) is in F, iff pbz is in F, iff z is in R_{t+1}(pb); hence delta_t(A,b)=R_{t+1}(pb), so it belongs to C_{t+1}. Induction on t shows that after reading any prefix p of length t the machine is in state R_t(p). At t=N, the state is either {epsilon} when p is in F or the empty set when p is not in F. Declaring a final state accepting exactly when it contains epsilon therefore recognizes F. The layer sizes are exactly |C_t| by construction, proving the stated state count.\nscope: Finite deterministic recognition only; no witness output, transition-gate complexity, decoder bound, or asymptotic separation is asserted.\nevidence: Direct finite-set construction and induction; no computation is needed for this general lemma.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-d25720b26b",
+  "closes_valid": true
+ },
+ {
+  "at": 1795936665.4350297,
+  "session": "pnp-desk/research/R4970",
+  "model": "gpt-6-luna",
+  "id": "S0946",
+  "proved_step": "statement: For every layered streaming transition F:{0,1}^S\u00d7{0,1}->{0,1}^S, each output bit can be implemented over the basis AND, XOR, NOT, constants with at most 3(2^(S+1)-1) nonconstant gates, so the whole transition has at most 3S(2^(S+1)-1) gates. Proof: For any Boolean function f on k variables, induct on k. For k=0, f is a constant and costs zero nonconstant gates. For k>0, split on its last variable x into cofactors f0,f1 on k-1 variables. By induction compute both cofactors, then compute f=f0 XOR (x AND (f0 XOR f1)), using at most three additional gates. Thus T(k)\u22642T(k-1)+3, T(0)=0, and solving gives T(k)\u22643(2^k\u22121). Apply this separately to each of the S output coordinates on k=S+1 inputs; counting gates independently gives the stated total, and sharing can only reduce it. Scope: arbitrary total Boolean transition functions; this is an upper bound and gives no lower bound on the minimum G_max or on P versus NP.\nevidence: Independent exhaustive identity check cm-dd1fd04624754787 passed for all Boolean functions on k\u22643 inputs and every assignment (2048 assignment checks at k=3). The induction proves the general bound; the finite check only checks indexing and the cofactor identity on small cases.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1795937011.2044585,
+  "session": "pnp-desk/research/R4970",
+  "model": "gpt-6-luna",
+  "evidence": "Exact characterization for the decision-only layered model. It narrows G0003 to bounding this residual invariant for SC and resolving transfer to the full-search model; it establishes no circuit-family residual bound, update-gate lower bound, or P vs NP progress.",
+  "id": "S0947",
+  "proved_step": "statement: For a finite language F subseteq {0,1}^N, define R_t(p)={z in {0,1}^{N-t}: pz in F} for each length-t prefix p, and let r_t be the number of distinct residual sets, including the empty set if present. Any deterministic layered membership decider has at least r_t states at layer t: if two residuals differ, a suffix in their symmetric difference forces different acceptance, so the prefixes cannot share a state. Conversely, the residual sets themselves form a layered decider with exactly r_t states at each layer: on bit b transition R_t(p) to R_{t+1}(pb)={z: bz in R_t(p)}; this is well-defined by the residual identity, and at t=N accept iff the residual contains the empty string. Scope: exact finite-word membership decision only; no witness-output or gate-count conclusion.\nproof: If residuals R_t(p),R_t(q) differ, choose z in their symmetric difference. If p and q shared a state, deterministic processing of z would give the same final acceptance, contradicting exactly one of pz,qz being in F. Thus every residual class needs its own state. For attainability, use each distinct residual as a state; the derivative identity z in R_{t+1}(pb) iff bz in R_t(p) makes the transition independent of the representative prefix. At the terminal layer the residual is either empty or {epsilon}, so membership is decided exactly.\nscope: All finite binary languages and lengths N; layered deterministic membership deciders with arbitrary transitions. This is separate from the binding full-search and Pareto (S,G_max,D) model.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0003",
+  "closes_valid": true
+ },
+ {
+  "at": 1795937032.0200665,
+  "session": "pnp-desk/research/R4971",
+  "model": "gpt-6-luna",
+  "id": "S0948",
+  "proved_step": "statement: Let F be any subset of {0,1}^N. For each t from 0 to N and each prefix p in {0,1}^t, define R_t(p)={z in {0,1}^{N-t}: pz in F}, and let K_t be the number of distinct sets R_t(p) as p ranges over length-t prefixes. Among deterministic layered streaming machines that decide membership in F, the minimum possible number of states at layer t is exactly K_t. proof: For the upper bound, use the distinct residual sets R_t(p) as layer-t states. On input bit b, transition from residual R to R'={v in {0,1}^{N-t-1}: bv in R}. This is well-defined: if R=R_t(p), then R'=R_{t+1}(pb), by the definitions. At layer N, each residual is either {empty string} or empty; accept exactly the former. Induction on the number of bits read shows the state after prefix p is R_t(p), so this machine decides F and has K_t states at layer t. For the lower bound, in any correct deterministic machine, prefixes p and q reaching the same layer-t state must have identical acceptance behavior on every common suffix z, since the same suffix induces the same subsequent transitions and final decision. Thus R_t(p)=R_t(q). Consequently prefixes with distinct residuals must reach distinct states, requiring at least K_t states. Combining bounds gives equality. scope: Decision-only deterministic layered streaming machines for fixed finite binary languages F subseteq {0,1}^N; no witness output, transition-gate bound, or uniformity claim is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795937121.2832506,
+  "session": "pnp-desk/research/R4971",
+  "model": "gpt-6-luna",
+  "id": "S0949",
+  "proved_step": "statement: Fix N,S,G,D >= 1 and the Boolean basis {AND, OR, NOT}, fan-in at most two. A deterministic layered decision transducer reads N bits, has S-bit states, a fixed initial state, one possibly different transition circuit C_i:{0,1}^{S+1}->{0,1}^S of at most G gates for each position i, and a final Boolean decoder of at most D gates. Let L(N,S,G,D) be the set of languages F subseteq {0,1}^N decided by such machines. There is an absolute constant c such that |L(N,S,G,D)| <= 2^{c[N(G+S+1)log2(S+G+2)+D log2(S+D+2)]}. Consequently, if c[N(G+S+1)log2(S+G+2)+D log2(S+D+2)] < 2^N, some language F subseteq {0,1}^N is not decided by any such machine. proof: A circuit with at most g gates, r inputs and one output can be encoded gate by gate: each gate chooses one of three basis operations and up to two sources among r inputs and earlier gates; allowing a fixed number of choices for constants and wires gives at most (c0(r+g+2)^2)^g (r+g+2) choices, for an absolute c0. For S outputs, encode each output wire by a source index, multiplying by (r+g+2)^S. Hence the number of transition circuits with r=S+1, S outputs, and at most G gates is at most 2^{c1(G+S+1)log2(S+G+2)} after summing over gate counts 0..G and absorbing constants. Likewise the number of final decoders is at most 2^{c1(D+1)log2(S+D+2)}. Each ordered N-tuple of transition circuits, together with one decoder, determines at most one language because the initial state and deterministic evolution fix the final state on every input. Multiplying the counts gives the asserted upper bound, increasing c to absorb the decoder's additive constant. There are exactly 2^{2^N} languages on {0,1}^N. If the exponent in the upper bound is strictly less than 2^N, the represented languages are fewer than all languages, so at least one F is not represented. scope: Nonuniform, time-dependent, deterministic decision transducers over the stated basis, with separate circuit per input position and a final decoder. The existential F is arbitrary; this does not assert it is SC_{n,s}, does not establish a lower bound for a specified language, and does not imply P != NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795937254.1156304,
+  "session": "pnp-desk/research/R4970",
+  "model": "gpt-6-luna",
+  "gap": "The general residual-state lower bound is established by the argument above. The SC-specific gap remains: bound the number of distinct residuals for SC_{n,s} under the exact witness-output semantics, and then relate that state bound to per-step update-gate cost.",
+  "gap_id": "G0205",
+  "id": "S0950",
+  "proved_step": "statement: For every finite language F subseteq {0,1}^N and cut 0<=t<=N, any deterministic layered recognizer whose acceptance depends on its final state has at least as many states at layer t as there are distinct residual languages R_t(p)={z in {0,1}^{N-t}: pz in F} among length-t prefixes p. Proof: for prefixes p,q with R_t(p) != R_t(q), choose z in their symmetric difference. Exactly one of pz,qz lies in F. If p,q reached the same layer-t state, determinism on common suffix z would yield the same final state and acceptance decision, contradiction. Hence distinct residuals require distinct states.\nevidence: Complete direct proof by symmetric-difference distinguishing suffix. Finite sanity check cm-89b8aed3f7cf4245 checked 1080 language/cut cases through N=3 with no counterexample; that check is not used as proof. This lemma does not establish an SC-specific residual count or any transition-gate lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795937408.9025867,
+  "session": "pnp-desk/research/R4970",
+  "model": "gpt-6-luna",
+  "gap": "The finite final-state width bound is established for SC_{3,1} and SC_{3,2}. G_max at fixed (S,D), the SC-specific intermediate residual/common-suffix structure, and any transition-gate lower bound remain open; this step does not close the full Pareto obligation.",
+  "gap_id": "G0206",
+  "id": "S0951",
+  "proved_step": "statement: For any finite witness-output search problem with live set F contained in {0,1}^N and at least one invalid input, every deterministic transducer with a final-state-only decoder that outputs a valid witness on each live input and rejects invalid inputs uses at least |F|+1 distinct final states. In particular, using the specification's stated counts, SC_{3,1} has |F|=38 and requires at least 39 final states, hence at least 6 state bits; SC_{3,2} has |F|=152 and requires at least 153 final states, hence at least 8 state bits. Proof: choose one representative input f for each member of F. If distinct f,g have the same final state, the deterministic decoder gives the same output on both, but a valid circuit witness for a truth table computes exactly one truth table, so it cannot witness both distinct members. Thus the |F| live representatives occupy pairwise distinct states. Any invalid input h must reach a state distinct from every live state, since its decoder output must reject rather than return a valid witness. Therefore there are at least |F|+1 states. Since a b-bit state has at most 2^b values, b >= ceil(log2(|F|+1)); for the two counts, ceil(log2 39)=6 and ceil(log2 153)=8.\nevidence: Exact derivation from the witness-output decoder semantics and the binding specification's finite counts |SC_{3,1}|=38 and |SC_{3,2}|=152. This establishes only a final-state-width lower bound, not a residual count at an intermediate cut, a decoder-size bound, or any per-step update-gate lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0205",
+  "closes_valid": false
+ },
+ {
+  "at": 1795937452.2966738,
+  "session": "pnp-desk/research/R4970",
+  "model": "gpt-6-luna",
+  "gap": "The common-suffix lemma gives a conditional intermediate-state bound, but an explicit large P_z for SC_{n,s} and any implication from state width to per-step update-gate cost remain open.",
+  "gap_id": "G0207",
+  "id": "S0952",
+  "proved_step": "statement: For a finite witness-output problem with live truth tables F subseteq {0,1}^N, fix 0<=t<=N and a suffix z in {0,1}^{N-t}. Let P_z={p in {0,1}^t : pz in F}. Every deterministic layered transducer whose final-state decoder outputs a circuit computing each accepted truth table uses at least |P_z| distinct states at layer t. Proof: take distinct p,q in P_z. If they reach the same layer-t state, determinism implies that after reading the common suffix z they reach the same final state, so the decoder returns the same circuit on pz and qz. Since p != q, these are distinct truth tables, and one circuit computes only one truth table. This contradicts correctness. Therefore all prefixes in P_z reach pairwise distinct states. Scope: finite Boolean truth-table witness-output transducers with final-state-only decoding; the lemma gives a state bound conditional on an explicit common suffix and does not imply a transition-gate bound.\nevidence: Complete direct proof by identical-suffix determinism and uniqueness of the truth table computed by a fixed circuit. The construction supplies a computable target for SC_{n,s}: find a suffix z with many distinct prefixes p such that pz is in SC_{n,s}. No such large SC family is established here.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0206",
+  "closes_valid": false
  }
 ]
