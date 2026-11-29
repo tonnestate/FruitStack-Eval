@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 19252 entries from 6106 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 19296 entries from 6116 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -23,12 +23,12 @@ CITED from the literature (not machine-checked here):
   - Transfer theorem (Chen-Tal-Wang Lemma 3.8, from Bathie-Williams ITCS 2024 Thm 3.7 + Section 3.3 and the 2-query PCPP of Chen-Williams 2019 Lemma 25): for every alpha > 1, if CAPP with error o(1) for O(n^alpha)-size XOR_2 o THR o THR circuits is solvable in 2^n
   - Chen-Tal-Wang (2026-03-14): there is f in E^NP that requires n^{2.5-eps}-size THR o THR circuits for every eps > 0, via a 2^{n-n^{Omega(eps)}}-time algorithm estimating the acceptance probability of an XOR of two n^{2.5-eps}-size THR o THR circuits and William
 HYPOTHESES on file, not proved:
+  - Under the explicit full-binary-tree and constant-folding model, the linear residual-node bound E|R| <= 1+2(pL+sum_g f_g q_g) is valid; a quadratic P2' bound would need additional structure beyond these marginal survival probabilities.
+  - The delayed-coalescence condition need not hold for every finite deterministic binary transition system.
   - For a streaming layer whose only constrained transition inputs are the 2L_t pairs arising from L_t injectively encoded live prefixes and their next bits, an extension exists with at most 4L_tS+S+1 gates.
   - For some circuit families F with structured residual derivatives, the generic S*2^(S+1)*(S+4) truth-table transition bound can be reduced to poly(S) while retaining a residual-state encoding with one reserved dead code.
   - For structured implicit word families F, including Im(Eval_{n,s}), there may be an exact depth-dependent state encoding whose live-prefix update cost is polynomial in the description parameters even when max_t |P_t| is exponential; the explicit trie-width cons
   - For SC_{n,s}, some cut may have more distinct residual languages than the live-prefix counting bound, yielding a stronger state lower bound for decision recognition.
-  - For fixed-point-free involutions on even m states, the minimum worst-case transition circuit complexity under an optimal stationary S=ceil(log2 m)-bit encoding is exactly 1 for m>=2, when identity coordinates are wires and NOT is counted as one gate.
-  - The explicit disjoint-indicator transition construction may yield a useful upper bound for Lemma M when paired with encodings that minimize the number or complexity of distinct live codes at each layer.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -39,11 +39,11 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> None
-  - None -> None
+  - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> EXHAUSTED: TURN_LIMIT
-NUMERICAL EVIDENCE on file: 3501 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3507 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
   - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is

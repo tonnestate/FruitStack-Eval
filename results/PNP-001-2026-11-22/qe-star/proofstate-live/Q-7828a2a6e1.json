@@ -579,5 +579,41 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S0042: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: I have not yet received the result of this turn\u2019s verification call, so I cannot report a kernel-accepted file.\n\nHOST NOTE - tool calls written beside this FINAL; the FINAL was written BEFORE (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1795907463.8057249,
+  "session": "pnp-desk/research/R4919",
+  "model": "gpt-6-luna",
+  "id": "S0043",
+  "proved_step": "statement: Let R be the residual of a finite full binary formula tree after substituting constants and applying only constant-folding rules that delete subtrees or replace a parent by one child. Let X count original leaf occurrences that remain nonconstant before folding. Then |R| <= 1+2X. If R is nonconstant, every residual leaf descends from a distinct surviving original leaf, so R has at most X leaves; a full binary tree with x leaves has 2x-1 nodes, hence |R|<=2X-1. If R is constant, it has one node. Thus the bound holds in both cases. Consequently, if L input-leaf occurrences survive with marginal probability p and f_g occurrences of gate g survive with probability q_g, then E|R| <= 1+2(pL+sum_g f_g q_g) by linearity of expectation. This is a linear residual-size bound under the stated model and does not imply P2' quadratic shrinkage.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795907801.8100939,
+  "session": "pnp-desk/research/R4919",
+  "model": "gpt-6-luna",
+  "id": "S0044",
+  "proved_step": "statement: Let L>=1 and Phi=x_1 AND ... AND x_L be a read-once conjunction on distinct variables. Independently for each variable, leave it live with probability p; otherwise fix it to 0 or 1 with equal probability. After recursively folding constants, the residual leaf count satisfies E[L(Phi|rho)] = L p (1-p/2)^(L-1). Proof: For each i, define I_i=1 exactly when x_i is live and no other variable is fixed to 0. In this event x_i is a leaf of the residual; otherwise the residual is 0 or x_i is absent. Hence L(Phi|rho)=sum_i I_i pointwise. The event has probability p(1-p/2)^(L-1), since each other variable is live or fixed to 1 with probability p+(1-p)/2=1-p/2, independently. Taking expectations and summing proves the identity.\nproof: For each i, define I_i=1 exactly when x_i is live and no other variable is fixed to 0. In this event x_i is a leaf of the residual; otherwise the residual is 0 or x_i is absent. Thus L(Phi|rho)=sum_i I_i pointwise. By independence, Pr[I_i=1]=p(1-p/2)^(L-1). Linearity of expectation gives the claimed identity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795908033.7399027,
+  "session": "pnp-desk/research/R4919",
+  "model": "gpt-6-luna",
+  "id": "S0045",
+  "proved_step": "statement: For every finite read-once AND/OR formula tree T under independent restrictions that leave each variable live with probability p and otherwise fix it uniformly to 0 or 1, define (a_T,b_T,c_T) as the probabilities that the simplified residual is respectively constant 0, constant 1, or nonconstant, and E_T as its expected residual leaf count. At a leaf, (a,b,c)=((1-p)/2,(1-p)/2,p) and E=p. At an AND node with children U,V: a=a_U+a_V-a_U*a_V, b=b_U*b_V, c=1-a-b, and E=E_U*(1-a_V)+E_V*(1-a_U). At an OR node: a=a_U*a_V, b=b_U+b_V-b_U*b_V, c=1-a-b, and E=E_U*(1-b_V)+E_V*(1-b_U). Proof: Subtrees have disjoint variable sets, so their restriction outcomes are independent. For AND, leaves in U survive exactly when V is not constant 0, and leaves in V survive exactly when U is not constant 0. Linearity of expectation gives the E recurrence. The constant probabilities follow from the corresponding truth table and independence. For OR, interchange the controlling constants 0 and 1. The leaf case is the restriction distribution. Induction on the tree proves all recurrences.\nproof: At a leaf the three outcomes have probabilities (1-p)/2,(1-p)/2,p, and the residual leaf count is 1 exactly when the variable is live, so E=p. For an AND node, disjointness gives independence of child outcomes. The parent is 0 iff at least one child is 0, is 1 iff both children are 1, and is nonconstant otherwise. Leaves from U survive constant folding iff V is not 0; leaves from V survive iff U is not 0. Summing the child residual leaf counts with these indicators and taking expectations yields E_U(1-a_V)+E_V(1-a_U). For OR, the parent is 1 iff at least one child is 1 and 0 iff both are 0; leaves survive from U iff V is not 1 and vice versa, giving the displayed formulas. Induction completes the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795908285.210597,
+  "session": "pnp-desk/research/R4919",
+  "model": "gpt-6-luna",
+  "id": "S0046",
+  "proved_step": "statement: For every finite read-once AND/OR formula tree T under independent restrictions that leave each variable live with probability p and otherwise fix it uniformly to 0 or 1, define A_T and B_T as the probabilities its folded residual is 0 and 1, and C_T(z)=E[z^{L_T} 1_{T nonconstant}], where L_T is residual leaf count. At a live leaf A=B=(1-p)/2 and C(z)=pz; a fixed leaf has the corresponding constant outcome. For an AND node T=U AND V: A_T=A_U+A_V-A_U A_V, B_T=B_U B_V, and C_T(z)=B_U C_V(z)+C_U(z)B_V+C_U(z)C_V(z). For OR, exchange 0 and 1. Proof: read-once disjointness makes the child restrictions independent. An AND is nonconstant exactly when (U=1,V nonconstant), (U nonconstant,V=1), or (both nonconstant). Residual leaf counts are respectively L_V, L_U, and L_U+L_V; independence gives the displayed generating function terms. The constant probabilities follow from the truth table. OR is dual. Induction proves the formulas. Therefore derivatives at z=1 give factorial moments, including the expected residual leaf count.\nproof: At leaves, the stated generating function follows directly from the restriction distribution. At an internal node, the two children depend on disjoint variable sets and hence have independent restriction outcomes. For AND, the three disjoint nonconstant cases are (1, nonconstant), (nonconstant, 1), and (nonconstant, nonconstant). In the first two cases the residual count is that of the nonconstant child; in the third it is the sum. Independence gives B_U C_V, C_U B_V, and C_U C_V. The AND constant outcomes are 0 when either child is 0 and 1 when both are 1. OR interchanges 0 and 1. Induction completes the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

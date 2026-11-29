@@ -17,5 +17,33 @@
   "proved_step": "For a language L over alphabet \u03a3 and prefix u, define the residual u^{-1}L={z\u2208\u03a3*: uz\u2208L}. In any exact deterministic streaming recognizer, prefixes with distinct residuals must reach distinct states: if u and v reached the same state while their residuals differed, choose z in their symmetric difference; deterministic processing from the common state on z would yield the same acceptance result, contradicting exact recognition. Conversely, if L has finitely many residuals, the residuals themselves are states of an exact deterministic recognizer, with initial state L, transition \u03b4(u^{-1}L,b)=(ub)^{-1}L, and accepting states those residuals containing \u03b5. This transition is well-defined: if u^{-1}L=v^{-1}L, then for every z, ubz\u2208L iff vbz\u2208L, so (ub)^{-1}L=(vb)^{-1}L. Therefore the minimum number of states of an exact deterministic recognizer is exactly the number of distinct residuals. This is a state-count characterization only; it gives no bound on the cost of computing a residual transition from a regex encoding.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795908806.7939956,
+  "session": "pnp-desk/research/R4921",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: Let r be a regular expression over alphabet \u03a3 built from literals, \u03b5, \u2205, union, concatenation, and Kleene star, represented as a syntax tree with s nodes. There is a Thompson \u03b5-NFA A_r with at most 2s states, constructible in O(s) time and space, such that L(A_r)=L(r). If the input alphabet is explicitly listed and transition bitsets are used, preprocessing epsilon reachability costs O(k^3) for k\u22642s states, and each next symbol can be processed exactly from the current reachable-state bitset in O(k^2) Boolean operations; thus each update costs O(s^2), with O(s) state bits. Proof: induct on the syntax tree. For a literal a, use a two-state edge labeled a; for \u03b5 use a two-state epsilon edge; for \u2205 use two isolated endpoints. For union r1\u222ar2, create fresh start and final states, epsilon edges from the new start to each child start and from each child final to the new final. For concatenation r1r2, connect the first child final to the second child start by an epsilon edge and use their endpoints. For star r*, create fresh start and final states, with epsilon edges for the empty word, entry into the child, exit from the child, and repetition from child final to child start. The paths through each construction correspond exactly to the union, product, or finite iteration defining its language. Each syntax node adds at most two states and a constant number of edges, proving the size and construction bounds. For the update, let E be reflexive-transitive epsilon reachability and B_a the adjacency matrix for a-labeled edges. If R is the row bit-vector of states reachable after the current prefix including epsilon closure, then after symbol a the exact reachable set is R B_a E over the Boolean semiring: every accepting path factors into a current reachable state, one a-edge, then epsilon-only transitions, and each such factorization is a valid path. Dense multiplication costs O(k^2). This establishes uniform updates for this explicit regex grammar, but says nothing about syntaxes with intersection/complement, succinct operators, or computing canonical Nerode representatives.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795909162.45731,
+  "session": "pnp-desk/research/R4921",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "Sparse explicit-NFA update lemma. Let A=(Q,\u03a3,\u0394,I,F) be an explicitly represented \u03b5-NFA with k states. Let E be reflexive-transitive \u03b5-reachability and B_a the labeled transition relation for symbol a. Set T_a=E B_a E over the Boolean semiring. For the \u03b5-closed reachable-state set R(u) after prefix u, R(ua)=OR_{i\u2208R(u)} T_a[i,*], and u is accepted iff R(u)\u2229F\u2260\u2205. Store each row of each T_a as a k-bit bitset. On a word-RAM with word size w, each update takes O(k\u2308k/w\u2309) word operations; preprocessing by dense transitive closure and Boolean products takes O(k\u00b3+|\u03a3|k\u00b3) Boolean operations. Proof: every path labeled ua factors at its unique a-edge. The prefix portion reaches a state in R(u); \u03b5-transitions before and after that edge are incorporated by E B_a E. Hence every endpoint after ua occurs in a row T_a indexed by R(u), and each such row endpoint has a realizing path. This proves the recurrence. Acceptance is the NFA definition. The update ORs at most k rows of \u2308k/w\u2309 words each. This bound concerns an explicit reachable-set representation and does not give canonical Nerode-class updates or cover succinct regex operators.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795909773.5144298,
+  "session": "pnp-desk/research/R4921",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof supplied above. The finite discovery experiment cm-39c058e8777b4841 found a k=2 witness where \u03b5-closure increases a raw labeled-row support from 1 to 2; this supports measuring closed-row supports but is not used to prove the lemma.",
+  "id": "S0005",
+  "proved_step": "Let A be an explicitly represented \u03b5-NFA with k states, E its reflexive-transitive \u03b5-reachability relation, and B_a its transition relation for symbol a. Over the Boolean semiring set T_a=EB_aE. Store each row of T_a as a list of its set-bit positions. If R(u) is the \u03b5-closed set of states reachable after prefix u, then R(ua)=union_{i in R(u)} supp(T_a[i,*]). The update can be computed in O(k + sum_{i in R(u)} |supp(T_a[i,*])|) Boolean array operations. Proof: every path reading ua decomposes into a path reaching some i after u, one a-transition, and an \u03b5-only suffix, exactly the terms represented by EB_aE; conversely each such term gives a valid path. Enumerating the selected row supports and marking their endpoints therefore computes exactly R(ua); initializing the output vector costs O(k). The bound depends on the supports after \u03b5-closure and makes no claim that they are sparse.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

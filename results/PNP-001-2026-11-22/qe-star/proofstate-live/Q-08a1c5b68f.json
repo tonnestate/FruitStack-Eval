@@ -8448,5 +8448,34 @@
   "proved_step": "statement: Let S>=1 and let a partial map f:D->{0,1}^S have domain D of r distinct points in {0,1}^{S+1}. Write h_i=|{x in D:f(x)_i=1}|. There is a circuit over AND, XOR, NOT, and constants extending f with at most rS+(S+1)+sum_{i=1}^S max(h_i-1,0) nonconstant gates.\nproof: For each x in D, make its equality indicator M_x by ANDing the S+1 literals matching x, using S binary AND gates. Share the at most S+1 NOT gates needed to form all negative literals. For output coordinate i, if h_i=0 use constant 0; otherwise XOR the h_i indicators M_x for which f(x)_i=1, using h_i-1 binary XOR gates. Since D consists of distinct points, on any prescribed input y exactly M_y is 1 and every other indicator is 0, so the output equals f(y). Summing the gate costs gives the stated bound.\nscope: All S>=1, all r between 0 and 2^(S+1), and all partial maps on distinct inputs. This extends only the partial map; it does not satisfy full SEARCH transducer semantics or establish a minimal update cost.\nevidence: Direct construction and exact gate count; finite exhaustive check requested as cm result.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795909055.8067942,
+  "session": "pnp-desk/research/R4922",
+  "model": "gpt-6-luna",
+  "id": "S0939",
+  "proved_step": "statement: For any finite language F subset {0,1}^N, define at layer t the state of prefix p to be (p,a_t), where a_t=1 exactly when p has an extension in F, using N prefix bits plus one activity bit. For b in {0,1}, let h_{t,b}(p)=1 exactly when pb has an extension in F. On reachable states the next activity bit is a_{t+1}=a_t AND h_{t,b}(p). Thus each transition is implemented by wiring the shifted prefix coordinates and computing h_{t,b}, followed by at most one AND gate; its nonconstant gate count is at most the circuit size of h_{t,b} plus one. At t=N the activity bit is the correct membership decoder.\nproof: The prefix coordinates after reading b are exactly pb, so the coordinate update is wiring. If a_t=0, p has no extension in F, hence pb has none and the next activity bit is 0. If a_t=1, the next prefix is live exactly when pb has an extension in F, which is the definition of h_{t,b}(p). These cases give a_{t+1}=a_t AND h_{t,b}(p) on every reachable state. At length N, p has an extension in F precisely when p itself belongs to F, so the activity bit decides membership.\nscope: All finite F subset {0,1}^N; layered membership transducers with time-dependent transitions, S=N+1 bits, and reachable-state correctness. This is an upper-bound construction for decision only; it gives no bound for witness-output decoder cost D and no asymptotic lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0188",
+  "closes_valid": true
+ },
+ {
+  "at": 1795909647.015749,
+  "session": "pnp-desk/research/R4922",
+  "model": "gpt-6-luna",
+  "id": "S0940",
+  "proved_step": "statement: For any finite language F subseteq {0,1}^N, any deterministic layered transducer whose final output distinguishes acceptance from rejection must use at least |{R_t(p): p is a length-t prefix}| states at layer t, where R_t(p)={z in {0,1}^{N-t}: pz in F}.\nproof: Fix distinct residuals R_t(p) and R_t(q). Since they are unequal sets, their symmetric difference is nonempty; choose z in that difference. Exactly one of pz and qz belongs to F. If p and q reached the same state after t bits, processing the same remaining suffix z would lead to the same final state by determinism. The final decoder would therefore give the same acceptance/rejection output on both, contradicting correctness. Thus prefixes with distinct residuals reach distinct layer-t states, proving the claimed lower bound.\nscope: All finite F subseteq {0,1}^N, each layer 0<=t<=N, deterministic layered transducers with final-state-only acceptance/rejection output correct on all length-N inputs. This is a decision-state lower bound; it says nothing about witness-output decoding, update gate count, or decoder size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795909719.102518,
+  "session": "pnp-desk/research/R4922",
+  "model": "gpt-6-luna",
+  "id": "S0941",
+  "proved_step": "statement: For every finite binary language F subseteq {0,1}^N, the minimum number of states in a deterministic layered transducer deciding membership in F with final-state-only output, at layer t, is exactly the number of distinct residual languages R_t(p)={z:pz in F} over length-t prefixes p.\nproof: Lower bound: by the residual-language argument in S0940, prefixes with different residuals cannot share a state. Upper bound: use the distinct residuals themselves as states. At layer t, on input bit b, transition R_t(p) to R_{t+1}(pb). This is well-defined: if R_t(p)=R_t(q), then for every suffix v of length N-t-1, bv is in R_t(p) iff bv is in R_t(q), hence pbv is in F iff qbv is in F, so R_{t+1}(pb)=R_{t+1}(qb). At layer N, residuals are subsets of the singleton empty suffix: {epsilon} denotes accept and empty denotes reject. Thus the final output decides membership correctly. The lower and upper bounds coincide.\nscope: All finite F subseteq {0,1}^N, with deterministic layered transitions and final-state-only membership output. Exact minimum decision-state count at each layer; no claim about witness outputs, transition gate complexity, or decoder size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
