@@ -10039,5 +10039,51 @@
   "proved_step": "statement: UNIQUE-EVALUATION PROJECTION BOUND FOR A CIRCUIT VERIFIER. Let C be an ordinary fan-in-two Boolean circuit with N input bits and h gates, and let H_C(x,y) be the local-verifier circuit that accepts exactly when y is the consistent gate evaluation of C on x and C(x)=1. Fix a prefix p of length t<N. The function E_C(p)=1 iff there exist z in {0,1}^{N-t} and y with H_C(pz,y)=1 has a fan-in-two circuit of size at most 2^{N-t}(h+1)-1, assuming constants are free. Proof: For each suffix z in {0,1}^{N-t}, make a copy of C with input pz hardwired; it has at most h gates and outputs C(pz). OR the 2^{N-t} outputs using at most 2^{N-t}-1 gates. The resulting output is 1 iff some suffix z satisfies C(pz)=1. By the defining correctness of H_C, for each fixed input pz there is exactly one consistent gate evaluation y, and H_C(pz,y)=1 iff C(pz)=1. Therefore this OR computes exactly E_C(p). This avoids enumerating the h witness bits separately; it is still exponential in N-t and gives no compact transition-cost bound.\nderivation: A fan-in-two deterministic circuit has a unique gate-value assignment for each input, obtained in topological order. Thus existential quantification over the verifier's gate variables is equivalent to evaluating C on each candidate suffix and existentially ORing the outputs. The copy-and-OR construction has the stated gate count.\nscope: All finite N>t>=0 and circuits C with h>=0 fan-in-two gates; constants are free. The bound is for the specified canonical local verifier and is exponential in remaining suffix length.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795977466.8227024,
+  "session": "pnp-desk/research/R5020",
+  "model": "gpt-6-luna",
+  "gap": "Still open: whether the EXT prefix transition for arbitrary MCSP decision circuits can be represented by a bounded number of operations on H_C with a useful real-gate cost, and whether any such representation transfers to arbitrary MCSP deciders. The lemma only bounds one explicit existential-projection construction by O(2^(r+w)h) construction work and O(r\u00b72^r) output gates.",
+  "gap_id": "G0228",
+  "id": "S1126",
+  "proved_step": "statement: Bounded-witness projection by truth-table DNF. Let H:{0,1}^{a+r}\u00d7{0,1}^w\u2192{0,1} be a Boolean circuit and fix a\u2208{0,1}^a. The projected function P(z)=1 iff there exists y\u2208{0,1}^w with H(a,z,y)=1, for z\u2208{0,1}^r, has a fan-in-two {AND,OR,NOT} circuit of size O((r+1)2^r). A circuit for P can be constructed by evaluating H(a,z,y) for all 2^{r+w} pairs (z,y), marking each z for which some y accepts, and writing the resulting truth table of P as a disjunction of at most 2^r minterms. The construction takes O(2^{r+w}\u00b7h + (r+1)2^r) time when H has size h. Proof: for each accepting z, form the conjunction of its r literals, which is true on exactly that z; OR these terms. If no z accepts, use the constant-zero circuit. The truth table construction is exact by definition of existential projection. Thus projection circuit size is independent of witness width w, but finding it by this method costs exponentially in r+w; no polynomial transition bound follows when these parameters grow.\nderivation: Enumerate every pair (z,y) and evaluate H with the fixed prefix; set P(z) to the OR over y. For each z with P(z)=1, form its full r-literal minterm. The OR of those minterms agrees with P on every z and uses at most 2^r terms of r literals each, giving O((r+1)2^r) fan-in-two gates. Enumeration and evaluation cost O(2^{r+w}h), followed by DNF construction.\nscope: All finite Boolean circuits H and all nonnegative integers a,r,w; fixed prefix a. This is an exponential exact construction, not a lower bound and not a useful polynomial bound for general MCSP transitions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795977535.5516126,
+  "session": "pnp-desk/research/R5020",
+  "model": "gpt-6-luna",
+  "gap": "Gap G0228 remains open: whether EXT prefix transitions for arbitrary MCSP decision circuits admit a bounded-operation representation with useful real-gate cost, and whether that representation transfers to arbitrary MCSP deciders. The new bound reduces the explicit projection cost to O(min(2^w(h+1), (r+1)2^r)) using the better of witness enumeration and truth-table DNF; it is still exponential in min(r,w) in general.",
+  "gap_note_on": [
+   "G0228"
+  ],
+  "id": "S1127",
+  "proved_step": "statement: Witness-enumeration projection circuit. Let H:{0,1}^{a+r}\u00d7{0,1}^w\u2192{0,1} be computed by a fan-in-two Boolean circuit of size h, and fix a\u2208{0,1}^a. Define P(z)=1 iff there exists y\u2208{0,1}^w such that H(a,z,y)=1. Then P has an exact fan-in-two circuit of size at most 2^w h+(2^w\u22121), hence O(2^w(h+1)). It can be constructed in O(2^w(h+1)) time by making one copy of H for each y, substituting a and y by constants, and OR-ing the copies. Proof: For each fixed y, let H_y(z)=H(a,z,y). The disjunction over all y accepts z exactly when at least one witness y makes H(a,z,y)=1, which is the definition of P. Constant substitution does not increase the number of gates, so each H_y uses at most h gates. A binary OR tree combining 2^w outputs uses 2^w\u22121 gates. Constructing the copies and OR tree takes time proportional to their total size. This bound complements the O((r+1)2^r) truth-table DNF bound; choosing the smaller construction gives size at most min(2^w h+2^w\u22121, O((r+1)2^r)). It does not imply polynomial projection cost when both r and w grow.\nderivation: For each witness y, specialize the verifier circuit H(a,z,y) to constants a,y. OR all 2^w specialized outputs. Verify pointwise that this accepts exactly the z having an accepting witness. Count at most h gates per copy and 2^w\u22121 OR gates; count construction time by the same output size.\nscope: All finite a,r,w,h, Boolean verifier circuits of fan-in two, and fixed a. This is an exact upper bound for one explicit projection construction; it gives no lower bound and no polynomial transition bound for general MCSP deciders.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795977709.3853855,
+  "session": "pnp-desk/research/R5020",
+  "model": "gpt-6-luna",
+  "gap": "Open: the bound is polynomial only when one quantified width is logarithmic in L, absent additional structure. It gives no general update-computation lower bound or transfer for arbitrary MCSP deciders.",
+  "gap_id": "G0229",
+  "id": "S1128",
+  "proved_step": "statement: Adaptive exact projection construction. Let H:{0,1}^a\u00d7{0,1}^r\u00d7{0,1}^w\u2192{0,1} be a fan-in-two Boolean circuit of size h, and fix \u03b1\u2208{0,1}^a. Define P(z)=1 iff \u2203y\u2208{0,1}^w H(\u03b1,z,y)=1. There are two explicit exact fan-in-two circuits for P: (i) size at most 2^w h+(2^w\u22121), by specializing H for every y and OR-ing; (ii) size at most 2^r(r+1), by evaluating the truth table of P and expressing it as a DNF of at most 2^r r-literal minterms (with r=0 handled by a constant). Thus size at most min(2^w h+2^w\u22121, 2^r(r+1)). The first construction time is O(2^w(h+1)); the second can be constructed in O(2^{r+w}(h+1)+2^r(r+1)) time. In particular, if h\u2264L^d and min(w,r)\u2264c log\u2082L for fixed constants c,d, then P has size polynomial in L. This is a representation bound, not a bound on updating an arbitrary encoded state.\nderivation: For the first construction, specialize H to each witness y; constant substitution preserves gate count, and OR-ing the 2^w outputs gives the existential projection. For the second, evaluate H for all (z,y), mark each accepting z, and emit the DNF with one minterm per marked z. This DNF agrees with P on every z and has at most 2^r terms of r literals. The construction costs follow by counting evaluations and output gates. Choosing the smaller circuit gives the stated bound.\nscope: All finite a,r,w,h, Boolean fan-in-two circuits, fixed \u03b1; exact upper bounds for these constructions only. Does not give a general transition-cost bound for MCSP deciders.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795978010.3423765,
+  "session": "pnp-desk/research/R5020",
+  "model": "gpt-6-luna",
+  "gap": "The construction cost of existential viability masks remains uncontrolled when suffixes are quantified. No transfer from EXT's candidate-set state to transition circuits for arbitrary MCSP decision circuits follows.",
+  "gap_id": "G0230",
+  "id": "S1129",
+  "proved_step": "statement: Block update for exact candidate-set states. Let F=(f_1,...,f_M) be any finite indexed family of Boolean functions on {0,1}^N. For a prefix p of length t and a block u of length k with t+k\u2264N, define B_p={i: \u2203z\u2208{0,1}^{N-t}, f_i(pz)=1} and A_{p,u}={i: \u2203z'\u2208{0,1}^{N-t-k}, f_i(pu z')=1}. Then B_{pu}=B_p\u2229A_{p,u}. Consequently, given B_p and A_{p,u} as M-bit vectors, B_{pu} is computed with at most M coordinatewise AND gates. Iterating one-bit updates for a block of length k uses at most kM AND gates once the corresponding intermediate viability masks are supplied.\nderivation: For each i, if i\u2208B_{pu}, a suffix z' with f_i(pu z')=1 shows i\u2208B_p using suffix uz', and i\u2208A_{p,u} by definition. Conversely, i\u2208A_{p,u} supplies exactly a suffix z' witnessing i\u2208B_{pu}; thus i\u2208B_p\u2229A_{p,u} implies i\u2208B_{pu}. Membership agrees for every i, so the vectors are coordinatewise intersections. Each coordinate intersection is one two-input AND gate, with constants or simplifications possibly reducing the count. Applying the one-bit identity successively proves the stated kM bound when those masks are available.\nscope: All finite N,t,k,M and Boolean-function families with t+k\u2264N. The gate bound is conditional on supplied exact viability masks; it does not bound their construction cost or give a transition bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

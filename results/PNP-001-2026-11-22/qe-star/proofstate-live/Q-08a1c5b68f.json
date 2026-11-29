@@ -8669,5 +8669,23 @@
   "evidence": "Checked within stated scope. For distinct p,q in P_t, hypothesis gives suffix z with pz,qz accepted and W(pz)\u2229W(qz) empty. If p,q shared a layer-t state, determinism yields same final state after z, final-state-only decoder yields same output w, and soundness yields w in both witness sets - contradiction. Hence all accepted prefixes map to distinct states, giving >=|P_t| states. Scope correctly marks pairwise condition as hypothesis and does not assert it for SC_{n,s} or an update-gate lower bound.",
   "review_of": "S0674",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1795976216.1025696,
+  "session": "pnp-desk/research/R5018",
+  "model": "gpt-6-luna",
+  "id": "S0956",
+  "proved_step": "statement: Reachable-row transition extension bound. Let d,q>=1, R be any subset of {0,1}^d of size r, and g:R->{0,1}^q any partial Boolean map. In fan-in-two AND/OR with free NOT and constants and unrestricted fan-out, there is a total extension circuit agreeing with g on R and of size at most r(d-1)+q max(r-1,0). For r=0 the zero map uses no gates. Proof: For each a in R form the exact minterm M_a(x)=AND_{i=1}^d (x_i if a_i=1, NOT x_i otherwise), using d-1 binary AND gates (zero for d=1). For output j, OR all M_a with g(a)_j=1, using max(k_j-1,0) gates if k_j terms are selected and the free constant 0 if none. On every x in R exactly its own minterm is true, so each output equals g(x). Since k_j<=r, total size is at most r(d-1)+q max(r-1,0). This gives a concrete transition upper bound when R is the set of reachable state/input rows and q is the number of next-state bits; it imposes no lower bound and does not account for decoder cost.\nscope: Finite partial Boolean maps on R subset {0,1}^d, all d,q>=1, fan-in-two AND/OR, free NOT/constants, unrestricted fan-out. Streaming application is conditional on specifying the reachable state/input rows and separately accounting for the output decoder.\nproof: The minterm construction above proves exactness on each constrained input: exactly one minterm evaluates to 1 for each x in R. Each minterm costs d-1 AND gates; output j costs at most max(r-1,0) OR gates. Summing these bounds over r minterms and q outputs yields the stated expression. For empty R, any total extension is valid and the all-zero constant map costs zero.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795976350.866533,
+  "session": "pnp-desk/research/R5018",
+  "model": "gpt-6-luna",
+  "id": "S0957",
+  "proved_step": "statement: Raw-prefix membership trade-off. Let N>=1 and F be any subset of {0,1}^N. A layered deterministic membership transducer can use N state bits, zero update gates, and a decoder of fan-in-two AND/OR size at most |F|(N-1)+max(|F|-1,0), with free NOT/constants and unrestricted fan-out, while keeping all distinct prefixes distinct at each layer. Proof: At layer t store a prefix p of length t in the first t coordinates of an N-bit state and put zero in the remaining coordinates. From layer t to t+1 each existing coordinate is copied by a wire, coordinate t+1 is the input bit, and all later coordinates are constant zero; hence the update uses no gates. Every distinct length-t prefix gives a distinct state, so live prefixes remain mutually distinct and every dead prefix is separate from them. For the decoder, for each a in F form the exact N-literal minterm for a using N-1 binary AND gates, then OR the |F| minterms using max(|F|-1,0) OR gates (use constant 0 when F is empty). The decoder accepts exactly F. Summing gives the bound. This establishes an explicit wide-state/decoder trade-off for membership only; it does not establish a fixed-(S,D) optimum for SC_{n,s} or witness-output SEARCH.\nscope: All finite membership languages F subset {0,1}^N for N>=1; layered transducer with N state bits, free wires/constants/NOT, fan-in-two AND/OR gates, and a single membership decoder. No witness-output guarantee and no asymptotic lower bound.\nproof: At layer t, encode p as p followed by N-t zeros. Appending b is implemented by wires and constants, hence has zero gate cost. This encoding is injective on all prefixes, so it separates live and dead prefixes. The DNF decoder is exact because the minterm for a is true exactly on input a. Its gate count is bounded by |F|(N-1) for the minterms and max(|F|-1,0) for their OR, with the empty language decoded by constant 0.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
