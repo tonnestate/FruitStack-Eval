@@ -130,7 +130,7 @@ Sources: owner message 2026-11-29; repo anthropics/formal-math, folder vp-vnp/Pa
 docstrings of Cuts.lean / Crossing.lean). The paper is not human-checked (README). The owner's claim about the OpenAI paper (24 Nov),
 L(m) >= exp(c (log m)^2/(loglog m)^2), also for approximating the degree-m coefficients, is UNVERIFIED here (source not read).
 
-16.1 Identities (classical-elementary; checked by executed code for m = 3, 4: scratchpad hc16/check.py, 0 mismatches).
+16.1 Identities (classical-elementary; checked by executed code for m = 3, 4: checks/T93_s16_hc_identities_check.py, 0 mismatches).
 - h = Boolean indicator "digraph on [m] has a Hamiltonian cycle", ĥ its multilinear extension, a_S = sum_{T<=S} (-1)^{|S|-|T|} h(1_T).
   No edge set of size < m contains a Hamiltonian cycle, so a_S = 0 for |S| < m and a_S = h(1_S) for |S| = m: [ĥ]_m = HC_m, over every field.
 - Same argument for p = "bipartite graph has a perfect matching": [p̂]_m = Per_m.
@@ -176,3 +176,32 @@ agreement only on {0,1}^n would equal a Boolean circuit lower bound for HAM (ref
   the trie from the sticky-hash streamer, like moment_rank does at d >= 2?
 - H16.4 (control). Every candidate measure must give a small value on Per over F_2 and on bipartite matching (16.2) and a large value
   on HC; add both to the control classes H_n, H'_n, NOR.
+
+16.6 Owner round 2026-11-29 (b): "the identity connects T-A and T-B" - evaluation.
+- Correct as an identity, and it does join the two tests: both now sit in ONE missing step.
+  O-ML: from a poly-size Boolean circuit C for h_m, reach a poly-size algebraic circuit for ĥ_m, or only for [ĥ_m]_m.
+  T-A (functional -> formal) is the passage from C (right values on the cube, wrong polynomial) to ĥ_m.
+  T-B (decision -> counting) is the content of ĥ_m off the cube: ĥ(y) = sum_T h(1_T) prod_{e in T} y_e prod_{e notin T} (1-y_e).
+  This is a weighted count of Hamiltonian edge sets. So O-ML contains a counting step and does not avoid T-B; it fuses the two.
+- ĥ_m has degree <= m^2, so homogenisation extracts [ĥ_m]_m with poly overhead. So "ĥ_m in VP => HC_m in VP".
+  Computing ĥ_m is therefore at least as hard as HC_m. Nothing is gained by targeting ĥ_m instead of HC_m.
+- "Efficient reconstruction of the relevant coefficients suffices": not a gain. Every single coefficient of [ĥ_m]_m is h(1_S) for
+  |S| = m, i.e. "is S a Hamiltonian cycle", decidable in P UNCONDITIONALLY (Valiant's criterion; true for every VNP family).
+  The whole difficulty is the circuit size of the sum (cancellation / compression), not access to coefficients.
+  So the transfer has to deliver a CIRCUIT, from P=NP.
+- Approximation: the Lean formalisation's approximation is border (lem_transfer_approx: output in f + eps K[eps][x]).
+  The OpenAI manuscript's "approximating the coefficients of the degree-m component" is not read here; its notion is unknown.
+  Owner's bound exp(c (log m)^2/(loglog m)^2) is unverified here. If the notion is border, approximation does not soften O-ML.
+  Reason: a border circuit still has to be produced from C.
+- Matching control applied to the owner's building-block table. Any component that works equally for perfect matching
+  (local constraint elimination T52, generic compression OFA/RSC, generic operator composition T66) cannot by itself be the
+  transfer: for p it would give Per in VP (char != 2) from the P-algorithm for matching.
+  The only load-bearing row is the one that must see the single global cycle ("USCCL: preservation of global structure").
+  Note sec. 12 test 2: time-free USCCL cannot help on the SoI route. Whether a USCCL-type invariant sees connectivity is open.
+- H16.5 (where connectivity can enter O-ML). In prop_hc_grid the global cycle is what removes the 1/2-weighted cancellation needed
+  by the permanent gadget. Conjecture form: a Boolean circuit for h_m, composed with the grid gadget of prop_hc_grid, yields a
+  Boolean circuit for the decision version of grid/clause sums (= SAT-type, consistent with NP-completeness).
+  The missing step is again decision -> sum.
+  Test of H16.5 = the matching control in char 2: over F_2 the 1/2 is unavailable, so permanent gadgets fail and HC gadgets work.
+  A candidate invariant must be large on h_m composed with the HC grid gadget over F_2 and small on p_m (Per = Det).
+- Status: O-ML is the single open obligation of the algebraic route; under it, T-A and T-B are one obligation, not two.

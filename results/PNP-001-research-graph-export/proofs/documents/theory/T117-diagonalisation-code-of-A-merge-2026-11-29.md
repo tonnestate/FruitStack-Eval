@@ -15,12 +15,13 @@ New today (no earlier counterpart found): algebrization of B (T93 sec. 11), cost
 (sec. 12), owner's approximate-degree control class H'_n, owner's CHMY exponent bound and compression barrier.
 
 ## 2. "Three diagonals"
-RECONSTRUCTED ASSIGNMENT (owner confirmed 2026-11-29 that it fits; the phrase itself occurs nowhere in theory/ or proofbook.jsonl,
-so this is a reconstruction from T27, not a quoted source). T27 holds exactly three diagonal constructions:
+RECONSTRUCTED ASSIGNMENT (owner 2026-11-29: fits the research architecture of the time, but even after a targeted chat search the
+owner can NOT confirm that these are exactly the three diagonals originally meant; the phrase occurs nowhere in theory/ or
+proofbook.jsonl). Reconstruction from T27, not a quoted source, not confirmed. T27 holds exactly three diagonal constructions:
 (D1) direct time-hierarchy diagonal D (EXP-complete, Lemma E: D in NP <=> NP = EXP);
 (D2) reverse architecture P=NP => DTIME(t) in DTIME(t^{1/2}) => hierarchy contradiction, needs Lemma S (DTIME(t) in Sigma_k TIME(t^eps));
 (D3) indirect diagonalisation / alternation trading (ceiling 2cos(pi/7), Buss-Williams).
-Status: reconstructed assignment, accepted by the owner; nothing else in the stock matches.
+Status: reconstructed assignment, unconfirmed; nothing else in the stock matches.
 
 ## 3. Diagonal constructions and where each stops
 - D1: relativizes; certificate mechanism for D is stronger than P != NP. Closed as a route.
