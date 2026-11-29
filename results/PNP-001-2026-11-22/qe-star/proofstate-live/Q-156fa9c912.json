@@ -9873,5 +9873,42 @@
   "proved_step": "statement: ESSENTIAL-VARIABLE PROJECTION BOUND. Let H:{0,1}^u\u00d7{0,1}^v\u2192{0,1} be a fan-in-two circuit with h gates, and let J be the set of its d essential existential input coordinates. For fixed x\u2208{0,1}^u, the predicate P(x)=1 iff \u2203y\u2208{0,1}^v H(x,y)=1 has a fan-in-two circuit of at most 2^d(h+1)-1 gates. Proof: For each assignment a to J, copy H with x fixed, coordinates in J fixed to a, and every coordinate outside J fixed to zero. OR the 2^d outputs with a binary OR tree. By functional independence, changing any coordinate outside J never changes H, so every y has H(x,y)=H(x,y_J,0). Therefore this OR is true exactly when some existential assignment makes H accept. The copies use at most 2^d h gates and the OR tree uses 2^d\u22121, giving the bound. This does not assert that d is small or efficiently discoverable.\nderivation: By definition, H is independent of each coordinate outside J. Changing those coordinates one at a time shows H(x,y)=H(x,y_J,0). Thus existential truth is the OR over the 2^d assignments to J with all other existential coordinates zero. Instantiate one copy per assignment and OR the outputs; total gates are at most 2^d h+2^d\u22121.\nscope: All finite u,v\u22650, fixed x, fan-in-two Boolean circuits H with h gates; J is the exact essential-coordinate set among existential inputs.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795929409.4153833,
+  "session": "pnp-desk/research/R4956",
+  "model": "gpt-6-luna",
+  "id": "S1111",
+  "proved_step": "statement: EXPLICIT SUFFIX-ENUMERATION COST FOR VIABILITY MASKS. Let F=(f_1,...,f_M) be Boolean functions on {0,1}^N, each given by a fan-in-two Boolean circuit of at most h gates. Fix a prefix p of length t<N and next bit b, and put k=N-t-1. The vector A_{p,b} whose i-th bit is 1 iff some z in {0,1}^k satisfies f_i(pb z)=1 can be computed by a fan-in-two circuit with at most M\u00b72^k\u00b7(h+1) gates, with p,b hardwired. After A_{p,b} is supplied, B_{pb}=B_p AND A_{p,b} costs M additional two-input AND gates. Proof: For each i and each z\u2208{0,1}^k, make a copy of the circuit for f_i and hardwire its N inputs to pbz; this uses at most h gates. OR the 2^k resulting output bits using at most 2^k\u22121 OR gates (zero copies, if k=0, still require only h gates). Thus each i costs at most 2^k h+(2^k\u22121) \u2264 2^k(h+1), and all M coordinates cost at most M2^k(h+1). By S0831\u2019s set identity, the subsequent vector update is coordinatewise AND, using M gates. This is an explicit nonuniform circuit construction; it counts mask construction and update separately, assumes the functions\u2019 circuits are available, and yields no polynomial bound when k grows.\nderivation: For each coordinate i enumerate all suffixes z, evaluate f_i(pb z) with a hardwired copy of its size-h circuit, and OR these values. Sum the gate counts over suffixes and coordinates. Then use B_{pb}=B_p\u2229A_{p,b} coordinatewise.\nscope: All finite N,t with 0\u2264t<N, M\u22651, and indexed Boolean functions each supplied by a fan-in-two circuit of at most h gates; p and b are fixed constants for this transition. No uniform construction time, succinct circuit encoding, or polynomial transition bound is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "S0831",
+  "closes_valid": false
+ },
+ {
+  "at": 1795929619.1681626,
+  "session": "pnp-desk/research/R4956",
+  "model": "gpt-6-luna",
+  "id": "S1112",
+  "proved_step": "statement: ALL-PREFIX VIABILITY TRIE CONSTRUCTION. Let F=(f_1,...,f_M) be Boolean functions on {0,1}^N, each supplied by a fan-in-two circuit of at most h gates. There is a fan-in-two circuit of at most M(2^N h + 2^N - 1) gates whose outputs contain, for every prefix p of every length 0\u2264t\u2264N and every i, the bit B_p[i]=1 iff some input extending p satisfies f_i. Proof: For each i and each complete input x\u2208{0,1}^N, include a copy of f_i with x hardwired, producing the leaf value f_i(x). For every proper prefix p, create one OR gate combining the values for p0 and p1. Induction upward from leaves shows the node for p is 1 exactly when some full input extending p is accepted by f_i. Per function this uses 2^N h leaf-evaluation gates and 2^N\u22121 internal OR gates; summing over M functions gives the bound. The construction includes all prefix masks and shares each suffix subtree across its ancestors, but is still exponential in N.\nderivation: Build a full binary prefix trie. At each leaf x, evaluate each supplied circuit f_i(x) by hardwiring x. At each internal prefix p, set its value to the OR of its two child values. Induction on remaining suffix length proves the value equals existential acceptance over all completions of p. Count leaves and internal nodes.\nscope: All finite N\u22650, M\u22651, h\u22650, for supplied fan-in-two circuits; the constructed circuit is nonuniform and outputs all prefix viability bits. No polynomial-size claim is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795929835.62471,
+  "session": "pnp-desk/research/R4956",
+  "model": "gpt-6-luna",
+  "id": "S1113",
+  "proved_step": "statement: CONSTANT-LEAF PREFIX-TRIE COST. Let F=(f_1,...,f_M) be M Boolean functions on {0,1}^N. For every prefix p of length at most N, let B_p[i]=1 iff f_i accepts some full input extending p. These M(2^N-1) or fewer fan-in-two OR gates suffice to produce all bits B_p[i], when arbitrary constants are allowed as circuit inputs. Proof: For each i and each full input x, use the constant f_i(x) as the leaf labeled x; no circuit for f_i is needed because its value on a fixed input is a single Boolean constant. For each proper prefix p, create one OR gate with child values labeled p0 and p1. Inductively, the value at p is 1 iff at least one child subtree has an accepting leaf, equivalently iff some extension of p is accepted by f_i. There are 2^N-1 proper prefixes in the full binary trie, hence that many OR gates per i and M(2^N-1) total. For N=0 the trie has one leaf and zero gates. This constructs all prefix viability bits exactly; it does not construct a succinct transition for EXT or imply a polynomial bound in N.\nderivation: Use the complete prefix trie. Each complete input's acceptance bit is a constant leaf. Propagate OR upward; induction on remaining suffix length gives exact viability. Count the 2^N-1 internal nodes per function.\nscope: All N>=0 and M>=1; fan-in-two OR gates with constants permitted; all-prefix outputs, nonuniform construction. No polynomial-size implication for N growing.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795929939.6734312,
+  "session": "pnp-desk/research/R4956",
+  "model": "gpt-6-luna",
+  "gap": "S1113 remains CLAIMED and must be reviewed by an independent session. Its construction supplies all prefix-viability outputs using constants at leaves and one OR gate per internal trie node, with gate count M(2^N-1); standard Boolean circuit size counts gates, not output wires. The unresolved obligation is to represent EXT residual states with transitions whose cost is bounded in real gates, then determine whether such a representation applies to arbitrary MCSP decision circuits. No bridge to R-MCSP is established.",
+  "evidence": "Direct induction on the complete binary trie: leaf x has value f_i(x); at each proper prefix p the value is OR of p0 and p1. Thus it represents existential acceptance among extensions. The trie has 2^N-1 proper prefixes per function. The prior claim that output-wire count invalidates the gate bound was incorrect under the standard gate-count circuit-size convention; outputs are wires and need not add gates.",
+  "gap_id": "G0226"
  }
 ]

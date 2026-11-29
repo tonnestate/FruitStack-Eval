@@ -65,5 +65,35 @@
   "proved_step": "Lemma (partial-functional composition). Let R(x,y)=D(x) AND [y=g(x)] be a Boolean-circuit relation, where D is a circuit, g is a d-bit-output circuit, and S(y,z) is a Boolean-circuit relation. Then (R composed with S)(x,z) = D(x) AND S(g(x),z), represented by a circuit of size O(|D|+|g|+|S|+d). Proof: If D(x)=0, R has no y-witness, hence the composition is false. If D(x)=1, the only y with R(x,y) is g(x), so a composition witness exists iff S(g(x),z) is true. Substituting g's outputs into S and conjoining D implements exactly this condition. The construction adds only the output wiring/substitution and one conjunction, giving the stated size bound. Scope: Boolean circuits with an explicitly partial functional first relation; no claim of applicability to T68 O2 invariant encodings.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795931710.6371765,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "evidence": "Direct induction and circuit-DAG construction. Independent finite verification cm-9079f27d50c64ce2 checked 65,732 combinations for finite sets of sizes 1 through 3, including undefined inputs; every composed-relation truth value matched direct substitution. Finite evidence is only a sanity check.",
+  "id": "S0008",
+  "proved_step": "Lemma (composition of a chain of partial functions). Let X_0,...,X_k be Boolean-string spaces, and for each i=1,...,k let R_i(x_{i-1},x_i)=D_i(x_{i-1}) AND [x_i=g_i(x_{i-1})], where D_i and g_i are Boolean circuits. Then R_1\u2218...\u2218R_k is the partial function with domain predicate D*(x_0)=AND_{i=1}^k D_i(x_{i-1}), where x_i is recursively defined by x_i=g_i(x_{i-1}); its unique output is g_k\u2218...\u2218g_1(x_0). It has a Boolean-circuit DAG representation of size O(sum_i(|D_i|+|g_i|)+k). Proof: Induct on j. For j=1 this is the definition. If the composition through j has exactly one witness sequence when D_1(x_0),...,D_j(x_{j-1}) all hold, with x_j the recursive output, appending R_{j+1} adds the condition D_{j+1}(x_j) and sets x_{j+1}=g_{j+1}(x_j). This proves the characterization by induction. Implement it as a circuit DAG computing each x_i once, feeding it to D_{i+1} and g_{i+1}, and ANDing the domain bits. The size is the sum of the component circuit sizes plus O(k) gates and wiring. Scope: every link is a partial function. This addresses deterministic chains only; it does not establish that T68 O2 has partial-functional certificates or bound general relational composition.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795931799.6314797,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "evidence": "Direct equivalence from existential semantics of relational composition and explicit substitution construction. No finite computation is claimed as proof.",
+  "id": "S0009",
+  "proved_step": "Lemma (composition with an explicitly listed bounded interface). Let R(x,y)=D(x) AND OR_{j=1}^r [y=g_j(x)] be a Boolean-circuit relation, where D and each g_j are Boolean circuits with d-bit output, and let S(y,z) be a Boolean-circuit relation. Then (R composed with S)(x,z)=D(x) AND OR_{j=1}^r S(g_j(x),z). A Boolean-circuit DAG for this composition has size O(|D|+sum_j |g_j|+r|S|+r). Proof: By the definition of relational composition, (x,z) is accepted iff D(x) holds and some y both equals g_j(x) for some j and satisfies S(y,z). Substituting y=g_j(x) gives exactly the displayed disjunction. Implement each term using a copy of S with the outputs of g_j wired to its y inputs, OR the r term outputs, and AND with D. The circuit size is the sum of the component sizes plus O(r) combining gates. Duplicate listed outputs do not affect correctness. Scope: explicit list length r; no claim for arbitrary relations, implicit lists, long chains, or T68 O2 applicability.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795931893.4971352,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction by enumerating all branch sequences and substituting circuit outputs into successive link predicates. Finite experiment cm-9079f27d50c64ce2 checks only the singleton partial-function special case and is not used as proof or as verification of this branching lemma.",
+  "id": "S0010",
+  "proved_step": "Lemma (explicit branch-chain composition). For each i=1,...,k let R_i(x_{i-1},x_i) hold iff D_i(x_{i-1}) AND OR_{j=1}^{r_i}[x_i=g_{i,j}(x_{i-1})], where D_i and each g_{i,j} are Boolean circuits, and all interfaces have compatible widths. Put P=product_i r_i and M_i=max_j |g_{i,j}|. Then R_1\u2218...\u2218R_k has an ordinary Boolean circuit of size O(P * sum_i(|D_i|+M_i) + P). Proof: For each branch sequence b=(b_1,...,b_k), recursively define x_i^b=g_{i,b_i}(x_{i-1}^b), starting with the free input x_0. Form the path predicate T_b(x_0)=AND_{i=1}^k D_i(x_{i-1}^b). By the definition of relational composition, an outer pair (x_0,x_k) is accepted exactly when there exists a branch sequence b such that T_b(x_0) holds and x_k=x_k^b. For each b, construct the equalities and path predicate by substituting the preceding branch outputs into the next link's circuits. Its size is O(sum_i(|D_i|+|g_{i,b_i}|)+k); the output equality costs O(width(x_k)). OR these P path predicates conjoined with their final-output equalities. The total size is O(P * (sum_i(|D_i|+M_i)+width(x_k)) + P). If final-output equality cost is included in the last relation size (or interface width is counted in circuit size), this is O(P * sum_i(|D_i|+M_i)+P). Scope: explicit finite branch lists only; no compression when P is superpolynomial and no assertion that T68 O2 certificates satisfy these hypotheses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
