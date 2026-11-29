@@ -8023,5 +8023,24 @@
   "proved_step": "SPARSE-TRANSITION EXPLICIT BOUND. Let Q be a finite set, |Q|=m>=1, S=ceil(log2 m), and let delta:Q->Q. For any injective encoding psi:Q->{0,1}^S, put D={q:delta(q) != q}, r=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). Then the encoded transition has a total extension on {0,1}^S with O(S + sum_{d=1}^S min(r,2^d) + H) fan-in-two AND/NOT gates. Proof: For each changed state q, its code is a leaf of the prefix trie on A={psi(q):q in D}. Compute every trie-prefix indicator by extending its parent conjunction with the next literal; shared input negations cost O(S), and the non-root trie nodes cost O(T), where T is the trie size. This gives equality indicators e_q on changed codes. For output coordinate j, form g_j=OR_{q in D: psi(q)_j != psi(delta(q))_j} e_q, using at most max(0,|D_j|-1) binary OR gates, and output F_j(x)=x_j XOR g_j(x). The XOR has a constant-size AND/NOT realization. On a changed encoded state, injectivity makes exactly its own e_q true, so F(x)=psi(delta(q)); on an unchanged encoded state all e_q vanish, so F(x)=x=psi(delta(q)). Thus F is a total extension (its other values may be arbitrary). Since sum_j |D_j|=H, total OR gates are at most H. At depth d the trie has at most r nodes and at most 2^d possible prefixes, hence T<=sum_{d=1}^S min(r,2^d). This proves the claimed bound, including D empty where F is identity.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795912865.746174,
+  "session": "pnp-desk/research/R4926",
+  "model": "gpt-6-luna",
+  "id": "S0903",
+  "proved_step": "evidence: Direct constructive proof; standalone single-cycle case. No lower-bound or P-vs-NP consequence claimed.\nstatement: SINGLE-CYCLE RECODING LEMMA. Let Q be a set of m>=2 elements and let \u03b4:Q\u2192Q be one cycle of length m. Put S=ceil(log2 m). There is an injective encoding \u03c8:Q\u2192{0,1}^S for which the transition \u03c8\u2218\u03b4\u2218\u03c8^{-1}, on \u03c8(Q), extends to a total S-bit Boolean map with O(S) fan-in-two AND/NOT gates. Proof: Choose q_0,...,q_{m-1} in cyclic order, so \u03b4(q_i)=q_{i+1 mod m}, and set \u03c8(q_i) to the S-bit binary encoding of i. Let I(x)=x+1 mod 2^S. For each output bit j, I_j is x_j XOR the carry into bit j, where the carry is the conjunction of the lower j bits (empty conjunction 1); shared prefix carries use O(S) AND gates, and XOR uses a constant number of AND/NOT gates. Let e(x) be the equality indicator for x=m-1, computed as an S-literal conjunction using O(S) gates. Since I(m-1)=0 and the required endpoint successor is 0, no endpoint correction is needed: I(i)=i+1 for 0<=i<m-1 and I(m-1)=0. Thus F=I is already a total extension and has O(S) gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795913128.9915886,
+  "session": "pnp-desk/research/R4926",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof from explicit shared-prefix predicates and coordinate toggles. Independent finite verification requested in this session; pending tool result. This strengthens the arbitrary-transition recoding frontier with an explicit O(S+T+H) synthesis argument.",
+  "id": "S0904",
+  "proved_step": "statement: For any finite Q, injective encoding psi:Q->{0,1}^S, and map delta:Q->Q, let D={q:delta(q) != q}, T be the number of non-root nodes in the prefix trie of psi(D), and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). There exists a total extension F:{0,1}^S->{0,1}^S of psi delta psi^{-1} with at most O(S+T+H) fan-in-two AND/NOT gates.\nproof: For each input bit i compute its negation once (at most S NOT gates). For every non-root trie node v at depth d, compute P_v=P_parent AND l_d, where l_d is x_d if the edge is labeled 1 and NOT x_d if labeled 0; the root predicate is 1. Thus all leaf predicates E_q=[x=psi(q)] for q in D are computed with T AND gates and the shared negations. For output coordinate j define A_j as the OR of E_q over q in D with psi(q)_j != psi(delta(q))_j, taking A_j=0 for an empty set, and put F_j=x_j XOR A_j. Binary OR and XOR each have constant-size AND/NOT implementations, so the coordinate circuitry costs O(sum_j |D_j|+S), where D_j is the set of such q; the trie costs O(T+S). Since sum_j |D_j|=H, total size is O(S+T+H). For a valid encoded state psi(q), if q is fixed then no changed-state leaf matches and F(psi(q))=psi(q); if q is not fixed, injectivity makes precisely E_q true, so each output coordinate toggles exactly when its encoded successor bit differs, yielding F(psi(q))=psi(delta(q)). The formulas define F on every bit string, including unused codes, hence this is a total extension.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
