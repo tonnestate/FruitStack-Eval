@@ -1,3 +1,5 @@
+> ID-Korrektur 2026-11-29: ehemals "T110" (Namenskollision mit Owner-T110 Arithmetic Obstruction Spectrum); jetzt T116. Inhalt unverändert.
+
 # T110 — MABL/MAOCL: independent verification (task 1,2,3), universal classification proof (T109 order), class-count formula
 Status: CLAIMED (worker fork). Labels: VERIFIED = machine-checked here; PROVED = hand proof below, checked against exhaustive data; NOT-CHECKED = not done.
 Scripts: theory/verify-T109/{common.py, brute_labelled.py, enum_min.py, classify.py}; outputs out_n6..out_n9.txt, out_cls9.txt. (Own code; owner scripts verify-T108-* were NOT read or copied.)
