@@ -208,3 +208,5 @@ agreement only on {0,1}^n would equal a Boolean circuit lower bound for HAM (ref
 - PROVENANCE (owner 2026-11-29, checked): 16.1/16.3/16.6 repeat T50 (2026-11-27). There, MT = "Boolean size => arithmetic size for the
   multilinear representative" is the first unproved implication, and T50 B2 already states the Valiant-criterion / ParityP obstruction.
   O-ML of 16.6 = T50 MT. Not a new direction. Continued in T118.
+
+## 17. Rooted rank-two determinant transfer -> see T119 (identity verified; rank-1/rank-2 = matching/HC; model bound K_m; hypotheses H119.1-3).
