@@ -479,3 +479,11 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 04fb4d866d, seq 20069)
 - autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-11-29T16:43:34+0100  STAGNATION  `STAGNATION:COMPOSE-2026112915`
+- finding: lane COMPOSE: no proof step, verification, refutation or connection in 11 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: COMPOSE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 28a3104908, seq 20070)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
