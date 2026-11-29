@@ -9835,5 +9835,43 @@
   "kind": "LEMMA",
   "closes": "Q-156fa9c912",
   "closes_valid": true
+ },
+ {
+  "at": 1795925432.9732347,
+  "session": "pnp-desk/research/R4948",
+  "model": "gpt-6-luna",
+  "evidence": "Direct coordinatewise proof above; no computation is needed for the stated finite-family identity.",
+  "id": "S1107",
+  "proved_step": "statement: EXPLICIT-CANDIDATE PREFIX UPDATE LEMMA. Let W=(w_1,...,w_M) be an indexed family of Boolean words of length N. For a prefix p of length t, let B_p={i: w_i begins with p}. For b in {0,1}, let D_{t,b}={i: w_i[t+1]=b}. Then B_{pb}=B_p intersect D_{t,b}. Given the M-bit mask of B_p and the M-bit column (w_i[t+1])_{i=1}^M, both child masks B_{p0}, B_{p1} can be computed using at most 3M fan-in-two Boolean gates: for each i, compute B_{p1}[i]=B_p[i] AND c_i and B_{p0}[i]=B_p[i] AND NOT c_i, where c_i=w_i[t+1]. Proof: An index i belongs to B_{pb} exactly when its word has prefix p and its next bit is b. These are precisely the two membership conditions i in B_p and c_i=b, proving the coordinatewise formulas. One NOT gate forms NOT c_i and two AND gates form the two output bits, for at most 3 gates per index. The bound treats the parent mask and next-bit column as supplied inputs; it excludes the cost of obtaining either from an arbitrary MCSP decision circuit or another encoded state. The two child masks are disjoint and their union is B_p, since each word has exactly one next bit.\nderivation: For each i, membership in the child set B_{pb} means exactly that w_i agrees with p and its (t+1)-st bit equals b. Thus B_{pb}[i]=B_p[i] AND [c_i=b]. Applying this for b=0 and b=1 gives the two masks. Compute NOT c_i once and use two AND gates; summing over i gives at most 3M gates. Since c_i is Boolean, exactly one of c_i and NOT c_i is 1, so the children are disjoint and their union is the parent mask.\nscope: All integers N>=1, 0<=t<N, M>=0, and all indexed families of Boolean words of length N. This is an explicit-list update lemma only; no bound is asserted for constructing the candidate list, parent mask, or next-bit column from an arbitrary MCSP decision circuit or arbitrary state encoding.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795925472.8738437,
+  "session": "pnp-desk/research/R4948",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction from the candidate-bit circuits followed by the coordinatewise mask update proved in S1107.",
+  "id": "S1108",
+  "proved_step": "statement: CIRCUIT-GENERATED CANDIDATE UPDATE BOUND. Let W=(w_1,...,w_M) be Boolean words of length N, where each bit w_i[j] is computed by a Boolean circuit G_i on the binary encoding of j, and let h_i be the gate count of G_i. For any prefix p of length t<N, suppose its M-bit viability mask B_p is supplied. Both child masks B_{p0}, B_{p1} can be computed by a fan-in-two Boolean circuit with at most sum_i h_i + 3M gates. Proof: Evaluate each G_i on the fixed input encoding t+1, producing c_i=w_i[t+1], at cost h_i gates per i. Then, for each i, compute B_{p1}[i]=B_p[i] AND c_i and B_{p0}[i]=B_p[i] AND NOT c_i, using at most three gates per i. The resulting masks have the defining membership condition: w_i begins with pb exactly when it begins with p and its next bit equals b. Summing the evaluation and mask-combination costs gives the bound. This counts neither construction of B_p nor construction or storage of the G_i.\nderivation: At position t+1, evaluate each candidate-bit circuit G_i to obtain c_i. Apply the coordinatewise identities B_{pb}[i]=B_p[i] AND [c_i=b] for both b=0,1. Circuit evaluation uses sum_i h_i gates and the two masks use at most 3M gates, proving the stated upper bound.\nscope: All N>=1, 0<=t<N, finite M>=0, and any explicitly supplied candidate-bit circuits G_i. This is a constructive upper bound for an explicit representation; it gives no lower bound and no polynomial-in-(n,s) bound for EXT or arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795925674.574739,
+  "session": "pnp-desk/research/R4948",
+  "model": "gpt-6-luna",
+  "id": "S1109",
+  "proved_step": "statement: EXPLICIT EXISTENTIAL-ELIMINATION CIRCUIT BOUND. Let H:{0,1}^{N}\u00d7{0,1}^{r}\u2192{0,1} be a fan-in-two Boolean circuit with h gates, where H(x,y)=1 certifies an accepting completion. Fix a prefix p of length t<N and next bit b, and put k=N-t-1. The Boolean function E(p,b)=1 iff there exist z\u2208{0,1}^k and y\u2208{0,1}^r such that H(pb z,y)=1 has a fan-in-two circuit with at most 2^{k+r}(h+1)-1 gates. Proof: For each pair (z,y), substitute the constants p,b,z,y into H, obtaining a constant Boolean output circuit of at most h gates. OR the 2^{k+r} outputs with a binary OR tree using at most 2^{k+r}-1 gates. The resulting output is 1 exactly when at least one completion/witness pair is accepted, which is the defining existential condition. Thus projection has an explicit circuit upper bound exponential in the total number k+r of eliminated bits. This bound is exact in scope but gives no polynomial bound for the MMW/MCSP parameters and no lower bound for other representations.\nderivation: Enumerate all 2^k suffixes and 2^r witnesses; constant-substitute each assignment into H and OR the resulting outputs. The copies cost at most 2^{k+r}h gates and the OR tree costs at most 2^{k+r}-1, totaling 2^{k+r}(h+1)-1. Correctness follows from the OR being true iff some enumerated pair makes H true.\nscope: All integers N>=1, 0<=t<N, r>=0, and fan-in-two Boolean circuits H with h gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795925863.13639,
+  "session": "pnp-desk/research/R4948",
+  "model": "gpt-6-luna",
+  "id": "S1110",
+  "proved_step": "statement: ESSENTIAL-VARIABLE PROJECTION BOUND. Let H:{0,1}^u\u00d7{0,1}^v\u2192{0,1} be a fan-in-two circuit with h gates, and let J be the set of its d essential existential input coordinates. For fixed x\u2208{0,1}^u, the predicate P(x)=1 iff \u2203y\u2208{0,1}^v H(x,y)=1 has a fan-in-two circuit of at most 2^d(h+1)-1 gates. Proof: For each assignment a to J, copy H with x fixed, coordinates in J fixed to a, and every coordinate outside J fixed to zero. OR the 2^d outputs with a binary OR tree. By functional independence, changing any coordinate outside J never changes H, so every y has H(x,y)=H(x,y_J,0). Therefore this OR is true exactly when some existential assignment makes H accept. The copies use at most 2^d h gates and the OR tree uses 2^d\u22121, giving the bound. This does not assert that d is small or efficiently discoverable.\nderivation: By definition, H is independent of each coordinate outside J. Changing those coordinates one at a time shows H(x,y)=H(x,y_J,0). Thus existential truth is the OR over the 2^d assignments to J with all other existential coordinates zero. Instantiate one copy per assignment and OR the outputs; total gates are at most 2^d h+2^d\u22121.\nscope: All finite u,v\u22650, fixed x, fan-in-two Boolean circuits H with h gates; J is the exact essential-coordinate set among existential inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -8087,5 +8087,39 @@
   "proved_step": "Let m>=2, S=ceil(log2 m), psi:Q->{0,1}^S be injective, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, H=sum_{q in D} dist_H(psi(q),psi(delta(q))). For t>=1, the encoded transition has a total fan-in-two AND/NOT circuit extension of size O(S + t(S-floor(log2 t))+H); for t=0 the identity extension has size 0. Proof: Form the prefix trie on A={psi(q):q in D}. At each non-root trie node, its prefix indicator is computed from its parent indicator and one input literal, sharing input negations, so all indicators cost O(S+T), where T is the number of non-root trie nodes. For each coordinate j, let D_j={q in D: psi(q)_j != psi(delta(q))_j}; OR the leaf indicators for D_j and XOR this OR with input bit x_j. On a valid encoded q in D, injectivity makes exactly its leaf indicator active, so the output bit toggles exactly when required; on q outside D all indicators vanish and the output is x. This defines a total extension. The OR/XOR logic costs O(sum_j |D_j|)=O(H), since sum_j |D_j|=H. At depth d the trie has at most min(t,2^d) nodes, whence T<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2. Combining gives the bound. When t=0, delta is identity on Q and the identity map on all codes is an extension with no gates.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795926354.3273394,
+  "session": "pnp-desk/research/R4950",
+  "model": "gpt-6-luna",
+  "id": "S0910",
+  "proved_step": "statement: CYCLE-CONCATENATION WITH NON-CYCLIC PADDING. Let delta be a permutation of an m-element set, m>=2, and let R>=ceil(log2 m). There is an injection psi into {0,1}^R such that psi delta psi^{-1} extends to a total R-bit Boolean map computed by O(R(c+1)) fan-in-two AND/NOT gates, where c is the number of cycles of delta. Proof: List each cycle in successor order and concatenate the lists, assigning consecutive indices 0,...,m-1. Encode each index in R bits. Define I(x)=x+1 modulo 2^R. Its bits are computed with shared lower-bit carry conjunctions, so I uses O(R) gates. For each cycle endpoint i, define d_i=I(i) XOR index(delta(i)); compute e_i(x)=[x=i] with an R-literal conjunction. For each output coordinate j, let F_j(x)=I_j(x) XOR OR_{i endpoint: d_i[j]=1} e_i(x). Equality tests and correction OR trees use O(cR) gates in total; XOR has a constant-size AND/NOT circuit. At a non-endpoint valid index, the successor is i+1, so I is correct. At an endpoint, exactly its equality test is active and the correction changes I(i) to the required successor. Thus F agrees on every valid code and is total on all 2^R inputs, with the asserted size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795926388.5406194,
+  "session": "pnp-desk/research/R4950",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The first finite check for S0910 incorrectly interpreted the original state labels as their encoded indices. It reported (m=3, delta=(2,0,1), q=0) as a failure, but the lemma's encoding relabels states by position in concatenated cycle order. Thus that computation does not test the stated construction and is not a counterexample.",
+  "evidence": "Corrected verification requested as cm run: enumerate all permutations for 2<=m<=7, explicitly list cycles, concatenate their state labels, form the position map code[q], and test the endpoint-corrected increment on every valid encoded state. Pending host result."
+ },
+ {
+  "at": 1795926487.9039638,
+  "session": "pnp-desk/research/R4950",
+  "model": "gpt-6-luna",
+  "id": "S0911",
+  "proved_step": "statement: BOUNDARY-TRIE / HAMMING-CORRECTION LEMMA. Let delta be a permutation of an m-element set, m>=2, with c cycles, and let R>=ceil(log2 m). Order each cycle in successor order, concatenate the cycles, and encode state q_i by the R-bit binary representation of i (0<=i<m). Let E be the set of cycle-end indices. For i in E, let a_i be the index of delta(q_i), and let h_i be the Hamming distance from (i+1 mod 2^R) to a_i. Let T(E) be the number of non-root nodes in the binary prefix trie of the R-bit endpoint strings. Then the encoded transition extends to a total R-bit Boolean map using O(R+T(E)+sum_{i in E} h_i) fan-in-two AND/NOT gates. Proof: The increment map I(x)=x+1 mod 2^R is computed with shared carry-prefix conjunctions and constant-size AND/NOT XOR implementations in O(R) gates. Build each endpoint equality test e_i(x)=[x=i] from the shared prefix trie. Each trie node adds at most one literal conjunction, so this costs O(T(E)) gates; shared input negations cost O(R). For coordinate j, set F_j(x)=I_j(x) XOR OR_{i in E: I(i)_j != a_i[j]} e_i(x). The OR trees use at most sum_i h_i gates in total, up to a constant factor for the XOR implementations. At a valid non-endpoint code, successor order makes I correct. At an endpoint, injectivity means only its own equality test is active, and the correction changes I(i) to a_i. Thus F agrees on every valid code and is total on all ambient strings, with the asserted size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795926772.142532,
+  "session": "pnp-desk/research/R4950",
+  "model": "gpt-6-luna",
+  "id": "S0912",
+  "proved_step": "statement: MOVEMENT-SENSITIVE TRANSITION EXTENSION WITH EXPLICIT SPARSITY COROLLARY. Let Q be a finite set, m=|Q|>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q any map. Put D={q:delta(q) != q}, t=|D|, let T be the number of non-root nodes in the prefix trie of {psi(q):q in D}, and put H=sum_{q in D} dist_H(psi(q),psi(delta(q))). The encoded transition on psi(Q) extends to a total S-bit Boolean map with O(S+T+H) fan-in-two AND/NOT gates. In particular, if t>=1, it has size O(S+t(S-floor(log2 t))+H), and if t=0 it is the identity. Proof: For every node of the trie, compute its prefix-equality indicator by ANDing the parent indicator with the next input literal (using shared input negations); this takes O(T+S) gates and gives e_q(x)=[x=psi(q)] for every q in D. For each output coordinate j, let A_j={q in D: psi(q)_j != psi(delta(q))_j} and set F_j(x)=x_j XOR OR_{q in A_j} e_q(x), interpreting an empty OR as 0. Since the encoding is injective, at x=psi(q) at most one e_q is 1. If q is fixed, it is not in D, so every e_q contribution is 0 and F(x)=x=psi(delta(q)); if q moves, exactly its own indicator is active and precisely the coordinates in which its encoded image differs are toggled, so F(psi(q))=psi(delta(q)). The formulas define F for all ambient x, including unused codes. Across all output coordinates, the OR trees need at most sum_j |A_j| gates, and sum_j |A_j|=H by counting differing coordinates per moved state. Each XOR has constant AND/NOT cost. Total size is O(S+T+H). For t>=1, at trie depth d there are at most min(t,2^d) nodes. Let k=floor(log2 t). Summing depths 1..k contributes at most 2^(k+1)-2 <= 2t-2; the remaining S-k depths contribute at most t each. Hence T<=t(S-k)+2t-2, yielding the stated corollary. If t=0, F is the identity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

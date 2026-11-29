@@ -107,5 +107,32 @@
   "proved_step": "statement: Let U be a finite set, k a field, F a finite CNF with clause set C, and phi_1,...,phi_d:U->k. Suppose f_t(u)=sum_j a_j(t)phi_j(u), where a(t)=L K^t z_0 for supplied conforming matrices and vectors. For each S subseteq C let R_S={u in U: u falsifies every clause in S}, define b_S[j]=sum_{u in R_S}phi_j(u), and b=sum_{S subseteq C}(-1)^|S|b_S. Then sum_{u:F(u)=1}f_t(u)=z_0^T(K^t)^T L^T b. Given b and dense d-by-d K, the scalar can be evaluated in O(d^3 log(t+1)) field operations by repeated squaring; this excludes construction of b and all instance-reduction costs.\nproof: For each u, the product over clauses C of (1-1[u falsifies C]) equals 1[F(u)=1]. Expanding this product gives 1[F(u)=1]=sum_{S subseteq C}(-1)^|S|1[u in R_S]. Multiply by f_t(u), sum over finite U, interchange the finite sums, and use f_t(u)=sum_j a_j(t)phi_j(u) to obtain sum_{u:F(u)=1}f_t(u)=a(t)^T b. Substitution of a(t)=LK^tz_0 gives z_0^T(K^t)^TL^Tb. Repeated squaring computes K^t using O(log(t+1)) dense matrix multiplications, each costing O(d^3) field operations; the final matrix-vector operations are O(d^2).",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795925542.1772604,
+  "session": "pnp-desk/research/R4949",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "Distinct-rectangle crossing bound. Let F be a finite Boolean CNF over variables partitioned X|Y. For each clause C meeting both sides, let R_C=A_C\u00d7B_C be its falsification rectangle, where A_C and B_C are the assignments falsifying its literals on X and Y. Let k be the number of distinct such rectangles, and M_F the satisfying-assignment matrix. Over every field K, rank_K(M_F)\u22642^k; for every same-size matrix G of rank r, rank_K(G\u2218M_F)\u2264r\u00b72^k. Proof: Clauses sharing a falsification rectangle have identical falsification indicators, so requiring both satisfied is equivalent to requiring one. Choose representatives R_i=A_i\u00d7B_i. The crossing-clause indicator is \u03a0_{i=1}^k(1\u22121_{A_i}(x)1_{B_i}(y)). Expanding over subsets S\u2286[k] gives \u03a3_S(\u22121)^|S|(\u03a0_{i\u2208S}1_{A_i}(x))(\u03a0_{i\u2208S}1_{B_i}(y)); each summand is an outer product and has rank at most one. Thus the crossing indicator has rank at most 2^k. Clauses wholly in X or Y multiply rows or columns by indicators and cannot increase rank. This also covers k=0 and empty sides. Finally rank(G\u2218M_F)\u2264rank(G)rank(M_F)\u2264r\u00b72^k by the Hadamard rank inequality. No efficient method for finding or compressing the rectangles is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795925762.376557,
+  "session": "pnp-desk/research/R4949",
+  "model": "gpt-6-luna",
+  "id": "S0013",
+  "proved_step": "Shared-rectangle conjunction lemma. Let F and H be finite Boolean CNFs on the same variables partitioned X|Y. Let R(F) and R(H) be the sets of distinct falsification rectangles of clauses meeting both sides, with rectangles identified as subsets of {0,1}^X \u00d7 {0,1}^Y. Put u=|R(F)\u222aR(H)|. For every field K, the satisfying-assignment cut matrix M_{F\u2227H} has rank at most 2^u. For every same-size matrix G over K of rank r, rank_K(G\u2218M_{F\u2227H})\u2264r\u00b72^u. Proof: The crossing clauses of F\u2227H are exactly the combined clause lists of F and H, so their distinct falsification rectangles form R(F)\u222aR(H). Choose one representative rectangle A_i\u00d7B_i for each of these u rectangles. At each assignment pair (x,y), the crossing-clause indicator is \u03a0_{i=1}^u(1\u22121_{A_i}(x)1_{B_i}(y)); repeated clauses impose the same indicator and do not change this product. Expanding over subsets S\u2286[u] expresses it as a sum of at most 2^u terms, each a scalar times (\u03a0_{i\u2208S}1_{A_i}(x))(\u03a0_{i\u2208S}1_{B_i}(y)), an outer product, so its cut-matrix rank is at most 2^u. Clauses wholly on the X side multiply rows by a zero-one indicator and clauses wholly on the Y side multiply columns, neither increasing rank. For the weighted assertion, factor G as a sum of r rank-one matrices; entrywise multiplication of each rank-one matrix by each rank-one summand above remains rank one, so subadditivity gives at most r\u00b72^u. Thus sharing falsification rectangles across F and H costs only one factor per distinct rectangle in their union, regardless of how often it occurs in either CNF. This is a rank statement and gives no algorithmic speed-up unless the union representation is efficiently available and u is suitably small.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795925875.0861933,
+  "session": "pnp-desk/research/R4949",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "Span-refined crossing-rectangle rank lemma. Let F be a Boolean CNF on a variable cut X|Y over a field K, and enumerate its u distinct crossing-clause falsification rectangles as A_i\u00d7B_i. For S\u2286[u], define a_S(x)=\u220f_{i\u2208S}1_{A_i}(x) and b_S(y)=\u220f_{i\u2208S}1_{B_i}(y). Let d_X=dim_K span{(a_S(x))_x:S\u2286[u]} and d_Y=dim_K span{(b_S(y))_y:S\u2286[u]}. Then rank_K(M_F)\u2264min(d_X,d_Y,2^u), and for any same-size K-matrix G of rank r, rank_K(G\u2218M_F)\u2264r\u00b7min(d_X,d_Y,2^u). Proof: the crossing satisfaction matrix is \u03a3_{S\u2286[u]}(-1)^|S| a_S b_S^T, hence factors A D B^T and has rank at most rank(A), rank(B), and 2^u. Pure-side clauses multiply rows or columns by indicators and cannot increase rank. Factor G into r rank-one matrices and use rank(H\u2218M_F)\u2264rank(H)rank(M_F) for each rank-one summand. This includes u=0 and empty sides. No efficient computation of d_X or d_Y is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

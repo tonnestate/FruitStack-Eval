@@ -8136,5 +8136,40 @@
   "proved_step": "LEMMA (translation sensitivity, complete fan-in-two basis). Let C(f) be the minimum number of gates computing an N-input Boolean function f using arbitrary two-input Boolean gates, unary NOT gates, constants and input wires; fan-out and wires are free. For every a in {0,1}^N, C(f(\u00b7 XOR a)) <= C(f)+1. The same inequality with f and f(\u00b7 XOR a) exchanged also holds, so |C(f(\u00b7 XOR a))-C(f)| <= 1. Proof: Take a circuit for f. For each gate input that is a primary input x_i, absorb the requested flip a_i into that gate\u2019s truth table: replace its operation g(u,v) by g(u XOR e_1, v XOR e_2), where e_j is a_i if that gate input is x_i and 0 otherwise. This preserves the gate count and makes the circuit compute f(x XOR a). For a unary NOT gate on a primary input, replace it by the corresponding identity or NOT operation; an identity is a free wire. Internal gate outputs are unchanged, so no later gates need modification. If the circuit output is itself a primary input wire, a required output flip costs at most one NOT gate; constants and gate outputs need no extra output gate. Hence the translated function has a circuit of size at most C(f)+1. Since translation by a is an involution, applying the same argument in reverse gives the other inequality. Scope: complete fan-in-two Boolean basis, charged unary NOT, free wires and fan-out, all N>=1 and all Boolean f and translations a. This does not imply exact invariance of MCSP at a fixed threshold and does not establish a superlinear lower bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795927063.5216663,
+  "session": "pnp-desk/research/R4952",
+  "model": "gpt-6-luna",
+  "id": "S0905",
+  "proved_step": "statement: For every m>=1, every Boolean function f on m inputs and every a in {0,1}^m, let f^(a) differ from f only at a, with that value flipped. In the fan-in-two AND/OR/NOT circuit model with constants and free fan-out, C(f^(a)) <= C(f)+2m+3 and C(f) <= C(f^(a))+2m+3. Proof: The point function delta_a is the conjunction of the m literals specifying a, using m-1 AND gates and at most m NOT gates, so C(delta_a)<=2m-1. XOR(u,v) is (u AND NOT v) OR (NOT u AND v), implemented with two NOT, two AND and one OR gates, hence five gates; using free complements would reduce this, but charged NOTs yield five. Since f^(a)=f XOR delta_a, append this five-gate gadget to a minimum circuit for f and the point-function circuit, giving C(f^(a))<=C(f)+(2m-1)+5=C(f)+2m+4. By symmetry the reverse inequality follows. Therefore the proved bound is 2m+4, not 2m+3.\nscope: All m>=1, Boolean functions on m inputs, any input a; fan-in-two AND/OR/NOT gates charged, constants and free fan-out.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0223",
+  "closes_valid": true
+ },
+ {
+  "at": 1795927136.4971974,
+  "session": "pnp-desk/research/R4952",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The prior recorded statement S0905 is internally inconsistent: it asserts a 2m+3 bound, while its construction proves only 2m+4. I withdraw the tighter bound and do not use it.",
+  "evidence": "In the stated basis, the indicator \u03b4_a of one truth-table point costs at most m NOT gates and m\u22121 AND gates, totaling 2m\u22121. XOR(u,v)=(u\u2227\u00acv)\u2228(\u00acu\u2227v) costs two NOT, two AND, and one OR gate, totaling 5. Appending these gives 2m+4; flipping the same point again proves the reverse inequality.",
+  "id": "S0906",
+  "proved_step": "statement: For every m\u22651, every Boolean function f:{0,1}^m\u2192{0,1}, and every a\u2208{0,1}^m, let f^(a) be f with only f(a) flipped. Then |C(f^(a))\u2212C(f)|\u22642m+4, where C is minimum gate count in fan-in-two AND/OR/NOT circuits with charged NOT gates, constants, and free fan-out. Proof: Let \u03b4_a be the conjunction of the m literals specifying a. It uses at most m\u22121 AND gates and m NOT gates, so C(\u03b4_a)\u22642m\u22121. Pointwise, f^(a)=f XOR \u03b4_a. The circuit XOR(u,v)=(u\u2227\u00acv)\u2228(\u00acu\u2227v) uses two NOT, two AND, and one OR gates, hence five gates. Therefore C(f^(a))\u2264C(f)+2m+4. Applying the same construction to f^(a), flipping a back, gives C(f)\u2264C(f^(a))+2m+4.\nscope: All m\u22651, Boolean functions and truth-table points a; fan-in-two AND/OR/NOT basis, NOT charged, constants and free fan-out.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0223",
+  "closes_valid": true
+ },
+ {
+  "at": 1795927185.700282,
+  "session": "pnp-desk/research/R4952",
+  "model": "gpt-6-luna",
+  "id": "S0907",
+  "proved_step": "statement: Let m>=1, let f,g:{0,1}^m->{0,1}, and let k=|{a:f(a)\u2260g(a)}|. In fan-in-two AND/OR/NOT circuits with charged NOT gates, constants, and free fan-out, C(g)\u2264C(f)+km+m+4 when k\u22651; by symmetry |C(f)-C(g)|\u2264km+m+4. For k=0, C(f)=C(g). Proof: Let A={a:f(a)\u2260g(a)}. Its indicator \u03b4_A is the OR of the k minterms for points of A. Construct the m input negations once, costing at most m gates. The k minterms require k(m\u22121) AND gates and their OR requires k\u22121 OR gates, for total km\u22121 gates besides those negations. Thus C(\u03b4_A)\u2264km+m\u22121. The identity g=f XOR \u03b4_A holds pointwise. A fan-in-two AND/OR/NOT circuit for XOR uses two NOT, two AND, and one OR gate, so adjoining it gives C(g)\u2264C(f)+km+m+4. Since the disagreement set is unchanged when swapping f and g, the reverse inequality follows. For k=0 the functions are identical.\nscope: All m>=1 and all Boolean functions f,g on m inputs; fan-in-two AND/OR/NOT basis, NOT charged, constants and free fan-out. The bound is constructive and does not assert a lower bound for MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0223",
+  "closes_valid": true
  }
 ]
