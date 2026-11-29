@@ -205,3 +205,6 @@ agreement only on {0,1}^n would equal a Boolean circuit lower bound for HAM (ref
   Test of H16.5 = the matching control in char 2: over F_2 the 1/2 is unavailable, so permanent gadgets fail and HC gadgets work.
   A candidate invariant must be large on h_m composed with the HC grid gadget over F_2 and small on p_m (Per = Det).
 - Status: O-ML is the single open obligation of the algebraic route; under it, T-A and T-B are one obligation, not two.
+- PROVENANCE (owner 2026-11-29, checked): 16.1/16.3/16.6 repeat T50 (2026-11-27). There, MT = "Boolean size => arithmetic size for the
+  multilinear representative" is the first unproved implication, and T50 B2 already states the Valiant-criterion / ParityP obstruction.
+  O-ML of 16.6 = T50 MT. Not a new direction. Continued in T118.
