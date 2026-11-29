@@ -1,6 +1,6 @@
 # T150 — Recursive nonlinear self-completion: decisive test (2026-11-29)
 
-Status:
+Status (corrected 2026-11-30: Lemma W wording in §4, PC degree in §6):
 - **PROVED:** Lemma U (unsatisfiability of the family), Lemma W (width bound of the coupling), Lemma S (soundness).
 - **CONFIRMED:** measurements (checks/T150a_counting_family.py, T150_nonlinear_self_completion.py, T150b_pc_degree4.py).
 - **MINIMAL BREAK POINT:** the coupling rule cannot raise the degree; growth needs weakening.
@@ -53,17 +53,24 @@ T149 to a genuine fixpoint (last probe round with 0 successes, no cap):
 - Width caps change nothing.
 - Controls BAL_p6/12/36: 0/3 refuted.
 
-## 4. Why: Lemma W (PROVED)
-dim F(PQ) = dim(F1+F2) − 2 ≤ w1 + w2 − 2.
+## 4. Why: Lemma W (PROVED; corrected 2026-11-30 at the owner's request)
+Exact formula: **w_new = dim(F1+F2) − 2 = w1 + w2 − dim(F1∩F2) − 2**, so in particular w_new ≤ w1 + w2 − 2.
 
 Proof: F1+F2 = G1+G2+⟨f1,1⟩, and f1, 1 are independent modulo G1+G2. Otherwise 1 ∈ G1+G2 + ⟨f1⟩ would give a decomposition of 1 that contradicts f1 ∉ G1 ⊇ F1∩F2.
 
-Corollaries:
-- A resolvent is wider than both parents only if both parents have width ≥ 3.
-- All axioms have width 2: clauses, T149 memberships, and T148 zeros except isolated dim-3 ones. So the coupling closure **never** exceeds the maximum input width.
-- In particular it stays inside width ≤ 2 (+1), i.e. PC degree ≤ 4.
+**Correction.** The earlier wording "the coupling never exceeds the maximum input width" is **not true in general**. Lemma W allows:
+- 2 and 2 → ≤ 2;
+- 2 and 3 → ≤ 3;
+- 3 and 3 → up to 4;
+- 4 and 4 → up to 6.
 
-The T150 rule therefore does **not** overcome the degree bound of T149. This is not an implementation detail: it is the width monotonicity of resolution without weakening (as for 2-CNF).
+Constructive condition: the resolvent is wider than both parents iff min(w1,w2) − dim(F1∩F2) ≥ 3. For example, two width-3 relations with F1∩F2 = 0 and 1 ∈ F1+F2 give width 4.
+
+**Possible vs. reachable.**
+- Reachable here: every imported relation has width ≤ 2, except isolated T148 zeros of dim 3. By induction, 2+2−2 = 2, so the closure of the width-2 axioms stays at width 2.
+- A width-3 relation combined with a width-2 one gives at most 3.
+- Width 4 would need two width-3 relations with trivial intersection and complementary forms. On CNT4_p36 the imported width-3 relations produced no resolvent at all.
+- So the statement "no degree increase" holds **for these starting relations**, not for the rule as such.
 
 ## 5. Classification
 - Relation ↔ linear clause ∨_{f∈F}(f = 1); coupling ↔ the resolution rule of Res(⊕) / Res(lin_F2).
@@ -80,9 +87,14 @@ For CNT2_p36_s0:
 4. Proof graph: 300 relations, each ≤ 3 basis vectors of 35 bits.
 5. Cost: 42,778 pair tests, 0.37 s.
 
-**Necessary degree (exact, analysis only):** degree-D PC over F2 in y (multilinear), computed by Macaulay closure over at most C(34,≤D) monomials (no assignments). D ≤ 3: **no refutation**. D = 4: see §8.
+**Necessary degree (exact, analysis only; CORRECTED 2026-11-30):** degree-D PC over F2 in y (multilinear), computed by Macaulay closure over at most C(34,≤D) monomials (no assignments).
+- D = 2: no refutation (closure dimension 291 of 596).
+- **D = 3: refuted** (closure = the whole space, 6,580 monomials, 13.5 s).
+- D = 4: refuted (52,956 monomials, 2,603 s).
 
-So the instance needs PC degree ≥ 4, or ≥ 5 if §8 says so. The T149/T150 fixpoint is consistent with the degree bound, not a missed low-degree derivation of degree ≤ 3.
+The earlier entry "D ≤ 3: no refutation" was **wrong**. The tool multiplied unreduced vectors and therefore under-approximated the closure. It is fixed in checks/T150b_pc_degree4.py and in pc_degree of T150. The PC entries for CNT4_p36 and CNT2_p48 in T150_nonlinear_self_completion_results.json come from the faulty version and are invalid.
+
+**Consequence:** the T149/T150 fixpoint on CNT2_p36 is **not** a degree barrier. A degree-3 PC refutation exists, and T149 (permanent degree ≤ 3, probes ≤ 4) simply does not find it. That is incompleteness of the strategy within its own degree, i.e. an unused low-degree derivation (§10 of the T150 order: "bislang ungenutzte niedriggradige Herleitung").
 
 ## 7. Minimal break point and next step
 The only degree-raising operation is weakening/splitting on a new form ℓ. A sound and complete demand-driven choice of ℓ (from relations and centers, without enumeration) is the open point.
@@ -95,4 +107,4 @@ Candidate: nested temporary centers S = L̂ + ⟨a_1,…,a_k⟩.
 No asymptotic claim.
 
 ## 8. Degree 4 (T150b)
-Pending; filled in on completion.
+CNT2_p36_s0: refuted at D = 4 as well (closure = the whole space). Minimal PC degree is exactly 3.
