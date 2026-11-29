@@ -17,7 +17,7 @@ Items:
   - J is monotone non-decreasing in the order while it exists (`J_monotone`).
   - ⊥ is absorbing (`J_none_mono`).
 - **(2) MMW correspondence: PROVED, with combinatorial core L5.** Lean: `K_path`, `K_block`. Block length b = 100 s log s.
-  - Claim: MMW's state C_i equals J(T, i*b) for every i up to the first failure. After the first failure, MMW outputs 0^b and halts; this is ⊥.
+  - Claim: MMW's state C_i equals J(T, i*b) for every i >= 1 up to the first failure. At i = 0, MMW's C is the constant-0 circuit, while J(T,0) = min Circ_s. After the first failure, MMW outputs 0^b and halts; this is ⊥.
   - Proof by induction:
     - Path independence: K_{ib}(T) = K_{ib}(C_i), because C_i ∈ K_{ib}(T).
     - Stream-Merge(C_i, x_{ib+1}, y) = min{E : E = C_i on x < x_{ib+1}, E = y on the block} = min K_{(i+1)b}(T) (`K_block`).
@@ -46,7 +46,7 @@ Items:
   Write q(m) = s log s * (m + n + s log s)^{k'} for the running time of J from sec. 1 (5).
   Then |W_C| = O(q(m)^2) by the standard TM-to-circuit translation, or O(q(m) log q(m)) by the oblivious simulation [R, Pippenger-Fischer].
   W_C has n+1 inputs and l+1 outputs, and is constructible from C in poly time.
-- **F13 BARRIER: PROVED.** H is a qualitative statement. It implies no bound with a FIXED exponent: the exponent k of the hypothetical Sigma_2 algorithm is a free parameter of H.
+- **F13: ARGUMENT BARRIER (an observation, not a theorem; corrected after review).** H is a qualitative statement. It implies no bound with a FIXED exponent: the exponent k of the hypothetical Sigma_2 algorithm is a free parameter of H.
   So "a precise quantitative bound sufficient to diagonalize against fixed n^2" CANNOT be derived from H alone.
   A fine-grained hypothesis (an explicit k) would be a different, stronger assumption.
 - **Unconditional alternative.** Only J's jump points matter.
@@ -79,7 +79,7 @@ Items:
   H does NOT give that provability. Whether H implies EF is p-bounded is open.
   If it did: H => NP = coNP is consistent, but EF superpolynomial lower bounds are open, so this would also give no contradiction.
 - **Krajicek implicit proofs (iEF):** relevant when proofs are exponential but succinctly described. Here P_A proofs are empty, so there is nothing to make implicit. The interesting object would be EF proofs of correctness of U for ALL truth tables (a Pi_1 statement), not of a single run.
-- **PCP / sum-check / IP for coNP:** unconditional and probabilistic, with statistical soundness. Under H they are not needed.
+- **IP / sum-check for coNP (LFKN/Shamir); not log-randomness PCP:** unconditional and probabilistic, with statistical soundness. Under H they are not needed.
   IVC/SNARKs need cryptographic assumptions and are EXCLUDED from an unconditional proof (mission rule).
 - **PC / IPS:** see T125. IPS lower bounds imply VP != VNP, not P != NP.
 
@@ -108,7 +108,7 @@ Items:
 - Upper bound: CC(D*) <= CC(D) + n <= s + n in the basis B2.
   - (x == a) for a constant a is an AND of n literals: n-1 gates, with literals absorbed into B2 gate types.
   - The XOR adds 1 gate.
-  - In the De Morgan basis with counted NOTs: <= s + 2n. Status: PROVED (paper proof; not in Lean).
+  - In the De Morgan basis with counted NOTs: <= s + 2n + 3 (corrected after review). Status: PROVED (paper proof; not in Lean).
 - Cost: t* is found by binary search with Sigma_2 queries (K_t is monotone), so it is in FP^{Sigma_2}, and in FP under H. Then D = J(T, t*-1), and D* is uniform.
 
 ## 7. Resource-preserving diagonalization (mission sec. 11): the one-bit route is REFUTED as a closure route; the strongest known mechanism is recorded
@@ -158,3 +158,27 @@ Status of (40a)/QE*: OPEN. G0004: OPEN. G0005: OPEN. Its acceptance condition (f
 - H128.1: OPEN.
 - Minimal break point: a non-relativizing, non-algebrizing step against all encodings (T127.B(b)).
 - Independent review: PENDING.
+
+## 12. Independent review (2026-11-29, separate agent, read-only, Lean recompiled) and binding corrections
+Verdicts:
+- CONFIRMED: sec. 1 (3)/(4), the BGS core of T128.R, the existence of t*, CC(D*) in (s, s+n] (B2), the binary search, the sec. 7 refutation (narrow scope), and the Lean fidelity (L5 core; no sorry; standard axioms).
+- GAP (fixed below): sec. 1 (2), sec. 1 (5), sec. 3 E_C, and the algebrization claim.
+- WRONG (fixed in place): the F13 label and the De Morgan count.
+Corrections:
+- (1) C_i = J(T, ib) holds for i >= 1 only. The last partial block needs a Stream-Merge query with |y| < b.
+  Correction (c) is SOFTENED: the sec. 1 sketch canonicalizes via "for all C'' < C' not consistent".
+  MMW's own Thm 1.2 proof is already adaptive ("O(t) sequential calls"), so Sigma_3 there is loose. That is not a new insight.
+- (2) H is fixed as "Sigma_2-SAT in DTIME(L^k)". If H = "SAT in DTIME(n^k)", the Sigma_2 cost is n^{O(k^2)}.
+  coNP-hardness: for fixed s (s = 0), C = F AND y AND z is ≡ 0 iff F is unsat.
+- (3) F13 is not a theorem. If P != NP, "H => any bound" is vacuously true. The correct reading is that THIS argument yields no fixed exponent.
+- (4) E_C fixes:
+  - ⊥ is a valid encoding, and U(⊥, ·) = ⊥;
+  - the validity clause applies to valid tau only;
+  - W_C is indexed by block tau, so W_C(tau) = J(C, tau*b);
+  - size O(|W_C| + |U| + b(m+n) + n^2).
+- (5) De Morgan: s + 2n + 3, or s + O(n).
+- (6) Sentence fix: "H implies NP = coNP outright; whether EF is p-bounded under H is open." The PCP claim is dropped.
+- (7) The algebrization remark is HEURISTIC (not PROVED). T128.R holds for the chain WITHOUT the optional T119 arithmetization step.
+  The oracle in T128.R is renamed O, because A denotes the SAT algorithm.
+- (8) The sec. 7 REFUTED verdict concerns contradictions about CC(D*) only. All other contradictions are excluded by T128.R.
+- (9) UNVERIFIED until read in the original: Cook 1975, Krajicek-Pudlak 1990, Kannan 1982 (the original is the stronger Sigma_2 ∩ Pi_2 not in SIZE(n^k)), Aaronson-Wigderson, Grochow-Pitassi, Impagliazzo-Wigderson.

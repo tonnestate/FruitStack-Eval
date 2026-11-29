@@ -115,3 +115,33 @@ end PNP001.Jump
 #print axioms PNP001.Jump.J_monotone
 #print axioms PNP001.Jump.first_empty
 #print axioms PNP001.Jump.diagonal_flip
+
+namespace PNP001.Jump
+open Finset
+
+/-- Hard-prefix lemma (T129, Package B), combinatorial core: if the circuit set S has fewer than 2^k
+elements, some prefix of length k is consistent with no circuit in S (counting / range avoidance). -/
+theorem hard_prefix {Circ : Type} [DecidableEq Circ] (S : Finset Circ) (eval : Circ → ℕ → Bool) (k : ℕ)
+    (hS : S.card < 2 ^ k) : ∃ p : Fin k → Bool, ∀ D ∈ S, ∃ i : Fin k, eval D i ≠ p i := by
+  classical
+  let img : Finset (Fin k → Bool) := S.image (fun D i => eval D i)
+  have hcard : img.card < (Finset.univ : Finset (Fin k → Bool)).card := by
+    simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
+    exact lt_of_le_of_lt Finset.card_image_le hS
+  obtain ⟨p, -, hp⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
+  refine ⟨p, fun D hD => ?_⟩
+  by_contra h; push Not at h
+  exact hp (Finset.mem_image.2 ⟨D, hD, funext fun i => h i⟩)
+
+/-- Zero padding keeps the prefix hard: every function agreeing with p on [0,k) avoids all of S. -/
+theorem hard_prefix_padded {Circ : Type} [DecidableEq Circ] (S : Finset Circ) (eval : Circ → ℕ → Bool) (k : ℕ)
+    (p : Fin k → Bool) (hp : ∀ D ∈ S, ∃ i : Fin k, eval D i ≠ p i) :
+    ∀ D ∈ S, eval D ≠ (fun x => if h : x < k then p ⟨x, h⟩ else false) := by
+  intro D hD heq
+  obtain ⟨i, hi⟩ := hp D hD
+  apply hi; have := congrFun heq i; simp [i.isLt] at this; exact this
+
+end PNP001.Jump
+
+#print axioms PNP001.Jump.hard_prefix
+#print axioms PNP001.Jump.hard_prefix_padded
