@@ -8189,5 +8189,25 @@
   "proved_step": "statement: Let Q be a finite set of size m>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. For each bit j let D_j={q: psi(q)_j != psi(delta(q))_j}, and put H=sum_j |D_j|. There is a total extension of the encoded transition psi delta psi^{-1} to {0,1}^S computed by O(S^2+H S) fan-in-two AND/NOT gates.\nproof: For each j, build a prefix trie for the distinct codes psi(D_j). At every non-root trie node compute its prefix-match conjunction from its parent by adding the next matching input literal; share all input negations across tries. At each leaf this computes the equality indicator for one code psi(q), q in D_j. OR the |D_j| leaf indicators with a binary OR tree (or use constant 0 if D_j is empty), and XOR that result with input bit x_j to obtain output bit j. XOR and OR have constant-size fan-in-two AND/NOT implementations. For a valid encoded state psi(q), injectivity means the indicator for q is the only active leaf in its bit-j trie if q is in D_j, so bit j toggles exactly when required; if q is not in D_j, no indicator is active and the bit is unchanged. Thus the circuit is correct on psi(Q), and its formulas define a total map on all codes. A trie on h distinct S-bit strings has at most hS non-root nodes, since each of its S levels has at most h nodes. Therefore all trie nodes total at most S sum_j |D_j|=HS. The OR trees use at most sum_j max(0,|D_j|-1)<=H gates. Shared input negations and the S output XORs cost O(S). This gives O(HS+H+S), which is O(S^2+HS) for S>=1.\nscope: All finite Q, injective stationary S-bit encodings, and arbitrary maps delta. H counts changed output coordinates across states. This is an alternative general extension bound; it does not establish a lower bound or the target optimal recoding bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795939307.5262063,
+  "session": "pnp-desk/research/R4974",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction and proof. Finite sanity check cm-3bf1fe8a1a9d4061 checked all distinct u,v and all inputs for S=1..5 (18,042 cases); not used as the proof.",
+  "id": "S0920",
+  "proved_step": "statement: TRANSPOSITION CIRCUIT LEMMA. For S>=1 and distinct u,v in {0,1}^S, the map swapping u,v and fixing all other strings has a total fan-in-two AND/NOT circuit of O(S) gates. Put z=u XOR v and h(x)=[x=u] OR [x=v]. Equality tests cost O(S). Define F_j(x)=x_j XOR (h(x) AND z_j). Since z_j is constant, each coordinate costs O(1) more gates. The formula swaps u,v and fixes every other input, so it is a total extension. Substituting the codes of any two states proves the encoded-transposition case under any injective encoding.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795939568.46242,
+  "session": "pnp-desk/research/R4974",
+  "model": "gpt-6-luna",
+  "evidence": "This is a direct constructive proof. A separate finite verification was requested for every permutation through m=5, checking the encoded transition on all valid codes and identity behavior on all unused codes.",
+  "id": "S0921",
+  "proved_step": "SPARSE-SUPPORT STATIONARY RECODING BOUND. Let Q be an m-element set, m>=2, S=ceil(log2 m), and let \u03b4 be a permutation moving exactly r states. There is an injective stationary encoding \u03c8:Q\u2192{0,1}^S such that \u03c8\u03b4\u03c8^{-1} extends to a total S-bit map computed by O((r+1)S) fan-in-two AND/NOT gates. Proof: If r=0, encode arbitrarily and use identity. Otherwise list all nontrivial cycles of \u03b4 in successor order, concatenated as q_0,...,q_{r-1}, and encode q_i by binary i. Encode the m-r fixed points bijectively by r,...,m-1. Put c for the number of nontrivial cycles; c\u2264r/2. Let I(x)=x+1 modulo 2^S, implemented in O(S) fan-in-two AND/NOT gates. Let E be the set of indices i<r that end a nontrivial cycle, so |E|=c. For each i\u2208E form e_i(x)=[x=i] using O(S) gates. Define a corrected active output A_j(x)=I_j(x) XOR OR_{i\u2208E: I_j(i) differs from the jth bit of the code of \u03b4(q_i)} e_i(x); this costs O(S(c+1)) gates over all output bits. Define F(x)=A(x) if x<r, and F(x)=x otherwise; the comparison and bitwise mux cost O(S). On a moved-state code that is not a cycle end, I gives its successor code. At a cycle end, exactly its equality indicator is active and the correction replaces I(i) by the proper successor code. Every fixed-state code is at least r, so F fixes it; all unused codes are also at least r and are fixed. Thus F is a total extension and the total size is O((c+1)S)=O((r+1)S).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

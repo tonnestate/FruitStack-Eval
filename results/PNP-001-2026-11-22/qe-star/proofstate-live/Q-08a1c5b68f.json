@@ -8593,5 +8593,32 @@
   "kind": "LEMMA",
   "closes": "G0206",
   "closes_valid": false
+ },
+ {
+  "at": 1795941821.125851,
+  "session": "pnp-desk/research/R4978",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The finite residual diagnostic that treated any pair of distinct accepted prefixes with equal nonempty residuals as an error is false. Counterexample F={000,001} at t=3: both residuals equal {epsilon}. This only refutes the diagnostic condition; it does not refute the valid-witness-disjointness graph lemma, whose edge condition is strictly stronger than residual intersection.",
+  "evidence": "Independent computation cm-c061678bd99c441b explicitly returned p=000, q=001, Rp=Rq={epsilon}. The earlier run cm-ce00f09121854430 hit this same case but its failure branch encoded an invalid assertion."
+ },
+ {
+  "at": 1795942231.8118713,
+  "session": "pnp-desk/research/R4978",
+  "model": "gpt-6-luna",
+  "id": "S0953",
+  "proved_step": "statement: Let F be any subset of {0,1}^N. For each t, define R_t(p)={z in {0,1}^{N-t}: pz in F} for p in {0,1}^t. In the model of deterministic layered decision transducers whose acceptance is determined by the final state, the minimum number of states at layer t among machines recognizing F is exactly the number of distinct sets R_t(p). Proof: (upper bound) use the distinct residual sets as states. From residual R at layer t and bit b define the next state D_b(R)={z in {0,1}^{N-t-1}: bz in R}; if R=R_t(p), then D_b(R)=R_{t+1}(pb), since z belongs to the left side iff bz belongs to R_t(p), iff pbz belongs to F. Thus the transition is well-defined independent of the representative p. At layer N, accept exactly residual {epsilon}; reject the empty residual; these are the only possible residuals of length zero. This recognizes F. (lower bound) if R_t(p) and R_t(q) differ, choose z in their symmetric difference. Exactly one of pz,qz is in F. If p,q reached the same layer-t state, processing common z would reach the same final state, contradicting recognition. Hence every recognizing machine uses distinct states for each distinct residual. This proves equality. Scope: all finite binary languages, layered deterministic finite-state decision machines, arbitrary transitions, final-state acceptance; this is a state-count theorem and gives no B2 update-gate or decoder-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1795942633.95263,
+  "session": "pnp-desk/research/R4978",
+  "model": "gpt-6-luna",
+  "id": "S0954",
+  "proved_step": "statement: Layerwise full-SEARCH counting bound. Let F be a subset of {0,1}^N, let P_t={p in {0,1}^t : p is a prefix of some word in F}, and let L_t=|P_t|. In a deterministic streaming witness transducer whose state after t bits must identify the exact live prefix (distinct live prefixes require distinct states) and which must reserve a state for dead prefixes whenever any exist, the number q_t of layer-t states satisfies q_t >= L_t + 1_{L_t<2^t}; consequently S_t >= ceil(log2(L_t + 1_{L_t<2^t})) state bits.\nproof: There are exactly 2^t binary strings of length t. Exactly L_t are live, so the number of dead prefixes is 2^t-L_t. By the full-SEARCH semantic requirement, the L_t live prefixes occupy pairwise distinct states. If 2^t-L_t>0, at least one dead prefix exists and its state must be distinct from every live-prefix state; this contributes at least one additional state. If no dead prefix exists, this additional requirement contributes zero. Thus q_t >= L_t + 1_{L_t<2^t}. A state represented by S_t bits has at most 2^{S_t} possible values, so 2^{S_t} >= q_t and the displayed ceiling bound follows.\nscope: Finite binary languages F subseteq {0,1}^N under the binding full-SEARCH state semantics; applies separately at each layer t. It is a state-counting lower bound only and gives no update-gate or decoder-size lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
