@@ -519,3 +519,19 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit e89a457e74, seq 20071)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-11-29T19:06:57+0100  SESSION_FAILURES  `SESSION_FAILURES:COMPOSE-2026112918`
+- finding: lane COMPOSE: 11 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: COMPOSE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 51712a48f3, seq 20071)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-11-29T19:06:57+0100  STAGNATION  `STAGNATION:COMPOSE-2026112918`
+- finding: lane COMPOSE: no proof step, verification, refutation or connection in 11 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: COMPOSE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 51712a48f3, seq 20071)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
