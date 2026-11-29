@@ -1,0 +1,65 @@
+[
+ {
+  "at": 1795934444.1818037,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "For every integer d>=0, b>=0 and Boolean map F:{0,1}^d->{0,1}^b, there is a fan-in-two circuit over AND, OR, NOT and constants computing F with at most d+2^(d+1)-2+b(2^d-1) gates. Proof: For d>=1, create the d negated input literals using d NOT gates. For each binary string u of length 1 through d, create the conjunction P_u of the literals specified by u: length-one prefixes are input literals and require no gates; each prefix of length at least two is formed by ANDing its length-(|u|-1) prefix with its last literal. This uses sum_{j=2}^d 2^j=2^(d+1)-4 gates. For each output coordinate k, OR together the assignment indicators P_a for those a in {0,1}^d with F(a)_k=1; a binary OR tree uses at most 2^d-1 gates, including the empty-set case by a constant zero. The total is at most d+2^(d+1)-4+b(2^d-1), which is no greater than the claimed bound. For d=0, F is constant and is computed with constants alone, within the claimed bound. The deliberately loose +2 in the bound also covers the boundary d=0 uniformly.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934504.274189,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "Let F:{0,1}^d->{0,1}^b, d>=1. Suppose its b coordinate functions take exactly q distinct values. Then a fan-in-two AND/OR/NOT circuit with constants computes F using at most d + 2^(d+1) - 4 + q(2^d - 1) gates. Proof: create negations of the d inputs (d gates). For every binary prefix u of length 2 through d, create its literal conjunction P_u by ANDing P_{u without last bit} with the last literal; length-one prefixes are the literals themselves. This uses sum_{j=2}^d 2^j = 2^(d+1)-4 gates and shares all prefixes across outputs. For each distinct coordinate function g, form one OR tree of the full assignment indicators P_a for a with g(a)=1, using at most 2^d-1 OR gates (the empty set is a constant zero); wire every coordinate equal to g to this same output. The output trees therefore cost at most q(2^d-1), proving the bound. For d=0 all coordinates are constants and need zero gates. The structural property enabling sharing is equality of coordinate truth sets, not merely correlation among coordinates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934599.5486672,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "Let d,r,b>=0, h:{0,1}^d->{0,1}^r and g:{0,1}^r->{0,1}^b be Boolean maps, and put F=g\u2218h. If h has a fan-in-two AND/OR/NOT circuit of size A, then F has such a circuit of size at most A + r + 2^(r+1)-4 + b(2^r-1) for r>=1; if r=0, F is constant and size A suffices (or zero gates if constants are available as outputs). Proof: retain the A-gate circuit for h, then apply the shared-prefix truth-table construction to g on its r output wires: negate the r wires (r gates), construct all nontrivial prefix conjunctions (sum_{j=2}^r 2^j=2^(r+1)-4 gates), and for each of b output coordinates OR the assignment indicators where g's coordinate is 1 (at most 2^r-1 gates per output). Composing these circuits computes g(h(x)) for every x, with the claimed additive count. The saving is useful only when the actual circuit cost A and signature dimension r keep this bound below direct synthesis; mere existence of a signature is insufficient.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934676.6402774,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "Let r>=1, h:{0,1}^d->{0,1}^r have a fan-in-two AND/OR/NOT circuit of size A, and g:{0,1}^r->{0,1}^b. If t=|Im(h)|, then g\u2218h has such a circuit of size at most A+r+t(r-1)+b(t-1). Proof: retain the circuit for h and negate its r output wires using r NOT gates. For each z in Im(h), form the equality indicator of the h-output being z by ANDing its r literals, requiring r-1 gates. For each output coordinate, OR the indicators corresponding to reachable z where that coordinate of g(z) is 1; this uses at most t-1 gates, with constants for empty/full sets. Summing yields the bound. Values of g outside Im(h) are irrelevant. This is a general construction that bounds downstream cost by reachable signature support rather than all 2^r signatures. Diagnostic barriers: the lemma is a finite circuit-synthesis statement, with no asserted P-vs-NP consequence; relativization/natural-proof/algebrization/localization labels are not applicable as lower-bound claims.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934806.7384243,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "Let r>=1, h:{0,1}^d->{0,1}^r have a fan-in-two AND/OR/NOT circuit of size A, and g:{0,1}^r->{0,1}^b. Put T=Im(h), t=|T|, and let P_j(T) be the set of distinct length-j prefixes of strings in T. Then g\u2218h has a fan-in-two AND/OR/NOT circuit of size at most A+r+sum_{j=2}^r |P_j(T)|+b(t-1). Proof: retain h's circuit and negate its r output wires, costing r NOT gates. For each distinct prefix u of a string in T of length at least 2, build its literal conjunction by ANDing the conjunction for its parent prefix with its last literal; length-one prefixes are literals. This costs exactly sum_{j=2}^r |P_j(T)| AND gates and gives equality indicators for each z in T at its length-r prefix. For each output coordinate, OR the indicators for z in T where g(z) has value 1, using at most t-1 OR gates, with constants for the empty set. Exactly one reachable-signature indicator is true on each input x, namely that for h(x), so the resulting outputs equal g(h(x)). This includes r=1 and t=1. The trie shares common-prefix conjunctions, sharpening the separate-indicator bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934862.6686435,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "Let r>=1, h:{0,1}^d->{0,1}^r have fan-in-two AND/OR/NOT circuit size A, and g:{0,1}^r->{0,1}^b. Set T=Im(h), t=|T|. Then g\u2218h has a fan-in-two AND/OR/NOT circuit of size at most A+r+sum_{j=2}^r min(2^j,t)+b(t-1). Proof: retain h's circuit and negate its r output wires, costing r NOT gates. For each distinct prefix u of a string in T with length j>=2, construct its literal conjunction from its parent prefix and last literal, costing one AND gate. At depth j there are at most min(2^j,t) such prefixes, so all prefix conjunctions cost at most the displayed sum. They yield an equality indicator for every z in T. For each output coordinate, OR the indicators for z in T where g(z) has value 1, costing at most t-1 OR gates, with a constant for the empty set. For every x exactly the indicator corresponding to z=h(x) is true, so the resulting outputs equal g(h(x)). For r=1 the sum is empty. This corollary replaces the exact prefix-profile cost by a bound depending only on t and r.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795935032.5150206,
+  "session": "pnp-desk/research/R4965",
+  "model": "gpt-6-luna",
+  "id": "S0007",
+  "proved_step": "Let r>=1 and h:{0,1}^d->{0,1}^r have a fan-in-two AND/OR/NOT circuit of size A. Put T=Im(h). Let w be the maximum, over prefix lengths j=1,...,r, of the number of distinct length-j prefixes of strings in T (set w=0 if T is empty; here the domain is nonempty so T is not empty). For every g:{0,1}^r->{0,1}^b, g\u2218h has such a circuit of size at most A+r+(r-1)w+b(|T|-1). Proof: retain h and negate its r output wires (r NOT gates). For each distinct prefix u of a member of T at each length j>=2, form its literal conjunction by ANDing the already formed conjunction for its parent prefix with its final literal. Each such prefix costs one AND gate; there are at most w at each of the r-1 depths, hence at most (r-1)w gates. The length-r nodes are exactly the members of T and their indicators are the equality tests for h(x)=z. For each output coordinate, OR the indicators z for which g(z) has value 1; a set of k indicators costs at most k-1<=|T|-1 OR gates, while the empty set is a constant. For each x, exactly the indicator indexed by h(x) is true, proving correctness. The bound also holds for r=1, when no prefix AND gates are needed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ }
+]

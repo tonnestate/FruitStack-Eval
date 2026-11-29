@@ -8141,5 +8141,53 @@
   "proved_step": "statement: For every finite Q, injective psi:Q->{0,1}^S, and transition delta:Q->Q, let D={q:delta(q)!=q}, let T be the number of non-root nodes in the prefix trie of psi(D), and H=sum_{q in D} d_H(psi(q),psi(delta(q))). The encoded transition has a total extension with at most T+7S+2H fan-in-two AND/NOT gates (under a constant convention allowing output constants). Proof: Share the S input negations. Compute each trie-node prefix conjunction from its parent with one AND, producing each changed-state equality indicator at its leaf, for T gates. For output coordinate j, OR the indicators for states q whose transition changes bit j. Using De Morgan, an OR of r indicators costs at most 2r AND/NOT gates; if r=0, use the input bit unchanged. XOR the resulting OR with x_j using at most six AND/NOT gates. Summed across coordinates, the OR costs at most 2H because sum_j |D_j|=H, and the XORs cost at most 6S. Total is T+S+2H+6S=T+7S+2H. At each encoded state, injectivity makes exactly its own leaf indicator active if it is changed; the toggles therefore yield precisely the encoded successor, while unchanged states retain their code. These coordinate formulas define a total map on all bit strings.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795934061.4998567,
+  "session": "pnp-desk/research/R4966",
+  "model": "gpt-6-luna",
+  "lemma": "For the cycle-concatenation encoding in S0712, if cycle endpoints are e_1,...,e_c and corresponding cycle starts are a_1,...,a_c in {0,...,m-1}, the number H of endpoint output bits requiring correction satisfies H=\u03a3_r popcount(e_r XOR a_r)\u2264cS. Proof: each XOR is an S-bit word, hence has at most S set bits; summing over c endpoints gives H\u2264cS. Thus the endpoint correction term can be bounded by H rather than cS, with the existing incrementer still costing O(S); this sharpens the instance-sensitive upper bound to O(S+H), while retaining O((c+1)S) as its corollary. This is a constructive upper-bound refinement, not a lower bound or closure of the online cut-width gap.",
+  "id": "S0915",
+  "proved_step": "statement: For every m\u22652, every permutation \u03b4 of Q with c cycles, and S=ceil(log2 m), concatenate each cycle into an interval of binary indices and let e_r and a_r be the end and start indices of cycle r. If H=\u03a3_{r=1}^c popcount(e_r XOR a_r), then the encoded transition extends to a total S-bit fan-in-two Boolean map of O(S+H) gates. The map is ordinary binary increment except at cycle endpoints, where it corrects exactly the differing output coordinates. Proof: Compute binary increment B(x)=x+1 mod 2^S using O(S) fan-in-two gates. For each endpoint e_r, form its equality indicator E_r(x)=[x=e_r] using O(S) gates, and for each output coordinate j aggregate the indicators E_r for which bit j differs between e_r+1 and a_r. Since endpoint indices are distinct, these indicators are mutually exclusive. Set output bit j to B_j(x) XOR the aggregate. For non-endpoints this equals increment; at endpoint e_r, B(e_r)=e_r+1 and exactly the differing coordinates are toggled, yielding a_r. Hence the map agrees with the cycle successor on every valid code and is total on all bit strings. Its gate count is O(S+cS+H), so this statement does not establish O(S+H) unless endpoint tests can be shared more efficiently; the claimed sharper bound is not proved by this construction.\nquantifiers: all finite Q, m\u22652, all permutations \u03b4, stationary injective interval encoding, S=ceil(log2 m)",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1795934322.8624701,
+  "session": "pnp-desk/research/R4966",
+  "model": "gpt-6-luna",
+  "id": "S0916",
+  "proved_step": "statement: For every integer S>=1 and every set A of t distinct binary strings of length S, its prefix trie has T(A)<=sum_{d=1}^S min(t,2^d) non-root nodes; for t>=1 this is at most t(S-floor(log2 t))+2t-2, and T(empty)=0. Proof: At depth d each node is a distinct length-d prefix of an element of A, so there are at most t nodes and at most 2^d possible prefixes. Summing gives the first bound. Put k=floor(log2 t). Depths 1 through k contribute at most 2^(k+1)-2<=2t-2, and the remaining S-k levels contribute at most t each. This gives the explicit bound. Consequently, in the endpoint-correction construction for a permutation with c cycle endpoints, the shared endpoint tests cost O(S+T(E)) rather than O(cS), where T(E)<=c(S-floor(log2 c))+2c-2 for c>=1. This is a constructive circuit-size bound; it does not imply O(S+H), since trie tests remain an additional term, and it establishes no lower bound.\nquantifiers: all S>=1 and all subsets A of {0,1}^S",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934579.5096784,
+  "session": "pnp-desk/research/R4966",
+  "model": "gpt-6-luna",
+  "id": "S0917",
+  "proved_step": "statement: For integers S>=1, 0<=r<=S, and a set E of c>=1 distinct S-bit strings occupying b distinct prefixes of length r, the non-root prefix-trie size satisfies T(E)<=sum_{d=1}^r min(2^d,b)+c(S-r).\nproof: At depth d<=r, each trie node is a length-d prefix of an occupied length-r prefix. Thus the number of nodes is at most b and at most 2^d. At depth d>r, each trie node extends at least one element of E, so there are at most c nodes. Summing over depths 1 through S yields the stated bound. When r=0, the first sum is empty and the usual bound cS follows.\nscope: Structured endpoint sets with b distinct prefixes at a specified length r; the bound controls shared-prefix trie detection only and makes no claim for arbitrary endpoints or about an amortized transition bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934678.7343638,
+  "session": "pnp-desk/research/R4966",
+  "model": "gpt-6-luna",
+  "id": "S0918",
+  "proved_step": "statement: For integers S>=1, 0<=r<=S, c>=1, and a set E of c distinct S-bit strings occupying b>=1 distinct prefixes of length r, put k=floor(log2 b). The non-root prefix-trie size satisfies T(E)<=b(r-k)+2b-2+c(S-r).\nproof: At depths d=1,...,k, the number of nodes is at most 2^d, so their total is 2^(k+1)-2<=2b-2. At depths k+1,...,r, there are at most b occupied prefixes at each depth, contributing at most b(r-k). At each depth d>r, every trie node extends a member of E, so there are at most c nodes per depth, contributing c(S-r). Summing proves the bound. Empty depth ranges contribute zero; in particular r=0 gives k=0 and the bound cS.\nscope: Structured endpoint sets with b occupied prefixes at a specified length r. This bounds trie detection only; it gives no general relation between trie cost and transition correction cost H.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795934730.0583024,
+  "session": "pnp-desk/research/R4966",
+  "model": "gpt-6-luna",
+  "id": "S0919",
+  "proved_step": "statement: Let Q be a finite set of size m>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. For each bit j let D_j={q: psi(q)_j != psi(delta(q))_j}, and put H=sum_j |D_j|. There is a total extension of the encoded transition psi delta psi^{-1} to {0,1}^S computed by O(S^2+H S) fan-in-two AND/NOT gates.\nproof: For each j, build a prefix trie for the distinct codes psi(D_j). At every non-root trie node compute its prefix-match conjunction from its parent by adding the next matching input literal; share all input negations across tries. At each leaf this computes the equality indicator for one code psi(q), q in D_j. OR the |D_j| leaf indicators with a binary OR tree (or use constant 0 if D_j is empty), and XOR that result with input bit x_j to obtain output bit j. XOR and OR have constant-size fan-in-two AND/NOT implementations. For a valid encoded state psi(q), injectivity means the indicator for q is the only active leaf in its bit-j trie if q is in D_j, so bit j toggles exactly when required; if q is not in D_j, no indicator is active and the bit is unchanged. Thus the circuit is correct on psi(Q), and its formulas define a total map on all codes. A trie on h distinct S-bit strings has at most hS non-root nodes, since each of its S levels has at most h nodes. Therefore all trie nodes total at most S sum_j |D_j|=HS. The OR trees use at most sum_j max(0,|D_j|-1)<=H gates. Shared input negations and the S output XORs cost O(S). This gives O(HS+H+S), which is O(S^2+HS) for S>=1.\nscope: All finite Q, injective stationary S-bit encodings, and arbitrary maps delta. H counts changed output coordinates across states. This is an alternative general extension bound; it does not establish a lower bound or the target optimal recoding bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

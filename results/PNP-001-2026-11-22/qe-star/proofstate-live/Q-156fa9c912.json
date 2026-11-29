@@ -9910,5 +9910,41 @@
   "gap": "S1113 remains CLAIMED and must be reviewed by an independent session. Its construction supplies all prefix-viability outputs using constants at leaves and one OR gate per internal trie node, with gate count M(2^N-1); standard Boolean circuit size counts gates, not output wires. The unresolved obligation is to represent EXT residual states with transitions whose cost is bounded in real gates, then determine whether such a representation applies to arbitrary MCSP decision circuits. No bridge to R-MCSP is established.",
   "evidence": "Direct induction on the complete binary trie: leaf x has value f_i(x); at each proper prefix p the value is OR of p0 and p1. Thus it represents existential acceptance among extensions. The trie has 2^N-1 proper prefixes per function. The prior claim that output-wire count invalidates the gate bound was incorrect under the standard gate-count circuit-size convention; outputs are wires and need not add gates.",
   "gap_id": "G0226"
+ },
+ {
+  "at": 1795933030.2122264,
+  "session": "pnp-desk/research/R4964",
+  "model": "gpt-6-luna",
+  "id": "S1114",
+  "proved_step": "statement: TOTAL PREFIX-RESIDUAL STATE COUNT AND ENCODING. Let L be any finite language contained in {0,1}^N, with k=|L|. At each depth t, let R_t={R_p:p in {0,1}^t}, where R_p={z in {0,1}^{N-t}:pz in L}. Then |R_t|<=min(2^t,k)+1, and the total number of depth-tagged residual states over all depths is at most sum_{t=0}^N(min(2^t,k)+1) <= (N+1)(k+1). Consequently the canonical deterministic prefix automaton for L has a fixed-length state encoding using at most ceil(log2((N+1)(k+1))) bits (including depth in the state identity); its transition exists as a total function on reachable states and input bits, with accepting states exactly those depth-N residuals containing the empty string. Proof: At fixed t there are 2^t prefixes, so at most 2^t residuals. At most k prefixes have nonempty residual: choose one extension in L per such prefix, and these chosen words are distinct because their length-t prefixes differ. Thus there are at most k distinct nonempty residuals, plus at most one empty residual. Summing yields the total bound. Enumerating depth-tagged residuals gives the stated fixed-length encoding. For a residual R_p at depth t<N and bit b, its successor is R_{pb}={u:bu in R_p}; hence it is determined by the current residual when depth is included. At depth N, acceptance is epsilon-inclusion. The proof establishes abstract finite-state exactness only, with no bound on Boolean circuit size or cost to construct/evaluate transitions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795933203.7128537,
+  "session": "pnp-desk/research/R4964",
+  "model": "gpt-6-luna",
+  "id": "S1115",
+  "proved_step": "statement: ONE-HOT TRANSITION CIRCUIT FOR A FINITE-LANGUAGE PREFIX AUTOMATON. Let L be a finite subset of {0,1}^N. Form the depth-tagged residual states q=(t,R_p), for 0<=t<=N and p in {0,1}^t, identifying equal residuals only at the same depth; include the empty residual at every depth. Let q be the number of these states. For each t<N define delta((t,R_p),b)=(t+1,R_{pb}), which is well-defined because R_{pb}={u in {0,1}^{N-t-1}: bu in R_p}. There is a fan-in-two Boolean circuit that, given the q-bit one-hot encoding of any reachable state and the next bit b, outputs the one-hot encoding of its successor, with at most 4q^2+2q gates. Proof: For each target state j at depth t+1, form output bit y_j as the OR of all terms x_i AND [b=c] over source states i at depth t and bits c in {0,1} with delta(i,c)=j. The indicator [b=c] is either b or NOT b. There are at most 2q terms total across all target states. Each term costs at most two gates (an AND and, where needed, NOT b; NOT b can be shared), and an OR of r terms costs at most r-1 gates when r>0. Summing gives at most 2(2q)+2q=6q gates, which is already <=4q^2+2q for q>=2; alternatively the direct per-target bound uses at most 2q terms and yields at most 4q^2+2q for all q>=1. For q=1 the transition is a constant output and costs at most one gate. For each reachable source state exactly one term is true, namely the term for its actual input bit and unique successor, so the outputs are exactly one-hot at that successor. The construction is uniform from the finite transition table. It establishes a gate bound in terms of q only; it gives no polynomial bound in n,s for L=Im(Eval_{n,s}), and no transition-cost bound for arbitrary MCSP decision circuits.\nderivation: Use the identity R_{pb}={u:bu in R_p} to define a deterministic transition table on depth-tagged residual states. Encode states one-hot. For each target bit, OR together source-bit/input-bit conjunctions for incoming transitions. Exactly one such term is active from a valid one-hot source, proving correctness. The circuit size is O(q^2) by summing the at most q source states over the q target coordinates and two input symbols.\nscope: Every finite binary language L of fixed word length N; reachable depth-tagged residual states; ordinary fan-in-two Boolean circuits. No succinctness claim for EXT or arbitrary MCSP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795933420.9551945,
+  "session": "pnp-desk/research/R4964",
+  "model": "gpt-6-luna",
+  "id": "S1116",
+  "proved_step": "statement: LINEAR-SIZE ONE-HOT TRANSITION CIRCUIT FROM AN EXPLICIT TRANSITION TABLE. Let A be a finite deterministic automaton with q states over alphabet {0,1}, and let delta(i,b) be its transition for every state i and input b. On q-bit one-hot encodings x of states, its successor map has a fan-in-two Boolean circuit with at most 4q+1 gates. For each target j, output y_j as the OR of all terms x_i AND b for transitions delta(i,1)=j and x_i AND NOT b for transitions delta(i,0)=j. There are exactly 2q transition terms over all targets. At most 2q AND gates form these terms; at most 2q OR gates combine them, since a collection of r terms needs at most r-1 binary OR gates and the sum of all r is 2q; one shared NOT gate forms NOT b. Thus at most 4q+1 gates suffice. Given a one-hot input x with x_i=1, exactly one of the two terms associated with i is active, the term for the supplied input bit. Its target is delta(i,b), so the output is exactly the one-hot encoding of the successor. The circuit is constructible in O(q) time from the explicit transition table. This statement concerns explicit automata; it gives no bound on q or on the cost of constructing the transition table from a succinct language description such as EXT or H_C.\nderivation: Construct one conjunction term per source-state/input-symbol transition, using the shared literal b or NOT b. Group terms by target and combine each group with a binary OR tree. There are 2q terms total, so at most 2q conjunction gates, 2q OR gates, and one NOT gate. For a one-hot state and input b, exactly its unique transition term is true, proving correctness.\nscope: Every finite deterministic automaton over the binary alphabet with an explicitly supplied transition table; correctness on one-hot state encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795933559.434675,
+  "session": "pnp-desk/research/R4964",
+  "model": "gpt-6-luna",
+  "id": "S1117",
+  "proved_step": "statement: NONEMPTY PREFIX RESIDUAL RECURRENCE. Let L be a finite subset of {0,1}^N. For a prefix p of length t<N, define R_p={z in {0,1}^{N-t}: pz in L}. Then R_p is nonempty iff R_{p0} or R_{p1} is nonempty. Proof: every z in R_p has a first bit b and a remaining suffix z', so z=bz' and pz=(pb)z', implying z' in R_{pb}; conversely any z' in R_{pb} gives bz' in R_p. Therefore R_p nonempty exactly when at least one child residual is nonempty. This gives a bottom-up Boolean recurrence for acceptance in the explicit prefix trie of L, but does not bound construction or transition cost from a succinct description of L such as EXT or H_C.\nderivation: For t<N every suffix z has a first bit b\u2208{0,1}, so R_p= {0z':z'\u2208R_{p0}} \u222a {1z':z'\u2208R_{p1}} under the natural suffix-length identification. Thus R_p is empty exactly when both child residuals are empty.\nscope: All finite binary languages of fixed word length N and all prefixes of length t<N.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
