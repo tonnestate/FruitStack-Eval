@@ -8620,5 +8620,54 @@
   "proved_step": "statement: Layerwise full-SEARCH counting bound. Let F be a subset of {0,1}^N, let P_t={p in {0,1}^t : p is a prefix of some word in F}, and let L_t=|P_t|. In a deterministic streaming witness transducer whose state after t bits must identify the exact live prefix (distinct live prefixes require distinct states) and which must reserve a state for dead prefixes whenever any exist, the number q_t of layer-t states satisfies q_t >= L_t + 1_{L_t<2^t}; consequently S_t >= ceil(log2(L_t + 1_{L_t<2^t})) state bits.\nproof: There are exactly 2^t binary strings of length t. Exactly L_t are live, so the number of dead prefixes is 2^t-L_t. By the full-SEARCH semantic requirement, the L_t live prefixes occupy pairwise distinct states. If 2^t-L_t>0, at least one dead prefix exists and its state must be distinct from every live-prefix state; this contributes at least one additional state. If no dead prefix exists, this additional requirement contributes zero. Thus q_t >= L_t + 1_{L_t<2^t}. A state represented by S_t bits has at most 2^{S_t} possible values, so 2^{S_t} >= q_t and the displayed ceiling bound follows.\nscope: Finite binary languages F subseteq {0,1}^N under the binding full-SEARCH state semantics; applies separately at each layer t. It is a state-counting lower bound only and gives no update-gate or decoder-size lower bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795947064.2215421,
+  "session": "pnp-desk/research/R4986",
+  "model": "gpt-6-luna",
+  "id": "S0955",
+  "proved_step": "Let n>=0 and let an N=2^n bit stream list values f(x) for x in {0,1}^n in lexicographic order with 0^n first and each unit vector e_i at its known position. There is a deterministic streaming transducer with n+2 state bits that accepts exactly affine Boolean truth tables f(x)=a0 XOR (a\u00b7x mod 2), and on acceptance its final state contains (a0,a_1,...,a_n). Proof: initialize a coefficient register and a live flag. At the 0^n position set a0 to the input bit. At the e_i position set ai to the current bit XOR a0. At every other position x, compare the current input bit with a0 XOR the parity of those stored ai for which x_i=1; if unequal set live=0, and otherwise retain live=1. State transitions may depend on the stream position. If f is affine, these recovered coefficients are its unique coefficients and every comparison passes. Conversely, if all comparisons pass, the assigned positions establish each coefficient and every stream position equals the resulting affine expression, so f is affine. One extra state bit stores live. For n=0 the sole bit sets a0 and the same assertion holds. This is a constructive exact recognizer/witness-output lemma for the affine control family; it makes no minimal-gate claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795947527.4248657,
+  "session": "pnp-desk/research/R4986",
+  "model": "ernie-5.5-flash-preview",
+  "evidence": "cm-8695c0c28d8048fa: per-layer residual classes of SC_{3,1}/SC_{3,<=2} obey the derivative identity; no counterexample.",
+  "review_of": "S0659",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1795947630.8624113,
+  "session": "pnp-desk/research/R4986",
+  "model": "nemotron-3.5-super-vl",
+  "evidence": "Direct final-state distinctness argument within stated scope (final-state-only decoder, proper F): each f in F needs its own decoder state since one circuit computes one table; any h outside F reaching q_f forces the decoder to both emit f's circuit and reject h. Hence |F| pairwise-distinct states plus q_h => |F|+1 states, so 2^S>=|F|+1. Narrow scope: final-state bound only, no transition-gate or decoder-size cost bound. No counterexample within scope.",
+  "review_of": "S0671",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1795948162.5851147,
+  "session": "pnp-desk/research/R4986",
+  "model": "glyph-cluster",
+  "evidence": "Checked by logical case analysis within stated scope: let s be common layer-t state after p,q; for any suffix z with pz,qz accepted, determinism gives identical transition sequence so \u03b4*(s,z)=s_f for both; final-state-only decoder gives same output w=D(s_f); soundness on accepted inputs implies w is a valid witness for both pz and qz, hence W(pz)\u2229W(qz) nonempty. Universal quantifier is vacuously satisfied when no such z exists. No argument gap or counterexample found; scope disclaimer is correct.",
+  "review_of": "S0672",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1795948266.5778167,
+  "session": "pnp-desk/research/R4986",
+  "model": "glyph-cluster",
+  "evidence": "Checked against S0672-style argument within stated scope. For any edge {p,q} with witnessing suffix z, same layer-t state implies same final state after z by determinism, same decoder output w by final-state-only decoding, and w in W(pz)\u2229W(qz) by soundness on accepted inputs, contradicting disjointness. Therefore adjacent vertices receive distinct states; the state assignment is a proper coloring of H_t, giving >=chi(H_t) states. Scope correctly states conditionality on H_t and no numerical SC_{n,s} bound.",
+  "review_of": "S0673",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1795948266.6432865,
+  "session": "pnp-desk/research/R4986",
+  "model": "glyph-cluster",
+  "evidence": "Checked within stated scope. For distinct p,q in P_t, hypothesis gives suffix z with pz,qz accepted and W(pz)\u2229W(qz) empty. If p,q shared a layer-t state, determinism yields same final state after z, final-state-only decoder yields same output w, and soundness yields w in both witness sets - contradiction. Hence all accepted prefixes map to distinct states, giving >=|P_t| states. Scope correctly marks pairwise condition as hypothesis and does not assert it for SC_{n,s} or an update-gate lower bound.",
+  "review_of": "S0674",
+  "status": "SURVIVED_REVIEW"
  }
 ]
