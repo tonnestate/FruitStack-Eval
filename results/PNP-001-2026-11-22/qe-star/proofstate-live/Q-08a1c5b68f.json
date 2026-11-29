@@ -8687,5 +8687,36 @@
   "proved_step": "statement: Raw-prefix membership trade-off. Let N>=1 and F be any subset of {0,1}^N. A layered deterministic membership transducer can use N state bits, zero update gates, and a decoder of fan-in-two AND/OR size at most |F|(N-1)+max(|F|-1,0), with free NOT/constants and unrestricted fan-out, while keeping all distinct prefixes distinct at each layer. Proof: At layer t store a prefix p of length t in the first t coordinates of an N-bit state and put zero in the remaining coordinates. From layer t to t+1 each existing coordinate is copied by a wire, coordinate t+1 is the input bit, and all later coordinates are constant zero; hence the update uses no gates. Every distinct length-t prefix gives a distinct state, so live prefixes remain mutually distinct and every dead prefix is separate from them. For the decoder, for each a in F form the exact N-literal minterm for a using N-1 binary AND gates, then OR the |F| minterms using max(|F|-1,0) OR gates (use constant 0 when F is empty). The decoder accepts exactly F. Summing gives the bound. This establishes an explicit wide-state/decoder trade-off for membership only; it does not establish a fixed-(S,D) optimum for SC_{n,s} or witness-output SEARCH.\nscope: All finite membership languages F subset {0,1}^N for N>=1; layered transducer with N state bits, free wires/constants/NOT, fan-in-two AND/OR gates, and a single membership decoder. No witness-output guarantee and no asymptotic lower bound.\nproof: At layer t, encode p as p followed by N-t zeros. Appending b is implemented by wires and constants, hence has zero gate cost. This encoding is injective on all prefixes, so it separates live and dead prefixes. The DNF decoder is exact because the minterm for a is true exactly on input a. Its gate count is bounded by |F|(N-1) for the minterms and max(|F|-1,0) for their OR, with the empty language decoded by constant 0.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795980487.2985451,
+  "session": "pnp-desk/research/R5026",
+  "model": "gpt-6-luna",
+  "id": "S0958",
+  "proved_step": "statement: Shared-suffix packing lemma for witness transducers. Let N>=1, F be a set of valid N-bit inputs, and W(z) be nonempty pairwise disjoint witness sets for distinct z in F. For any 0<=t<N and fixed suffix u of length N-t, let P_u={p in {0,1}^t: pu in F}. A deterministic left-to-right transducer with a common final decoder that returns a member of W(z) on every z in F has at least |P_u| reachable states at layer t. Proof: if distinct p,q in P_u reached the same state, processing the same suffix u would yield the same terminal state by determinism. The decoder would output a witness in both W(pu) and W(qu), contradicting disjointness because pu!=qu. Thus all prefixes in P_u have distinct states; counting gives the bound. Consequently max_u |P_u| is also a state lower bound.\nscope: Finite witness relations with pairwise disjoint nonempty witness sets; deterministic left-to-right transducers with common final decoder. State-space lower bound only; no update-gate or decoder-size bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1795980586.6136684,
+  "session": "pnp-desk/research/R5026",
+  "model": "gpt-6-luna",
+  "id": "S0959",
+  "proved_step": "statement: Complement-symmetry packing theorem. Let N>=1 and F be a finite subset of {0,1}^N closed under bitwise complement, and equip each z in F with a nonempty witness set W(z) such that W(z) and W(z') are disjoint whenever z!=z'. For the deterministic one-pass witness transducer with common final decoder, at layer N-1 at least |F|/2 distinct states are reachable. Proof: take the fixed suffix u=0. The set P={p in {0,1}^{N-1}:p0 in F} has size |F|/2: complement is a fixed-point-free involution on F, and each pair {z, complement(z)} contains exactly one string ending in 0, so the map z->its first N-1 bits is a bijection from the ending-0 members to P. For distinct p,q in P, p0 and q0 are distinct valid inputs with disjoint witness sets. If they reached the same state, determinism on their common final bit 0 would produce the same terminal state and decoder output, which would be a witness for both, contradiction. Thus these |P| prefixes require distinct states.\nscope: All complement-closed finite truth-table families with disjoint nonempty witness sets for distinct tables; deterministic one-pass transducers with a common final decoder. State lower bound only, at layer N-1; no update-gate or decoder-size bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1795981188.6418364,
+  "session": "pnp-desk/research/R5026",
+  "model": "gpt-6-luna",
+  "id": "S0960",
+  "proved_step": "statement: Zero-gate characterization on a reachable domain. Let d,q>=1, R be a nonempty subset of {0,1}^d, and h:R->{0,1}^q. In the circuit model with primary inputs x_1,...,x_d, free wires and constants, and counted AND, XOR, and NOT gates, h has a zero-gate implementation on R if and only if, for every output coordinate j, either h_j(x)=x_i on all of R for some input index i, or h_j is constant on R. Proof: With no counted gates, every output can only be a free constant or a primary-input wire, proving necessity. Conversely, select the matching wire or constant for each output; unrestricted fan-out allows reuse, proving sufficiency. For a transducer layer, apply this with inputs consisting of the state and incoming bit, outputs the next state, and R the reachable state/input pairs. This characterizes G=0 for a fixed encoding; it does not optimize encodings or bound positive gate cost.\nscope: Finite partial Boolean maps on nonempty R subset {0,1}^d, d,q>=1; free wires/constants, counted AND/XOR/NOT gates, unrestricted fan-out. The reachable transition domain is fixed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
