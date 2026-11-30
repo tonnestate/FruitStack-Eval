@@ -48,8 +48,8 @@ Theorem 2 has three ingredients:
 **Ingredient (2) for ¬B (proved part plus classification).**
 - Easiness amplification needs a **nonuniform existence premise**: "composition has circuits of size n^{1+o(1)}".
 - ¬B is a **search** premise: the algorithm A finds a circuit only for truth tables that have one. Proved: A creates no existence.
-- The construction cost of a circuit for a slice L_n via A is ≥ 2ⁿ·T_L(n), because the truth table must be generated. This is the accounting lemma of T153 §6.
-- So using A for an L ∈ DTIME(2^{n²}) costs ≥ 2^{n+n²}, with no gain. Using a larger clock as free precomputation is excluded (order §5).
+- **Corrected 2026-11-30 (manuscript v0.3 §7.6, Prop 7.5):** the multiplicative bound "≥ 2ⁿ·T_L(n)" is INVALID (counterexample L_H: joint table in O(T_H + 2ⁿ)). Valid bounds: max(Ω(2ⁿ), T_single(n) − O(n·2ⁿ)) ≤ T_table(n) ≤ O(2ⁿ(T_single(n)+n)). The lower bound holds because any uniform table producer yields a single-input decider by reading off position x.
+- So for L ∉ E no uniform producer of the complete n-variable slices runs in 2^{O(n)}. Using A on such tables cannot place L in E, and the conclusion "no gain" remains valid with the corrected bound. Using a larger clock as free precomputation is excluded (order §5).
 - The known unconditional nonuniform consequences of ¬B are **hardness** statements, not easiness: a natural property useful against SIZE(n²), hence learning and circuit lower bounds [cited: Razborov–Rudich; Carmosino–Impagliazzo–Kabanets–Kolokolova 2016]. They cannot serve as the amplification premise.
 
 **Ingredient (3)** (padded generator language → advice) needs the circuits from (2) and therefore fails at the same point.

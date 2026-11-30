@@ -163,8 +163,9 @@ Quantitatively, ¬B together with Thm 4 decides SAT on n variables in 2·N·poly
 - So any skip transfer must use MCSP-specific structure: Thm 3 with PH-definable state semantics.
 
 **Theorem 5c (sufficient route through a succinct problem — PROVED reduction, stronger target).**
-- ¬B ⇒ SuccSearchMCSP[n²] (input D, |D| ≤ n² on n inputs; output a circuit of size ≤ n² for tt(D) or ⊥) ∈ DTIME(2ⁿ·poly(n)). Proof: generate the stream from D and run A; total N·poly(n).
-- So "SuccSearchMCSP[n²] ∉ DTIME(2ⁿ·poly(n))" ⇒ B.
+- **Correction 2026-11-30 (manuscript v0.3 §7.5, boundary case):** with the promise |D| ≤ n² the search relation is trivial (copy D), so the version below is vacuous. Corrected version: input D with |D| ≤ n^3 (any fixed polynomial larger than n²).
+- ¬B ⇒ SuccSearchMCSP[n²; n³] (input D, |D| ≤ n³ on n inputs; output a circuit of size ≤ n² for tt(D) or ⊥) ∈ DTIME(2ⁿ·poly(n)). Proof: generate the stream from D and run A; total N·poly(n).
+- So "SuccSearchMCSP[n²; n³] ∉ DTIME(2ⁿ·poly(n))" ⇒ B.
 - This target is **stronger than B and than P ≠ NP**: a Σ₂P problem with input length m = n² would need time 2^{√m}·m^{ω(1)}, which gives Σ₂P ⊄ P. It is recorded only as a sufficient route, like OBL-3C (T124). It is not a replacement for B.
 
 ## 6. Diagonalization transfer and its barrier (PROVED)
