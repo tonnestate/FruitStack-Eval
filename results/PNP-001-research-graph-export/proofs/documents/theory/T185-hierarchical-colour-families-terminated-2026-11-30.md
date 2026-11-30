@@ -91,3 +91,5 @@ Limits (PROVED):
    - In particular K = 2^{O(n)} and b = O(n) is impossible for D_U. It would also give D_U ∈ SPACE(O(n)) ⊆ TIME(2^{O(n)}).
 3. **Fast-forwarding.** R_s ∘ R_t = R_{s+t} with a small closed operator set is fast-forwarding of the transition map. No such set of size 2^{o(n²)} exists for D_U unconditionally, by 2.
    - The only remaining route is that P = NP supplies a succinct, non-tabular representation. This is exactly the open requirement (o) = (p.10) = (p.13): OBL-Ω. No new mechanism; no contradiction.
+
+> Correction note (2026-11-30): see T189 §1 for scope and quantification corrections to this file.

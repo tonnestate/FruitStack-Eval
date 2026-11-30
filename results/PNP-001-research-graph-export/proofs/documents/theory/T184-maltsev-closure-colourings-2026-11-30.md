@@ -95,3 +95,5 @@ Exact counting is NOT assumed (#P is not assumed to collapse).
 - The D_U question is decided by "C ≠ ∅ versus C = ∅" on the output-fixed instance. If the reduction is parsimonious up to colour permutations, the colourable side sits exactly at the extreme Q = 3/4 (M5), and there is no probabilistic gradation between the two cases.
 - The laws above hold in both worlds (filter 183.40). They yield no incompatible consequence with P = NP.
 - Unsupported inference: transferring any of these explicit-instance operations to the succinct diagonal instance at cost 2^{o(n²)}. This is the existing requirement (o) / (p.10) / (p.13): a residual or representation of size 2^{o(n²)} reachable from the succinct description. It remains OPEN, and no contradiction is obtained.
+
+> Correction note (2026-11-30): see T189 §1 for scope and quantification corrections to this file.

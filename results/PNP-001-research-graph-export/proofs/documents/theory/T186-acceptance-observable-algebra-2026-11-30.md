@@ -92,3 +92,5 @@ Limits:
 - Linear runners (constant-velocity counters) can be jumped trivially. That is the counter case of §2, but a universal step map is not composed of such runners.
 - Under P = NP: τ_i = min{t : predicate on F^t(z_0)} needs a short checkable witness for "z = F^t(z_0)". For exponential t this is succinct reachability (PSPACE-type), which P = NP does not give. Equivalently, it is the ∃u∀j∃v certificate with |u| = 2^{o(n²)}: OBL-Ω, (o) = (p.10) = (p.13). OPEN.
 - (s_i, e_i) for 3 processes versus 3 colour families × 2 shades: an analogy only, with no derived correspondence (as the owner notes).
+
+> Correction note (2026-11-30): see T189 §1 for scope and quantification corrections to this file.

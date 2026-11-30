@@ -82,3 +82,5 @@ The central question has two answers:
 - Under P = NP: yes, if and only if small inductive certificates exist (Theorem 187.1). That is OBL-Ω / T155 C1, which remains OPEN.
 
 No contradiction; P ≠ NP not claimed. **TERMINATE**, return to OBL-Ω.
+
+> Review note (2026-11-30): see T189 §6 for the independent review and accepted corrections.
