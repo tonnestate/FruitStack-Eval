@@ -60,3 +60,7 @@ COMBINATIONS: owner-a.e.-construction+T166-readout -> RESULT (Thm 171.1: E ⊆ S
   - (⇒) holds for every sound format with a 2^{O(n)} verifier and blocks of length ≤ 2^{O(n)}, including the Exact-One format with O(n³)-bit addresses: OBL-Ω for D_U ⇒ DTIME(2^{n²/2}) ⊆ Σ3TIME(2^{O(n)}).
   - (⇐) is proved only for formats that may encode an arbitrary 2^{O(n)}-time verifier, e.g. TEOSC compilation of V(x,a,b,c). For statements restricted to D_U's **own** computation graph, (⇐) is not proved.
   - Only (⇒) is used: the speedup is a **necessary consequence** of OBL-Ω, not an additional obligation.
+
+## Addendum 2026-11-30 (T183 §23)
+- Thm 171.2 (⇒) holds verbatim with Σ_{k(n)} in place of Σ_k: OBL-Ω with depth k(n) for D_U^{(h)} ⇒ DTIME(2^{nh/2}) ⊆ Σ_{k(n)}TIME(2^{O(n)}). Under P=NP this is contradictory when a^{k} = o(h) (T183 Thm 183.29).
+- Unconditionally it implies DTIME(2^{nh/2}) ⊆ DSPACE(2^{O(n)}) (T183 Lemma 183.31). OPEN.

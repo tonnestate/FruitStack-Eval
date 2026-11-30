@@ -419,3 +419,47 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - For *every* x, D = 1−o−r^Tλ* = (1−D_U(x))δ_{c*}. So for a rejected x, D vanishes on F_3^G∖{c*}.
   - Consequently every point set S ∌ c* also accepts the canonical false certificate. As a verifier, the identity check is sound iff c* ∈ S, and checking at c* means computing D_U(x).
   - The algebraic side (residues, Syz, folding, point checks) is fully understood; no further computations in this direction.
+
+## 22. Owner: ETH-refutation counting (T23/T34) and accelerator scaling (Anthropic App. K, T50) (2026-11-30)
+- **Lemma 183.27 (counting route; PROVED, part (ii) conditional on the external claim E1: #CNF with N variables and O(N) clauses in 2^{O(N/√log N)}).**
+  - (i) Owner's N = n² ignores the encoding of the summand. Σ_g r_g(c)λ_g(c) with λ of circuit size s needs Tseitin variables: N ≥ n² + Ω(s). For s = 2^{Cn}, E1 gives no gain over brute force.
+  - (ii) The target N = O(n√log n) is **refuted for D_U**. A 2^{O(n)}-time reduction of D_U(x) to such a #CNF instance plus E1 would give D_U ∈ DTIME(2^{O(n)}), against the hierarchy. Same pattern as Lemma 183.16: counting algorithms serve only as subroutines, never as the reduction of D_U.
+  - (iii) Independently, Remark 6AD.27: a sound check must evaluate at c*, where the sum is 0 and only o(c*) matters. Faster summation does not touch soundness.
+- **Remark 183.28 (accelerator scaling; consistent with T50 B1/B3).**
+  - The Boolean analogue of an iterable accelerator is "simulate a 2^{k+1}-step block in time 2^{(1−ε)(k+1)}, uniformly across scales". Iterated, it gives D_U ∈ DTIME(2^{o(n²)}), against the hierarchy.
+  - Deriving it from P=NP is therefore a statement of Prop-183.18 type. P=NP supplies only NTIME(t) ⊆ DTIME(t^a) with a ≥ 1 (wrong direction, T50 B3), and its alternation collapse costs t ↦ t^a per level (Lemma 183.26 (ii)).
+  - Formal-polynomial gradings do not transfer to F[x]/(x²−x) (T50 B1).
+  - Appendix K (K.2–K.6) itself: NOT REVIEWED by me. The obstruction above does not depend on its details.
+- "Paths, trees and grids" Thm 7.1: NOT REVIEWED. Owner's restriction accepted: formal state sums with independent variables give no bound for acceptance certificates.
+- OBL-Ω: OPEN.
+- **Owner check of K.5/J.4/K.6 (arithmetic verified).**
+  - A single-stage transfer v = 2^{cn} → v^{Hα} = 2^{n²} forces α = n/(Hc). The precondition (log v)^{Cα} ≤ v becomes log(cn) ≤ Hc²/C, which is false for large n. CORRECT.
+  - Multi-stage transfers with **constant** α (about log_α(n/c) stages) satisfy the precondition for large v. The precondition is therefore not the binding constraint.
+  - The binding constraint is the existence of the base accelerator, which K.5 presupposes and K.6 refutes (Remark 183.28).
+  - Appendix J decomposition: NOT REVIEWED by me.
+
+## 23. Expanded scope: adaptive clocks, variable quantifier depth k(n) (owner, 2026-11-30)
+- **Theorem 183.29 (collapse with growing depth; PROVED, independent check of the owner's bound).**
+  - Assume P=NP. Fix a deterministic SAT algorithm with time m^a. By Cook–Levin, NTIME(t) ⊆ DTIME(c·(t log t)^a) uniformly, so with a' = a+1 we get NTIME(t) ⊆ DTIME(c·t^{a'}).
+  - Eliminate the innermost block of a Σ_k/Π_k predicate whose matrix runs in time t. The rest is a Σ_{k−1} predicate with matrix time T_1 ≤ c·t^{a'}. The complement is handled the same way, since DTIME is closed under complement.
+  - By induction, log T_k ≤ a'^k (log t + log c). The construction of M_k from k is effective (recursive substitution of the fixed SAT algorithm), so it is uniform for computable k(n).
+  - With t = 2^{Cn}: T_det ≤ 2^{O(n·a'^k)}. If k(n) = o(log n), then a'^k = n^{o(1)} and T_det ≤ 2^{n^{1+o(1)}} = o(2^{n²}).
+  - In general, for τ_2 = 2^{n h(n)}, a'^{k(n)} = o(h(n)) suffices to contradict DTIME(2^{nh}) ⊄ DTIME(2^{n h/2}). **Owner's derivation: CORRECT.**
+- **Proposition 183.30 (equivalence persists; PROVED).**
+  - Let H_k: D_U^{(h)} ∈ Σ_{k(n)}TIME(2^{Cn}), sound and complete, with a'^k = o(h). Here D_U^{(h)} is the diagonal language at clock 2^{nh}.
+  - Then (P=NP ⇒ H_k) ⟺ P≠NP, by the proof of Prop 183.18 with Thm 183.29 replacing constant-depth padding.
+  - Relativization: for A = TQBF, Σ_{k(n)}TIME^A(2^{Cn}) ⊆ DSPACE^A(k·2^{Cn}) ⊆ E^A, while D_U^{(h),A} ∉ E^A. So H_k must be non-relativizing.
+- **Lemma 183.31 (unconditional consequence of H_k; PROVED).**
+  - Alternating time t ⊆ DSPACE(t). Hence H_k with k ≤ 2^{O(n)} gives D_U^{(h)} ∈ DSPACE(2^{O(n)}).
+  - With universality (T171 Thm 171.2) this gives DTIME(2^{nh/2}) ⊆ DSPACE(2^{O(n)}).
+  - Williams (STOC 2025) gives only DSPACE(2^{nh/4+O(log n)}). Variable depth does **not** remove the space consequence of Remark 183.17.
+- **Lemma 183.32 (configuration-guessing needs depth Θ(h); PROVED for this class of certificates).**
+  - Class: in every ∃-block, the certificate lists b boundary configurations of size S and the ∀-block picks one segment (Kannan / Nepomnjaščiĭ / Fortnow alternation trading; Savitch is b = 2). One level turns time T into b·S + T/b.
+  - With all messages ≤ 2^{Cn} (so b ≤ 2^{Cn}), k levels reduce the exponent nh by at most kCn. Reaching 2^{O(n)} needs k ≥ (h − O(1))/C.
+  - Then a'^k ≥ a'^{Ω(h)} ≫ h. The quantitative target a'^{k} = o(h) is **unreachable** by any certificate of this class, for every clock choice h.
+  - A certificate meeting the target must reduce the time exponent by a factor > 1 per level (k = O(log h)). With messages of size 2^{O(n)}, it therefore must not list boundary configurations of the remaining computation explicitly.
+- **Item 7 (Williams / Cook–Mertz).** Their decomposition produces space, not alternation depth. Combined with DSPACE(s) ⊆ ATIME(s·log T) it falls into the class of Lemma 183.32 (Savitch-type, b small). It gives no k = O(log h) certificate.
+- **Items 3–6.**
+  - (3) The internal mechanisms (blow-up graph, Exact-One, self-completion, Syz, separators) were classified in §§9–22. Each acts within one block or on residues; none produces a per-level exponent reduction by a constant factor.
+  - (4) Appendices J/K, (5) Strassle–Subercaseaux Circuit-CSP, (6) Dias–Lima: NOT REVIEWED by me. Per the rules, no unverified external claim is used.
+- **Status.** The P=NP elimination bound is established. Combined with Lemma 183.32, the closure now hinges on exactly one property: a sound certificate scheme that reduces the time exponent by a constant factor per quantifier level with 2^{O(n)} messages. It is not constructed. No complete contradiction under P=NP. OBL-Ω (in its variable-depth form H_k): OPEN.
