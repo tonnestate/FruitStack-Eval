@@ -9153,5 +9153,38 @@
   "proved_step": "statement: Conflict-graph state lower bound. Let W be a witness relation on length-N inputs, and let a deterministic one-pass transducer have a common final decoder that is correct on every input. For each t, form a graph H_t whose vertices are length-t prefixes; join distinct p,q when some suffix u of length N-t has W(pu) intersect W(qu) empty. Then the number of reachable states at layer t is at least chi(H_t), the chromatic number of H_t. Proof: Assign each vertex p the state reached after reading p. If adjacent p,q had the same state, determinism implies that after the common suffix u the terminal states are equal. The decoder therefore outputs the same y on pu and qu. Correctness requires y to lie in both witness sets, contradicting their empty intersection. Thus the state assignment is a proper coloring of H_t, so it uses at least chi(H_t) colors and hence at least chi(H_t) reachable states.\nscope: Any finite witness relation and deterministic one-pass transducer with a common final decoder, at each layer t. This is a state-count lower bound only; it does not show that chi(H_t) exceeds the existing pairwise packing bound on any SC_{n,s} instance, and does not bound update gate cost or decoder size.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796062026.068904,
+  "session": "pnp-desk/research/R5162",
+  "model": "gpt-6-luna",
+  "id": "S1001",
+  "proved_step": "statement: Sparse-reachable-transition circuit lemma. Let F be a nonempty subset of {0,1}^N. At layer t, let K_t be the number of distinct residual sets R_t(p)={u in {0,1}^{N-t}: pu in F}, and choose an injective code e_t from those residuals into {0,1}^S, where S=max_t ceil(log2 K_t). For each t<N, the residual transition on reachable pairs is h_t(e_t(R),b)=e_{t+1}({u:bu in R}), for b in {0,1}. In fan-in-two AND/OR with free NOT and constants and unrestricted fan-out, h_t has a total extension circuit of size at most r_t S + S max(r_t-1,0), where r_t is the number of distinct reachable state/input pairs (so r_t<=2K_t). Proof: Regard the reachable pairs as a subset A_t of {0,1}^{S+1}; h_t is a partial map A_t->{0,1}^S. For each a in A_t form its minterm using S+1 literals and S AND gates. For each output bit OR the minterms whose prescribed output bit is 1, using at most max(r_t-1,0) OR gates. On each reachable pair exactly its own minterm is true and all other minterms are false, so every output has the prescribed value. Outside A_t the circuit gives a total extension (the all-zero output when no selected minterm fires). The count is at most r_t S + S max(r_t-1,0). The residual transition is well-defined because equal residuals R give the same set {u:bu in R}; that set is precisely the next residual after appending b.\nscope: Every finite nonempty F subset {0,1}^N and arbitrary injective layerwise residual codes of width S=max_t ceil(log2 K_t), with the stated fan-in-two AND/OR basis, free NOT/constants, and unrestricted fan-out. This is a transition upper bound for membership residual automata; it says nothing about witness output, decoder cost, optimal encodings, or lower bounds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796062415.030283,
+  "session": "pnp-desk/research/R5162",
+  "model": "gpt-6-luna",
+  "id": "S1002",
+  "proved_step": "statement: Reachable-row update upper bound. Let a layered deterministic membership transducer have S>=1 state bits and one input bit per update. At layer t, suppose the constrained transitions are exactly the transitions from L_t live states and, if present, one shared dead state, with delta_t in {0,1} indicating that dead state. In the fan-in-two AND/OR basis with free NOT, constants, and unrestricted fan-out, the transition map has a total extension circuit of size at most 4S(L_t+delta_t)-S. Proof: There are r=2(L_t+delta_t) constrained state/input rows. Apply the sparse reachable-row extension lemma with d=S+1 inputs and q=S outputs. Its size bound is r(d-1)+q max(r-1,0)=rS+S(r-1)=2Sr-S, since r>=1. Substitute r=2(L_t+delta_t). The circuit agrees with every constrained transition; values on unreachable rows are unconstrained. This is only a finite upper bound for a fixed state assignment, not a lower bound or a time-space trade-off.\nscope: Every finite layered deterministic membership transducer with S>=1 bits, binary input per update, the stated fan-in-two AND/OR basis, free NOT/constants, unrestricted fan-out, and exactly the stated reachable states at a layer.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796062645.846474,
+  "session": "pnp-desk/research/R5162",
+  "model": "gpt-6-luna",
+  "id": "S1003",
+  "proved_step": "statement: Exact update cost for the singleton language. Fix N>=1 and F={0^N} subset {0,1}^N. At each layer t<N, require distinct states for each live prefix and one state disjoint from them for the dead prefixes, as in the Lemma M SEARCH model. With one state bit and fan-in-two AND/OR, free NOT and constants, unrestricted fan-out, and time-dependent transitions, the minimum per-layer update cost is exactly one gate. Proof: At layer t there is exactly one live prefix, 0^t, and at least one dead prefix. Assign live state 1 and dead state 0 at every layer. The correct transition on reachable rows is q'=q AND NOT b: from the live state, input 0 remains live and input 1 becomes dead; from the dead state either input remains dead. This uses one AND gate, since NOT is free. For the lower bound, the reachable rows include (q,b)=(1,0),(1,1),(0,0): the required next-state outputs are respectively 1,0,0. A zero-gate single-output circuit in this basis can only output a constant or one input literal (including its negation). None agrees with these three required values: the first two rows force dependence on both q and b, whereas the required function is not either input literal. Hence zero gates cannot implement the transition, and the minimum is one. This is a membership transducer result for this singleton family; it does not establish a bound for SC_{n,s} or a general encoding trade-off.\nscope: Every N>=1, F={0^N}, layers t=0,...,N-1, one bit, live-prefix injectivity plus a shared dead state, stated gate basis and free operations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
  }
 ]
