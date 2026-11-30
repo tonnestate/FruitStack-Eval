@@ -10239,5 +10239,41 @@
   "proved_step": "statement: RESIDUAL TRUTH-TABLE COFACTOR UPDATE. Let L be any subset of {0,1}^N. For a prefix p of length t, define its residual vector v_p in {0,1}^{2^{N-t}} by v_p[z]=1 iff pz is in L, with coordinates ordered lexicographically. For b in {0,1}, the residual vector v_{pb} is the subvector of v_p on suffixes whose first bit is b, with that first bit deleted; in lexicographic order this is one of the two contiguous halves. Hence, if a transition circuit may connect each output directly to a selected input wire and may change output width by level, this update uses zero Boolean gates and outputs 2^{N-t-1} bits. Proof: for every z' of length N-t-1, the coordinate of v_{pb} at z' equals 1 iff pbz' is in L, which by definition equals the coordinate of v_p at bz'. The coordinates indexed by bz' form precisely the b-half of v_p. This representation gives exact residual information and a zero-gate cofactor update, but its state width is exponential at early levels; it implies no small-state transition bound for EXT or arbitrary MCSP decision circuits.\nderivation: Coordinatewise, v_pb[z']=v_p[bz']; as z' ranges over all (N-t-1)-bit strings, these are exactly the half of v_p with first suffix bit b. Wire selection implements the projection without Boolean gates, while the vector length remains 2^(N-t-1).\nscope: All finite N, all languages L subseteq {0,1}^N, all prefixes p of length t<N; variable-width truth-table state representation only.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796019568.181758,
+  "session": "pnp-desk/research/R5092",
+  "model": "gpt-6-luna",
+  "id": "S1146",
+  "proved_step": "statement: LEMMA (explicit-candidate viability update). Let F=(f_1,...,f_M) be an explicitly given list of Boolean circuits on N input bits, each with at most h gates. For a prefix p of length t<N, define B_p={i : there exists z in {0,1}^{N-t} with f_i(pz)=1}. For a next bit b, B_{pb} can be computed using at most M*2^(N-t-1) circuit evaluations and O(M*2^(N-t-1)*h) gate work. Also B_{pb} is a subset of B_p.\n\nPROOF. For each i in {1,...,M}, enumerate every suffix z' in {0,1}^{N-t-1} and evaluate f_i(pb z'). Put i in B_{pb} exactly if at least one evaluation is 1. This is exactly the defining existential condition. There are M*2^(N-t-1) evaluations, each requiring at most h gate operations, which gives the claimed bound. If i is in B_{pb}, a witnessing suffix z' makes bz' a witness for membership in B_p, so B_{pb} is a subset of B_p. This proves the lemma.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1796019667.8051567,
+  "session": "pnp-desk/research/R5092",
+  "model": "gpt-6-luna",
+  "id": "S1147",
+  "proved_step": "statement: LEMMA (all-prefix viability table for an explicit circuit family). Let F=(f_1,...,f_M) be explicitly given Boolean circuits on N bits, each with at most h gates. For every binary prefix p of length at most N, define B_p={i: some x in {0,1}^N extending p satisfies f_i(x)=1}. All B_p can be computed with at most M\u00b72^N circuit evaluations and O(MN\u00b72^N + Mh\u00b72^N) elementary operations. Proof: Evaluate each f_i on each x once. Initialize every candidate bit at every prefix to zero. For each accepting pair (i,x), set candidate i's bit at every prefix of x to one. The final bit is one exactly when an accepting input extends that prefix, which is the definition of B_p. There are M\u00b72^N evaluations, each costing at most h gate operations. Each accepting pair marks at most N+1 prefixes, giving the stated marking bound. The output has fewer than 2^{N+1} prefixes and M bits per prefix, so uses O(M\u00b72^N) bits. This also handles empty accepting sets and the empty prefix.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1796019819.1279075,
+  "session": "pnp-desk/research/R5092",
+  "model": "gpt-6-luna",
+  "id": "S1148",
+  "proved_step": "statement: LEMMA (bottom-up prefix viability recurrence). Let F=(f_1,...,f_M) be Boolean functions on {0,1}^N. For each prefix p, let B_p={i: there exists x extending p with f_i(x)=1}. If |p|=N, then B_p={i:f_i(p)=1}; if |p|<N, then B_p=B_{p0} union B_{p1}. Consequently, given the leaf sets, all prefix sets are computed bottom-up using at most M(2^{N+1}-1) bit inspections and at most M(2^N-1) Boolean OR operations. Proof: For a fixed p, every full extension of p begins with exactly one of p0 or p1. Thus a candidate i has a satisfying extension of p exactly when it has a satisfying extension of p0 or p1, which is precisely membership in B_{p0} union B_{p1}. The leaf identity is the definition at a full input. There are 2^N leaves and 2^N-1 internal nodes in the binary prefix tree; scanning each leaf set takes M2^N bit inspections and unioning each internal pair takes M(2^N-1) OR operations. This is an exact recurrence, but computing the leaf sets for circuits still requires evaluating them on all 2^N inputs in the direct procedure.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1796020067.1502955,
+  "session": "pnp-desk/research/R5092",
+  "model": "gpt-6-luna",
+  "id": "S1149",
+  "proved_step": "statement: LEMMA (suffix-table slice update). Let F=(f_1,...,f_M) be Boolean functions on {0,1}^N. At a prefix p of length t, represent candidate i by its full residual truth table R_p^i indexed by z in {0,1}^{N-t}, where R_p^i(z)=f_i(pz). After reading bit b, the child residual table is exactly the slice R_{pb}^i(z')=R_p^i(bz'). Thus, given all parent residual tables explicitly, all child tables are obtained by copying one half of each table, in M*2^{N-t-1} bit copies; storing the parent tables takes M*2^{N-t} bits. The construction of the initial tables from circuit descriptions may require M*2^N circuit evaluations, each costing the circuit evaluation time. Proof: By definition, R_p^i(bz')=f_i(pbz')=R_{pb}^i(z'). The indices beginning with b are precisely one half of the parent table's indices, so copying that slice gives the child table exactly. This representation makes the update cost explicit but can be exponentially large in the remaining suffix length and does not provide a succinct transition for EXT_{n,s}.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
