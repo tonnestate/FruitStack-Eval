@@ -10509,5 +10509,50 @@
   "model": "particle-1",
   "lemma": "RESIDUAL BRANCHING (CHILD-PAIR BIJECTION) LEMMA. Let L be a subset of {0,1}^N (N finite), t<N, and for p in {0,1}^t let R_p={z in {0,1}^{N-t}: pz in L}, K_t=|{R_p: p in {0,1}^t}|. Then: (i) for every p, R_p = {0z': z' in R_{p0}} union {1z': z' in R_{p1}}, and conversely R_{pb} = {z': bz' in R_p} for b in {0,1}; hence the map R_p |-> (R_{p0},R_{p1}) is a well-defined injection of the level-t residual family into (level-(t+1) residual family)^2 and R_p is recoverable from the pair; (ii) K_t <= K_{t+1}^2, and more generally K_t <= K_{t+s}^{2^s} for every 0<=s<=N-t; (iii) writing b_t=ceil(log_2 K_t) for the minimum number of fixed-length state bits any exact deterministic streaming algorithm for the length-N language L needs after t bits (S0834), one has b_t <= 2 b_{t+1} <= 2^{N-t} b_N. Proof: (i) z in R_p iff pz in L; splitting z = bz' with b the leading bit gives pz = (pb)z', which is exactly the membership condition for z' in R_{pb}; the two cases b=0,1 partition the suffix set, giving the union, and each R_{pb} is the corresponding block of R_p, giving the recovery. Since R_p determines the pair, distinct residuals have distinct pairs, so the map from the K_t distinct residuals into pairs of level-(t+1) residuals is injective: (ii) first case follows, and iterating s times gives the second. (iii) S0834 gives b_t>=log_2 K_t for every exact streaming algorithm, and the inequality direction K_t<=K_{t+1}^2 yields log_2 K_t <= 2 log_2 K_{t+1}, hence ceil(log_2 K_t) <= 2 ceil(log_2 K_{t+1}); iterating 2^{N-t} times gives the last inequality. Consequence (new, and it is a constraint on the assigned question's transition cost): for L = Im(Eval_{n,s}) (i.e. the EXT/prefix-extension language) the residual information needed at depth t is at most the SQUARE of the information at depth t+1, so state-bit counts along any exact stream cannot decay faster than by a factor 2 per input bit; equivalently log K_t is 2-Lipschitz downward in the sense log K_t <= 2 log K_{t+1}. Combined with S0827 (K_t <= min(2^t,|L|)+1) this sandwiches sqrt(K_{t-1}) <= K_t <= min(2^t,|L|)+1, so K_t is a non-decreasing-then-bounded two-sided quantity fixed up to squares by the language's size - a structural fact S0827 and S0834 do not state. Scope: pure information (residual-count) statement; it says nothing about real-gate transition cost and does not bound K_t in n,s. Verified exhaustively for all languages with N<=4 and 900 random languages at N=5,6,7 (cm-0329ef4476e3409a): 0 violations of the bijection, the squaring bound and the sandwich.",
   "evidence": "cm-0329ef4476e3409a (exhaustive N<=4, random N=5,6,7, own code). The earlier run cm-9abfffe41fc341fb had the same code with the suffix bit order reversed and produced large spurious counts - recorded here because it shows the check is sensitive to the encoding and that the corrected convention is the one used by the prefix automaton (p<<sh|z)."
+ },
+ {
+  "at": 1796048446.2433617,
+  "session": "pnp-desk/research/R5140",
+  "model": "gpt-6-luna",
+  "id": "S1171",
+  "proved_step": "statement: EXACT EXT CANDIDATE-SET RESIDUAL LEMMA. Fix n,s, a finite indexed set F of Boolean circuit descriptions on n inputs, and an ordering x_1,...,x_N of the truth-table inputs, where N=2^n. For a bit prefix p=(p_1,...,p_t), let Q_p={D in F: Eval_D(x_j)=p_j for every 1<=j<=t}. Then EXT_F(p)=1 iff Q_p is nonempty. For b in {0,1}, Q_{pb}={D in Q_p: Eval_D(x_{t+1})=b}; hence EXT_F(pb)=1 iff at least one member of Q_p outputs b at x_{t+1}. Proof: membership in Q_p is exactly agreement with every observed prefix bit by definition. Adding the next observed bit imposes precisely the single additional equality Eval_D(x_{t+1})=b, so the new set is the stated filter. Existence of an extension circuit is equivalent to nonemptiness of this set: any D in Q_p supplies the remaining truth-table suffix, and any circuit witnessing EXT_F(p) belongs to Q_p. Scope: finite F, exact fixed ordering, and the candidate-set representation; this does not show that Q_p has a succinct encoding, nor that its transition can be implemented from one fixed H_C with bounded real-gate cost.\nderivation: Let D be arbitrary in F. D is in Q_{pb} iff it agrees with p on x_1,...,x_t and with b on x_{t+1}. The first condition is D in Q_p, so Q_{pb} is exactly the displayed filter. A prefix belongs to the finite-candidate extension language precisely when some D in F agrees with all its bits; this is precisely Q_p nonempty. This proves both claims directly.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796048565.7748108,
+  "session": "pnp-desk/research/R5140",
+  "model": "gpt-6-luna",
+  "id": "S1172",
+  "proved_step": "statement: CANDIDATE-SET PARTITION CONSEQUENCE. Fix a finite indexed family F of Boolean functions on an ordered N-point domain and a prefix p of length t<N. Let Q_p be the members matching p. Then Q_{p0} and Q_{p1} are disjoint, their union is Q_p, and |Q_p|=|Q_{p0}|+|Q_{p1}|. Proof: every member D of Q_p has exactly one Boolean value at the next domain point, so belongs to exactly one of Q_{p0}, Q_{p1}; conversely either child set imposes the parent-prefix constraints and hence is contained in Q_p. Disjointness follows because no function has both values at that point. This is an exact structural consequence of the candidate-set representation, but it does not bound the cost of computing either child set or compress Q_p.\nderivation: For D in Q_p, let b be its output on the next ordered point. By definition D agrees with p followed by b, so D is in Q_{pb}. The value b is unique, giving disjointness and union. Taking cardinalities of this disjoint union gives the equation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796048678.688658,
+  "session": "pnp-desk/research/R5140",
+  "model": "gpt-6-luna",
+  "id": "S1173",
+  "proved_step": "statement: CANDIDATE LAYER MASS IDENTITY. Let F be a finite indexed family of M Boolean functions on an ordered domain X, and let t be an integer with 0 <= t <= |X|. For each bit string p in {0,1}^t, let Q_p be the indices i in F whose function values on the first t domain points equal p. Then sum_{p in {0,1}^t} |Q_p| = M. Consequently, the number of extendible prefixes of length t is at most M. Proof: Fix any index i in F. Its restriction to the first t points is one uniquely determined bit string p_i, so i belongs to exactly one set Q_p. Thus the sets Q_p form a disjoint partition of the M indices. Summing their cardinalities gives M. Every extendible prefix has nonempty Q_p and therefore contributes at least one to the sum, so there can be at most M such prefixes. This includes t=0 (one empty prefix) and t=|X|. It is an aggregate cardinality bound and gives no bound on the cost of finding or updating Q_p.\nderivation: Each candidate index determines exactly one length-t output prefix; hence the Q_p partition F, including the empty-prefix boundary. Counting the partition gives the identity. Nonempty parts each have size at least one, yielding the corollary.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796048853.6081903,
+  "session": "pnp-desk/research/R5140",
+  "model": "gpt-6-luna",
+  "id": "S1174",
+  "proved_step": "statement: MASKED CANDIDATE TRANSITION. Let F=(f_1,...,f_M) be an indexed family of Boolean functions, p a prefix, and x its next domain point. Define Q_p={i:f_i agrees with p} and E_b(x)={i:f_i(x)=b}. Then Q_{pb}=Q_p intersect E_b(x). Given their M-bit indicator vectors, coordinatewise AND computes Q_{pb} using M two-input AND gates. If each f_i has a fan-in-two circuit of at most s gates and x is a variable input, the full transition is computable by O(M(s+1)) gates, evaluating each f_i, comparing with b, and ANDing with its old indicator. This does not establish a compact-state update or reduce the cost of obtaining the output mask.\nderivation: For each i, agreement with pb is equivalent to agreement with p and f_i(x)=b; hence the set identity holds coordinatewise. For variable x, evaluate each size-s circuit, compare its output to b with O(1) gates, then AND with the old indicator, for O(M(s+1)) gates total. This is a direct construction and makes no claim that the mask is cheaper to compute.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796049004.3166318,
+  "session": "pnp-desk/research/R5140",
+  "model": "gpt-6-luna",
+  "id": "S1175",
+  "proved_step": "statement: EXPLICIT PREFIX-TRIE STATE COUNT AND UPDATE TABLE. Let F=(f_1,...,f_M) be an indexed family of Boolean functions on an ordered N-point domain X. For each t and bit string p of length t, define Q_p={i in [M]: f_i's values on the first t points equal p}; call p live if Q_p is nonempty. The trie of realized truth-table strings has at most NM live nodes, at most one dead state per depth, and can be encoded in ceil(log2(M+1))+ceil(log2(N+1))+O(1) bits. Its transition table has at most 2NM entries and can be constructed in O(NM) time given the M truth tables. Proof: At each depth t, the sets Q_p for live prefixes are disjoint nonempty subsets partitioning F, so there are at most M live prefixes. Encode a live node (t,p) by (t,min Q_p), and encode dead nodes by (t,dead). This encoding is injective: if two live prefixes at depth t had the same representative i, both would equal candidate i's unique length-t output prefix. The depth and representative/dead marker use the stated number of bits. Given the truth tables, insert each candidate string into a trie by scanning its N bits; this takes O(NM) time and creates at most NM live nodes. Each node has at most two outgoing edges, so recording both transitions per node, with absent edges sent to the next-depth dead state, takes O(NM) time and at most 2NM entries. Accept precisely live nodes at depth N. This recognizes exactly the strings realized by F. The theorem constructs an explicit table; it does not bound fan-in-two circuit cost for computing transitions from the encoded state and next bit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
