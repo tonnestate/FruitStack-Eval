@@ -564,3 +564,14 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
 - **Filter 183.40.** The object exists unconditionally by counting. P=NP-specific is only that it is computable in E. A contradiction would need the opposing statement E ⊆ SIZE(2^{cn}), a circuit upper bound for all of E. No tool for it exists, and it is commonly conjectured false at least for small c (derandomization hypothesis). As the owner notes, the 2^{cn} lower bound does not conflict with the 2^{O(n)} running time.
 - **Transfer to D_U fails at the same point as OBL-Ω.** Counter-witnesses D_U(x) ≠ M_t(x) require D_U values. Without a 2^{O(n)}-verifiable certificate for D_U (OBL-Ω), finding them is not an NP question. With OBL-Ω the contradiction follows directly (183.18) and halving is not needed.
 - Status: 183.42 and its corollary PROVED. No contradiction. OBL-Ω OPEN.
+
+## 31. Self-referential counter-witnesses for D_U (owner, 2026-11-30), checked
+
+- **Lemma 183.43 (PROVED under P=NP; owner construction).** Fix 0 < c < 1 rational and s = 2^{cn}. Under P=NP there is a fixed machine M_i that, on x_t = ⟨i,y_t⟩ with y_t encoding t, recomputes the halving rounds r < t (Lemma 183.42) and outputs M_t(x_t). Its running time is L·poly(n,s,L) = 2^{O(n)} = o(τ_2(n)). By T171, D_U(x_t) = 1 − M_i(x_t) = b_t. Hence the 2^{O(n)}-constructible set H_n = {(x_t, D_U(x_t))}_{t<L} refutes every circuit of size ≤ 2^{cn}. In particular D_U at length n is not in SIZE(2^{cn}). The construction is not circular: rounds use only earlier labels, and agreement with D_U follows from its definition. The index i exists by P=NP; it need not be known.
+- **Filter 183.40.** Passed (P=NP-specific running time).
+- **Opposing bound needed for a contradiction.** D_U ∈ SIZE(2^{cn}) at length n, or a time bound for D_U. Neither is available: trivially D_U ∈ SIZE(2^n/n), which is consistent. The time hierarchy gives D_U ∉ E anyway, and 183.43 is a further P=NP consequence of the same kind as 183.37/183.38.
+- **Transfer to further inputs (owner's question for Mission 22; answered, PROVED).**
+  - (i) Any completion rule realisable as a circuit of size ≤ 2^{cn} that predicts D_U errs on H_n, by 183.43 itself. Self-completion by small rules fails even on the selected inputs.
+  - (ii) Inputs ⟨j,y⟩ with j ≠ i: D_U(⟨j,y⟩) = ¬M_j(⟨j,y⟩) within τ_2. H_n says nothing about M_j unless M_j is related to M_i. No general transfer exists; any transfer must come from a law relating different machines, i.e. from simulating them, which is the OBL-Ω problem again.
+  - (iii) Consistency with OBL-Ω: OBL-Ω uses per-input certificates u(x) of size 2^{Cn}, not a global circuit for D_U. So 183.43 does not exclude OBL-Ω, nor does it support it.
+- Status: 183.43 PROVED under P=NP; transfer statements (i)–(iii) PROVED. No contradiction. OBL-Ω OPEN.

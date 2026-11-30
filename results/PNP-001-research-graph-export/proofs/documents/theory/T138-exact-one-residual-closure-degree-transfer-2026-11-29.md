@@ -157,3 +157,36 @@ Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PRO
   - (iii) Without a bound on δ the bound vanishes: δ up to N is possible, and with unbounded δ every refutation has degree 2 (Lemma B).
 - **What would be needed for a contradiction.** "P=NP ⇒ Bad(C) has extended refutations of polynomial size whose extension variables have degree δ = o(N/D) in y." Neither P=NP nor any corpus result controls δ. This is the same gap as max(Dδ, B) = o(N).
 - Status: back-transfer PROVED (unconditional). Extension statement (i)–(iii) PROVED. No contradiction. Added to Mission 22.
+
+## Addendum 2026-11-30 (i): monomial count of extension functions (owner), checked
+
+- **Size from degree (recalled; owner checked IPS 1999, Cor. 5.3).** M ≥ 2^{Ω((d−d_0)²/N)} for constant-degree axioms. With d ≥ cN: M_PC ≥ 2^{Ω(N)}.
+- **Back-substitution bound (owner; PROVED).** Let z_j = f_j(y) be fully back-substituted, with K = max_j |Mon(f_j)|.
+  - A line of degree ≤ D with m monomials becomes ≤ m·K^D monomials, because each monomial has ≤ D z-factors and multilinear reduction only merges terms.
+  - A multiplication by z_j becomes multiplication by the ≤ K monomials of f_j, each realised by ≤ N variable multiplications. Intermediate lines do not grow in monomial count.
+  - Extension axioms become 0.
+  - Hence M_PC ≤ poly(N,L)·K^{O(D)}, and so log L + D log K = Ω(N). For poly L: D log K = Ω(N); for constant D: K = 2^{Ω(N)}.
+- **Strength of the bound (new observation; PROVED).** It is met by a single extension variable for OR_m with m = Ω(N): over F_2, OR_m = 1 + ∏(1+y_i) has 2^m monomials. Short extended proofs that are known to exist satisfy it automatically. Example (recalled): PHP has poly-size EF proofs, hence degree-2 extended PC proofs of poly size, and these necessarily have K = 2^{Ω(N)}. So D log K = Ω(N) is a necessary property of short extended proofs, not an obstacle to them. Like Dδ ≥ cN, it restricts only proofs with structurally restricted extension variables (bounded δ or bounded K).
+- **Σ_2 sparsity search (owner; PROVED, with a precision).** The multilinear F_2 representation of G is unique (the ANF). So "∃ f with ≤ K monomials, f = G" asks whether the ANF of G is K-sparse, and if so returns it. Under P=NP this takes poly(N,|G|,K). A single ANF coefficient is a parity over a subcube (⊕-type), so it is accessible only in the sparse case. This is consistent with no ⊕P collapse.
+- **Literature (recalled, not a premise).** Impagliazzo–Mouli–Pitassi (CCC 2023): lower bounds for PC with extension variables under restrictions on their dependence on the original variables. Not for unrestricted EF.
+- **Gap (unchanged).** P=NP does not force the extension variables of a short refutation of Bad(C) or F_N to have small δ or small K. The gate functions of the solver circuit C are typically of OR type, with large K and δ.
+- Status: back-substitution bound PROVED. Strength assessment PROVED. No contradiction.
+
+## Addendum 2026-11-30 (j): joint structure of extension functions (owner), checked
+
+- **Product bounds (owner; PROVED).** For F_J = ∏_{j∈J} f_j in B_N:
+  - deg ≤ min(Σδ_j, |∪A_j|) and |Mon| ≤ min(∏K_j, 2^{|∪A_j|}); f² = f.
+  - Splitting J into components of the "shares a variable" graph gives exact multiplicativity of Mon and additivity of deg for nonzero factors (disjoint variable sets, so no monomial collisions).
+  - Hence log₂|Mon F_J| ≤ Σ_a min(|U_a|, Σ_{j∈J_a} log₂K_j).
+  - Composition table and symmetry-orbit formula: correct.
+  - Example: f_m = ∏(x_i+y_i+x_iy_i) has deg 2m and K = 3^m. Correct, since each factor has 3 monomials and the factors are disjoint.
+- **W(π) bound (owner; PROVED).** Lines become sums of back-substituted monomials, each with ≤ 2^{W(π)} monomials. Single multipliers are included, so the multiplication simulation costs ≤ 2^{W}·N per step. Boolean reductions are polynomial. Hence M_PC ≤ poly(N,L)·2^{O(W)} and log L + W(π) = Ω(N).
+- **Pattern algebra (owner; PROVED).** With χ_b = ∏_{b_j=1} f_j ∏_{b_j=0}(1+f_j) for b ∈ Q = Im Φ:
+  - χ_bχ_c = 0 for b ≠ c, and Σχ_b = 1.
+  - ∏_J f_j = Σ_{b: b_J=1} χ_b.
+  - The generated subalgebra consists of the functions constant on the fibres of Φ, so its dimension is |Q|.
+  - Under P=NP, Q is enumerated in poly(N,s,|Q|) time (NP search "Φ(y) ∉ {b_1..b_t}").
+  - M_PC ≤ poly(N,L,|Q|,K_Q), so log L + log|Q| + log K_Q = Ω(N).
+- **Strength.** All three joint bounds (W, Q/K_Q, D log K) are met by one extension variable for OR over Ω(N) variables (|Q| = 2, K_Q = 2^{Ω(N)}, W = Ω(N)). As the owner notes for Q, they are necessary properties of short extended proofs, not obstacles. None uses P=NP: P=NP only makes Q computable, so they fail filter 183.40.
+- **New lemma (affine invariance; PROVED).** For A ∈ GL_N(F_2), b ∈ F_2^N, y ↦ Az+b induces a ring automorphism σ of B_N that preserves F_2-degree. A PC derivation in the functional (B_N) form maps to one of the same degree, since multiplication by y_i becomes a sum of multiplications by variables. So D_PC is invariant, and the transformed T138 system keeps constant-degree axioms. The size–degree relation therefore gives M_PC ≥ 2^{Ω(N)} in every affine coordinate system. Monomial counts are not invariant (∏(1+y_i) ↔ ∏y_i), but the joint bound log L + W(π) = Ω(N) holds in every affine coordinate system. A common coordinate change (owner's §9) can redistribute the complexity between W, |Q| and K_Q but cannot remove it.
+- Status: product, W, pattern-algebra bounds and affine invariance PROVED. No P=NP-specific property. No contradiction.
