@@ -48,3 +48,13 @@ Alekhnovich–Razborov, Trudy MIAN 242 (2003) 23–43, **Cor. 4.7** (read from t
 - **Precise unsupported inference.** "P=NP ⇒ system S has polynomial-size proofs of Corr_n(C)" for a system S with a known lower bound, where Corr_n(C) is the coNP statement that the solver circuit C_n is correct on all formulas of size n. No corpus result supplies this.
 - **Disconnected indexes.** The reviewed disconnected results (48), closed-not-reused (61), cross-campaign (47) and equivalent (69) contain no algebraic cancellation or elimination law. The "elimination" hits concern gate elimination for fan-in-2 circuits (e.g. Q-d56ff318ed:G0003, Q-11a88db130:G0001).
 - Status: Lemmas A–C PROVED. Degree route: closed in PC (unconditional obstruction). Extended form: OPEN, equivalent to a size lower bound. No P≠NP.
+
+## Addendum 2026-11-30 (c): saturation exponent of J = (H_i) in the T54/T60 Rees ring (owner derivation, checked)
+
+Setting: R = F_2[t,Y]/(Y_i² − tY_i), H_i = t²q_i(Y/t), J = (H_1..H_r), D_min = min{D : t^D ∈ J}.
+- **Injectivity (needed for both directions; PROVED).** R_d has basis {t^{d−|S|}Y^S : |S| ≤ d}. Setting t=1 maps R_d bijectively onto the multilinear polynomials of degree ≤ d. Hence t is a non-zero-divisor and dehomogenization is faithful.
+- **Lower bound (PROVED).** t^D = Σ A_iH_i with deg A_i = D−2 dehomogenizes to 1 = Σ A_i(1,y)q_i(y) mod (y²−y). That is a Nullstellensatz refutation of degree ≤ D, so D ≥ D_NS ≥ D_PC ≥ cN. Precondition: the q_i must be exactly the polynomials for which the T138 bound is proved, over F_2.
+- **Upper bound (PROVED).** P = ∏(t² − H_i) satisfies t^{2r} − P ∈ J (expand). P dehomogenizes to ∏(1 − q_i). For each Boolean y some q_i(y) = 1 (UNSAT over F_2), so this vanishes on the cube. By injectivity P = 0 in R_{2r}, so t^{2r} ∈ J. (Independently: D_min ≤ N + 2 always holds by multilinear interpolation.)
+- **Result.** cN ≤ D_min ≤ min(2r, N+2), so D_min = Θ(N) for r = Θ(N). D_min equals the homogenized Nullstellensatz degree.
+- **Consequence.** D_min is a fixed number of the family, independent of P vs NP. Hence "P=NP ⇒ D_min = o(N)" is equivalent to P≠NP and carries no content. No degree-reducing law for derivations can exist in R or in PC: both are minima over all certificates (Addendum (b), Lemma C). A compact certificate (T140 product) changes size, not degree. The only form with content is the extended one (Lemma B), and there the measure is size.
+- Status: Θ(N) PROVED. Transfer from P=NP: not derivable in this form. No P≠NP.
