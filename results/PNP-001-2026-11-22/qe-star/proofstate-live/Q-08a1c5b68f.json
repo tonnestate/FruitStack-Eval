@@ -8771,5 +8771,49 @@
   "proved_step": "statement: Residual-state update upper bound. Let F be a nonempty subset of {0,1}^N, and let K_t be the number of distinct residual languages R_t(p)={u:pu in F} at layer t. Put S=ceil(log2(max_t K_t)). There is an exact layered membership transducer using S state bits whose layer-t next-state map has an AND/OR circuit of at most S(4K_t-1) fan-in-two gates, with free NOT, constants, and unrestricted fan-out. Proof: Encode the K_t residuals injectively by S-bit strings at every layer, and pad each next-layer code to S bits. The residual transition on input b is well-defined: it maps R to {u:bu in R}, which equals the residual after extending any prefix representing R by b. At layer t constrain the next-state map on the 2K_t pairs consisting of one encoded residual and one input bit; assign arbitrary outputs on all other state/input pairs. For each constrained row a in {0,1}^{S+1}, form its exact minterm using S AND gates (the S+1 literals need S binary AND gates). For each of the S output bits, OR together the minterms whose prescribed output bit is 1, using at most max(2K_t-1,0) OR gates. Since K_t>=1, the total is at most 2K_t*S + S*(2K_t-1)=S(4K_t-1). On every encoded residual/input pair exactly its own minterm is true, so the circuit implements the prescribed transition. Induction on input length shows the state is the residual of the prefix read; at t=N the residual is {empty} iff the input belongs to F, so decoding decides membership exactly.\nscope: Finite nonempty membership languages F subset {0,1}^N with N>=1; layered transducers, state width S=ceil(log2(max_t K_t)), AND/OR fan-in two, free NOT/constants and unrestricted fan-out. This is an explicit upper bound for membership transitions, not a minimum, not a witness-output construction, and not a lower bound for Lemma M.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795998691.2434258,
+  "session": "pnp-desk/research/R5058",
+  "model": "gpt-6-luna",
+  "id": "S0965",
+  "proved_step": "statement: Sparse reachable-row update upper bound. Let S,q>=1 and let R be a specified subset of {0,1}^S x {0,1}, of size r. Any partial map g:R->{0,1}^q has a total extension circuit on S+1 input bits using at most rS+q max(r-1,0) gates in the AND/OR basis, with NOT and constants free and unrestricted fan-out; for r=0, the zero extension uses no gates. Proof: For every row a=(z,b) in R, form its exact minterm on the S+1 input bits using S AND gates on its S+1 literals. For each output coordinate j, OR the minterms whose row has g(a)_j=1, using max(k_j-1,0) OR gates when there are k_j such rows, and the free constant 0 if k_j=0. On each row in R exactly its own minterm is true, so the circuit agrees with g there; elsewhere it defines a total extension. Since k_j<=r, the total is at most rS+q max(r-1,0). Layerwise, this applies to a fixed-encoding transducer with S state bits, q output state bits, and r constrained reachable (state,input) rows. This is an upper bound for a chosen encoding, not a minimum or a witness-output lower bound.\nscope: Finite partial Boolean maps on reachable state/input rows; AND/OR basis with free NOT/constants and unrestricted fan-out. Applies layerwise to fixed-encoding deterministic transducers. Does not assert optimal encodings, witness-output correctness, or Lemma M asymptotics.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1795998996.1548812,
+  "session": "pnp-desk/research/R5058",
+  "model": "gpt-6-luna",
+  "id": "S0966",
+  "proved_step": "statement: Conflict-graph state lower bound. Let W be a witness relation on inputs of length N with witness universe Y, and let a deterministic one-pass transducer process N bits using S-bit states and one common final decoder that is correct on every input. Fix a cut t. Form a graph H_t whose vertices are length-t prefixes p with at least one completion pu satisfying W(pu) nonempty; join distinct p,q if some suffix u of length N-t satisfies W(pu) intersect W(qu)=empty. Then every such transducer uses at least chi(H_t) reachable states at layer t, so S >= ceil(log2 chi(H_t)). Proof: If adjacent p,q shared a layer-t state, processing their common suffix u from that state would produce the same terminal state and decoder output on both inputs. Since both inputs have witnesses, correctness requires that output to be a witness for each, but their witness sets are disjoint. Thus adjacent vertices must have distinct states. Mapping each vertex to its state is a proper coloring of H_t, which requires at least chi(H_t) colors. Therefore the transducer has at least chi(H_t) states and the stated bit bound follows.\nscope: Finite length-N witness relations; deterministic one-pass transducers; common final decoder; arbitrary time-dependent transitions. This is a state lower bound only: no update-circuit lower bound or nontrivial H_t for a Lemma M class is established.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1795999252.7132137,
+  "session": "pnp-desk/research/R5058",
+  "model": "gpt-6-luna",
+  "id": "S0967",
+  "proved_step": "statement: Raw-prefix zero-gate transition lemma. Fix N>=1 and S>=1. In a layered streaming transducer with S state bits, where wires and constants are free and update cost counts AND/OR/NOT gates, for each layer t with 0<=t<N and t+1<=S, every length-t prefix can be injectively stored so that the transition to layer t+1 uses zero gates. Encode p as p followed by S-t zeroes; on input b, wire the next state to p followed by b followed by S-t-1 zeroes. The next-state coordinates are existing state coordinates, the input bit, or constants, so no gates are used. This proves only the initial-layer construction; it gives no bound for transitions after the raw prefix no longer fits, no witness-output SEARCH result, and no Pareto optimality claim.\nevidence: Direct construction in the binding free-wiring gate-cost model. This shrinks the gap only for initial layers and does not give SC-specific completion profiles or the full-stream G_max.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1795999309.9753559,
+  "session": "pnp-desk/research/R5058",
+  "model": "gpt-6-luna",
+  "id": "S0968",
+  "proved_step": "statement: Live-prefix counting bound. Let F be a nonempty subset of {0,1}^N, and let P_t={p in {0,1}^t : there exists u in {0,1}^{N-t} with pu in F}. Then |P_t| >= ceil(|F|/2^{N-t}) for every 0<=t<=N. Proof: The sets F_p={pu in F : u in {0,1}^{N-t}} for p in P_t partition F. Each has size at most 2^{N-t}. Therefore |F|=sum_p |F_p| <= |P_t| 2^{N-t}, which gives the claimed integer bound. Equality holds exactly when every live prefix has all 2^{N-t} suffixes in F. This constrains feasible SC_{n,s} live-prefix profiles but gives no update-gate lower bound.\nevidence: Direct partition argument for the binding truth-table-prefix model. Each prefix class has at most 2^(N-t) members; summing over live prefixes yields the inequality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
  }
 ]

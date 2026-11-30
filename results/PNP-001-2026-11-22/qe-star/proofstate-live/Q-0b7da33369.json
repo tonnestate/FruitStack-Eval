@@ -8386,5 +8386,32 @@
   "proved_step": "EXACT EXTREMAL PREFIX-TRIE SIZE. For integers S>=1 and 0<=t<=2^S, among all t-element subsets A of {0,1}^S the maximum number T(A) of non-root nodes in the prefix trie is exactly sum_{d=1}^S min(t,2^d). Proof: At depth d there are at most t prefixes represented by A and at most 2^d binary strings, so T(A)<=sum_{d=1}^S min(t,2^d). For attainment, take A to be the first t length-S binary strings in lexicographic order, equivalently the binary encodings of integers 0,...,t-1 padded to length S. At depth d, prefixes correspond to the integer quotients floor(i/2^(S-d)) for 0<=i<t. These are min(t,2^d) distinct values: if t<=2^d, the first t quotients are distinct; if t>=2^d, the sequence includes every quotient 0,...,2^d-1. Thus every level simultaneously has min(t,2^d) nodes, proving equality. For t=0 both sides are zero.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1795996852.4436386,
+  "session": "pnp-desk/research/R5054",
+  "model": "gpt-6-luna",
+  "id": "S0940",
+  "proved_step": "EXACT EXTREMAL PREFIX-TRIE SIZE VIA BIT REVERSAL. For integers S>=1 and 0<=t<=2^S, the maximum number T(A) of non-root nodes in the prefix trie of a t-element subset A of {0,1}^S is sum_{d=1}^S min(t,2^d). Upper bound: at depth d there are at most t represented prefixes and at most 2^d possible prefixes. Attainment: let A={rev_S(i):0<=i<t}, where rev_S reverses the S binary digits. For each d, the length-d prefix of rev_S(i) is the reversal of the d low-order bits of i. As i ranges over 0,...,t-1, these prefixes are distinct until 2^d have appeared, and thereafter all 2^d prefixes appear, so the number at depth d is min(t,2^d). Summing over d proves equality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795996852.4919367,
+  "session": "pnp-desk/research/R5054",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S0939's proposed lexicographic initial segment witness does not attain the levelwise trie bound: for S=2,t=2 its trie has 3 non-root nodes while the asserted sum is 4. The upper-bound argument remains valid; only the claimed attainment proof is false. Repair candidate recorded separately as S0940 using bit-reversed indices.",
+  "evidence": "Exact finite counterexample from the previously recorded experiment cm-f24244a49e2446c1: S=2,t=2 gives T_lex=3 and bound=4."
+ },
+ {
+  "at": 1795996966.358501,
+  "session": "pnp-desk/research/R5054",
+  "model": "gpt-6-luna",
+  "id": "S0941",
+  "proved_step": "SINGLE-CYCLE RECoding WITH LINEAR-SIZE TRANSITION. For every integer m>=2 and every cyclic permutation delta on an m-element set Q, there is an injective encoding psi:Q->{0,1}^S, S=ceil(log2 m), whose encoded transition extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: List the states in cyclic successor order as q_0,...,q_{m-1}, and encode q_i by the S-bit binary representation of i. For i<m-1, delta(q_i)=q_{i+1}; for i=m-1, delta(q_i)=q_0. Define F on all S-bit inputs to be binary increment modulo 2^S, except replace its output at input m-1 by 0. The increment map is implemented by an O(S)-gate ripple carry circuit: output bit 0 is NOT x_0, and each later output bit is x_j XOR the conjunction of all lower input bits; shared prefix conjunctions compute all carries with O(S) gates, and XOR has a constant-size AND/NOT implementation. The equality test [x=m-1] uses O(S) literals and a binary AND tree, and each output bit is corrected by an AND/NOT circuit gated by this test, using O(S) total additional gates. Thus F has O(S) gates. On every encoded state it agrees with delta, and its definition on all other inputs makes it a total Boolean map.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]

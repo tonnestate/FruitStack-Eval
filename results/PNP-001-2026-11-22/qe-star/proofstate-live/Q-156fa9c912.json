@@ -10203,5 +10203,32 @@
   "proved_step": "statement: CIRCUIT-REPRESENTED PREFIX RESIDUALS HAVE NONINCREASING RESTRICTION COST. Let F:{0,1}^k\u2192{0,1} be represented by a fan-in-two Boolean circuit with g gates. For b\u2208{0,1}, define F_b(z)=F(b,z), where z\u2208{0,1}^{k\u22121}. Then F_b has a circuit with at most g gates. Proof: Replace the input wire for the first variable by the constant b. This changes no gate and computes F_b by direct substitution. Repeating this operation for a prefix p gives the residual F_p(z)=F(p,z) with at most g gates. Thus, if a prefix residual is already supplied as an ordinary circuit, its next residual can be represented by restricting that circuit at no increase in gate count. The result does not construct the initial circuit for an existential projection F_p(z)=\u2203y H(pz,y); it therefore gives no transition bound from H_C or for arbitrary MCSP decision circuits.\nderivation: For a circuit D computing F, substitute b at its first input wire. The resulting circuit computes z\u21a6F(b,z) and has the same gate list, hence at most g gates. Iterating proves the prefix statement.\nscope: All finite fan-in-two Boolean circuits and fixed prefixes; the cost counts gates after constant substitution and excludes the cost of obtaining an initial circuit for the projected residual.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796000191.1429553,
+  "session": "pnp-desk/research/R5060",
+  "model": "gpt-6-luna",
+  "id": "S1142",
+  "proved_step": "statement: EXHAUSTIVE CHILD-VIABILITY MASK CONSTRUCTION. Let f_1,...,f_M be explicitly given fan-in-two Boolean circuits on N input bits with gate counts h_1,...,h_M. For fixed prefix p of length t<N and bit b, the mask A_{p,b}[i]=1 iff there exists z' in {0,1}^{N-t-1} with f_i(pb z')=1 can be computed in O(2^{N-t-1} sum_i(h_i+N)) time and O(M+max_i h_i+N) working space.\nderivation: For each i, enumerate all 2^{N-t-1} suffixes z', evaluate f_i on the concatenation pbz', and set output bit i exactly when at least one evaluation accepts. This is equivalent to the existential definition. Reuse evaluation workspace across candidates and suffixes. Each evaluation costs O(h_i+N), so summing over candidates and suffixes gives the time bound; storing the M output bits and one circuit/evaluation workspace gives the space bound.\nscope: Fixed prefix p and bit b; explicit finite family of fan-in-two circuits. This is an exhaustive construction and provides no polynomial transition bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1796000280.0685034,
+  "session": "pnp-desk/research/R5060",
+  "model": "gpt-6-luna",
+  "id": "S1143",
+  "proved_step": "statement: CANDIDATE-SET TRANSITION FOR EXT. Fix n,s and an explicit finite enumeration C_1,...,C_M of all Boolean circuits on n inputs having size at most s, with duplicate circuits allowed. Let Eval(C_i)=(C_i(x_0),...,C_i(x_{N-1})) in a fixed order, where N=2^n. For a prefix p of length t, let V_p={i: Eval(C_i) has prefix p}. For each b in {0,1}, V_{pb}={i in V_p: C_i(x_t)=b}. Thus, given the bit-vector for V_p, one EXT transition is computed by evaluating each enumerated C_i on x_t and masking its bit by [C_i(x_t)=b]. If one circuit evaluation costs O(s+n), this costs O(M(s+n)) Boolean operations. V_{pb} is nonempty exactly when EXT_{n,s}(pb)=1.\nderivation: An index i belongs to V_{pb} exactly when Eval(C_i) begins with pb. This holds iff it begins with p and its next truth-table bit is b, equivalently i is in V_p and C_i(x_t)=b. This proves the set identity and the masking algorithm. Evaluating all M circuits at x_t gives the stated cost; V_{pb} is nonempty iff some size-at-most-s circuit has prefix pb, by the definition of EXT.\nscope: All n,s and 0<=t<2^n, given an explicit complete enumeration of size-at-most-s circuits and the viable-candidate bit-vector. M may be exponential in s log(n+s). This does not construct transitions from an arbitrary single MCSP decision circuit H_C or imply a bound for arbitrary MCSP circuits.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1796000348.832033,
+  "session": "pnp-desk/research/R5060",
+  "model": "gpt-6-luna",
+  "id": "S1144",
+  "proved_step": "statement: DISJOINT CHILD PARTITION FOR EXT. Fix n,s, a finite indexed family C_1,...,C_M of Boolean circuits on n inputs, and an order x_0,...,x_{N-1} of the N=2^n inputs. For each prefix p of length t, let V_p={i: Eval(C_i) begins with p}. For t<N, define V_{pb}={i in V_p:C_i(x_t)=b}, for b in {0,1}. Then V_p is the disjoint union V_{p0} \u2294 V_{p1}; consequently |V_p|=|V_{p0}|+|V_{p1}|, and EXT_{n,s}(pb)=1 iff |V_{pb}|>0 when the family enumerates every circuit of size at most s.\nderivation: For each i in V_p, the circuit output C_i(x_t) is exactly one of 0 or 1. If it is 0, the truth table of C_i begins with p0, so i is in V_{p0}; if it is 1, it begins with p1, so i is in V_{p1}. Thus every element of V_p belongs to one child. No element belongs to both because a Boolean output cannot equal both 0 and 1. This proves the disjoint union and the cardinality identity. If the family is complete, a size-at-most-s circuit has prefix pb exactly when its index belongs to V_{pb}; existential quantification over circuits is therefore equivalent to V_{pb} being nonempty.\nscope: All n,s and prefixes of lengths 0<=t<N, for an explicit finite indexed circuit family; the EXT equivalence requires completeness for circuits of size at most s. This is an exact invariant and does not bound the cost of constructing child sets or give a polynomial transition bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

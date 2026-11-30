@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20247 entries from 6254 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20271 entries from 6259 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -23,12 +23,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For some explicitly specified class of reused gates under the lane restriction distribution, structural conditions on pivotal variables imply Pr[g remains nonconstant] <= C p^2 for a constant C. Test by deriving the bound from the exact distribution and search
   - There are structured CNF families and variable cuts where the number d of distinct crossing falsifying rectangles is asymptotically smaller than the number c of crossing clauses, yielding a strictly sharper rank bound than 2^c.
   - For CNF cuts where many crossing clauses induce duplicate falsifying rectangles, the distinct-rectangle parameter t yields a strictly sharper rank bound than the raw crossing-clause count c: rank(M_F)≤2^t≤2^c.
   - For a CNF cut X|Y, the satisfying-indicator matrix rank is bounded by the number of distinct sets of crossing clauses whose X-side literals are all false, which can be strictly below 2^c.
   - Some T68 O2 block-certificate interfaces may admit a fixed linear map A with affine input-dependent right-hand side and nullity O(log n), enabling polynomial-size selector composition by the fixed-matrix affine-fiber lemma.
   - For the canonical local verifier H_C of a deterministic fan-in-two circuit C, eliminating the verifier's gate-value witness by separately enumerating witness strings is unnecessary: existential projection over (suffix, gate values) has an explicit circuit of s
-  - For SC_{n,s} witness-output transducers, the final-state cardinality bound alone does not imply a per-step update-gate lower bound; any such implication would need an additional constraint linking the fixed (S,D) encoding to transition complexity.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -42,8 +42,8 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> EXHAUSTED: TURN_LIMIT
-NUMERICAL EVIDENCE on file: 3560 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3562 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
   - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is
