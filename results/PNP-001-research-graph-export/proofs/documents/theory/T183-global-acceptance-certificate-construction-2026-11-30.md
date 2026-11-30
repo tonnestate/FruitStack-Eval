@@ -739,3 +739,147 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
   - Relational certificates are not closed. Their completeness is equivalent in difficulty to the goal itself (183.60).
   - Progress therefore requires a property of M_k that follows from P=NP and forces completeness of some fixed V on M_k's diagonal. Format engineering alone cannot supply it.
 - Status: 183.58–183.60 PROVED. The 183.52 CA simulation claim is downgraded to NOT PROVED. No contradiction.
+
+## 38. Implicit relational doubling with one-sided residuals (owner, 2026-11-30), checked
+
+- **§3 (exact composition): PROVED.**
+  - For a given C_{k+1}, C_{k+1} = C_k ∘ C_k is Π2 (the combined formula ∀x,z,y ∃v is correct).
+  - Searching for C_{k+1} of size ≤ s is Σ3. Under P=NP it is solvable in time poly(m, s).
+  - No scan over all 2^m states is needed.
+- **Lemma 183.61 (one-sided doubling certificate; PROVED).**
+  - Conditions: R_0 ⊆ C_0 (with the acceptance bit kept permanently, so R_0 includes the halting self-loop); C_k ∘ C_k ⊆ C_{k+1}, i.e. E_k := C_k(x,y)·C_k(y,z)·(1 − C_{k+1}(x,z)) ≡ 0; and C_L(x_0, z)·A(z) ≡ 0.
+  - By induction R_0^{2^k} ⊆ C_k, so these conditions prove non-acceptance within 2^L steps.
+  - Form ∃(C_0..C_L) ∀(k,x,y,z). Size O(L·s·log(m+s)). Per-branch time poly(m, s) plus evaluation of R_0.
+  - Sound. It is a Σ2 format, unlike the Σ3 exact version.
+- **§6 (blow-up under P=NP): PROVED.** s_{k+1} ≤ (m + s_k)^a gives log s_L = O(a^L log(m + s_0)). P=NP gives no re-compression.
+- **§7 (owner's theorem): PROVED.**
+  - Under P=NP, uniform poly-size exact doubling circuits for all succinct transition relations up to level m exist iff P = PSPACE.
+  - (⇐) needs only P = PSPACE. (⇒) uses P=NP for the Σ3 construction.
+  - Supplement (PROVED, unconditional direction): if every succinct non-reachability instance had one-sided certificates (183.61) of poly size, then PSPACE ⊆ Σ2^P, since co-reachability is PSPACE-complete. Under P=NP this again gives P = PSPACE.
+  - So uniform small one-sided certificates are also a P=PSPACE-strength assumption.
+- **§9 (compatible projection): PROVED.**
+  - If Φ(z) = Φ(z') implies Φ(F z) = Φ(F z') and A(z) = A(z'), then F̂ is well defined and Φ∘F^t = F̂^t∘Φ.
+  - Cost caveat: checking compatibility universally over concrete states z, z' needs per-branch time ≥ the number of bits of z that Φ, F and A read. For non-local Φ this is ≥ S.
+  - For M_k's diagonal run S can reach B^a > B, so Φ must read few concrete bits (local Φ). Otherwise the check alone exceeds the budget.
+- **Lemma 183.62 (183.60 applied to the doubling format; PROVED).**
+  - 183.61 is a uniform sound Σ2 verifier with budget L·s·polylog.
+  - Take L = O(n²) and s with L·s ≤ B = 2^{o(n²)}, and let M_k be the P=NP solver for "∃ one-sided doubling certificate for non-acceptance of the addressed machine".
+  - On x_{k,n}: E ≤ D_U = 1 − E, so E = 0.
+  - Hence, under P=NP, for all large n there is no family C_0..C_L of size ≤ B satisfying the three residual conditions for M_k's own diagonal run, for any abstraction Φ whose compatibility check fits the budget.
+  - So "construct sufficiently small relations for the concrete diagonal run" (owner §12) is not a weaker task. Proving such relations exist is (W) for this format, and its success would refute P=NP. It is not achievable by construction from P=NP, because under P=NP they provably do not exist.
+- **External references (NOT REVIEWED here):** Burch et al. 1992; Clarke–Grumberg–Jha–Lu–Veith (CEGAR) 2000; McMillan 2003; Bradley (IC3) 2011; Nickelsen–Tantau 2002. These are recorded as method sources. Their invariants carry no general size guarantee, consistent with §7.
+- Status: 183.61 and 183.62 and the §7 supplement PROVED. No contradiction. The doubling format is closed in the same sense as 183.59: under P=NP it is incomplete on its own diagonal.
+
+## 39. Memory as an observable: state count, bit changes, acceptance-relevant changes (owner, 2026-11-30), checked
+
+- **Lemma 183.63 (PROVED).**
+  - (i) q ≤ min{T+1, 2^S}, so the time index gives c = ⌈log₂(T+1)⌉ = O(n²) bits. Decoding a state from its index requires simulation (η ≥ a). This is the same situation as the Kolmogorov case of §35.
+  - (ii) z_T = z_0 ⊕ ⊕_t Δ_t and w^T z_T = w^T z_0 + Σ_t w^T Δ_t: correct, a telescoping identity valid for every dynamics. Each term w^T Δ_t = w^T(F(z_t) ⊕ z_t) is a nonlinear function of z_t, so the identity itself compresses nothing.
+  - (iii) For w = the permanent acceptance bit, {t : w^T Δ_t = 1} has at most one element. Showing that it is empty is exactly non-acceptance. Any certificate of that emptiness within budget B is a sound verifier format, so 183.60 applies: under P=NP it is incomplete on its own diagonal.
+  - (iv) Causal relevance: in a TM run, step t's control state depends on step t−1's. So the causal past of the final decision contains all T steps. "Relevant changes" in the causal sense cannot be thinned below T. Eliminating any of them needs semantic or algebraic cancellation, which is again a certificate.
+  - (v) Speed of determining the relevant changes is not the bottleneck. Under P=NP, M_k(x_{k,n}) is computed in B^a = 2^{O(n^{3/2})} ≪ τ_2 anyway. The obstruction is a certificate of size and time ≤ B, which 183.59/183.60 exclude on the diagonal.
+- **What remains meaningful from this line.** A linear observation w with few relevant steps is useful only if those steps can be located by a sound sub-B certificate. That is the format question, settled negatively on the diagonal under P=NP.
+- Status: (i)–(v) PROVED. No contradiction.
+
+## 40. Inductive circuit invariants; the one-bit invariant with hard inductivity (owner, 2026-11-30), checked
+
+- **§1 corrections: agreed.**
+  - D_U simulates a deterministic machine, so there is one actual path and a correct history certifies both acceptance and non-acceptance.
+  - Tseitin contradictions are refuted by summing the F₂ equations (0 = 1). Their hardness concerns resolution and PC over other characteristics, not the linear representation.
+- **Lemma 183.64 (invariant certificate; PROVED).**
+  - Conditions: I(z_0) = 1, I(z)·(1 − I(F z)) = 0, I(z)·A(z) = 0 for all z.
+  - Checking a given I is coNP in S. Searching for |I| ≤ s is Σ2. Under P=NP it takes time poly(S, |F|, |A|, s).
+  - The three counter-witness types are correct.
+- **Example 183.64a (owner; PROVED).**
+  - The counter machine y' = y + 1 mod 2^N, a' = a ∨ Q_N(y) runs for 2^N steps.
+  - If Q_N is unsatisfiable, I = 1 + a (one bit, degree 1) is inductive.
+  - Inductivity is exactly ∀y Q_N(y) = 0, whose PC refutation needs degree Ω(N) (T138, unconditional).
+  - So invariant size s, semantic check V and formal proof length L are independent. Under P=NP the check V is in P; that gives no short PC proof (consistent with the owner rule against such transfers).
+- **Owner's theorem (§5): PROVED.**
+  - Under P=NP: uniform poly-size inductive invariants for all safe succinct systems ⇔ P = PSPACE.
+  - Unconditionally, the existence direction implies PSPACE ⊆ Σ2^P. This is the invariant form of the §38 supplement.
+- **Lemma 183.65 (diagonal application; PROVED).**
+  - In the Σ2 architecture the semantic check V is absorbed by the universal quantifier. Per branch, only the evaluation of I, F, A on one state z counts, costing poly(S_z, s).
+  - The formal proof length L plays no role in the diagonal argument. Only s and the per-branch evaluation cost matter.
+  - The invariant format is a sound Σ2 verifier, so 183.60 applies. Under P=NP, for all large n, M_k's own diagonal run has no inductive invariant I with s + poly-evaluation cost ≤ B (for the format's own solver M_k).
+  - Corollary: if that run used space S ≤ B^{o(1)}, every inductive invariant of it, including the reachable-set predicate, would need circuit size > B^{1−o(1)}. This is consistent with the trivial upper bound T·S = B^{a+o(1)}.
+- **Classification.** In the Ein-Bit example the complexity sits in V. On the diagonal under P=NP it is forced into s (183.65). The four-resource view (S, s, V, L) localises the obstruction: for D_U only s and per-branch evaluation are relevant.
+- **External references (NOT REVIEWED):** Feldman et al. 2020/2021; Feldman–Shoham 2022; Bradley 2011. The fence condition is recorded as a candidate structural criterion. It gives no existence guarantee.
+- Status: 183.64, 183.64a and 183.65 and the §5 theorem PROVED. No contradiction.
+
+## 41. Families of formats, reflection chain, formally certified verifiers (owner, 2026-11-30), checked
+
+- **Correction to 183.63 (accepted).**
+  - (i) "Decoding from the time index requires simulation (η ≥ a)" is only an upper-bound statement. A lower bound on η must be proved separately. On the diagonal under P=NP it is supplied by 183.59 (K_lok > B); for general runs it is not known.
+  - (iv) The causal chain through all T steps is a syntactic dependency, not a lower bound on certification or decoding (rule 90, XOR chains: §36).
+- **Lemma 183.66 (format families; PROVED).**
+  - For any finite or uniformly described family V_1..V_m of sound verifiers with bounded quantifier depth and joint budget 2^{o(n²)}, E_* = ∨E_i is again one sound format.
+  - By 183.60, under P=NP, E_i(x_{*,n}) = 0 for all i on the diagonal of the joint solver M_*.
+  - Combining mechanisms therefore never escapes the diagonal.
+- **Lemma 183.67 (constant decision vs. certificate; PROVED under P=NP).**
+  - D_U restricted to {x_{k,n}} is eventually constant 1 (size O(1)), while K_lok(H_{k,n}) > B.
+  - The two bounds concern different objects: the decision value and the certificate or history. They do not conflict.
+- **Lemma 183.68 (reflection chain never closes; PROVED under P=NP).**
+  - (i) Inside the reductio, V' := V ∨ [x = x_{k,n}, n ≥ n_0] is sound. Its solver M_{k'} has a new diagonal with E'(x_{k',n}) = 0. Each step closes the old gap and opens a new one.
+  - (ii) The limit fails. Let V^ω accept x_{j,n} for every solver j of the chain, including its own index (by the recursion theorem). Then V^ω accepts its own diagonal x_{ω,n}, so E^ω(x_{ω,n}) = 1, M_ω(x_{ω,n}) = 1 and D_U(x_{ω,n}) = 0. So V^ω is unsound.
+  - A sound verifier can include all earlier diagonals, never its own. This is the resource-bounded analogue of Löb/Gödel II.
+- **Lemma 183.69 (formally certified meta-verifier; PROVED, conditional on the soundness of F).**
+  - Let the meta-verifier accept (V, π, w) where π is an F-proof of ∀x(E_V(x) ⇒ D_U(x)) and w is a V-certificate, all within budget. It is sound if F is sound, so 183.60 applies.
+  - Under P=NP, all F-certified formats fail simultaneously on the meta-solver's diagonal.
+  - The meta-verifier's own soundness is a reflection principle for F. By Gödel II it is not F-provable in general, so it is not itself among its formats. This is consistent with 183.68.
+- **Meta-consequence for the certificate route.**
+  - Every route of the form "certificate completeness on the diagonal" is, under P=NP, provably false for each fixed sound format and family (183.60, 183.66, 183.69).
+  - It cannot be repaired by adding derived truths (183.68).
+  - A contradiction must therefore come from a source that is not a sound verifier with sub-diagonal budget, i.e. not from certificate completeness at all.
+- **External references (NOT REVIEWED here):** Korten–Santhanam CCC 2025 (constructing time-bounded random strings); Liu–Pass (local time-bounded compression); Pudlák (consistency and complexity of computations; incompleteness in the finite domain); Pudlák (reflection principles, propositional proof systems, theories). They are recorded as context for 183.67–183.69.
+- Status: 183.66–183.69 PROVED (183.69 conditional on the soundness of F). No contradiction.
+
+## 42. Structural candidates for M_k: space, depth, periodic affine dynamics (owner, 2026-11-30), checked
+
+- **Literature (owner corrections accepted; NOT REVIEWED here).**
+  - Pudlák's strong finite-consistency statements and Krajíček's hard-generator statements are conjectures. Korten–Santhanam rest on hardness assumptions. None is used as a premise.
+  - New circuit-bound claims (ECCC TR26-313; OpenAI/Anthropic VP ≠ VNP preprints of 23/24 Nov 2026) are recorded only. They would not give P ≠ NP and are not used.
+  - Williams' NEXP ⊄ ACC^0 is an unconditional theorem.
+- **Lemma 183.70 (space; PROVED under P=NP).**
+  - The simulation decoder gives K_lok(H) ≤ Õ(T_h). So 183.59 forces T_h > B/polylog, and with T_h ≤ 2^{S_eff}, S_eff ≥ log₂ B − O(log log B) = n^{3/2} − O(log n).
+  - This is correct but weak: it is the trivial T ≤ 2^S bound applied to a run forced to be longer than B.
+- **Lemma 183.71 (depth decoder; PROVED).** A uniformly addressable circuit family of depth D, fan-in f and gate-access cost g gives single-bit access in O(g·f^D). For binary gates this fits the budget if g·2^D = o(B).
+- **Lemma 183.72 (periodic affine decoder; PROVED).**
+  - For v_{t+1} = A_t v_t + b_t with homogenised matrices M_t of period p: v_T = (M_{r−1}⋯M_0)·P^q·v_0 with P = M_{p−1}⋯M_0 and T = qp + r. Correct, including the order of the factors.
+  - Cost O((p + log T)·h^ω) instead of h³. The condition becomes π + ωρ < 1, slightly weaker than the owner's π + 3ρ < 1.
+  - Periodicity of the transition law, not of the states, is the right notion, since terminating runs never repeat states.
+- **Lemma 183.73 (all three candidates excluded on the diagonal; PROVED under P=NP).**
+  - Each candidate, if it describes the full history within budget, is a decoder in the sense of 183.58, with description u = (circuit/matrices/basis) and query time ≤ B. Its correctness is checked by the local identities of 183.58. So 183.59 excludes it on M_k's diagonal for all large n.
+  - If instead it describes only an acceptance-relevant observation, its consistency with the machine transition is a universal local check. It is then an invariant or decoder format, and 183.60/183.65 exclude it.
+  - Hence the owner's target ("eliminate the nonlinear parts by exact-one relations so that a small recursively composable algebra remains") is, for the diagonal run of the corresponding format's solver, provably false under P=NP. This holds whenever that algebra's correctness can be checked within budget, which is the case for affine laws checked step by step.
+  - The candidates are not wrong as mechanisms. Rule 90 and exact-one examples have them. But P=NP forces their absence exactly where the contradiction would need them.
+- **Consequence.** Every structural property considered so far (space, depth, affine periodicity, invariants, decoders, relational doubling) is budget-checkable. So it falls under 183.60/183.66 on the diagonal of its own solver. Consistent with §41: the contradiction cannot come from such a property.
+- Status: 183.70–183.73 PROVED. No contradiction.
+
+## 43. Exponent chain decided; Williams transfer under P=NP (owner, 2026-11-30), checked
+
+- **Correction of §41 ("meta-consequence") and §42 (owner; accepted).**
+  - 183.60/183.66/183.69 prove incompleteness under P=NP. They do not exclude certificate completeness as a proof route.
+  - Correct statement: deriving completeness on the diagonal from P=NP is equivalent to deriving ⊥ from P=NP. The forward direction uses 183.60; the backward direction is ex falso.
+  - So the route is a reformulation of the goal, not a reduction of it. It is not ruled out. The wording "cannot come from" in §41 and in Remark 6AD.66 is withdrawn.
+- **Lemma 183.74 (constant-exponent reflection chain; PROVED under P=NP).**
+  - Let E_j = E_0 ∨ ∨_{i<j} 1_{H_i}, where H_i is the diagonal family of M_i above its fixed threshold length. M_j tests membership in H_0..H_{j−1} in time C_j·n, then runs M_0.
+  - So T_{M_j} = O_j(B^a) with the same a for every fixed j.
+  - The answer to the KOMBINATIONEN question of §42 is no: the chain does not force growing exponents. A uniform chain with j growing with n is not covered and not needed for this refutation.
+  - The exponent-chain route is closed.
+- **Lemma 183.75 (circuit consequence of P=NP; PROVED, known type).**
+  - Directly: "∃ truth table f ∀ circuits C of size ≤ 2^n/(2n): C ≠ f", with the lexicographically first such f, is Δ3 over 2^n-size objects. So Δ3-E ⊄ SIZE(2^n/(2n)).
+  - Under P=NP, padding gives Δ3-E ⊆ E, hence E ⊄ SIZE(2^n/(2n)). This is 183.37 in circuit language.
+  - The owner's route via Williams' fast-SAT ⇒ lower-bound transfer gives the weaker E ⊄ P/poly. It is consistent with this but not needed.
+  - No contradiction: the time hierarchy and these circuit bounds coexist under P=NP.
+- **Williams (owner's reading of the original, NOT REVIEWED here).**
+  - The scheme is: fast SAT for a restricted class, plus succinct witnesses assumed small, plus the hierarchy, giving a lower bound.
+  - Under P=NP the SAT side is free. The missing side is the existence of small witnesses for the exponential computation. On the diagonal this is exactly what 183.59/183.73 force to fail.
+  - So the Williams architecture under P=NP turns into a circuit lower bound for E, not into a contradiction.
+- **State of the gap (unchanged, stated precisely).** A time speedup D_U ∈ DTIME(2^{o(n²)}), or an equivalent statement, must be derived from P=NP. Every budget-checkable structural route to it is, under P=NP, false on its own diagonal. A derivation must therefore prove such a property from P=NP, i.e. derive ⊥. No reduction of this step is known.
+- Status: 183.74 and 183.75 PROVED. The §41 wording is corrected. No contradiction.
+- **Addendum to 183.74 (owner; PROVED).** Since C_j·n ≤ C·B(n)^a for n ≥ n_j, T_j(n) ≤ 2C·B(n)^a. This holds with the same exponent and the same constant for every fixed j; only the threshold n_j depends on j.
+- **Correction to 183.73 and to the §42/§43 KOMBINATIONEN lines (owner; accepted).**
+  - "Only properties whose verification costs more than B remain" does not follow.
+  - 183.73 shows that P=NP excludes each budget-checkable structure on its own diagonal. It does not show that deriving such a structure from P=NP is impossible as a strategy: that derivation would be the contradiction itself.
+  - Correct reading: the derivation contains the whole difficulty. It is not excluded.
