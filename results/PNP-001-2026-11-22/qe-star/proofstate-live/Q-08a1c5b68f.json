@@ -9229,5 +9229,65 @@
   "proved_step": "statement: Fixed-width transition synthesis bound for full SEARCH. Fix a layer t of a finite length-N witness-search task. Suppose every live length-t prefix has an injective code in {0,1}^S and, if any dead prefix exists, all dead prefixes share one code distinct from every live code. Let L_t be the number of live prefixes and \u03b4_t=1 iff at least one dead prefix exists. Prescribe a successor code for each live prefix and next input bit, and prescribe successors for the dead code if present. In the fan-in-two AND/XOR basis with free NOT/constants and unrestricted fan-out, these constrained transitions extend to an S-output circuit of size at most S(2r_t\u22121), where r_t=2(L_t+\u03b4_t), for S\u22651. Proof: There are L_t+\u03b4_t distinct source codes. Pairing each with either of the two input bits gives exactly r_t distinct constrained points in {0,1}^{S+1}. For each constrained point z form its minterm \u03bc_z, the AND of its S+1 literals, using S binary AND gates. For output coordinate j, XOR the \u03bc_z over points whose prescribed successor has bit j equal to 1; if there are k_j such points this takes max(k_j\u22121,0) XOR gates. Each constrained point activates exactly its own minterm, so all prescribed outputs are realized. The total is at most r_t S + \u03a3_j max(k_j\u22121,0) \u2264 r_t S+S(r_t\u22121)=S(2r_t\u22121). This is only an upper bound on G for the fixed code assignment; it does not establish optimal G_max, a lower bound, or a Pareto point for SC_{n,s}.\nscope: Finite layered full-SEARCH transition layer; fixed injective S-bit live-prefix codes and one distinct shared dead code when needed; S\u22651; fan-in-two AND/XOR gates, free NOT/constants, unrestricted fan-out. Generic synthesis upper bound only.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796074669.3778346,
+  "session": "pnp-desk/research/R5186",
+  "model": "gpt-6-luna",
+  "id": "S1008",
+  "proved_step": "statement: Final-decoder lookup lemma. Let X be a finite input set, F be the valid inputs, and W(x) be a nonempty finite valid-output set for each x in F. If a deterministic streaming machine ends in an injective code c(x) for each x in F, with designated rejecting codes for invalid inputs, then a final decoder can output a valid witness on F and reject outside F without changing any transition circuit: choose w_x in W(x) and set D(c(x))=w_x. Conversely, if W(x) and W(y) are disjoint, any correct deterministic final decoder requires different final states for x and y. Scope: arbitrary finite relations and unrestricted final decoder; no decoder-size bound.\nproof: For every x in F choose w_x in W(x), which exists by nonemptiness. Set D(c(x))=w_x. Since c is injective, these assignments do not conflict. Set D to reject on designated invalid-input codes. The transitions are unchanged, so their gate costs are unchanged. Conversely, if x and y share a final state, determinism forces the decoder to give the same output on both. That output cannot be valid for both when W(x) and W(y) are disjoint, so correctness on both inputs is impossible.\nscope: Finite witness relations, injective valid-input terminal codes, and unrestricted final decoding; no asymptotic or decoder circuit-size claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796074836.3387613,
+  "session": "pnp-desk/research/R5186",
+  "model": "gpt-6-luna",
+  "id": "S1009",
+  "proved_step": "statement: Uniform-suffix witness packing lemma. Let W be a witness relation on inputs of length N, and let T be a deterministic one-pass transducer with a common terminal decoder that is correct on every input. Fix t and a set P of length-t prefixes. Suppose there is one suffix u of length N-t such that for every distinct p,q in P, W(pu) and W(qu) are disjoint. Then the states reached after the prefixes in P are pairwise distinct, so T has at least |P| reachable layer-t states and at least ceil(log2 |P|) state bits. Proof: If p and q reached the same state, processing the same suffix u from that state would end in the same terminal state by determinism. The common decoder would return the same output y. Correctness requires y in W(pu) and W(qu), contradicting disjointness. Thus the prefix states are pairwise distinct; encoding |P| distinct states requires 2^S >= |P|. This is a uniform-suffix specialization that can be checked by one completion per prefix pair, unlike the pair-dependent suffix criterion; it does not yet exhibit a nontrivial packing in SC_{n,s} or bound update gate count.\nproof: Let p,q be distinct elements of P. Assume for contradiction that their layer-t states coincide. Because the machine is deterministic and receives the identical remaining suffix u, the two runs have identical state after each subsequent symbol, hence the same terminal state. The decoder is a function of that terminal state, so it outputs the same y on both inputs pu and qu. Correctness on every input implies y belongs to both witness sets W(pu) and W(qu), contradicting their assumed disjointness. Therefore all states indexed by P are distinct. A machine with S bits has at most 2^S states, hence 2^S >= |P| and S >= ceil(log2 |P|).\nscope: Finite length-N witness relations and deterministic one-pass transducers with a common terminal decoder; the same suffix works for all pairs in P. No bound on transition circuit size. This criterion alone does not close G0190 until instantiated with a nontrivial SC_{n,s} packing.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796074906.188771,
+  "session": "pnp-desk/research/R5186",
+  "model": "gpt-6-luna",
+  "id": "S1010",
+  "proved_step": "statement: SC truth-table common-suffix packing. Fix n,s, let F_{n,s} be the valid N-bit truth tables, where N=2^n, and let W(z) be the circuit encodings in C_{n,s} computing z. Fix t and a suffix u of length N-t. For any set P of length-t prefixes such that pu is in F_{n,s} for every p in P, every correct deterministic one-pass SEARCH transducer with a common final decoder has at least |P| distinct states at layer t, hence at least ceil(log2 |P|) state bits. Proof: For distinct p,q in P, pu and qu are distinct truth tables. Thus W(pu) and W(qu) are disjoint: a circuit cannot compute two different truth tables. If p and q reached the same state, reading the shared suffix u would lead to the same terminal state and decoder output, which would have to belong to both disjoint witness sets. So their states differ. This is a fixed-suffix SC witness-packing result; it gives no transition-gate lower bound.\nproof: Let p and q be distinct elements of P. Since pu and qu differ in their first t bits, they are distinct complete truth tables. A circuit encoding computing pu cannot compute qu, so W(pu) intersect W(qu) is empty. If the transducer reached the same state after p and q, determinism on the identical remaining suffix u would give the same terminal state. The common decoder would then return the same output on both inputs, but correctness requires that output to be in both W(pu) and W(qu), a contradiction. Therefore all prefixes in P reach distinct states. A machine with S state bits has at most 2^S states, so 2^S >= |P| and S >= ceil(log2 |P|).\nscope: Finite truth-table search for any circuit class C_{n,s}; fixed t and suffix u such that every pu in the chosen P-set is valid; deterministic one-pass transducer with common final decoder. State-width bound only; no update-gate or asymptotic lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796075035.4544897,
+  "session": "pnp-desk/research/R5186",
+  "model": "gpt-6-luna",
+  "id": "S1011",
+  "proved_step": "statement: Raw-prefix zero-gate boundary lemma. For every stream length N>=1 and every family F subseteq {0,1}^N, a deterministic layered transducer with N state bits can preserve the entire prefix after each step using zero Boolean update gates: at layer t, store the t input bits in coordinates 1,...,t and set the unused coordinates to 0; on input b, the next state is obtained by wiring b into coordinate t+1 and retaining all existing coordinates by wires. All prefixes at a fixed layer have distinct states, so live and dead prefixes are separated, and the final state determines membership in F (or can be passed to any fixed decoder).\nproof: At layer 0 use the all-zero state. Inductively, if the state after prefix p of length t has p in its first t coordinates and zeros thereafter, then on next bit b the wiring update outputs the encoding of pb in the first t+1 coordinates and zeros thereafter. Thus by induction the layer-t state uniquely encodes p. Distinct prefixes have distinct encodings, which implies in particular that every live prefix is distinct from every dead prefix. Since the final state encodes the whole length-N input, any specified membership predicate on F can be decoded from it. The update consists only of wires and a constant initialization, so its Boolean gate count is zero.\nscope: All N>=1 and all Boolean membership families F subseteq {0,1}^N in the model permitting layer-dependent wiring, N state bits, free constants/initialization, and decoder computation counted separately. This establishes only the S=N boundary; it gives no result for S<N and no SC-specific G_max trade-off.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796075187.5803387,
+  "session": "pnp-desk/research/R5186",
+  "model": "gpt-6-luna",
+  "id": "S1012",
+  "proved_step": "statement: Reachable-row update-circuit bound. Let S>=1, let R be any set of r points in {0,1}^{S+1}, and let g:R->{0,1}^S be any prescribed partial map. In the fan-in-two AND/OR basis with free NOTs, constants, and unrestricted fan-out, g extends to a total circuit of size at most S(2r-1) when r>=1, and size 0 when r=0. Consequently, if a layer has K_t reachable residual states encoded by S-bit strings, its prescribed transition map on reachable state/input pairs has an extension of size at most S(4K_t-1) for K_t>=1.\nproof: For each point a in R, form its exact minterm on the S+1 input bits. A minterm of S+1 literals takes S binary AND gates; NOTs are free. For each of the S output coordinates, OR the minterms whose prescribed output has that coordinate equal to 1. This uses at most r-1 OR gates per coordinate; if there are no such minterms, use the free constant 0. On any point of R exactly its own minterm is true, so the circuit agrees with g there. The total is at most rS+S(r-1)=S(2r-1). For r=0, the constant-zero map suffices. In the residual-state application there are at most 2K_t reachable state/input pairs, so substitution gives at most S(2(2K_t)-1)=S(4K_t-1).\nscope: Finite partial maps on S-bit state plus one input bit, in the stated basis and cost convention. This is an upper bound for a fixed encoding; it gives no minimum update cost, no lower bound, and no value of G_max for SC or its controls.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796075249.550377,
+  "session": "pnp-desk/research/R5186",
+  "model": "gpt-6-luna",
+  "id": "S1013",
+  "proved_step": "statement: Counted-basis reachable-row extension bound. Let S>=1, R be a subset of {0,1}^{S+1} with r>=1, and g:R->{0,1}^S be any prescribed map. In the basis AND, XOR, NOT, constants, with every nonconstant gate counted and unrestricted fan-out, g extends to a total circuit using at most 2rS+r+S+1 gates. For r=0, the zero extension costs 0.\nproof: Negate each of the S+1 input bits once. For each of the r rows form its exact minterm by ANDing its S+1 literals, using S AND gates; negate each minterm once. For output coordinate j, let A_j be the rows assigned 1. If A_j is empty use constant 0. Otherwise AND the negated minterms indexed by A_j, using |A_j|-1 gates, and negate the result. This computes the OR of the corresponding minterms. On each row of R exactly its own minterm is true, so outputs agree with g. Total gates are at most (S+1)+rS+r+S(r-1)+S = 2rS+r+S+1. The r=0 case is the constant-zero map.\nscope: Finite partial maps on S state bits plus one input bit, counted AND/XOR/NOT basis with constants and unrestricted fan-out. This is only an upper bound for a fixed encoding; it gives no minimum G_max or lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
