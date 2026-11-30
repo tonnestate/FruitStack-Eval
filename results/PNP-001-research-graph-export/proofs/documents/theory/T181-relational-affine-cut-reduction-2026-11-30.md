@@ -59,3 +59,36 @@ Base: T162 (forcing, relations), T163 §4 (nf_affine keeps the AND skeleton), T1
 - OBL-Ω: OPEN. P != NP is NOT claimed.
 
 COMBINATIONS: T180 + linear observations -> RESULT (kernel criterion, owner); quadratic layers + coefficient test -> RESULT (O(s²) deterministic, 16384/16384); polar form + basis -> RESULT (affine growth, owner); AND gate + affine space -> RESULT (Lemma 181.1: forcing, tying, cancellation); Lemma 181.1 + T162/T163-nf_affine -> RESULT (Prop 181.2 affine invariants = closure of existing EO mechanisms); deterministic test -> RESULT (Σ2 format, Remark 181.3); compact (A_t,b_t) for D_U -> OPEN; non-affine invariants -> NOT_EXAMINED
+
+## 6. Addendum: exact affine preimage decomposition (owner message 2026-11-30)
+- **Owner content.**
+  - Single-AND transition U(z) = Mz + d + v·a(z)b(z), and next invariant {Ay = c}.
+  - Preimage condition: Lz + h + η·ab = 0, with L = AM, h = Ad + c, η = Av.
+  - If η = 0 the product drops out.
+  - If η ≠ 0, ab|_X is affine ⇔ a, b or a+b is constant on X. This is the same statement as Lemma 181.1; the owner's proof uses the polar form.
+  - Six reduction rules: a=0→0, a=1→b, b=0→0, b=1→a, a+b=0→a, a+b=1→0.
+  - U^{-1}(I^+) = ∪_k X_k, and every affine X ⊆ U^{-1}(I^+) lies in some X_k.
+  - Explicit (A^-_k, c^-_k) by Gaussian elimination, and chain normalisation backward from I_T = {z_acc = 1}.
+- **Verified (PROVED; checked).**
+  - Containment. If η_i = 1 for some row i, then ab = (Lz+h)_i is affine on X. The case split applies, and on the chosen case ab = f_k, so X ⊆ X_k.
+  - The union is exact, since every point lies on some case line. The two cases a = 0, a = 1 alone already cover all points; the six cases matter for *affine containment*, not for covering.
+  - Script `T181/preimage.py` reproduces the owner's count exactly: 8192 transitions (a, b, r affine on F_2^3, η ∈ {0,1}) × 51 affine subspaces = 417792 inclusion checks, 0 deviations, with exact unions as well.
+- **Chain normalisation (PROVED).**
+  - Let (I_t) be a valid affine chain and J_{t+1} ⊇ I_{t+1} already chosen.
+  - Then I_t ⊆ U_t^{-1}(I_{t+1}) ⊆ U_t^{-1}(J_{t+1}), so I_t lies in some component J_t, and U_{t−1}(I_{t−1}) ⊆ I_t ⊆ J_t.
+  - Hence every affine certificate normalises to a chain fixed by the choice word κ ∈ {0,…,6}^T, and z_0 ∈ I_0 ⊆ J_0.
+- **Remark 181.5 (PROVED): the choice word is trace information.**
+  - In the normalised chain J_t is determined by κ|_{[t,T)}.
+  - A choice κ(t) ≠ 0 asserts a linear fact about the true trace at a gate whose product reaches the relations (η ≠ 0). For example, "a = 0" is the forcing value a(z*_t) = 0. Such a choice must hold along z*, because z*_t ∈ J_t by forward induction from z_0.
+  - So |{t : κ(t) ≠ 0}| is the number of *relevant* multiplicative gates: those that are not eliminated by η = 0. κ records the forcing or tying fact at each of them.
+  - This is the affine form of the support S of T174/T180. The new feature is that tying facts (a+b const) replace value facts where possible.
+- **Remark 181.6 (PROVED): the cost of the normalised form.**
+  - Even with κ succinct, (A_t, c_t) is a backward linear recursion over all later steps. Evaluating it at a given t by unrolling costs about T − t Gaussian steps.
+  - So in this regime OBL-Ω requires two things:
+    - a succinct κ, i.e. a succinct relevant-gate set with its forcing/tying facts;
+    - a 2^{O(n)}-time evaluation of the backward linear recursion t ↦ (A_t, c_t), i.e. its compression by repeated squaring or a closed form.
+  - Neither is known for D_U.
+- Scope (owner): affine invariants, one multiplicative gate per step. Non-affine invariants: NOT_EXAMINED.
+- OBL-Ω: OPEN. P != NP is NOT claimed.
+
+COMBINATIONS (addendum): Lemma 181.1 + preimage -> RESULT (six-case decomposition, 417792/417792 reproduced); decomposition + backward induction -> RESULT (chain normalisation to choice word κ); κ + T174/T180 support -> RESULT (Remark 181.5: κ ≈ forcing/tying facts on relevant gates); normalised chain -> OPEN (Remark 181.6: succinct κ + fast backward linear recursion = OBL-Ω in affine regime)
