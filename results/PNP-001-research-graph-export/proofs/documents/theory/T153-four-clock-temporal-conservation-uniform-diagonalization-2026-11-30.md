@@ -234,3 +234,59 @@ Nontrivial couplings:
 The bookkeeping identities R + Φ = R_max and (T−H)C = G are not documented in PNP-001. Under any reading as bookkeeping identities, they hold by definition of their terms and carry no lower bound (order §9). They were therefore not used.
 
 No claim about P vs NP.
+
+## 10. Owner 2026-11-30: closure synthesis — the four clocks with UGR, UAF, USCCL and TACCL, and the transfer to the time hierarchy
+Adopted results with their validity conditions. These are not re-examined; the sources are given for each.
+- **USCCL** (T86 §2, T95 E9, statements 17585/17920/17924):
+  - Validity: a representation-width invariant min_B μ(H_B) = μ(G K_2). It is invariant only under block-local recodings (17924 (4)).
+  - Lower bound content: none. The only quantity is an output-counting bound (USCCL-GATE s_min = n+3m).
+  - The only law that holds across arbitrary encodings is the counting law L4 (register bits ≥ log₂ Z_i), which is a space law.
+  - Proof relativizes (17920 (3)).
+- **UGR / Universal Blow-Up Graph** (T136 §27 layer rule):
+  - Statements about A_D alone; a merged view must name its layer.
+  - Time-free: T93 §12 TEST 2 shows that time-free measures see K(X) = O(log m) as trivial.
+- **UAF / TACCL** (T152):
+  - Function-level F₂ measures on care sets: M = D + J, temporal balance, caps D_t, cod ≤ S+1.
+  - Encoding shift only under uniformly computable re-encodings (L7 plus order §12).
+- **Four clocks:** K1–K3, H1–H3, Thm 1–5 (§2–§5).
+
+**Theorem 7 (two-sided structure of every proof of B; PROVED).** Any proof of B via a measure μ on transition families must establish:
+- **(α) Upper side:** μ(Δ) ≤ poly for every Δ ∈ FP.
+- **(β) Lower side:** μ(Δ) is superpolynomial for every correct transition family.
+
+(β) also applies to the correct family MMW^{TQBF}, which lies in FP^{TQBF} (Thm 6(i)). Hence μ separates FP from FP^{TQBF} on that family, and **(α) must fail relative to TQBF**: (α) is non-relativizing.
+
+**Corollary 7 (classification of the PNP-001 tools).** None of the adopted tools can supply (α):
+- **USCCL:** no lower bound; relativizes; representation class only.
+- **UGR/Blow-Up:** time-free (T93 TEST 2); statements per layer.
+- **UAF/TACCL:** function-level. A measure on functions does not see how they are computed: μ(Δ) is the same for Δ ∈ FP^{TQBF} and for an FP function with the same table. An FP-upper bound for a function-level μ that is to fail for FP^{TQBF} must be at least as strong as superpolynomial circuit size for some FP^{TQBF} function. With the (β) side this is the stronger target NP ⊄ P/poly (T152 §5).
+- **Four clocks / time hierarchy:** relativize (Thm 6(ii)).
+
+This is not a matter of missing effort. It is proved: (α) cannot be built from these tools. The existing PNP-001 results therefore **cannot** close the transfer search-MCSP ↔ time hierarchy.
+
+**Use of the time hierarchy that remains possible (checked).** The hierarchy can only enter as the final step, after a non-relativizing collapse. The pattern is Williams' algorithmic method: algorithm + non-relativizing structure ⇒ collapse ⇒ contradiction with a hierarchy.
+
+For B the collapse would have to be: ¬B ⇒ C ⊆ DTIME(t) for a class C with C ⊄ DTIME(t) provable by the hierarchy. Candidates from ¬B (all PROVED or [cited]):
+- **(a) Natural property.** ¬B gives a deterministic N·polylog N-time, polylog N-space test "T has a circuit of size ≤ n²". It is large: a random T fails it, by the counting of H3(a) (2^{ℓ(n²)} ≪ 2^N). It is useful against SIZE(n²).
+  - Consequence [Razborov–Rudich, cited]: no PRF family in SIZE(n²) on n inputs is secure against uniform one-pass distinguishers with polylog N space and polylog N update.
+  - That is a consequence of ¬B believed to be false, but no contradiction: such PRF security is not provable, since it implies P ≠ NP.
+- **(b) Easiness amplification (MW CCC17).** It needs as premise that **time-bounded computations have small circuits** (nonuniform compression). ¬B is a search algorithm; it finds circuits only if they exist and creates no existence. So the MW premise does not follow from ¬B (no implication known; the MCSP search delivers no circuits for tableau functions with large circuit complexity).
+- **(c) Composite route (Thm 4/5c).** It gives SAT and SuccSearchMCSP in N·poly(n) time, which is brute-force level, so no hierarchy collapse. This is the accounting lemma of §6.
+
+**Result of the closure attempt.** No implication ¬B ⇒ (collapse that contradicts a hierarchy) exists among (a)–(c) or in the PNP-001 tools. Theorem 7 shows why: the collapse step must be non-relativizing.
+
+The exact remaining mathematical transfer statement, stated in the form of the algorithmic method:
+- **OBL-153′ (OPEN):** there are a class C and a time bound t with C ⊄ DTIME(t) by the hierarchy theorem, and a proof of "search-MCSP[n²] ∈ Streaming[poly, poly] ⇒ C ⊆ DTIME(t)" that does not relativize. Necessarily it fails relative to TQBF, where the premise holds.
+- Necessary conditions (PROVED above):
+  - it uses more than OR/popcount/S₅-type composite hardness (Thm 5);
+  - it uses no generic skip (5b);
+  - it uses no function-level measure (Cor 7);
+  - it is not a nonuniform lower bound (T152 §5).
+- The closest documented ingredient of the right type is the non-relativizing uniform lower bound of Murray–Williams CCC17 (fixed-polynomial, LOGSPACE uniformity).
+- A transfer from fixed-polynomial to all polynomials for a fixed problem is again "fixed problem vs all polynomials" (§7), the same type as P ≠ NP.
+
+**Status (final for T153):**
+- PROVED: Thm 1–7, K1–K3, H1–H3, Cor 4, Cor 7, Prop 3a.
+- REFUTED: AL, generic temporal speedup, hierarchy transfer from relativizing or function-level ingredients.
+- OPEN: B, T127.B(b), (40a), OBL-153′.
+- No proof of P ≠ NP and no claim of one.
