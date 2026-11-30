@@ -10370,5 +10370,75 @@
   "proved_step": "statement: CONSTANT-FREE ONE-HOT TRANSITION CIRCUIT LEMMA. For finite sets Q,Q' of sizes q,r and deterministic transitions \u03b4_b:Q\u2192Q'\u222a{\u22a5} for b\u2208{0,1}, a fan-in-two AND/OR/NOT circuit with no constants computes the next one-hot vector on every valid one-hot source vector x and input bit u using at most 2q+3r+1 gates. Proof: For each target j and b, let P_{j,b}={i:\u03b4_b(i)=j}; form a_{j,b}=OR_{i\u2208P_{j,b}}x_i only for nonempty groups. Across all groups there are at most 2q source incidences, so binary OR trees cost at most 2q gates. Share one NOT gate for \u00acu. For each target j: if both groups are nonempty, output (\u00acu AND a_{j,0}) OR (u AND a_{j,1}) using 3 gates; if only the zero group is nonempty, output \u00acu AND a_{j,0}; if only the one group is nonempty, output u AND a_{j,1}; if neither is nonempty, output u AND \u00acu. These cases use at most 3 gates per target and are exact on valid one-hot inputs. Total is at most 2q+3r+1. Undefined transitions omitted from Q' produce the all-zero target vector.\nderivation: Omit empty OR groups rather than assuming constant gates. Handle each target according to whether zero, one, or both predecessor groups are nonempty; in the zero-group case construct the constant-zero behavior as u AND NOT u.\nscope: All finite two-symbol deterministic transition tables; fan-in-two AND/OR/NOT with no constants; valid one-hot source vectors.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796034336.0212781,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "id": "S1159",
+  "proved_step": "statement: LEVEL-DEPENDENT RESIDUAL TRUTH-TABLE UPDATE LEMMA. Let N be a nonnegative integer and L subseteq {0,1}^N. At depth t, encode each prefix p by the bit vector v_p indexed by suffixes z in {0,1}^{N-t}, with v_p[z]=1 exactly when pz belongs to L. For t<N and b in {0,1}, the child vector v_{pb} is exactly the half of v_p indexed by suffixes whose first bit is b: v_{pb}[z']=v_p[bz']. Consequently the transition from v_p to v_{pb}, given b, is coordinate selection and has a fan-in-two Boolean circuit with zero gates (each output is a selected input wire), using 2^{N-t-1} output wires. The encoding uses 2^{N-t} state bits at depth t. Proof: for every suffix z' of length N-t-1, the definition gives v_{pb}[z']=1 iff pbz' in L, which iff v_p[bz']=1. Thus every child coordinate is the corresponding parent coordinate. This is an exact transition representation for every finite L, but its state width is exponential at shallow depths and so it does not yield a polynomial-space streaming algorithm or a bound for compact encodings such as H_C.\nderivation: At depth t store the truth table of R_p in suffix order. Given b, output the coordinates indexed by bz' for all suffixes z' of the next length. The coordinate identity follows immediately from the definition of R_p; wiring these coordinates requires no Boolean gates. The vector length is 2^{N-t}, so the representation is generally exponential.\nscope: All finite L subset {0,1}^N, all 0<=t<N. Gate count excludes wires and assumes level-dependent state width and direct wire selection; it makes no uniformity, initialization-cost, or compact-state claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034780.1083713,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "id": "S1160",
+  "proved_step": "statement: ONE-BIT PREFIX-VIABILITY SUMMARY IS INSUFFICIENT. For every N>=1, there exist finite languages L0,L1 subseteq {0,1}^N with the same root-residual nonemptiness bit but different nonemptiness bits for their 0-child residuals. Proof: take L0={0^N} and L1={1 0^(N-1)}. Both root residuals are nonempty. The 0-child residual of L0 contains 0^(N-1), while the 0-child residual of L1 is empty, since its unique word starts with 1. Thus no deterministic update rule whose entire state is the single bit [R_epsilon is nonempty] and whose input is the next bit b can correctly output the child nonemptiness bit for all finite languages.\nderivation: Construct two singleton languages with opposite first bits; both root residuals are nonempty, while exactly one has a nonempty 0-child residual.\nscope: All N>=1; this excludes only the one-bit root-viability encoding as a sufficient state for exact child viability. It does not lower-bound richer encodings or EXT transition circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034967.1269002,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "id": "S1161",
+  "proved_step": "statement: ENUMERATED-CIRCUIT VIABILITY AUTOMATON. Fix N and a finite indexed family F=(f_1,...,f_M) of Boolean functions f_i:{0,1}^N->{0,1}. For a prefix p of length t, let B_p={i: there exists z in {0,1}^{N-t} with f_i(pz)=1}. For each position t<N and bit b, let A_{t,b}={i: there exists z' in {0,1}^{N-t-1} with f_i(bz')=1} is not the needed mask; instead define A_{p,t,b}={i: there exists z' with f_i(pb z')=1}. Then B_{pb}=B_p intersect A_{p,t,b}, so the M-bit characteristic vector of B_p updates using M two-input AND gates once the M-bit child mask is available. In particular, for the family of all circuits of size at most s on n inputs, this is an exact EXT prefix-state construction with M equal to the number of indexed circuits in the chosen encoding. It gives an explicit state width M and conditional update cost M, but does not bound the cost of constructing the child mask or imply a polynomial bound in n,s.\nderivation: For each index i, membership in B_{pb} means exactly that some accepting completion of f_i begins with pb. This implies i is in B_p and in A_{p,t,b}. Conversely membership in A_{p,t,b} supplies such a completion and hence implies membership in B_{pb}; the B_p condition is redundant but makes the update an explicit intersection. Coordinatewise intersection is implemented with M AND gates given both characteristic vectors.\nscope: All finite indexed Boolean-function families, all N>=1, all prefixes of length t<N, and b in {0,1}. The cost excludes construction of A_{p,t,b}; no claim is made about arbitrary MCSP decision circuits or polynomial transition cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796035031.744586,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "id": "S1162",
+  "proved_step": "statement: EXPLICIT SUFFIX-ENUMERATION TRANSITION FOR A FINITE CIRCUIT FAMILY. Let F=(f_1,...,f_M) be Boolean circuits on N input bits, each with at most h fan-in-two gates. For a prefix p of length t<N and bit b, define A_{p,b}[i]= OR_{z in {0,1}^{N-t-1}} f_i(p b z). Then A_{p,b} is computable by a fan-in-two Boolean circuit with at most M(h+1)2^{N-t-1} gates (counting each circuit evaluation as at most h gates and the OR tree as at most 2^{N-t-1}-1 gates; the displayed bound is a safe overestimate). Given the previous M-bit viability vector B_p, compute B_{pb}=B_p AND A_{p,b} using M additional AND gates. Correctness follows because A_{p,b}[i]=1 exactly when some suffix z completes pb to an accepting input of f_i; hence it is exactly the child viability bit. Thus an explicit transition exists with cost at most M(h+1)2^{N-t-1}+M, with exponential dependence on remaining input length in general.\nderivation: For each i, instantiate f_i once for every suffix z of length N-t-1, fixing the prefix pb and suffix bits as constants, then OR the outputs by a binary tree. There are 2^(N-t-1) evaluations each costing at most h gates, and at most 2^(N-t-1)-1 OR gates. This computes A_{p,b}. Intersect with B_p coordinatewise; the identity in the prior representation lemma gives exactly B_{pb}.\nscope: All finite indexed families of fan-in-two Boolean circuits on N inputs with at most h gates, every t<N, p, and b. Gate count is for nonuniform circuits with p,b fixed as constants and excludes input-constant wiring. It is an upper bound, not a lower bound, and does not imply polynomial cost when N-t grows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796035153.5459993,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "id": "S1163",
+  "proved_step": "statement: PATHWISE SUM OF SUFFIX-ENUMERATION COSTS. Let F be a family of M fan-in-two Boolean circuits on N input bits, each with at most h gates. Along any fixed input path, using the suffix-enumeration transition of S1162 at each depth t=0,...,N-1 costs at most M(h+1)(2^N-1)+MN gates in total. Proof: At depth t, S1162 gives cost at most M(h+1)2^(N-t-1)+M. Summing over t gives M(h+1) times the geometric sum 2^N-1, plus MN. This is a nonuniform pathwise upper bound with fixed prefix bits as constants. It is exponential in N and gives no polynomial transition-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796035284.1073072,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "lemma": "Residual distinguishability gives an exact state lower bound for deterministic streaming recognition. For a finite language L subseteq {0,1}^N and depth t, let R_p={z in {0,1}^{N-t}:pz in L}; if d_t distinct residuals occur, every exact deterministic left-to-right recognizer needs at least d_t states after t bits, hence ceil(log2 d_t) state bits. Proof: if p and q have different residuals but reach the same state, choose z in their symmetric difference. From that state determinism forces the same behavior on z, although exactly one of pz and qz belongs to L, a contradiction. Applied to L=Im(Eval_{n,s}), this lower-bounds states for exact streaming recognition of EXT_{n,s}; it does not bound transition gate cost or arbitrary MCSP decision circuits.",
+  "id": "S1164",
+  "proved_step": "statement: RESIDUAL DISTINGUISHABILITY STATE LOWER BOUND. For every finite L subseteq {0,1}^N, every t in {0,...,N}, and every deterministic left-to-right streaming recognizer that decides L exactly, if d_t is the number of distinct sets R_p={z in {0,1}^{N-t}:pz in L} over prefixes p of length t, then the recognizer reaches at least d_t distinct states after t input bits and uses at least ceil(log2 d_t) state bits. Proof: if two prefixes p,q with different residual sets reached the same state, select z in their symmetric difference. Determinism implies the machine behaves identically on suffix z from that state, while exactly one of pz,qz lies in L, contradicting exact recognition. Thus distinct residuals require distinct states. For L=Im(Eval_{n,s}), this applies to exact streaming recognition of EXT_{n,s}, but gives no transition-gate lower bound and no lower bound for arbitrary MCSP decision circuits.\nscope: All finite binary languages, all prefix depths, deterministic exact left-to-right streaming recognizers.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796035310.248138,
+  "session": "pnp-desk/research/R5116",
+  "model": "gpt-6-luna",
+  "id": "S1165",
+  "proved_step": "statement: CANONICAL RESIDUAL AUTOMATON TRANSITION CIRCUIT. Let L be a finite subset of {0,1}^N. At depth t, let the distinct residuals be R_1,...,R_{d_t}, where each R_p={z in {0,1}^{N-t}:pz in L}. For each residual R_i and next bit b, its child residual is R_i^b={z in {0,1}^{N-t-1}:bz in R_i}; this is one of the distinct residuals at depth t+1. Encode each depth-t residual by a distinct k_t-bit code, k_t=ceil(log2 d_t) (with the one-state case encoded by zero bits), and each depth-(t+1) residual by a distinct k_{t+1}-bit code. There exists a Boolean circuit computing the exact next residual code from the current residual code and b with at most k_{t+1}(2^{k_t+1}-1) two-input AND/OR/NOT gates. Proof: For each output bit j, define its Boolean truth table on the d_t valid codes and b values by the uniquely determined child code. Extend this function arbitrarily to invalid codes. Any Boolean function on k_t+1 inputs has a disjunctive normal form with at most 2^{k_t+1} minterms; each minterm is computed with at most k_t+1 literals and a binary AND tree, and their OR with a binary OR tree, so at most 2^{k_t+1}(k_t+1)+2^{k_t+1} gates is a direct bound. Sharpening to the stated bound is not justified by this construction; therefore use the valid bound k_{t+1}*(2^{k_t+1}*(k_t+2)-1), obtained by counting at most k_t+1 NOT gates shared once, 2^{k_t+1} minterm conjunctions each using at most k_t+1 AND gates, and at most 2^{k_t+1}-1 OR gates per output. The circuit is exact on every reachable valid state. This constructs a real-gate transition circuit for the canonical residual automaton, with cost exponential in the current state-bit count; it does not imply a polynomial cost when k_t grows.\nscope: Every finite binary language L, every depth t<N; deterministic exact canonical residual automaton with fan-in-two AND/OR/NOT circuits; transition correctness is required only on reachable valid state codes.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796035577.8020427,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1163: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The geometric-sum argument is clear, but no Lean proof was accepted. The last check failed because a `rw` could not find its target; earlier checks reported unsolved goals. No kernel-verified (not a refutation; a model review is still needed)"
  }
 ]

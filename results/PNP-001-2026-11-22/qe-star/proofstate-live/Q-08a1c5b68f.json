@@ -8990,5 +8990,27 @@
   "proved_step": "statement: Exact state lower bound and zero-gate construction for equality search. For each N>=1, let the input be x in {0,1}^N and require the unique valid witness to be y=x. In a deterministic one-pass transducer with a common final decoder, after reading any t-bit prefix p, the machine must have at least 2^t reachable states; thus its state width at layer t is at least t bits. This bound is tight: a transducer that stores the prefix bits in t state wires, appends each new input bit by wiring it to a fresh state bit, and has the decoder output the stored N-bit string uses zero update gates and exactly t state bits at layer t. Proof: Suppose distinct prefixes p,q of length t reached the same state. Choose any suffix u of length N-t. Determinism makes the terminal states after pu and qu equal, so the common decoder returns the same witness y on both inputs. Correctness requires y=pu and y=qu, which is impossible because p and q differ. Hence all 2^t prefixes reach distinct states, requiring at least 2^t states and at least t bits. For the construction, after each step the state wires contain exactly the prefix read so far; appending the next input bit preserves this invariant with wires only. At t=N the decoder returns x, the unique valid witness. The state lower bound and construction match at every layer.\nscope: The equality witness relation on N-bit inputs, one-pass deterministic transducers, common final decoder, variable state width by layer, and the specified gate model where wires are free. This restricted exact time-space result does not establish a bound for SC_{n,s}, affine controls, or other witness relations.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796033295.807365,
+  "session": "pnp-desk/research/R5114",
+  "model": "gpt-6-luna",
+  "id": "S0986",
+  "proved_step": "statement: Let F be a finite set of accepted inputs and let W(x) be the set of valid decoder outputs for input x. Suppose W(x) \u2229 W(y) = \u2205 whenever x \u2260 y are in F. For each layer t, form a graph on live length-t prefixes, joining p,q when some common suffix u has pu,qu \u2208 F. Every clique of size k in this graph requires at least k distinct layer-t states in any deterministic one-pass transducer with one common final decoder correct on F. Proof: For each adjacent pair p,q choose a common suffix u. If p,q reached the same state, determinism makes their terminal states equal after reading u, so the common decoder returns the same output z. Correctness implies z \u2208 W(pu) \u2229 W(qu), contradicting disjointness because p \u2260 q implies pu \u2260 qu. Thus every adjacent pair has distinct states, and all vertices of a clique have pairwise distinct states.\nscope: Finite accepted-input sets; deterministic layered one-pass transducers; common final decoder; valid-output sets pairwise disjoint for distinct accepted inputs. This bounds states only, not update-gate cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796033782.1690876,
+  "session": "pnp-desk/research/R5114",
+  "model": "gpt-6-luna",
+  "id": "S0987",
+  "proved_step": "statement: Sparse transition implementation for a layered live/dead encoding. Let F be a nonempty subset of {0,1}^N. At layer t, let P_t be the length-t prefixes extendible to F, L_t=|P_t|, and e_t=1 iff some length-t prefix is not extendible. Assign distinct S-bit codes to the live prefixes and, when e_t=1, one additional code to the common dead class, with enough codes for every layer. Each nonterminal transition from S state bits and one input bit has a total fan-in-two AND/OR circuit with free NOT and constants of size at most r_t*S + S*max(r_t-1,0), where r_t is the number of reachable state/input pairs and r_t <= 2(L_t+e_t). Proof: On the reachable pairs, the next code is well-defined: a live pair represents an extended prefix, which is live or dead at the next layer; a dead pair remains dead. For each reachable pair, form its exact minterm over S+1 input bits using S binary AND gates. For each of the S output bits, OR the minterms assigned output 1, using at most max(r_t-1,0) gates. Set outputs to zero on unreachable pairs. The resulting circuit agrees on all reachable pairs and has the stated size. This is an upper bound, not a minimum-cost result or a lower bound on G_max.\nscope: Finite binary membership languages F subset {0,1}^N with per-layer injective codes for live prefixes and one merged dead class; fan-in-two AND/OR, free NOT/constants, unrestricted fan-out. No asymptotic or P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
  }
 ]

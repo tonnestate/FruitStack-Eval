@@ -22,5 +22,41 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S0001: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The existing kernel-accepted theorem assumes a finite state type and abstracts suffix processing plus projection into a recovery function. That is not a faithful formalization of the claim\u2019s  (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796033914.4516237,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: Let X_1,...,X_k be nonempty finite sets, let z be a fixed suffix, and let M be a deterministic one-pass streaming transducer that reads the concatenation x_1...x_k z (with fixed block boundaries) and outputs y. Suppose fixed maps pi_i satisfy pi_i(y)=x_i for every tuple in X_1\u00d7...\u00d7X_k. Then after reading the concatenated variable blocks, M has at least \u220f_{i=1}^k |X_i| distinct states.\nproof: For each tuple x=(x_1,...,x_k), let q_x be M's state immediately after its variable blocks. If q_x=q_x' for tuples x,x', then reading the same fixed suffix z from the same state makes the final outputs equal. Applying each pi_i to that common output gives x_i=x'_i for every i, so x=x'. Thus x\u21a6q_x is injective from X_1\u00d7...\u00d7X_k into the post-block states, proving the product lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034183.9839604,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "statement: Lemma (output-image state lower bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer that, on input xz for x in X, ends with output y(x). Let g:X\u2192Y be any function for which a fixed decoder d satisfies d(y(x))=g(x) for every x\u2208X. Then the states of M immediately after reading x, before z, take at least |g(X)| distinct values. Proof: For each a\u2208g(X), choose x_a\u2208X with g(x_a)=a and let q_a be the state after x_a. If q_a=q_b, determinism and the common suffix imply identical final outputs y(x_a)=y(x_b); applying d gives a=b. Thus representatives for distinct values have distinct states, proving the bound. In particular, if X=X_1\u00d7\u2026\u00d7X_k and fixed output projections recover every coordinate, g is the identity and at least \u220f_i |X_i| states are required. This gives no update-time or complexity lower bound.\nproof: Choose one representative input for each value in g(X). If two representatives reach the same state before the common suffix, determinism forces identical final outputs, and the decoder forces their g-values to agree. Hence the representative-to-state map is injective.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034415.2318192,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "Lemma (bounded-list output state bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose its output on xz is a set L(x) of at most B elements, and a fixed relation R satisfies x R y for some y in L(x). Suppose each possible output y is related by R to at most B elements of X. Then M has at least ceil(|X|/B) states immediately after reading x. Proof: Inputs reaching the same state before z produce the same output after z, by determinism and the common suffix. For any one such state, all corresponding inputs x therefore share the same output list L, which contains at most B elements. Each element of L is related to at most B inputs, so at most B^2 inputs can reach this state. Thus the number of states is at least ceil(|X|/B^2).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034415.2470472,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "Lemma (bounded-list output state bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose its output on xz is a list L(x) of at most b elements, and a fixed relation R satisfies x R y for at least one y in L(x). Suppose every possible output y is related by R to at most a elements of X. Then M has at least ceil(|X|/(ab)) states immediately after reading x. Proof: Inputs reaching the same state before z produce the same output list, by determinism and the common suffix. The list has at most b elements, each related to at most a inputs, so at most ab inputs can reach that state while satisfying the required relation. Partition X by its post-prefix state. Each part has size at most ab, hence there are at least ceil(|X|/(ab)) states.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

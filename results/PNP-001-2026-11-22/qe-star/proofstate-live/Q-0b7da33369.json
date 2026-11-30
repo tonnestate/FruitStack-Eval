@@ -8651,5 +8651,36 @@
   "proved_step": "statement: FIXED-POINT-FREE INVOLUTION RECoding. Let Q have m=2p states, p>=1, and let delta:Q->Q satisfy delta(delta(q))=q and delta(q)!=q for every q. There is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that the encoded transition has a total extension computed by one NOT gate. Proof: The orbits of delta are p disjoint pairs. Label them i=0,...,p-1 and choose an ordering (q_i^0,q_i^1) of each pair. Encode q_i^b by the concatenation of the ceil(log2 p)-bit binary representation of i and the bit b. The length is ceil(log2 p)+1=ceil(log2(2p))=S. Codes are distinct, so psi is injective. Since delta swaps q_i^0 and q_i^1, the encoded transition maps (i,b) to (i,1-b). Define the total map on every S-bit string by preserving the first S-1 bits and complementing the last bit. This agrees on every valid code and is computed by a single NOT gate on the tag bit, with the other output bits wired through.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796036103.10166,
+  "session": "pnp-desk/research/R5118",
+  "model": "gpt-6-luna",
+  "id": "S0966",
+  "proved_step": "statement: SPARSE-TRANSITION PREFIX-TRIE REFINEMENT. Let |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S be injective, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). For t>=1, psi delta psi^{-1} has a total Boolean extension using O(S+t(S-floor(log2 t))+H) fan-in-two AND/NOT gates; for t=0, identity wiring suffices. Proof: At depth d, the prefix trie on the t distinct strings psi(D) has at most min(t,2^d) nodes. Put k=floor(log2 t). Depths 1 through k contribute at most 2^(k+1)-2<=2t-2 nodes, and depths k+1 through S contribute at most t(S-k), so T<=t(S-k)+2t-2. Compute prefix indicators from parent indicators and input literals, sharing input negations, at cost O(S+T); this produces equality indicators for moved states. For each output bit j, OR the indicators of moved states whose successor code differs in bit j, then XOR that OR with input bit j. On fixed states no indicator is active; on a moved encoded state, injectivity activates exactly its own indicator, giving the prescribed successor. The OR trees cost at most sum_j |D_j|=H. Total cost is O(S+T+H), yielding the claimed bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796036150.1909792,
+  "session": "pnp-desk/research/R5118",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The attempted finite verification cm-ba0a79a861a146bb failed before execution and must not be cited as successful evidence.",
+  "evidence": "The first finite run cm-ba0a79a861a146bb failed with SyntaxError ('return' outside function) and contributes no evidence. A corrected verification request is included in this turn; record its result only if it executes successfully."
+ },
+ {
+  "at": 1796036179.8477702,
+  "session": "pnp-desk/research/R5118",
+  "model": "gpt-6-luna",
+  "evidence": "Successful independent finite check cm-1935b2dc42994874: 66,108 checked cases; all subsets through S=4 and selected structured cases at S=5,6 satisfied both trie bounds. The earlier cm-ba0a79a861a146bb failed before execution and is not evidence. S0966 remains CLAIMED and unreviewed."
+ },
+ {
+  "at": 1796036280.491351,
+  "session": "pnp-desk/research/R5118",
+  "model": "gpt-6-luna",
+  "id": "S0967",
+  "proved_step": "statement: SINGLE-MOVED-STATE EXTENSION. Let Q be a finite set, let psi:Q->{0,1}^S be injective, and let delta:Q->Q fix every state except one q, with delta(q)=r!=q. Put a=psi(q), b=psi(r), and h=dist_H(a,b). The encoded transition has a total extension computable with O(S+h) fan-in-two AND/NOT gates. Proof: For each input bit i, construct the equality indicator e(x)=[x=a] as the conjunction of the S literals x_j if a_j=1 and NOT x_j otherwise, using shared input negations and O(S) AND gates (for S=0 there cannot be distinct a,b). Let J={i:a_i!=b_i}, so |J|=h. Define output y_i=x_i XOR e(x) for i in J, and y_i=x_i otherwise. XOR has a constant-size AND/NOT implementation, so the total cost is O(S+h). At x=a, e=1 and the output is b. At every other encoded state psi(u), injectivity gives e=0; since delta fixes u, the output remains psi(u). These formulas define outputs on every S-bit input, hence a total Boolean extension. The lemma establishes this special case only; it makes no claim about a lower bound or closure of the broader recoding obligations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
