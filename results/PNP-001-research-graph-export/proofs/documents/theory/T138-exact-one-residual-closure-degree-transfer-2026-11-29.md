@@ -140,3 +140,20 @@ Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PRO
   - The corpus contains no such lower bound.
 - **Owner corrections table: all correct.** In particular PIT ∈ coRP ⊆ BPP ⊆ Σ_2 ⇒ PIT ∈ P under P=NP; restricted-IPS lower bounds do not imply VP ≠ VNP in general; arithmetization does not avoid relativization automatically (cf. Remark 183.22).
 - Status: identity and search reflection PROVED. Exact gap: poly(n) bound on extended proofs of Corr^s_n(C) vs. a lower bound for that system. Not available. No contradiction.
+
+## Addendum 2026-11-30 (h): degree-faithful back-transfer to Bad(C) (owner), checked
+
+- **Lemma (back-transfer; PROVED, owner construction).** Bad(C) contains:
+  - selector axioms z_{ik} = Σ_j a_{ikj} y_j (degree 2);
+  - Exact-One axioms on z;
+  - gate axioms of C on the F-inputs a, with gate variables built in;
+  - axioms expressing R(F,C(F)) = 0;
+  - Boolean axioms.
+  Let σ map a ↦ the encoding of F_N, gate and output variables ↦ their values on F_N, z_{ik} ↦ y_{j(i,k)}, y ↦ y. Each axiom becomes 0 or an axiom of F_N. The gate and output axioms vanish because the values are the true ones and C(F_N) cannot satisfy the unsatisfiable F_N. PC is closed under such substitutions without degree increase: multiplication by a variable becomes multiplication by a variable or a scalar. Hence D_PC(Bad(C)) ≥ D_PC(F_N) ≥ cN.
+- **Scope.** The argument uses neither the correctness of C nor P=NP. It holds for every circuit C, of any size, as soon as F_N is unsatisfiable. It fails the filter 183.40 (no P=NP-specific resource) and cannot by itself contradict P=NP. Its content: non-extended PC cannot certify the correctness of any search circuit in degree o(N), since every such certificate contains the T138 instance. This sharpens Addendum (g): previously "C cannot be expressed in low degree"; now "even with C's gates as built-in variables, degree is Ω(N)".
+- **Extension variables (owner's question; PROVED in the following form).**
+  - (i) Proof extension variables whose definition depends only on F (not on y) become constants under σ, so the bound is unchanged.
+  - (ii) If every extension variable has a definition of degree ≤ δ in y once F is fixed, substituting the definitions turns a degree-D refutation into one of degree ≤ D·δ. So D·δ ≥ cN. This is exactly the original T138 target form max(Dδ, B) (Addendum of 2026-11-30, owner route).
+  - (iii) Without a bound on δ the bound vanishes: δ up to N is possible, and with unbounded δ every refutation has degree 2 (Lemma B).
+- **What would be needed for a contradiction.** "P=NP ⇒ Bad(C) has extended refutations of polynomial size whose extension variables have degree δ = o(N/D) in y." Neither P=NP nor any corpus result controls δ. This is the same gap as max(Dδ, B) = o(N).
+- Status: back-transfer PROVED (unconditional). Extension statement (i)–(iii) PROVED. No contradiction. Added to Mission 22.

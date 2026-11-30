@@ -551,3 +551,16 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
   - (iii) By existence invariance (183.40), OBL-Ω is a statement about D_U and R alone. By 183.39 it cannot be produced by witness search under P=NP. Proved unconditionally, it alone gives P≠NP (equivalence 183.18).
   - (iv) Useful by-product: soundness of the Σ_2 form is unconditional. A candidate pair (u,S) can therefore be checked for D_U without assuming P=NP.
 - Status: Lemma 183.41 PROVED. OBL-Ω OPEN. No contradiction.
+
+## 30. Halving with approximate counting; partial hard tables (owner, 2026-11-30), checked
+
+- **Counterexample §1 (owner; correct).** f ≡ 0 and C_a = 1_{a}: each C_a has exactly one counter-witness, so a common counter-witness set has size 2^n. Arbitrary counter-witness loops therefore give no logarithmic bound.
+- **Lemma 183.42 (approximate halving; PROVED).** Let 𝒞_t = {C : |C| ≤ s, C(x_i) = b_i, i ≤ t}; the F_2 indicator is ∏(1 + C(x_i) + b_i) (T140 product form).
+  - "C ∈ 𝒞_t ∧ C(x) = b" is a P-relation with witness length O(s log(n+s)). Stockmeyer gives N̂_b with N_b/2 ≤ N̂_b ≤ 2N_b in FP^{Σ_2}, hence in poly(n, s, t) time under P=NP.
+  - For M = argmax N̂_b and a counter-witness at x: N_{¬M} ≤ 2N̂_{¬M} ≤ 2N̂_M ≤ 4N_M, so |𝒞_{t+1}| ≤ (4/5)|𝒞_t|.
+  - Rounds: O(log|𝒞_0|) = O(s log(n+s)).
+- **Corollary (self-chosen labels; PROVED).** Choosing b_t = 1 − M_t(x_t) at fresh points, after t = O(s log(n+s)) ≤ 2^n rounds no circuit of size ≤ s is consistent with H. Time poly(n, s) under P=NP. The owner's direct Σ_2 version gives the same bound more simply (L+1 points against 2^L circuits; lexicographic Σ_2 search), so halving adds an alternative implementation, not a better bound.
+- **Consequence (s = 2^{cn}, c < 1).** g := H extended by 0 lies in E and has circuit complexity > 2^{cn}. This is the partial-table form of Lemma 183.37 (there 2^n/n with full tables).
+- **Filter 183.40.** The object exists unconditionally by counting. P=NP-specific is only that it is computable in E. A contradiction would need the opposing statement E ⊆ SIZE(2^{cn}), a circuit upper bound for all of E. No tool for it exists, and it is commonly conjectured false at least for small c (derandomization hypothesis). As the owner notes, the 2^{cn} lower bound does not conflict with the 2^{O(n)} running time.
+- **Transfer to D_U fails at the same point as OBL-Ω.** Counter-witnesses D_U(x) ≠ M_t(x) require D_U values. Without a 2^{O(n)}-verifiable certificate for D_U (OBL-Ω), finding them is not an NP question. With OBL-Ω the contradiction follows directly (183.18) and halving is not needed.
+- Status: 183.42 and its corollary PROVED. No contradiction. OBL-Ω OPEN.
