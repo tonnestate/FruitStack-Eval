@@ -58,3 +58,58 @@ Setting: R = F_2[t,Y]/(Y_i² − tY_i), H_i = t²q_i(Y/t), J = (H_1..H_r), D_min
 - **Result.** cN ≤ D_min ≤ min(2r, N+2), so D_min = Θ(N) for r = Θ(N). D_min equals the homogenized Nullstellensatz degree.
 - **Consequence.** D_min is a fixed number of the family, independent of P vs NP. Hence "P=NP ⇒ D_min = o(N)" is equivalent to P≠NP and carries no content. No degree-reducing law for derivations can exist in R or in PC: both are minima over all certificates (Addendum (b), Lemma C). A compact certificate (T140 product) changes size, not degree. The only form with content is the extended one (Lemma B), and there the measure is size.
 - Status: Θ(N) PROVED. Transfer from P=NP: not derivable in this form. No P≠NP.
+
+## Addendum 2026-11-30 (d): dual Reed–Muller framework, joint bounds, primal/dual witnesses
+
+**Setting.** q_i(y) = 0 on y ∈ F_2^d. Nonempty forbidden flats F_i = {q_i = 1}, with k_i = codim F_i ≤ 2 and ∪F_i = F_2^d. W_D = Σ_i 1_{F_i}·RM(D−k_i, d), where RM(s,·) = 0 for s < 0. D_min = min{D : 1 ∈ W_D} is the static (Nullstellensatz) degree with natural homogenization. It is neither PC degree (dynamic; D_PC ≤ D_min) nor extended degree (always ≤ 2, Addendum (b) Lemma B).
+
+**1. Framework (owner; checked, PROVED).**
+- (F1) Restriction RM(s,d) → RM(s, F_i) is onto (affine coordinates). Hence 1_{F_i}·RM(D−k_i,d) consists of the functions supported on F_i with deg(·|F_i) ≤ D−k_i.
+- (F2) RM(s,m) is spanned by indicators of codim-s flats. Hence W_D = span{1_L : L ⊆ some F_i, codim L = D}, for k_i ≤ D ≤ d.
+- (F3) Duality on F_i (dim d−k_i): RM(s)^⊥ = RM(d−k_i−s−1). Hence W_D^⊥ = U_D := {f : deg(f|F_i) ≤ d−D−1 ∀i}, with deg 0 := −∞ for zero restrictions. So 1 ∉ W_D ⇔ U_D contains an odd-weight f.
+- (F4) D_min = d − μ with μ = min over odd f of max_i deg(f|F_i). Also D_min ≤ d (point indicators; cover).
+- Exact check: all of (F2)–(F4) were verified by brute force on random covers (d = 3: 600 instances; d = 4: 100 instances), including D_min = d cases. Script: scratchpad rm/rmcheck.py, rmcheck2.py.
+
+**2. Joint bounds.** (P) = proved here or by the owner and checked; (T) = from the corpus, not re-checked here.
+
+| # | bound | proof / dependency |
+|---|---|---|
+| B1 | cN ≤ D_PC ≤ D_min | (T) T138; D_PC ≤ NS degree |
+| B2 | D_min = Θ(N), saturation exponent | Addendum (c) |
+| B3 | D_min = d − μ | F4 |
+| B4 | odd f has global degree d | top ANF coefficient = parity |
+| B5 | f ∈ U_D, f\|F_i ≠ 0 ⇒ \|supp f ∩ F_i\| ≥ 2^{D+1−k_i} | RM minimum distance |
+| B6 | D ≥ 2 ⇒ every f ∈ U_D has even weight on every F_i, and \|supp f\| ≥ 2^{D−1}+1 for odd f | deg < dim F_i ⇒ even weight; odd ≠ even |
+| B7 | D_min ≤ ρ := max_y codim F_{I(y)}, where I(y) = {i : y ∈ F_i} | inclusion–exclusion mod 2; k_I is monotone in I |
+| B8 | ρ ≤ min(d, 2Δ), Δ = max_y \|I(y)\|; hence Δ ≥ cN/2 | k_I ≤ Σk_i |
+| B9 | every cover C has \|C\| ≥ D_min/2 | B7 restricted to C |
+| B10 | D_min = d ⇔ the graph "both points in a common F_i" has an odd component | W_{d−1} = span of 2-point flats = componentwise even sets (verified by computation) |
+| B11 | (new, P) Parity–multiplicity lemma: D_min ≥ 3 ⇒ E := {y : \|I(y)\| even} ≠ ∅, and every odd f ∈ U_{D_min−1} has \|supp f ∩ E\| odd | Σ_i 1_{F_i} = 1 + 1_E, and each 1_{F_i} ∈ W_2 ⊆ W_D |
+| B12 | (new, P) Truncation: for D < D_min, every odd f ∈ U_D has ⟨f, Σ_{I: k_I > D} 1_{F_I}⟩ = 1; the support of that sum lies in T_D := {y : codim F_{I(y)} > D} ≠ ∅ | full inclusion–exclusion; terms with k_I ≤ D lie in W_D. Generalizes B7 and B11 |
+| B13 | minimal cover: exclusive points p_i, q_j(p_i) = δ_ij, rank = r ≤ 1+d+C(d,2) | owner; checked (computation asserts δ_ij) |
+| B14 | sub-cover C ⊆ [r] ⇒ D_min(C) ≥ D_min | W_D(C) ⊆ W_D |
+| B15 | dim W_D bounds (binomial) | owner, F1 |
+
+B3/B4/F3 are the same statement in different forms and count once. B7–B9 form one chain. B11 is the case D = 2 of B12.
+
+**3. New theorem: invisibility of dual witnesses to point evaluations (PROVED; checked exactly).** Let 0 ≤ D ≤ d−2 and s = d−D−1 ≥ 1. Let Q ⊆ F_2^d with |Q| < 2^{s+1} = 2^{d−D}. If an odd f ∈ U_D exists, then for every v ∈ F_2^Q there is an odd f' ∈ U_D with f'|_Q = v.
+- *Proof.* Evaluation RM(s,d) → F_2^Q is onto iff no nonzero word of RM(s,d)^⊥ = RM(d−s−1,d) is supported in Q. The minimum weight of RM(d−s−1,d) is 2^{s+1} > |Q|, so the map is onto. Choose g ∈ RM(s,d) with g|_Q = v − f|_Q. Then g|F_i has degree ≤ s, so f+g ∈ U_D. Also g has even weight (deg g ≤ s ≤ d−1), so f+g is odd. ∎
+- *Corollary (exclusive witnesses carry no dual information).* If D ≤ d−3, the values of dual witnesses at the exclusive points of a minimal cover are completely free. Direct proof: q_j(p_i) = δ_ij, deg q_j ≤ 2 ≤ s, and |F_j| is even. The identity M = I is exactly quadratic interpolability of {p_i}.
+- *Exact check.* d = 5, 30 cases with Q containing all exclusive points and padded to 2^{d−D}−1 points: every pattern is realizable (scratchpad rm/invis.py).
+
+**4. Consequences from P = NP (resource accounting).**
+- With poly(N)-time SAT, the following are computable in poly(N) time: a minimal residual cover (≤ r deletions, each a coNP check), exclusive points (self-reduction, ≤ d calls each), and witnesses for any polynomial number of modified satisfiable instances (deletion, restriction, intersection, added constraints). All of these are point sets Q of size poly(N).
+- By §3, for every D ≤ d − ⌈log₂(|Q|+1)⌉ − 1, and in particular every D = o(N) ≤ d − ω(log N), such Q constrains no dual witness. Hence pointwise primal information, from any source and at any polynomial cost, cannot force 1 ∈ W_D below the unconditional bound. What it does not supply: the mod-2 sums of f over sets of size ≥ 2^{d−D} (a ⊕-type counting quantity). P = NP is not assumed to give these.
+- Non-pointwise information: with poly-size circuits C_n (from P=NP), the only hypothesis-dependent objects are C_n and its proofs. *Reflection lemma (PROVED; standard form).* Let Cons_n(C) := ∀F,p,b: C(F,pb) → C(F,p) and Base_n(C) := ∀F,a: C(F,a) = Eval(F,a). If proofs of size π exist in a substitution-closed extended system, then every unsatisfiable F of size n has a degree-2 extended refutation of size O(N·|C_n|) + (N+1)·π. *Proof.* Introduce extension variables for the gates of C_n on (F, x_{≤j}) for j = 0..N. Base and Eval(F,x) = 1 (from the clauses of F) give y_N = 1. Cons instances give y_{j+1} → y_j. Gate evaluation with constants gives y_0 = C_n(F,∅) = 0. Together: 1 = 0. ∎ B1–B15 bound non-extended degree only, so they impose nothing on π.
+- *Precise unsupported inference.* "P=NP ⇒ π = poly(N) in a system with a proved lower bound for the T138 family." In non-extended NS/PC, Cons_n cannot even be stated in low degree. With extension variables, no lower bound is available.
+- *Meta-fact.* Every quantity in B1–B15 is a function of the instance alone. "P=NP ⇒ (bound contradicting B1)" is therefore equivalent to P≠NP and gives no leverage. Efficient computability of these invariants (minimal cores, exclusive points; cf. automatability) does not change their values.
+
+Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PROVED and new. Reflection lemma PROVED (standard). Contradiction: not derivable. P≠NP: NOT PROVED.
+
+## Addendum 2026-11-30 (e): owner additions to (d), checked
+
+- **B16 (owner; PROVED).** For 1 ∉ W_D, the odd dual witnesses form f_0 + V_D^⊥ with V_D = W_D + ⟨1⟩. There are 2^{2^d − dim W_D − 1} of them, and RM(d−D−1,d) ⊆ V_D^⊥ because V_D ⊆ RM(D,d). The owner's §3 proof uses the minimum weight 2^{d−D} of RM(D,d) ⊇ V_D, an independent derivation of the §3 theorem of (d) with the same threshold.
+- **B17 (owner; PROVED).** Every functional on V_D is a combination of evaluations on an information set of size dim V_D. So some odd dual witness has |supp f| ≤ dim W_D + 1, and one can be taken with support in B_D = {|y| ≤ D}: monomial evaluation is unitriangular there, rank K_D = Σ_{j≤D} C(d,j). Joint sandwich for D ≥ 2: 2^{D−1}+1 ≤ min |supp f| ≤ dim W_D + 1 ≤ K_D. Computing such a witness costs poly(K_D, r), polynomial only for D = O(1).
+- **B18 (owner; PROVED, special case of F2).** A disjoint (or, more generally, odd) affine cover F_2^d = ⊔L_j with L_j ⊆ F_{i(j)} gives D_min ≤ max codim L_j. Affine hitting proofs are the disjoint case of the F2 characterization (odd covers by flats inside forbidden flats), so they add no degree information beyond F2.
+- F16 values (dims 10/26 and 8/26/25, D_min = 3): owner recomputation, not re-run here.
+- Consequence: by B16/§3, the only tests that constrain dual witnesses are elements of V_D, each of weight ≥ 2^{d−D}. Any contradiction must come from global (mod-2 counting) information about such sets, and P = NP is not assumed to supply that. Status unchanged: no contradiction derived.
