@@ -8431,5 +8431,41 @@
   "proved_step": "statement: SINGLE-CYCLE LOGARITHMIC UPDATE. For every m>=2 and every permutation delta of an m-element set Q consisting of one cycle, there is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that psi delta psi^{-1} on psi(Q) extends to a total map F:{0,1}^S->{0,1}^S computed by O(S) fan-in-two AND/NOT gates. Proof: Write the cycle in successor order q_0,...,q_{m-1}, with delta(q_i)=q_{i+1 mod m}, and set psi(q_i) to the S-bit binary representation of i. Let inc(x) be S-bit increment modulo 2^S. Its bit 0 is NOT x_0; for j>=1 its bit j is x_j XOR (AND_{k<j}x_k). Successive prefix conjunctions compute all carries with O(S) gates, and each XOR has a constant-size AND/NOT implementation. Let e(x)=[x=m-1], computed by an S-literal equality test using O(S) gates, shared across coordinates. Define F_j(x)=inc_j(x) XOR (e(x) AND inc_j(x)); this is inc_j(x) when e=0 and 0 when e=1. Thus F(x)=inc(x) except that F(m-1)=0. For valid code i<m-1, F(i)=i+1=psi(delta(q_i)); for i=m-1, F(i)=0=psi(delta(q_{m-1})). The formulas define F on every S-bit string, so it is a total extension. The incrementer costs O(S), the shared equality test O(S), and the coordinate masking O(S), proving the bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796005828.1835418,
+  "session": "pnp-desk/research/R5070",
+  "model": "gpt-6-luna",
+  "evidence": "Complete hand proof by composing the trie equality-indicator construction and coordinate-toggle construction; finite check request is separate sanity evidence only.",
+  "id": "S0944",
+  "proved_step": "statement: FIXED-ENCODING SUPPORT-AND-HAMMING BOUND. Let Q have m>=2 elements, S=ceil(log2 m), let psi:Q->{0,1}^S be any injection, and let delta:Q->Q differ from the identity on exactly t states. Let H=sum_{q:delta(q)!=q} dist_H(psi(q),psi(delta(q))). There is a total fan-in-two AND/NOT circuit extending psi delta psi^{-1} with O(S+t(S-floor(log2 t))+H) gates for t>=1; if t=0, the identity extension uses zero gates (wires). Proof: Let D={q:delta(q)!=q} and A=psi(D), so |A|=t. Build the prefix trie of A. The trie construction computes all equality indicators [x=psi(q)] for q in D using O(S+T) gates, where T is its non-root node count. For each output coordinate j, OR the indicators for those q in D whose jth encoded bit changes, then XOR that OR with x_j. This yields the required image on every encoded state: changed states activate only their own indicator by injectivity; unchanged states activate none, so remain unchanged. It defines a total map on all bit strings. The number of OR gates summed over coordinates is at most H, since each changed state contributes one indicator for each bit where its image differs. By the prefix-level count, T<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2. Thus the circuit size is O(S+t(S-floor(log2 t))+H). The t=0 case is identity. This is an upper bound for fixed encodings only; no circuit lower bound or transfer to P vs NP follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796006319.2538054,
+  "session": "pnp-desk/research/R5070",
+  "model": "gpt-6-luna",
+  "gap": "The exact periodic permutation construction has zero update-gate cost and restores the original encoding only at multiples of the permutation order. The general D question remains open: bounded redundant representation, readable state, and an amortized work lower bound for some pair of transitions.",
+  "gap_id": "G0221",
+  "id": "S0945",
+  "proved_step": "statement: Periodic zero-update encoding for permutations. Let Q be finite, let delta be a permutation of Q of order L, and let psi:Q->{0,1}^R be injective. For each integer t define psi_t(q)=psi(delta^{-t}(q)). Then for every t and q, psi_{t+1}(delta(q))=psi_t(q). Thus the transition from encoding psi_t to encoding psi_{t+1} is the identity on valid encoded states and has zero fan-in-two gate cost (wires only). Moreover psi_{t+L}=psi_t, so after any multiple of L updates the original encoding is restored. Proof: delta^{-(t+1)}(delta(q))=delta^{-t}(q), which gives the identity; delta^L=id gives periodicity. This only treats a fixed permutation and endpoint times divisible by its order; it proves no amortized lower bound for general time-dependent or one-to-many encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "none",
+  "closes_valid": false
+ },
+ {
+  "at": 1796006356.0049376,
+  "session": "pnp-desk/research/R5070",
+  "model": "gpt-6-luna",
+  "gap": "For two adjacent injective time-dependent encodings, identity updates are possible exactly when the state map is a permutation. The general D question remains open for bounded redundant representations, readable state, and amortized work across a sequence of transitions.",
+  "gap_id": "G0222",
+  "id": "S0946",
+  "proved_step": "statement: Identity-update criterion for finite state maps. Let Q be finite and let psi_t, psi_{t+1}:Q->{0,1}^R be injective. There exist such encodings with psi_{t+1}(delta(q))=psi_t(q) for every q in Q if and only if delta:Q->Q is injective; since Q is finite, this is equivalent to delta being a permutation. Proof: If delta(q1)=delta(q2), the identity-update equations imply psi_t(q1)=psi_t(q2), hence q1=q2 by injectivity. Conversely, if delta is injective on finite Q, it is bijective; choose any injection psi_t and set psi_{t+1}(delta(q))=psi_t(q), which is well-defined and injective because delta and psi_t are injective. The identity map on encoded R-bit strings then realizes the transition with zero gates. Scope: one fixed transition and two time-indexed injective encodings; no bound on endpoint decoding and no amortized lower bound for general or one-to-many representations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "none",
+  "closes_valid": false
  }
 ]

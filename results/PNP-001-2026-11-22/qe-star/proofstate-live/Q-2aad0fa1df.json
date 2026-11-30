@@ -236,5 +236,49 @@
   "kind": "LEMMA",
   "closes": "Q-2aad0fa1df",
   "closes_valid": true
+ },
+ {
+  "at": 1796006784.230334,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "id": "S0024",
+  "proved_step": "statement: Let R(x,y) be represented by a selector list of q guarded total Boolean maps: R(x,y) iff OR_{i=1}^q (A_i(x) AND [y=g_i(x)]), where each g_i maps {0,1}^n to {0,1}^d. For any Boolean circuit S(y,z), the relational composition T(x,z)=exists y [R(x,y) AND S(y,z)] equals OR_{i=1}^q (A_i(x) AND S(g_i(x),z)). It has an ordinary Boolean circuit of size O(sum_i(|A_i|+|g_i|)+q|S|+q). Proof: If T(x,z) holds, choose a witnessing y and an index i whose guarded selector term establishes R(x,y); then A_i(x) and y=g_i(x), so S(g_i(x),z) holds. Conversely, any true right-hand disjunct supplies y=g_i(x), satisfying both R(x,y) and S(y,z). Construct the circuit by substituting each g_i into a separate copy of S, conjoining with A_i, and OR-ing the q terms; the stated bound follows by summing gate counts. The bound is independent of d. Diagnostic labels: relativizing\u2014no oracle or simulation argument is used; natural, algebrizing, localizing\u2014unassessed. Scope: applies only when the first relation has the stated guarded selector-list representation; it does not establish that T68 O2 invariants admit such a representation.\nevidence: Direct existential-witness equivalence and explicit circuit construction; no finite computation is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796006849.9255154,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "id": "S0025",
+  "proved_step": "statement: Let R(x,y)=\u2228_{i=1}^q(A_i(x)\u2227[y=g_i(x)]) and S(y,z)=\u2228_{j=1}^r(B_j(y)\u2227[z=h_j(y)]), where each g_i,h_j is a total Boolean map. Then \u2203y[R(x,y)\u2227S(y,z)] = \u2228_{i=1}^q\u2228_{j=1}^r(A_i(x)\u2227B_j(g_i(x))\u2227[z=h_j(g_i(x))]). Proof: If the left side holds, choose its witnessing y and selector indices i,j. The first relation gives A_i(x) and y=g_i(x); the second gives B_j(y) and z=h_j(y). Substitution yields the corresponding right-side disjunct. Conversely, a true right-side disjunct gives the witness y=g_i(x), satisfying both relations. By circuit substitution and copying each pair\u2019s predicates/selectors, the composed representation has size O(\u03a3_i|A_i| + qr(1+max_i|g_i|+max_j(|B_j|+|h_j|))), so it is polynomial size whenever q,r and all component circuit sizes are polynomially bounded. This is a Boolean-circuit composition lemma; it does not establish that T68 O2 invariants satisfy its selector-list hypotheses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "GAP_ID_REQUIRED",
+  "closes_valid": false
+ },
+ {
+  "at": 1796007167.1570194,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive row-elimination argument; no computation used. This is a special-case merge representation for affine relations. It does not establish that T68 O2 invariants are affine or that the resulting dimension is polynomially bounded by their descriptions.",
+  "id": "S0026",
+  "proved_step": "statement: Let R\u2286F\u2082^p\u00d7F\u2082^d and S\u2286F\u2082^d\u00d7F\u2082^q be affine relations, each given by an explicit system of linear equations over F\u2082. Then R\u2218S is an affine relation on F\u2082^p\u00d7F\u2082^q. It can be represented by at most p+q linear equations, computed in time polynomial in the total input equation length, and those equations have Boolean-circuit descriptions of size O((p+q)^2). Proof: Write R(x,y) as A x+B y=a and S(y,z) as C y+D z=b, stacking the systems into M(x,z)+N y=c. Apply invertible row operations to [N|M|c] to put N in row-echelon form. The rows whose N-part is zero impose exactly the constraints on (x,z) for which some y solves the stacked system: necessity follows because those transformed equations have no y term; sufficiency follows because the remaining echelon rows can be solved for pivot coordinates of y, with free coordinates arbitrary. Thus the projected solution set is defined by the zero-N rows, an affine system with at most p+q independent equations after removing dependent rows. Gaussian elimination and row reduction take polynomial time in the input matrix dimensions. Each resulting equation on p+q Boolean inputs is an XOR of a subset of those inputs equaling a constant, implementable with O(p+q) fan-in-two XOR/constant gates, giving O((p+q)^2) total gates. The description-size bound is polynomial in the interface dimensions; it does not bound the dimensions in terms of the original certificate lengths.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1796007328.0719948,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "evidence": "Direct projection by equivalent row operations; the key repaired point is relating output length to the explicit dense input bit length L, not merely to the outer dimensions. It still does not establish that T68 O2 certificates are dense affine systems.",
+  "id": "S0027",
+  "proved_step": "statement: Let R(x,y) and S(y,z) be affine relations over F_2 given by explicit dense equation matrices, where x has p bits, y has d bits, and z has q bits. Let L be the total bit length of the two matrix encodings, including dimensions and right-hand sides. Then R\u2218S has an explicit affine equation encoding of length O((p+q)^2), constructible deterministically in time polynomial in L; in particular its encoding length is polynomial in L. Proof: Stack the two systems to obtain M(x,z)+Ny=c. Row-reduce the augmented coefficient matrix [N|M|c] over F_2, using only invertible row operations. The transformed system is equivalent to the original system for every fixed (x,z). Its rows with zero N-part give necessary equations on (x,z). They are also sufficient: if those rows hold, the remaining equations have a consistent right-hand side for the pivot variables of N, and assigning the free y-coordinates arbitrarily then solving for pivots yields a witness y. Thus these zero-N rows define exactly the projection R\u2218S. After deleting dependent equations, there are at most p+q independent rows, each with p+q coefficients and one constant, so the output encoding has O((p+q)^2) bits. Dense input encoding includes the dimensions and coefficient entries, so p+q\u2264O(L); hence the output length is polynomial in L. Gaussian elimination on a matrix with O(L) rows and columns takes polynomially many F_2 operations, each implementable in polynomial bit time. This gives a polynomial-time compact-composition result for dense explicit affine systems, without asserting anything about non-affine invariants or succinct circuit inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
  }
 ]
