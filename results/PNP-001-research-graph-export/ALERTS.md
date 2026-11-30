@@ -847,3 +847,11 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 8b8e4eb612, seq 20522)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-11-30T12:43:21+0100  STAGNATION  `STAGNATION:COMPOSE-2026113011`
+- finding: lane COMPOSE: no proof step, verification, refutation or connection in 6 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: COMPOSE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit e12e3635c2, seq 20549)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
