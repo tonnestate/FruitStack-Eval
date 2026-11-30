@@ -128,3 +128,7 @@ Proof.
 - No complete chain to P != NP. P != NP is NOT claimed.
 
 COMBINATIONS: T157-L157.5+T156-Thm156.1 -> RESULT (Thm 158.3 / Cor 158.5: P157-Q refuted); T157-L157.8+L158.2 -> RESULT (gap closed); T155-OBL155+Cor158.4 -> RESULT (OBL-155 reduced to non-K_b-bounded representations = P157 circuit form, OPEN)
+
+## Corrections 2026-11-30 (T159)
+- §3 "Theorem 158.3 relativizes": WITHDRAWN. Lemma 158.2 uses finite-radius dependence. Oracle answer cells depend on the whole query string, so the Hashlife recursion is not established relative to oracles. Theorem 158.3 is a locality theorem (T159 §1.7, §7).
+- Explicit exponents and the accepting-input strengthening: T159 §1 (a = 3, b = 10, ε = 1/20).
