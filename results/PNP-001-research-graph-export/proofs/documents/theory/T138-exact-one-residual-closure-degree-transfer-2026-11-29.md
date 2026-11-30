@@ -248,3 +248,29 @@ Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PRO
   - Pair-free schemes, which only need the diagonal products F_u(r)F_v(r) ∈ span B_g, avoid the tensor bound. But they lose the bilinear coefficient formula, and the coefficients must then be obtained otherwise.
 - **Filter 183.40.** All ranks ρ_g, ρ and the proof lengths ℓ are properties of the class and the circuit, existence-invariant. P=NP only finds the factorizations and searches for local proofs of given length. It gives no bound on ρ_g or ℓ. The gap is unchanged: existence of short proofs, now localized to gates.
 - Status: skeleton factorization, local composition bound and tensor growth lemma PROVED. No contradiction.
+
+## Addendum (o): reachable tensor space; correction of (n) (owner, 2026-11-30), checked
+
+- **Correction of (n), lines "forces ρ_root ≥ ∏ ρ_leaf" and "only if r affects few leaves": REFUTED.**
+  - The tensor growth lemma is correct for the product basis {b_i d_j}.
+  - But ρ counts the span over the shared parameter r, and the coefficients a(r), c(r) are not independent.
+  - Counterexample: F_ℓ = Σ_i r_i x_{ℓ,i} for ℓ = 1..k, with r exact-one. Then ∏_ℓ F_ℓ = Σ_i r_i ∏_ℓ x_{ℓ,i} has rank m, not m^k.
+  - Exact check: m = k = 3 gives rank 3 against a full space of dimension 27.
+  - So the product-of-leaf-ranks lower bound holds only when the leaf parameters are independent (disjoint r-blocks).
+- **Lemma (o.1) (exact product rank; PROVED).** With x and y disjoint and both product bases independent, Ψ(t) = Σ t_ij b_i d_j is injective. Hence ρ_g = dim span{a(r) ⊗ c(r) : r ∈ R} =: θ ≤ pq.
+- **Lemma (o.2) (bound via the coefficient algebra; PROVED).**
+  - ρ_g is the rank of the coefficient matrix (rows: coordinate functions a_i c_j of r; columns: points r ∈ R).
+  - Hence ρ_g = dim span{a_i c_j} ≤ h := dim A_r ≤ |R|. For k factors, ρ_g ≤ min(h, ∏ ρ_ℓ).
+  - Note: h ≤ |R|. For exact-one r, h ≤ m. For a parameter ranging over 2^N assignments, h can be 2^N. So the bound is effective exactly when the parameter algebra is small.
+- **Local proof in the example (PROVED).**
+  - F_u F_v = Σ_{i,j} r_i r_j x_i y_j reduces to Σ_i r_i x_i y_i using r_i r_j = 0 and r_i² = r_i. This takes O(m²) monomials per step.
+  - Introducing partial products z_{ℓ,i} = r_i ∏_{ℓ'≤ℓ} x_{ℓ',i} recursively gives a derivation with step degree ≤ 3 and size O(k m²).
+- **Search construction (PROVED under P=NP).**
+  - "∃r : a(r) ⊗ c(r) ∉ span(T_so far)" is an NP question (a linear-algebra check in pq dimensions).
+  - At most θ successful queries build a basis, in time poly(N, p, q, θ, |Φ|).
+  - This does not bound θ or h.
+- **Consequence.**
+  - The tensor-growth obstacle in (n) is lifted. Small ranks are compatible with full r-dependence of all leaves, provided the coefficient algebra A_r is small.
+  - The gap shifts to: a small coefficient algebra (h = poly) for the representation parameters of the witnesses and solvers built under P=NP.
+  - The error-rank lower bounds in (l) remain valid. They bound ρ for the target function itself and are not affected by this correction. So h ≥ ρ_target is forced wherever (l) applies.
+- Status: (o.1), (o.2), the example and the search construction PROVED. The (n) claim on few r-dependent leaves REFUTED. No contradiction.
