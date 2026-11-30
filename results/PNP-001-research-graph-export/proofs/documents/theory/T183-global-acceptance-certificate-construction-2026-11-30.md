@@ -603,3 +603,70 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
   - (W) itself: OPEN. It is strictly weaker than OBL-Ω (2^{Cn}, all inputs).
   - The only remaining gap: a Σ3 speedup by the factor a for the run of the hypothesized Σ3 solver on its own diagonal input.
   - Existing constructive witnesses (183.37–183.43) give no time speedup. They produce existence, not shorter verification of a given run. Their reuse helps only if they yield a structural property of M_k (space, locality, low degree) that enables a speedup of the form 183.46(ii).
+
+## 33. Checkpoint certificates and the time-space condition a + σ < 2 (owner, 2026-11-30), checked
+
+- **Correction to 183.46(ii).** The sentence that alternation trading yields contradictions "only for space n^{o(1)}" is too narrow. Buss–Williams also treat space n^ε for 0 < ε < 1, with weaker exponents. The bound 2cos(π/7) is the limit of a proof method (for subpolynomial space), not a general mathematical obstacle.
+- **Lemma 183.47 (checkpoint certificate; PROVED, classical).**
+  - Take a run of length T with configurations of size S. A Σ2 certificate consists of b checkpoints, and a universal branch checks one segment of length T/b.
+  - Cost: Õ(bS + T/b). With b ≍ √(T/S) this gives Õ(√(TS)).
+  - For the solver M_k with T = B^a and S = B^σ, this is ≤ B^{(a+σ)/2 + o(1)}. Hence a + σ < 2 suffices for (W) at index k.
+- **Lemma 183.48 (the condition is unconditionally excluded; PROVED).**
+  - Suppose any Σ2 solver satisfies Σ2-TIME(n) ⊆ DTISP(n^a, n^σ) with a + σ < 2.
+  - By padding, Σ2-TIME(n^c) ⊆ DTISP(n^{ac}, n^{σc}).
+  - By 183.47 this is ⊆ Σ2-TIME(n^{c(a+σ)/2 + o(1)}). That contradicts the Σ2 time hierarchy.
+  - This does not use P=NP. So the hypothesis of 183.47 is false for every Σ2 solver, whether or not P=NP holds. This is the classical time-space lower bound Σ2-TIME(n) ⊄ DTISP(n^a, n^σ) for a + σ < 2.
+- **Consequence.**
+  - Under P=NP, the solver necessarily has T·S ≥ B^{2−o(1)}. The checkpoint route therefore cannot by itself close (W).
+  - Filter 183.40 is failed in this form: the contradiction comes from the hypothesis a + σ < 2 alone, not from a P=NP-specific resource.
+  - What is needed instead is a certificate format that beats √(TS) for the specific run of M_k, i.e. a Σ2/Σ3 speedup exploiting structure beyond time and space (algebraic self-completion, reachable tensor rank T138 (o), temporal boundary states T177–T180).
+  - Any such format must also beat the generic bound. Otherwise 183.48 applies to it verbatim.
+- **Williams (STOC 2025): DTIME(T) ⊆ DSPACE(√(T log T)).** Correctly cited by the owner; NOT REVIEWED here. The simulation does not preserve time, so σ = a/2 must not be substituted into 183.47. Agreed.
+- Status: 183.47 and 183.48 PROVED. (W) OPEN. No contradiction.
+
+## 34. Alternation speedup (Li–Tell), quantifier-elimination cost, shared range-avoidance counter-witnesses (owner deep research, 2026-11-30), checked
+
+- **External claims: NOT REVIEWED; not used as premises.** Li–Tell ECCC TR26-233 rev. 1 (Thm 1.4: E ⊆ ∩_ε ∪_k Σ_k-TIME(2^{εn}) under hardness of range avoidance), Sibgatullin–Williams 2026, the OpenAI one-tape T^{2/5}-space preprint and Williams 2025 are recorded as references only.
+- **Lemma 183.49 (cost of k-block elimination; PROVED under P=NP).**
+  - Let a be the exponent of the NP solver. Oracle queries cost poly in the query length. Inductively Σ_k-TIME(B) ⊆ DTIME(B^{a_k}) with a_1 = a and a_k ≤ a(1 + a_{k−1}) + O(1). So a_k = Θ(a^k) for a > 1.
+  - The owner's bound B^{a^k} is the leading term. For a = 2: a_3 ≤ 14, so the critical ε is about 1/14, not 1/8. The exact constant depends on the solver.
+  - Consequence (PROVED): suppose for some ε a language L ∈ E (padded: D_U) lies in Σ_k-TIME(2^{εn}) with ε·a_k < 1 minus slack. Then P=NP contradicts the time hierarchy.
+  - Hence, under P=NP, any family of simulations E ⊆ Σ_{k(ε)}-TIME(2^{εn}) must satisfy ε·a_{k(ε)} ≥ 1 − o(1), i.e. k(ε) ≥ log(1/ε)/log a − O(1). This confirms the owner's necessary condition.
+  - A bounded k(ε) would give the contradiction. Li–Tell (as reported) allow k to depend on ε.
+- **Lemma 183.50 (shared counter-witness; PROVED).** Owner's construction: ℓ = n^{ε²}, m = n^ε, all machines with descriptions ≤ log₂ n bits, clock n^d.
+  - Unconditional: |Q_d(x)| ≤ 2n·2^ℓ < 2^m for large n. Hence a shared z ∉ Q_d(x) exists.
+  - Under P=NP: z is found by bitwise self-reduction on the Σ2 predicate "∃ completion ∀ i,u", in time n^{O(a·d)}.
+  - This is the range-avoidance form of 183.37 (hard tables).
+- **Lemma 183.51 (the quantifier pair in §7 is consistent unconditionally; PROVED).**
+  - (i) ∀d ∃A_d: A_d avoids all uniform families of time ≤ n^d (183.50, under P=NP).
+  - (ii) ∀A of time n^d ∃ a uniform family C of time n^{d+O(1)} on which A fails on every instance. Take C_x(u) := A(x) for all u; then A(x) ∈ Im(C_x). Unconditional, trivial.
+  - So "∀A ∃C with higher exponent" is always true and "∀d ∃A_d" holds under P=NP; the two do not conflict. The time-exponent mismatch is a hierarchy fact, not a source of contradiction.
+  - Hence the owner's paraphrase of the revised Li–Tell hypothesis cannot be the complete hypothesis, since it would be satisfied trivially and Thm 1.4 would hold unconditionally. The original wording must be checked for an extra condition (e.g. stretch, time relation between A and C, or the a.e./i.o. quantifier) before any use.
+- **§8 (polynomial identity via a counter-witness).** A nonzero polynomial p − q of degree ≤ d has ≤ d roots (univariate) or root fraction ≤ d/|F| (Schwartz–Zippel). This is correct and classical. As the owner notes, the cost moves to accessing p, q. No new claim.
+- **Filter 183.40.**
+  - 183.49 is passed: the opposing resource is time and the exponent a_k is P=NP-specific.
+  - 183.51 shows that the range-avoidance timeline adds no resource beyond 183.37/183.43.
+- **Status.** 183.49–183.51 PROVED. Bounded k(ε) for D_U: OPEN (this is (W) with k free). No contradiction.
+
+## 35. Locally decodable boundary-state certificates (owner, 2026-11-30), checked
+
+- **§1–2 (Kolmogorov, rank, state count): PROVED, agreed.**
+  - K(H_{D_U,x}) ≤ n + O(log n). The real obstacle is time-bounded local access, not incompressibility.
+  - log₂ q ≤ h. log₂ h coordinates suffice only to identify an atom of a pattern algebra, not a general element. This corrects my Mission-23 wording ("log h coordinates") to: an atom index of log₂ h bits; general states may need up to h bits.
+- **Lemma 183.52 (local certificate; PROVED).**
+  - Model: a 1D local transition rule. A multitape TM is simulated in real time by shifting each tape track so that the heads stay at cell 0.
+  - Let w_j be the boundary states at t_j = jℓ, of length c, with a decoder D (description size A) with z_{t_j}(p) = D(w_j, p) in time d.
+  - Witness: ∃(D, w_0..w_b). Universal check: ∀(j,p), D(w_{j+1},p) equals the result of ℓ local steps from D(w_j, p−ℓ..p+ℓ). In addition, w_0 must decode to the true initial state at every p, and w_b to the claimed output.
+  - Soundness by induction over j: every decoded boundary state equals the true configuration.
+  - Cost: Õ(A + Tc/ℓ + ℓd + ℓ²). With T = B^a, c = B^γ, d = B^η, ℓ = B^β, a suitable β exists iff a + γ − 1 < min(1/2, 1 − η), and in addition A ≤ B.
+  - The condition is correctly derived.
+- **Lemma 183.53 (uniform version excluded unconditionally; PROVED).**
+  - Suppose some Σ2 solver M had such certificates on all runs (or on all runs on tally inputs) with exponents satisfying the condition. Accept and reject runs are certified alike (deterministic), so Σ2-TIME(n^c) ⊆ Σ2-TIME(n^{ce}) with e < 1. This contradicts the Σ2 time hierarchy (which also holds for tally languages).
+  - So, as with 183.48, the uniform structural hypothesis fails for every solver without using P=NP (filter 183.40 not passed in uniform form).
+  - The owner's precision is correct: 183.48/183.53 exclude only the uniform class version.
+  - What remains is the run-specific version: M_k on its own diagonal inputs x_{k,n} on infinitely many n. That is exactly (W), now parametrised by (γ, η, A).
+- **What the diagonal run would need.**
+  - For a ≥ 1, boundary states of M_k's run on ⟨k, 0^n⟩ must have descriptions of size c < B^{1/2 − (a−1)}, locally decodable in time d < B^{1−β}.
+  - At the same time this must be impossible uniformly (183.53). So the property must use what is specific to the diagonal run: a tally input with O(log n) description, and self-reference of M_k to its own verifier.
+  - No such property is known. Plain Kolmogorov smallness (§1) does not suffice, because its decoder is the full simulation (η ≥ a).
+- **Status.** 183.52 and 183.53 PROVED. Run-specific structural certificates for M_k: OPEN. No contradiction.
