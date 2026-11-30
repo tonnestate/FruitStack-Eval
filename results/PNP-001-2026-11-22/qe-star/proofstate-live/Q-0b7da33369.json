@@ -8499,5 +8499,51 @@
   "proved_step": "statement: FIXED-POINT-FREE INVOLUTION RECODING WITH ONE-GATE TRANSITION. For every finite set Q of even cardinality m=2p>=2 and every fixed-point-free involution \u03b4:Q\u2192Q, there is an injective stationary encoding \u03c8:Q\u2192{0,1}^S, S=ceil(log\u2082m), such that \u03c8(\u03b4(q)) is obtained from \u03c8(q) by complementing one designated bit. Consequently the encoded transition has a total extension on {0,1}^S computed by one NOT gate and wires. Proof: Partition Q into the p unordered pairs {q,\u03b4(q)}. Index these pairs by i\u2208{0,\u2026,p\u22121}, and choose either member of each pair as its tag-0 representative. Set r=ceil(log\u2082p), encode the two members of pair i as (bin_r(i),0) and (bin_r(i),1). This is injective. Since m=2p, ceil(log\u2082m)=ceil(log\u2082p)+1=r+1, including p=1, so these are exactly S-bit codes. The involution exchanges the two members of each pair, hence preserves the index and complements the tag bit. Define the total extension on every S-bit string by leaving its first r bits unchanged and complementing the last bit; it agrees with \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 on every valid code and uses one NOT gate. No assumption is made about behavior on invalid codes beyond this extension.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796015816.491272,
+  "session": "pnp-desk/research/R5086",
+  "model": "gpt-6-luna",
+  "evidence": "Complete construction and proof are stated above. The exact boundary computation cm-c801b652a744437c enumerated 65,814 subsets through width 4 and found no violation of the trie inequalities; this is corroborative finite evidence only and is not used as proof.",
+  "id": "S0950",
+  "proved_step": "statement: DIRECT SPARSE-TRANSITION EXTENSION. Let Q be a finite set, |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. Let D={q:delta(q) != q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). There is a total map F:{0,1}^S->{0,1}^S agreeing with psi delta psi^{-1} on psi(Q), computable by O(S + t(S-floor(log2 t))+t+H) fan-in-two AND/NOT gates when t>=1; when t=0, F is the identity and uses wires only. Proof: For t>=1, form the prefix trie of the t distinct strings psi(q), q in D. For each non-root trie node, compute the conjunction of the input literals specified by its prefix, extending the parent conjunction by one literal; input negations are shared. Each leaf gives e_q(x)=[x=psi(q)]. At output coordinate j, let D_j={q in D: psi(q)_j != psi(delta(q))_j}, let A_j be the OR of e_q for q in D_j (constant 0 if empty), and set F_j(x)=x_j XOR A_j(x), with XOR implemented by a constant number of AND/NOT gates. At encoded q in D, exactly its indicator is 1, so F toggles precisely the differing coordinates and F(psi(q))=psi(delta(q)). For q not in D all indicators vanish, so F(psi(q))=psi(q)=psi(delta(q)). The formulas define F on every input string. If T is the trie\u2019s non-root node count, each depth d has at most min(t,2^d) nodes. Set k=floor(log2 t): depths 1..k contribute at most 2^(k+1)-2<=2t-2, and remaining depths contribute at most t(S-k), hence T<=t(S-k)+2t-2. Also sum_j |D_j|=H, so output OR aggregation costs O(H). Total size is O(S+T+H), yielding the stated bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796016043.9947565,
+  "session": "pnp-desk/research/R5086",
+  "model": "gpt-6-luna",
+  "id": "S0951",
+  "proved_step": "statement: ATTAINABILITY OF THE PREFIX-TRIE LEVEL BOUND. For integers S>=1 and 1<=t<=2^S, there exists a set A of t distinct strings in {0,1}^S whose prefix trie has exactly min(t,2^d) nodes at every depth d=1,...,S; hence its non-root node count is sum_{d=1}^S min(t,2^d). Construction and proof: for i=0,...,t-1 let a_i be the S-bit reversal of the binary representation of i padded to S bits, and set A={a_i}. Reversal is a bijection, so these are distinct. The first d bits of a_i record the last d bits of i in reversed order, so two prefixes coincide exactly when their indices agree modulo 2^d. The indices 0,...,t-1 realize exactly min(t,2^d) residues modulo 2^d. Thus each depth has the asserted node count; summing over d proves the total.\nproof: Fix S>=1 and 1<=t<=2^S. For each i<t, write i in S-bit binary, including leading zeros, and reverse that string to obtain a_i. Distinct i have distinct padded binary representations and reversal is bijective, so A has t elements. For any depth d, the first d bits of a_i are the reversal of the last d bits of i's padded representation. Thus two such prefixes coincide iff i and i' have the same residue modulo 2^d. Among i=0,...,t-1 the number of residues represented is min(t,2^d): if t<=2^d all are distinct; if t>=2^d every residue occurs. Trie nodes at depth d are precisely these prefixes, so the count is min(t,2^d). Summing for d=1,...,S yields the asserted total.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796016238.37485,
+  "session": "pnp-desk/research/R5086",
+  "model": "gpt-6-luna",
+  "id": "S0952",
+  "proved_step": "statement: SPARSE-TRANSITION CIRCUIT COROLLARY. Let Q have m>=2 elements, S=ceil(log2 m), let psi:Q->{0,1}^S be injective, and let delta:Q->Q differ from identity on exactly t>=1 states. Let H=sum_{delta(q)!=q} dist_H(psi(q),psi(delta(q))). Then psi delta psi^{-1}, on psi(Q), has a total fan-in-two AND/NOT extension of size O(S+t(S-floor(log2 t))+H). Proof: Let A={psi(q):delta(q)!=q}. Its prefix trie has T<=sum_{d=1}^S min(t,2^d) non-root nodes. For each changed state q, compute the equality indicator e_q(x) for x=psi(q) by building the conjunction for each trie node from its parent and the appropriate input literal, sharing each input negation. This uses O(T+S) gates. For each coordinate j, let D_j be the changed states whose source and target encodings differ in coordinate j. Compute z_j as the OR of their e_q indicators (zero if D_j is empty), using at most max(0,|D_j|-1) gates. Set F_j(x)=x_j XOR z_j, with XOR implemented by a constant number of AND/NOT gates. At a changed valid encoding, injectivity makes exactly its indicator true, so F outputs the target encoding; at an unchanged valid encoding all indicators vanish and F outputs the input. The formulas define F on every S-bit input. Since sum_j |D_j|=H, the output aggregation uses at most H gates. Finally, with k=floor(log2 t), sum_{d=1}^S min(t,2^d)<=2t-2+t(S-k), by summing 2^d for d<=k and t for the remaining depths. Combining bounds gives O(S+t(S-floor(log2 t))+H). This is only an upper bound for this encoding and transition; it supplies no lower bound on the minimum over encodings or on circuit complexity for any P-versus-NP target.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796016966.6362836,
+  "session": "pnp-desk/research/R5089",
+  "model": "gpt-6-luna",
+  "id": "S0953",
+  "proved_step": "statement: For every set Q of size m>=2, map \u03b4:Q\u2192Q, and injection \u03c8:Q\u2192{0,1}^S with S=ceil(log\u2082m), the transition on \u03c8(Q) has a total extension using O(mS) fan-in-two AND/NOT gates. For each q, compute e_q(x)=[x=\u03c8(q)] as an AND of its S matching literals, sharing input negations. For each output bit j, output the OR of e_q over q with \u03c8(\u03b4(q))_j=1 (empty OR is 0). On x=\u03c8(q\u2080), injectivity makes exactly e_{q\u2080} true, so the output is \u03c8(\u03b4(q\u2080)). Equality tests and output OR trees use O(mS) gates. This is a static upper bound only.\nevidence: The construction gives a total Boolean map and the stated gate count for every fixed injection; it proves no online or amortised lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796017022.1209023,
+  "session": "pnp-desk/research/R5089",
+  "model": "gpt-6-luna",
+  "id": "S0954",
+  "proved_step": "statement: SEQUENTIAL TABLE-SCAN UPPER BOUND. Let Q have m>=2 states and let \u03b40,\u03b41:Q\u2192Q be arbitrary transition maps. In a stationary circuit model allowing wiring shifts, there is a deterministic simulator using O(m log m) stored bits and O(log m) fan-in-two AND/NOT gates per microstep that simulates each requested transition in at most 2m+1 microsteps. Proof: Store the table of the 2m pairs (q,b) and their outputs \u03b4_b(q), a current-state register q, a binary scan counter i, and a candidate-output register z with a match bit h. For one requested transition, clear h and scan the table entries in a fixed order. At each entry, compare its stored key with (q,b) using O(log m) gates; if equal, copy its stored output to z and set h. Increment i and rotate the table by wiring. After the scan, set q:=z. There is exactly one table entry with key (q,b), so after the scan h=1 and z=\u03b4_b(q); hence the simulated state is correct. The table occupies O(m log m) bits; all other registers occupy O(log m) bits. Each comparison, conditional register update, and counter update uses O(log m) gates, and there are at most 2m scan steps plus constant setup/finalization steps. Thus total work per simulated transition is O(m log m), for every pair \u03b40,\u03b41. This is an upper bound in the stated stationary sequential-scan model; it is not a lower bound and closes no recorded obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
