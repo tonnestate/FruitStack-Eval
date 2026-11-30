@@ -54,3 +54,6 @@ Classification:
 ## 4. Status
 Lemma: correct, classical in form. Open obligation: OBL-3C (equivalently: alternation-depth collapse for some hard ESPACE language,
 H124.1). It is stronger than P != NP and non-relativising. No complete chain.
+
+## Correction 2026-11-30 (T155 B2)
+Sec. 3 / H124.1 sentence "ESPACE is not in DTIME(2^{n^2}) (space/time hierarchy [R])" is INVALID as an established fact: P = PSPACE would give ESPACE = E. Any D meeting the target lies in ESPACE (T155 B1), so existence of a usable D is part of the open obligation. Sec. 1 lemma unaffected. See T155-three-clock-sound-quantified-representation-2026-11-30.md.
