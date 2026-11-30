@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20427 entries from 6306 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20474 entries from 6315 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -23,12 +23,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For residual-state encodings of finite membership languages, the sparse-row construction yields update circuits with size O(K_t S) per layer, where K_t is the number of distinct length-t residuals and S is the encoded state width.
+  - For zero-gate updates on a fixed (S,D) frame, reachable state maps are coordinatewise selections of prefix input bits and constants. This may enable smaller exact synthesis checks than enumerating arbitrary Boolean transition tables.
+  - For every family F subseteq {0,1}^N, the raw-prefix encoding gives a zero-update-gate full-search transducer when S=N, regardless of F's structure; any nontrivial update-cost question must constrain space below N or constrain decoder cost.
+  - A direct D7 route could suffice by proving L_* in Sigma_kE for some fixed k, which contradicts P=NP via the established Sigma_kE=E collapse.
   - For residual formula trees under the dossier's restriction model, a useful P2′ repair may follow from pairing the input-leaf Hoeffding tail with a separately proved upper-tail bound for gate-leaf survival Y; the latter must use gate dependence/support structur
   - Some T68 O2 block invariants may have polynomial-size guarded selector-list representations even when the middle interface is superlogarithmic.
-  - For a fixed injection, the sparse-transition construction has gate cost O(S+T(A)+H), where A is the changed-code set, T(A) its prefix-trie size, and H the total Hamming displacement. Families with clustered changed codewords and low H may permit circuits asymp
-  - For some explicitly specified class of reused gates under the lane restriction distribution, structural conditions on pivotal variables imply Pr[g remains nonconstant] <= C p^2 for a constant C. Test by deriving the bound from the exact distribution and search
-  - There are structured CNF families and variable cuts where the number d of distinct crossing falsifying rectangles is asymptotically smaller than the number c of crossing clauses, yielding a strictly sharper rank bound than 2^c.
-  - For CNF cuts where many crossing clauses induce duplicate falsifying rectangles, the distinct-rectangle parameter t yields a strictly sharper rank bound than the raw crossing-clause count c: rank(M_F)≤2^t≤2^c.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -39,17 +39,17 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
+  - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
   - None -> None
-  - None -> None
-NUMERICAL EVIDENCE on file: 3573 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3580 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
-  - Q-05e1188990 [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D8 SYNTHESIS): Combine at least two PROVED theorems from different documents (graph seqs or T-n
+  - Q-3e39eb588c [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
+  - Q-ab188e6912 [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c
+  - Q-bb62d9ea21 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BACKWARD): Backward proof from the EXPTIME contradiction: L_* in DTIME(2^{m^2})\E, and under P=NP E=NE=Sigma_kE. Determine the weakest statements S (in any of the five resourc
+  - Q-05e1188990 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D8 SYNTHESIS): Combine at least two PROVED theorems from different documents (graph seqs or T-n
   - Q-d0a077b90b [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D7 DIRECT): A route to P!=NP that uses neither B nor Search-MCSP (Search-MCSP is sufficient, no
-  - Q-2cd4873b0c [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D6 ALGEBRA): Cross-characteristic proof transfer (F2/F3/Z/Q, T151 modular certificates) as a no
-  - Q-f43e454e9d [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D5 USCCL/TACCL): A cross-model conservation condition with an explicit time term that survives 
-  - Q-35d2ce9655 [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D4 UGR/UAF): Shared recursive computation structures: a construction theorem (construction cost
 STOPPED BRANCHES (no new information after a bounded escalation; reopen only under the stated condition):
   - RECON-REMAINDER Route G (owner 2026-11-23, target (8)): PIT, GCT, permanent/determinant, algebraic natural proofs, Williams-type transfers, algebraic vs Boolean -> reopen if: A source-checked polynomial-size conversion preserving the Boolean-cube identity predicate, together with a transfer theorem matching its ex
   - CLOSURE (owner 2026-11-26) O*-CE: Core obligation O* of route M (results/PNP-001-2026-11-26/closure/PNP-001-PROOF-CLOSURE-REPORT.md (FruitStack-Eval branch cc/p -> reopen if: None

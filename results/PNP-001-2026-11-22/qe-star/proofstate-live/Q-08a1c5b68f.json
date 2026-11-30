@@ -8924,5 +8924,62 @@
   "kind": "LEMMA",
   "closes": "G0190",
   "closes_valid": true
+ },
+ {
+  "at": 1796028498.9347456,
+  "session": "pnp-desk/research/R5106",
+  "model": "gpt-6-luna",
+  "evidence": "Direct minterm/OR construction and exact gate count in the proof. It supplies an explicit update-gate upper bound from the reachable transition table, but does not establish a useful numerical bound for SC_{n,s} without its fixed encoding and reachable-state counts.",
+  "id": "S0979",
+  "proved_step": "statement: Let a deterministic layered transducer have S state bits and at most K reachable states at layer t. Its transition on the reachable state/input pairs can be implemented with at most S(4K-1) gates in the fan-in-two AND/OR basis with free NOT, constants, and unrestricted fan-out. Proof: There are at most 2K reachable rows (state,input). For each row, form its exact minterm on the S state bits and the input bit with S two-input AND gates. For each of the S output bits, OR the minterms whose prescribed next-state bit is 1; this takes at most 2K-1 OR gates, with the empty OR supplied by the free constant 0. On each reachable row exactly its own minterm is true, so all output bits equal the prescribed transition. The behavior outside the reachable rows is unconstrained. Summing gives 2KS + S(2K-1) = S(4K-1).\nscope: Finite layered deterministic transducers; one input bit per update; transition correctness required only on reachable state/input pairs. Gate basis and free resources are as stated. This is an upper bound for a fixed encoding, not an optimality claim and not a lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796028650.0976043,
+  "session": "pnp-desk/research/R5106",
+  "model": "gpt-6-luna",
+  "id": "S0980",
+  "proved_step": "statement: Raw-prefix zero-gate construction. For every N>=1 and every family F subseteq {0,1}^N, a deterministic layered transducer with S=N state bits can store each length-t prefix p as q_t=p followed by N-t zero bits. Initialize q_0=0^N; at update t, copy the first t state bits, write the input bit into coordinate t+1, and leave later coordinates zero. Each update uses only wires, so G_max=0 in the AND/XOR/NOT basis with free wires, constants, and fan-out. At each fixed layer, distinct prefixes have distinct states; therefore all live prefixes are distinct and every dead-prefix state is disjoint from every live-prefix state. At layer N the decoder can implement any prescribed membership decision or witness map on F, with no decoder-cost bound asserted. Proof: Induct on t. The initialization gives the empty prefix padded by zeros. The stated wiring maps p followed by N-t zeros to pb followed by N-t-1 zeros, establishing the invariant. The prefix-to-state map is injective at fixed t, so it gives the required separation and distinctness. The update has no non-constant gates by construction.\nscope: All finite F subseteq {0,1}^N, deterministic layered transducers with time-dependent updates, S=N, free wires/constants/fan-out, and unrestricted final decoder. This is the trivial high-space endpoint; it does not address any fixed frame with S<N or establish an optimal (S,G_max,D) trade-off.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796028915.5722146,
+  "session": "pnp-desk/research/R5106",
+  "model": "gpt-6-luna",
+  "id": "S0981",
+  "proved_step": "statement: Gate-free update characterization. Consider a deterministic layered streaming transducer with state width S, binary input, and zero-cost updates where each next-state coordinate can only copy a prior state coordinate, copy the current input bit, or take a constant; wires, fan-out, and permutations are free. At every layer t, each state coordinate is a constant or one of the first t input bits. Thus there are at most (2t+2)^S distinct coordinate-selection maps at layer t. Proof: Initially all coordinates are constants. An update either preserves a coordinate\u2019s existing value, replaces it with the new input bit, or replaces it with a constant. Induction gives the stated form at every layer. Each coordinate has at most t input-bit choices and two constant choices, so there are at most (t+2)^S such maps, which is also bounded by (2t+2)^S. This characterizes only zero-cost updates and implies no lower bound for positive gate budgets or decoder size.\nscope: Finite deterministic layered binary-input transducers of fixed state width S, under the specified zero-cost update operations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796029009.03895,
+  "session": "pnp-desk/research/R5106",
+  "model": "gpt-6-luna",
+  "id": "S0982",
+  "proved_step": "statement: Exact zero-gate update characterization. Fix width S>=1 and t>=0 binary inputs x_1,...,x_t. Each update may set a state coordinate to a constant, copy a prior state coordinate, or copy the current input bit; wires and fan-out are free, and the initial state has constant bits. The reachable state maps are exactly the S-tuples whose coordinates are constants or one of x_1,...,x_t, so there are (t+2)^S distinct maps. Proof: Inductively, copying a prior coordinate preserves its value as a constant or earlier input bit; copying the current bit adds that projection; writing a constant adds either constant. Conversely, for any target tuple, set a coordinate to its target constant initially, or copy its target x_j at update j and preserve it thereafter. These assignments can be made simultaneously because each coordinate is independently wired and fan-out is free. The functions 0, 1, x_1,...,x_t are pairwise distinct on {0,1}^t, so there are exactly (t+2)^S tuples. This characterizes only the zero-gate update model; it implies no bound for positive gate budgets, decoder size, or language separation.\nscope: All finite S>=1 and t>=0; deterministic layered binary-input transducers with the specified zero-gate updates and constant initialization.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796029115.62189,
+  "session": "pnp-desk/research/R5106",
+  "model": "gpt-6-luna",
+  "id": "S0983",
+  "proved_step": "statement: Residual-state update synthesis bound. Let F be a nonempty subset of {0,1}^N. At layer t, let K_t be the number of distinct residuals R_t(p)={u in {0,1}^{N-t}: pu in F} among length-t prefixes, and encode each residual injectively as an S-bit state, where S=ceil(log2(max_t K_t)). Then there is a layered membership transducer for F whose update from layer t to t+1 has at most 2K_t(N-1)+N(2K_t-1) gates in the fan-in-two AND/OR basis with free NOT, constants, wires, and fan-out (interpret the bound as zero when K_t=0). Proof: For each residual state r at layer t and input bit b, the next residual is uniquely determined by r and b: it is {u:bu in r}. Thus the update is a partial map on at most 2K_t state/input rows, with N output bits. Treat the pair (state,input) as an (S+1)-bit input. For any partial map on r rows in d bits with q outputs, form one exact minterm per prescribed row using d-1 AND gates, and for each output OR together the minterms whose prescribed output is 1, using at most max(r-1,0) OR gates. This gives at most r(d-1)+q max(r-1,0) gates and agrees on every prescribed row. Substituting r<=2K_t, d=S+1, q=S gives at most 2K_t S+S(2K_t-1), which is no larger than the stated bound since S<=N whenever K_t<=2^N. Induction on t shows the state tracks the residual of the input prefix; at layer N the residual is {empty} exactly for members of F, so the final decoder recognizes F. This is an explicit upper bound, not an optimality or lower-bound result.\nscope: Finite membership languages F subset {0,1}^N, residual-state encoding, fan-in-two AND/OR with free NOT/constants/wires/fan-out; transition constraints imposed only on encoded residual states and both input bits. Does not implement witness-output SEARCH semantics or give a lower bound on G_max.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796029177.8315027,
+  "session": "pnp-desk/research/R5106",
+  "model": "gpt-6-luna",
+  "id": "S0984",
+  "proved_step": "statement: Corrected residual-transition synthesis bound. Let F be a nonempty subset of {0,1}^N, let K_t be the number of distinct residuals R_t(p)={u in {0,1}^{N-t}: pu in F}, and fix an injective S-bit encoding of those residuals with S>=1. In the fan-in-two AND/OR basis with free NOT, constants, wires, and fan-out, the transition at layer t can be implemented with at most S(4K_t-1) gates. Proof: For each residual state r and next input bit b, the next residual is uniquely determined as {u: bu in r}; therefore the transition is prescribed on at most r0=2K_t state/input rows, each row having d=S+1 input bits and S output bits. For any r0 prescribed rows, build one exact minterm per row, costing d-1=S AND gates per row. For each output coordinate, OR the minterms whose prescribed output is 1; this costs at most max(r0-1,0) OR gates. The total is at most r0*S+S*max(r0-1,0). Since K_t>=1, r0=2K_t is a valid upper bound and this expression is at most 2K_t*S+S*(2K_t-1)=S(4K_t-1). On prescribed rows exactly one minterm is true, so the circuit gives the required next encoding; its values elsewhere are unrestricted. Induction over layers tracks the residual of every prefix, and at layer N the residual is nonempty exactly for strings in F, giving a membership decoder. This is an upper bound only; it does not give an optimality result, a lower bound, or witness-output SEARCH semantics.\nscope: Finite nonempty membership languages F subset {0,1}^N; any injective S-bit encoding of residuals with S>=1; transitions constrained on encoded residual states and both next-bit inputs; fan-in-two AND/OR, free NOT/constants/wires/fan-out. Membership only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
