@@ -41,7 +41,7 @@ Theorem 2 has three ingredients:
 ## 2. Transferring the three MW ingredients to B
 **Thm 8 (completeness ingredient alone gives P ≠ NP; PROVED).**
 - Let X ∈ FP^{Σ₃P}. If X is hard under poly-time reductions for DTIME(t) with time-constructible t = n^{ω(1)}, then P ≠ NP.
-- Proof: P = NP ⇒ Σ₃P = P ⇒ X ∈ FP ⇒ DTIME(t) ⊆ P ⊆ DTIME(n^c) for some c, contradicting the hierarchy.
+- Proof (corrected 2026-11-30 after the CherryMe iteration-18 objection): P = NP ⇒ Σ₃P = P ⇒ X ∈ FP ⇒ DTIME(t) ⊆ P. But for time-constructible t = n^{ω(1)} there is a language in DTIME(t) \ P: diagonalize against the clocked machines M_i with bound n^i, all of which run within t for large n. Contradiction. (The earlier wording 'P ⊆ DTIME(n^c)' was wrong; P is in no fixed DTIME(n^c).) Hypothesis made explicit: hardness means poly-time Turing reductions from every L ∈ DTIME(t).
 - MMW's update problem Circuit-Min-Merge lies in FP^{Σ₃P}_∥ (MMW §4). So the analogue of ingredient (1) for the update step is itself at least P ≠ NP.
 - **Applicability:** ingredient (1) can only be transferred to the N-step composition (the whole streaming run), not to the single update.
 
