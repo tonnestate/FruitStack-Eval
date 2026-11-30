@@ -274,3 +274,110 @@ Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PRO
   - The gap shifts to: a small coefficient algebra (h = poly) for the representation parameters of the witnesses and solvers built under P=NP.
   - The error-rank lower bounds in (l) remain valid. They bound ρ for the target function itself and are not affected by this correction. So h ≥ ρ_target is forced wherever (l) applies.
 - Status: (o.1), (o.2), the example and the search construction PROVED. The (n) claim on few r-dependent leaves REFUTED. No contradiction.
+
+## Addendum (p): colour-space structure of the blow-up kernel (owner, 2026-11-30), checked and completed
+
+Setting: 3-colouring of a graph G = (V, E) as an Exact-One system. Vertex v carries bits (a_v, b_v). The colours are 1 = (1,0), 2 = (0,1) and 3 = (0,0), so x_{v,3} = 1 + a_v + b_v. The kernel K_G has dimension 2|V|.
+
+Residues:
+- vertex: q_v = a_v b_v;
+- edge uv: a_u a_v, b_u b_v and (1+a_u+b_u)(1+a_v+b_v).
+
+**(p.1) Quadratic residue rank (owner).** r_Q(G) = |V| + 3|E|.
+- Proof: each residue carries a monomial no other residue has. These are a_v b_v for a vertex, and a_u a_v, b_u b_v and a_u b_v for an edge.
+- Basis invariance (correction): an invertible affine change of variables is a linear automorphism of the space of reduced F_2-polynomials of degree ≤ 2, so it preserves the rank of the family. The congruence argument for alternating forms covers only the quadratic parts.
+- Status: PROVED.
+
+**(p.2) Maximal simultaneous linearisation (owner; proof completed by Claude).**
+
+Statement: max { dim W : W ≤ K_G, B_q|_{W×W} = 0 for all residues q } = α(G).
+
+Upper bound:
+- The vertex form makes π_v(W) isotropic in a symplectic plane, so dim π_v(W) ≤ 1. Hence π_v(u) = λ_v(u) e_v with e_v ∈ {(1,0), (0,1), (1,1)}.
+- Missing step 1. For an edge uv the three polar forms are c_i·[λ_u(s)λ_v(t) + λ_u(t)λ_v(s)] with coefficients
+  - c_1 = e_u^a e_v^a,
+  - c_2 = e_u^b e_v^b,
+  - c_3 = (e_u^a + e_u^b)(e_v^a + e_v^b).
+
+  Over all 9 combinations of (e_u, e_v) at least one c_i = 1. So λ_u ∧ λ_v = 0, and over F_2 with both functionals nonzero this gives λ_u = λ_v.
+- Missing step 2. u ∈ W is determined by (λ_v(u))_v. So dim W = rank{λ_v} ≤ (number of components of G[active]) ≤ α(G).
+
+Lower bound: one direction per vertex of an independent set.
+
+Evidence: the owner's earlier subspace enumeration (3,289 subspaces) has no execution log and is not counted as evidence. Independent check (Claude): checks/T184/wfast.py, all graphs up to isomorphism with n <= 5 (52 classes), alpha-dimensional isotropic subspace found and none of dimension alpha+1: 0 mismatches (log checks/T184/w5.out).
+
+Status: PROVED.
+
+**(p.3) Independent colour switches (owner).** For proper colourings c, c', let k be the number of components of G[D(c,c')]. Every choice of components to switch to c' gives a proper colouring, so there are 2^k distinct ones.
+- Proof: an edge from a switched component C to v ∉ D is proper, because c'(v) = c(v) ≠ c'(u). No edge joins two different components of D.
+- Status: PROVED. This is a Kempe-type exchange; novelty not checked.
+
+**(p.4) Largest affine colouring space (owner; upper bound completed by Claude).** Assume G is 3-colourable and C_G is the set of proper colourings in the (a,b) coordinates. Then
+
+max { dim L : L affine, L ⊆ C_G } = max_{c,c'} cc(G[D(c,c')]).
+
+- Lower bound: the switch vectors (c+c')|_C have disjoint supports.
+- Upper bound:
+  - Write L = p + U. For each vertex, π_v(L) is an affine subset of the three valid points, hence of dimension ≤ 1.
+  - For adjacent active vertices, independent functionals λ_u, λ_v would realise all four combinations of the two 2-colour palettes. These palettes share a colour, so some combination is improper. Hence λ_u = λ_v on each component of G[A], where A is the set of active vertices.
+  - Missing step: A need not be a difference set. Choose d = dim U components whose functionals are independent, and pick u ∈ U with all d of them equal to 1. Then D(p, p+u) is a union of whole components of G[A] containing at least d components.
+- Corollary (Claude): max dim L ≤ α(G). All residues vanish on L, so their polar forms vanish on U, and U is a W from (p.2).
+- Example K_{m,m,m}:
+  - 3m vertices, 3m² edges, r_Q = 3m + 9m²;
+  - minimal blow-up treewidth 2·2m + 1 = 4m + 1;
+  - α = m;
+  - exactly 6 colourings, max dim L = 1.
+- Evidence: Independent check (Claude): checks/T184/check.py --skipw, all graphs up to isomorphism n <= 4 (18 classes): max dim L = max cc(G[D]) and max dim L <= alpha, 0 mismatches; the n = 5 run exceeded its 25 min limit (log checks/T184/p46.out).
+- Status: PROVED.
+
+**(p.5) Exact recombination (owner; strengthened).** For arbitrary assignments c, c', the violation count E splits exactly into a constant plus one term per component of D. No edge joins two components. Choosing per component gives the global minimum over all 2^k recombinations, not only E(c*) ≤ min{E(c), E(c')}.
+- This is the partition-crossover principle of gray-box optimisation (known; source not checked).
+- It does not find good c, c'.
+- Status: PROVED.
+
+**(p.6) Vertex-cover elimination (owner).** For an independent set I and C = V \ I:
+- #Col_3(G) = Σ_{c ∈ Col_3(G[C])} ∏_{v∈I} |L_v(c)|;
+- min_c E(c) = min_{c:C→3} [E_{G[C]}(c) + Σ_{v∈I} min_k h_v(k)].
+
+Both are exact.
+- Running time O*(3^{n−|I|}).
+- Remark (Claude): for the decision, take I to be a full colour class. Enumerate maximal independent sets (≤ 3^{n/3}) and test G − I for bipartiteness. This gives O*(3^{n/3}) (Lawler 1976), which is stronger unless |I| > 2n/3.
+- Correction accepted: Claude's earlier KOMBINATION "min wᵀx = M becomes a linear optimisation on u_0 + W" was wrong. F_2-affinity does not make an integer weight function linear.
+- Evidence: Independent check (Claude): same script, every independent set I of every graph n <= 4 (up to isomorphism), count and min-E factorisations, 0 mismatches.
+- Status: PROVED.
+
+**(p.7) Elimination and treewidth; factor rank (owner).**
+- Let G_I be G − I with N(v) completed to a clique for every v ∈ I. Then tw(G_I) ≥ tw(G) − 1.
+  - Proof: some bag contains the clique N(v); attach a leaf bag N(v) ∪ {v}. PROVED.
+  - The owner's run (1,099 labelled graphs, n ≤ 5, 13,224 pairs) shows that elimination can also raise the treewidth (+1: 369 cases, +2: 5 cases).
+- The elimination factor F_v(c) = Σ_k ∏_{u∈N(v)} [c(u) ≠ k] has rank ≤ 3 for every split of N(v). The rank is exactly 3 when both sides have ≥ 2 neighbours: choose each side so that exactly colour k stays free, which gives the 3×3 identity. PROVED.
+- So treewidth does not measure the representation size of these factors. The relevant measure is the rank of compositions, which is (o) / T74–T76.
+
+**(p.8) Bernoulli view, tensions, folding (owner; identified by Claude).**
+- Edge events X_e = [c(u) = c(v)] under a uniform colouring satisfy E[∏_{e∈A} X_e] = 3^{k(A)−|V|}. Hence Pr(Y_G = 0) = Σ_A (−1)^{|A|} 3^{k(A)−|V|}. This is Whitney's subgraph expansion of P(G,3)/3^{|V|} (known).
+- 3-colourability is equivalent to a nowhere-zero F_3-tension: there is d ∈ {±1}^E with Hd = 0, where H is a fundamental cycle matrix (known).
+- Folding rule (owner):
+  - {−h,+h} + {−h,+h} = span(h). So two proportional columns can be replaced by the quotient F_3^β/⟨h⟩.
+  - The replacement is exact: the pair sum ranges over exactly span(h). PROVED.
+- Identification (owner, correcting Claude's first reading; proof checked by Claude): nonzero proportional columns of the cycle matrix are exactly the minimal 2-edge cuts, zero columns are bridges; a fold deletes the two cut edges (valid: of the 6 colour permutations of one side at least 6-2-2 = 2 satisfy both cut edges). Residual uniqueness: every edge of a 3-edge-connected subgraph H survives every fold (a minimal cut {e,f} with e in H would disconnect H after removing <= 2 of its edges), and the terminal graph has neither bridges nor 2-edge cuts, so its nontrivial components are 3-edge-connected. Hence the terminal residual = union of the edge sets of all 3-edge-connected subgraphs, independent of the folding order. PROVED. Folding is therefore strictly stronger than 3-core peeling: two copies of K4 - e joined by two edges (cubic, 3-core = all 8 vertices) contract completely; 24 colourings (Claude, by hand: each side forces its two attachment vertices to one colour x resp. y, and y != x leaves 6 * 4).
+- Count check (Claude): labelled graphs with nonempty 3-core: 1 (n=4), 81 (n=5), 7,444 (n=6) = the owner's residual counts; for n <= 6 residual and 3-core coincide because a 3-core with a 2-edge cut needs n >= 8 (checks/T184/core.py).
+- Consequence: for instances whose hard part is 3-edge-connected, beta_* = cycle rank of that part; see (p.13) for the D_U instance.
+
+**(p.9) Rank-nullity "V" (owner).** Let r = rank H = β and k = m − r = |V| − c(G).
+- A fold maps (r, k, m) to (r−1, k−1, m−2), so r − k is invariant. PROVED (immediate).
+- T = O*(min{3^r, 2^k}):
+  - 2^k: sign enumeration on a spanning forest (the classical 3·2^{n−1} bound);
+  - 3^r: syndrome DP.
+
+**(p.10) Transfer-matrix evaluation (owner).** Z = uᵀ M^T v with a time-homogeneous M of dimension h costs O(h^ω log T) arithmetic plus construction. h = 2^{o(n²)} would give a subdiagonal evaluation.
+- This is the reachable-rank requirement of (o), with h = small coefficient algebra, and the reduction R with T_R, M = 2^{o(n²)}.
+- It is not a new route.
+- Status: OPEN.
+
+**(p.11) Probability funnel (owner), checked by Claude.** With R = H'd' the remaining sum, p = 1/2 Pr(R=0) + 1/4 Pr(R=h) + 1/4 Pr(R=-h) = p_*/4 + p_0/4, so p_*/4 <= p <= p_*/2 and 4^{-j} p_* <= p <= 2^{-j} p_* after j folds; with R_G = P_G/P_B = p 3^beta: 3/4 R_* <= R_G <= 3/2 R_*. PROVED. Table values (C3 0.75, C4 1.125, K_{2,3} 1.40625, K_{3,3} 2.21484375 from 6, 18, 30, 42 colourings) checked by hand; "K_{3,3} maximal for n <= 6" not checked.
+
+**(p.12) Exact 2-edge-cut law (owner).** Cut edges a1-b1, a2-b2 between colourable sides A, B; a = Pr_A(c(a1) = c(a2)), b likewise. Then #Col(G) = #Col(A) #Col(B) F(a,b) with F(a,b) = 1/2 - (a+b)/6 + ab/2 (case values 2/3, 1/3, 1/3, 1/2 by counting colour permutations: 4, 2, 2, 3 of 6), and p/p_* = 3F/4 = (3 - a - b + 3ab)/8 in [1/4, 1/2]; the funnel (p.11) is its range. F has a saddle at a = b = 1/3 (F = 4/9). PROVED (Claude: case counts and expansion re-derived). Exact check (Claude): checks/T184/fab_check.py 3, all pairs of connected colourable sides with <= 3 vertices and all attachment choices, 676 compositions, 0 mismatches (the <= 4 run exceeded 15 min). The owner reports 1,809 cuts for n <= 5 (log not on file).
+
+**(p.13) Witness reconstruction (owner) and the D_U instance (Claude).** A fold is constructively invertible (lambda = 0: (+1,-1); lambda = +-1: (lambda, lambda)), equivalently one of >= 2 admissible permutations of a side; composing permutations along the decomposition tree reconstructs a colouring and the Exact-One witness x_{v,k} = [c(v) = k], y_{uv,k} = 1 - x_{u,k} - x_{v,k}. PROVED. Claude: since F >= 1/3 > 0, folding preserves colourability exactly; therefore for any family whose 3-colourability is hard, all hardness lies in the 3-edge-connected residual. For D_U the subdiagonal requirement becomes: the residual of the diagonal instance has size 2^{o(n^2)} and is reachable from the succinct description in time 2^{o(n^2)}. Neither is shown; the second is at least as hard as bridge / 2-edge-cut detection in succinctly given graphs (succinct connectivity), which P = NP does not make efficient without P = PSPACE. Uniquely 3-colourable graphs (the D_U instance when its reduction is parsimonious up to colour permutations; not shown for the T138 reduction) admit only folds that remove degree-2 vertices with differently coloured neighbours: a cut with an edge on both sides would give #Col >= 6 * 6 / 3 = 12 > 6.
+
+**Summary.** (p.1)–(p.9) and (p.11)–(p.13) are PROVED, partly classical or known. Every statement holds in both worlds (filter 183.40), so none yields a contradiction from P=NP. The instance relevant for D_U has a unique solution, so (p.3)–(p.5) have no lever there (k = 0). The open point remains (p.10) = (o), now also stated as the residual-size requirement of (p.13).
