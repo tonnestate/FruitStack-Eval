@@ -190,3 +190,61 @@ Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PRO
 - **Strength.** All three joint bounds (W, Q/K_Q, D log K) are met by one extension variable for OR over Ω(N) variables (|Q| = 2, K_Q = 2^{Ω(N)}, W = Ω(N)). As the owner notes for Q, they are necessary properties of short extended proofs, not obstacles. None uses P=NP: P=NP only makes Q computable, so they fail filter 183.40.
 - **New lemma (affine invariance; PROVED).** For A ∈ GL_N(F_2), b ∈ F_2^N, y ↦ Az+b induces a ring automorphism σ of B_N that preserves F_2-degree. A PC derivation in the functional (B_N) form maps to one of the same degree, since multiplication by y_i becomes a sum of multiplications by variables. So D_PC is invariant, and the transformed T138 system keeps constant-degree axioms. The size–degree relation therefore gives M_PC ≥ 2^{Ω(N)} in every affine coordinate system. Monomial counts are not invariant (∏(1+y_i) ↔ ∏y_i), but the joint bound log L + W(π) = Ω(N) holds in every affine coordinate system. A common coordinate change (owner's §9) can redistribute the complexity between W, |Q| and K_Q but cannot remove it.
 - Status: product, W, pattern-algebra bounds and affine invariance PROVED. No P=NP-specific property. No contradiction.
+
+## Addendum 2026-11-30 (k): halving over representation classes (owner), checked and corrected
+
+- **Setting (owner).** Φ = (f_1..f_m) is efficiently evaluable. 𝓡_B is a class of representations with ≤ B bits, with validity and evaluation in poly(N,B). "∃r ∈ 𝓡_B ∀y Eval(r,y) = Φ(y)" is Σ_2, so under P=NP it is decided and solved in poly time. Halving with labels f_j(y): counter-witness search "∃(j,y): M_t(j,y) ≠ f_j(y)" is an NP search (M_t is poly time under P=NP). Each success removes ≥ 1/5 of 𝓡_t (Lemma 183.42).
+- **Correction (PROVED).** The owner's dichotomy "correct r ∈ 𝓡_B, or O(B) counter-witnesses excluding the whole class" is false in general.
+  - Counterexample: 𝓡_B = {1_{a} : a ∈ {0,1}^n} (B ≈ n) and Φ = f ≡ 0. No r is correct, and every set refuting the whole class contains all 2^n points.
+  - Halving stops at once there: the approximate majority predicts 0 everywhere and has no counter-witness. Labels forced by f, unlike self-chosen labels (183.42), can make the improper majority correct while every member errs.
+  - This is the owner's own §1 example from T183 §30, transferred.
+- **Lemma 183.44 (correct trichotomy; PROVED under P=NP).** In poly(N,B) time one obtains one of:
+  - (a) a correct r ∈ 𝓡_B (Σ_2 search);
+  - (b) t = O(B) and the improper majority predictor M_t is correct on all (j,y), a uniform poly(N,B)-time algorithm for Φ, but not a member of 𝓡_B;
+  - (c) O(B) counter-witnesses refuting all of 𝓡_B.
+  (c) is guaranteed only if (a) and (b) both fail.
+- **Application to T138 (owner §4).**
+  - (i) For constant D and poly L, K > N^k for every fixed k: correct (Addendum (i)).
+  - (ii) The ANF is unique, so whether an extension function is N^k-sparse is decided directly by the Σ_2 search. Refuting all N^k-sparse polynomials at once is the hitting-set case (c) and is not guaranteed small (cf. the counterexample above).
+  - (iii) All of this presupposes a short extended refutation to which the extension functions belong. P=NP does not supply one: it gives automatability (search for proofs that exist), not existence. "P=NP ⇒ extended PC is p-bounded" is not known. P=NP ⇒ NP=coNP only gives some p-bounded system.
+- **Filter 183.40.** Passed: uniform poly-time construction. But no opposing bound exists. Cases (a)–(c) describe Φ, while T138 constrains refutations, and the existence of short structured refutations is exactly what is missing.
+- Status: correction and Lemma 183.44 PROVED. Gap unchanged. No contradiction.
+
+## Addendum 2026-11-30 (l): error-rank verification sets (owner), checked
+
+- **Construction (owner; PROVED).** e_r(j,y) = f_j(y) + Eval_j(r,y), 𝓔 = span{e_r}, ρ = dim 𝓔.
+  - Each round searches (r, x) with e_r|_{H_t} = 0 and e_r(x) = 1; this is an NP search.
+  - The evaluation matrix (e_{r_t}(x_s)) is unit upper triangular, so after k rounds rank = k ≤ ρ.
+  - On termination, every r satisfies e_r|_H = 0 ⇒ e_r = 0, with |H| ≤ ρ and time poly(N,B,ρ,|Φ|) under P=NP.
+  - Point-indicator example: ρ = 2^N, exact. The owner's correction of the halving claim agrees with Addendum (k).
+- **Unconditional existence (PROVED, stronger).** Every subspace 𝓔 of dimension ρ has an information set H of ρ points on which restriction is injective on all of 𝓔, not only on the generators e_r. So the object exists independently of P=NP (existence invariance, 183.40). P=NP contributes only the uniform construction.
+- **Under the contradiction assumption H adds no verification power.** Under P=NP, "e_r = 0" (∀ y) is coNP = P, so r is verified directly in poly time. H is useful only as a certificate in a proof. There, deriving e_r = 0 from e_r|_H = 0 needs a proof of Inj(𝓔,H): ∀r (e_r|_H = 0 → e_r = 0). That is a coNP tautology of the same kind as Corr^s_n (Addendum (g)). The rank construction reformulates the proof-size gap; it does not close it.
+- **Owner's next direction (relative observation space).** The target "P=NP ⇒ uniformly constructible relative observation space of small dimension, compatible with all needed proof operations" must, to bear on T138, give short proofs of the corresponding Inj/Corr statements in a system with a known lower bound. Small dimension alone is an existence-invariant property and passes filter 183.40 only through its proof size.
+- Status: construction and unconditional existence PROVED. Gap unchanged. No contradiction.
+
+## Addendum 2026-11-30 (m): exact hitting sets for K-sparse F_2 polynomials (owner), checked
+
+- **Lemma (owner; PROVED).** For f = Σ a_S y^S ≠ 0 with ≤ K monomials, set b_T = Σ_{S⊇T} a_S (coefficients of f(1+z)) and r = min{|T| : b_T ≠ 0}. Then K ≥ 2^r.
+  - Proof: [S ⊇ T] is the monomial s^T in the subset coordinate s. So b_T = 0 for |T| < r means a ⊥ RM(r−1,N), i.e. a ∈ RM(N−r,N), whose minimum weight is 2^r.
+- **Hitting set (owner; PROVED).** At y = 1 + 1_T with |T| = r, f(y) = Σ_{T'⊆T} b_{T'} = b_T ≠ 0. So H_K = {y : #zeros(y) ≤ ⌊log₂K⌋} hits every nonzero K-sparse polynomial. |H_K| = Σ_{i≤⌊log₂K⌋} C(N,i).
+- **Optimality (owner; PROVED, strengthened).** The point indicator p_a of a ∈ H_K has 2^{#zeros(a)} ≤ K monomials, so every hitting set contains H_K. The bound is exact.
+  - New strengthening: it also holds for adaptive deterministic black-box tests. Any test querying fewer than all points of H_K misses some a and cannot distinguish 0 from p_a.
+  - Numbers: N=64, K=8 gives 43,745 points; K = N^c gives 2^{Θ(log²N)} points.
+  - Novelty: probably known (sparse GF(2) interpolation, Roth–Benedek 1991 and contemporaries; recalled, not re-read). No novelty claimed.
+- **§6 (owner): correct but not an improvement.** H_{2K} identifies K-sparse functions, since a difference has ≤ 2K monomials. Under P=NP, however, the direct Σ_2 search "∃ g K-sparse ∀y g = f" runs in poly(N,K) and gives the same answer without the quasi-polynomial detour. The ANF is unique, so the majority problem of Lemma 183.44 does not arise for this class.
+- **Owner's Mission-22 question (answered, PROVED).** Pointwise (black-box) verification of K-sparse identity needs |H_K| queries, even adaptively. White-box verification needs access to a representation. With an explicit ANF the check is trivial; for a circuit it is coNP, which is P under P=NP. "Recursive algebraic observations" are white-box. Their cost is set by the representation, not by H_K. Both facts hold unconditionally, so filter 183.40 is not passed and there is no contradiction.
+- Status: all items PROVED; no contradiction.
+
+## Addendum 2026-11-30 (n): skeleton factorization and gate-local composition (owner), checked
+
+- **Skeleton factorization (owner; PROVED).** With M_k invertible, searching (r,x) with residual e_r(x) + a(r)M_k^{-1}b(x) = 1 is an NP search. By the Schur complement, det M_{k+1} = det M_k · residual, so M_{k+1} stays invertible.
+  - After ≤ ρ steps the residual vanishes everywhere, giving E = A·M_ρ^{-1}·B (rank/CUR factorization). Time poly(N,B,ρ,|Φ|) under P=NP.
+  - (r,x) found at a step is never redundant, so the number of steps is exactly ρ.
+- **Injectivity via the identity (owner; correct, with the owner's own caveat).** "∀r,x: residual = 0" is the same universal (coNP) statement as Inj(𝓔,H). Under P=NP it is decided; in a proof it must be proved.
+- **Gate-local composition (owner; PROVED as an upper bound).** F_g(r,y) = Σ c_{g,i}(r) b_{g,i}(y), with local identities b_{u,i}b_{v,j} = Σ_k T^{(g)}_{ijk} b_{g,k}, gives c_{g,k} = Σ T_{ijk} c_{u,i} c_{v,j}. The c's are degree-2 extension variables, so in a substitution-closed extended system L_total ≤ poly(L_base + Σ_g ρ_uρ_vρ_g + Σ ℓ_{g,i,j}). The closure-explosion remark (§5, dim 2^N for the full multiplicative closure of {1, y_1..y_N}) is correct.
+- **New lemma (tensor growth; PROVED).** If u and v depend on disjoint variable sets and {b_{u,i}}, {b_{v,j}} are linearly independent, then the products b_{u,i}b_{v,j} are linearly independent: F_2^{2^A} ⊗ F_2^{2^B} = F_2^{2^{A∪B}}. Local identities over all pairs then force ρ_g ≥ ρ_uρ_v. Consequences:
+  - On a formula with variable-disjoint subformulas, the scheme forces ρ_root ≥ ∏_{leaves} ρ_leaf.
+  - Polynomial local ranks are possible only if the representation parameter r affects few leaves (ρ_leaf = 1 elsewhere), i.e. bounded parameter dependence. This is the analogue of the restricted-extension setting of Impagliazzo–Mouli–Pitassi (recalled).
+  - Pair-free schemes, which only need the diagonal products F_u(r)F_v(r) ∈ span B_g, avoid the tensor bound. But they lose the bilinear coefficient formula, and the coefficients must then be obtained otherwise.
+- **Filter 183.40.** All ranks ρ_g, ρ and the proof lengths ℓ are properties of the class and the circuit, existence-invariant. P=NP only finds the factorizations and searches for local proofs of given length. It gives no bound on ρ_g or ℓ. The gap is unchanged: existence of short proofs, now localized to gates.
+- Status: skeleton factorization, local composition bound and tensor growth lemma PROVED. No contradiction.

@@ -575,3 +575,31 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
   - (ii) Inputs ⟨j,y⟩ with j ≠ i: D_U(⟨j,y⟩) = ¬M_j(⟨j,y⟩) within τ_2. H_n says nothing about M_j unless M_j is related to M_i. No general transfer exists; any transfer must come from a law relating different machines, i.e. from simulating them, which is the OBL-Ω problem again.
   - (iii) Consistency with OBL-Ω: OBL-Ω uses per-input certificates u(x) of size 2^{Cn}, not a global circuit for D_U. So 183.43 does not exclude OBL-Ω, nor does it support it.
 - Status: 183.43 PROVED under P=NP; transfer statements (i)–(iii) PROVED. No contradiction. OBL-Ω OPEN.
+
+## 32. Weakened temporal requirement: diagonal inputs, B(n) = 2^{o(n^2)} (owner, 2026-11-30), checked
+
+- **Owner's claim (W).** Let V be uniform and sound for D_U with certificate and verification bound B(n) = 2^{o(n^2)}. Suppose that for every index i, on infinitely many n, D_U(x_{i,n}) = 1 implies ∃u∀j∃v V(x_{i,n},u,j,v) = 1. Then P=NP yields a contradiction.
+- **Proof check: PROVED.**
+  - Under P=NP, padding gives Σ3-TIME(B) ⊆ DTIME(B^a) for a fixed a. This yields M_k with running time B^a = 2^{o(n^2)}, which is o(τ_2), including the simulation overhead for fixed k.
+  - T171 gives D_U(x_{k,n}) = 1 − M_k(x_{k,n}).
+  - Soundness gives M_k ≤ D_U.
+  - (W) at index k, on infinitely many n, gives D_U ≤ M_k.
+  - Together M_k = 1 − M_k, a contradiction.
+  - The completeness requirement is needed only for index k; "for every i" is merely a sufficient formulation.
+- **Lemma 183.45 (what (W) demands at index k; PROVED).**
+  - On x_{k,n}, D_U only simulates M_k, which halts after T := B^a steps, and flips the result.
+  - (W) at index k is therefore equivalent to the following: the run of M_k on x_{k,n}, of length B^a, has a Σ3 certificate with verification time B.
+  - So (W) is a fixed-factor alternation speedup DTIME(T) → Σ3-TIME(T^{1/a}), where a is the exponent of the hypothesized Σ3 solver. The speedup is needed exactly for the computation of that solver.
+  - The trivial certificate (the full history) has size B^a > B. That is the hierarchy fixed point again: enlarging B enlarges M_k's running time in step.
+- **Lemma 183.46 (classification; PROVED, with the cited known facts NOT REVIEWED here).**
+  - (i) Without a space bound, the only unconditionally known alternation speedup for deterministic time is DTIME(n) ⊆ Σ4-TIME(n/log* n) (Paul–Pippenger–Szemerédi–Trotter, multitape). That is far from a polynomial factor.
+  - (ii) For S-space-bounded runs, Σ_k speedups of the form DTISP(T,S) ⊆ Σ_k-TIME((T·S^{k−1})^{1/k}·polylog) are known (Kannan/Nepomnjaščiĭ type).
+  - Under P=NP, collapsing back costs an exponent a_k that grows with k. The combination is exactly the alternation-trading framework of time-space lower bounds (Fortnow; Williams). That framework yields contradictions only for algorithms with space n^{o(1)}. Its known limit is c < 2cos(π/7) for SAT ∉ DTISP(n^c, n^{o(1)}) (Williams; Buss–Williams, limits of the method).
+  - The P=NP solver M_k has no proved space bound below its time bound. So (W) is not obtainable from existing alternation-trading tools.
+  - (iii) Relativization: relative to TQBF, P = NP. So (W) is false relative to TQBF (otherwise the contradiction would relativize). Any proof of (W) must therefore be non-relativizing, as in 183.6.
+- **Filter 183.40.** (W) opposes the resource "Σ3 certificate size" with the P=NP slowdown exponent a. Both sides concern the same resource (time). Passed.
+- **Status.**
+  - Reduction (W) ⇒ contradiction: PROVED.
+  - (W) itself: OPEN. It is strictly weaker than OBL-Ω (2^{Cn}, all inputs).
+  - The only remaining gap: a Σ3 speedup by the factor a for the run of the hypothesized Σ3 solver on its own diagonal input.
+  - Existing constructive witnesses (183.37–183.43) give no time speedup. They produce existence, not shorter verification of a given run. Their reuse helps only if they yield a structural property of M_k (space, locality, low degree) that enables a speedup of the form 183.46(ii).
