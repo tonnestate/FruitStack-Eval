@@ -256,3 +256,23 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - Remark 183.14 says this must exploit the generator's concrete (non-oracle) structure.
   - OPEN.
 - OBL-Ω: OPEN.
+
+## 14. Rule search K1: typed pair-local uniform rules (exact; finite refutation) (2026-11-30)
+- **Directive.** Owner "FINAL CLOSURE: Exhaustive Global Verification Search" §6 (enumerate verification rules). The concrete candidate is the generalisation of the mirror rule (§13) to non-forced streams.
+- **Class K1** (script `T183/rulesearch/typed_pair_rules.py`).
+  - Setting: the accumulator chain c_0 = 0, h_g = s_g + (1−2s_g)c_{g−1}, o = 1 − c_G, accepting iff the stream parity is 0.
+  - Rule components:
+    - a fixed-point-free pairing π;
+    - λ_g a reduced polynomial of degree ≤ 2 in the five role variables c_{g−1}, c_g, c_{π(g)−1}, c_{π(g)}, c_G;
+    - coefficients depending only on the local type (s_g, s_{π(g)}, [g < π(g)], boundary flags).
+  - *Uniform* means one coefficient table valid for all accepted streams of length G.
+  - Soundness on rejected streams is automatic, since the residual at c* is nonzero.
+- **Results** (exact F_3 elimination, all points):
+  - G = 4: every pairing admits a uniform rule. This is trivial, because almost every gate has its own type.
+  - G = 6, all 15 pairings, all 32 accepted streams (24 non-forced):
+    - **no pairing admits a uniform rule for all accepted streams (0/15);**
+    - uniform rules for palindromic streams only: 3 pairings, namely the mirror {16,25,34} and {14,26,35}, {15,24,36};
+    - per-stream rules (coefficients allowed to depend on the whole stream): feasible for 24/24 non-forced streams under 12 pairings, and 20/24 under 3 pairings (including the mirror).
+- **Reading.** K1 is REFUTED (finite, G = 6) as a uniform verification rule for non-forced parity. A rule that works must carry global stream information beyond local types. This matches Remark 183.14 (relativized parity barrier), and the mirror rule's success is confined to forced outcomes.
+  - Exhausting this finite class does not exclude other rule languages. It removes K1 from the search space.
+- OBL-Ω: OPEN.
