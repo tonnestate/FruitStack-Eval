@@ -415,3 +415,7 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - Hence the law B_{k+1} ≤ B_k + 2^{cn} at constant depth is equivalent in strength to OBL-Ω. Under P=NP it is refuted, since it would give D_U ∈ E.
   - None of the existing laws (rank M_d full, Syz invariance, Lemma 183.25) produces a merge without either alternation or 2^{O(n)} configurations.
 - OBL-Ω: OPEN.
+- **Owner precision on Lemma 183.23 (accepted; PROVED).**
+  - For *every* x, D = 1−o−r^Tλ* = (1−D_U(x))δ_{c*}. So for a rejected x, D vanishes on F_3^G∖{c*}.
+  - Consequently every point set S ∌ c* also accepts the canonical false certificate. As a verifier, the identity check is sound iff c* ∈ S, and checking at c* means computing D_U(x).
+  - The algebraic side (residues, Syz, folding, point checks) is fully understood; no further computations in this direction.
