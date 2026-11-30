@@ -9111,5 +9111,34 @@
   "proved_step": "For any finite witness relation W, any layer t, and any set P of length-t prefixes such that every distinct p,q in P admit a common suffix u with W(pu) intersect W(qu)=empty, every correct deterministic one-pass transducer with a common final decoder has at least |P| distinct reachable states at layer t. Proof: suppose distinct p,q in P share a state. For the suffix u guaranteed for this pair, determinism makes their terminal states equal, hence the decoder outputs the same witness y. Correctness requires y in both W(pu) and W(qu), contradicting the empty intersection. Thus the map from P to layer-t states is injective. This is a general finite state lower bound; it does not assert such a set P exists for SC_{n,s} or bound transition-circuit size.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796051397.5334632,
+  "session": "pnp-desk/research/R5146",
+  "model": "gpt-6-luna",
+  "id": "S0997",
+  "proved_step": "statement: Suffix-profile state lemma. Let N>=0, Y be a finite nonempty set, and W:{0,1}^N -> nonempty subsets of Y be a total witness relation. For each prefix p of length t define its profile P_t(p)=(W(pu))_{u in {0,1}^{N-t}}, using a fixed lexicographic suffix order. The layered transducer with layer-t states the distinct profiles P_t(p), transition P_t(p) on bit b to P_{t+1}(pb), and final decoder on the sole coordinate W(x) selecting its least element under a fixed ordering of Y, is correct and has K_t distinct states, where K_t=|{P_t(p):|p|=t}|. Proof: Equal profiles have equal coordinates W(pu)=W(qu) for every suffix u. Restricting the coordinate list to suffixes beginning with b gives equal shifted profiles P_{t+1}(pb)=P_{t+1}(qb), so the transition is well-defined. Induction shows that after prefix p the state is P_t(p). At t=N the profile is the singleton-coordinate list containing W(x), which is nonempty, so the decoder returns a valid witness. The state count is K_t by construction. This exact witness-output analogue of residual membership states does not bound profile-update circuit size or G_max.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796051556.913478,
+  "session": "pnp-desk/research/R5146",
+  "model": "gpt-6-luna",
+  "id": "S0998",
+  "proved_step": "statement: Zero-gate profile projection. Let N>=1, let Y be a finite ordered nonempty set, and let W:{0,1}^N -> nonempty subsets of Y. At layer t, encode prefix p by bits z_t(p)[u,y]=1 iff y is in W(pu), for u in {0,1}^{N-t}, y in Y; pad every layer to S=2^N|Y| registers. For input b, each child coordinate z_{t+1}(pb)[v,y] copies parent coordinate z_t(p)[(b,v),y]; set unused registers to zero. Thus every update uses zero nonconstant gates when wires and constants are free. At t=N the decoder reads W(x) and returns its least element, so the transducer is correct. The proof follows directly from the coordinate definition and induction on t. This uses S=2^N|Y| and establishes no result for the binding S<N fixed-(S,D) question.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796051719.0231876,
+  "session": "pnp-desk/research/R5146",
+  "model": "gpt-6-luna",
+  "id": "S0999",
+  "proved_step": "statement: Terminal witness-capacity bound. Let N>=1 and let F be a subset of {0,1}^N with |F|=M>=1. Consider a deterministic layered streaming machine with S-bit states and a fixed initial state. Suppose its terminal decoder returns, for every x in F, a witness that uniquely determines x. Then 2^S>=M, so S>=ceil(log2 M). Proof: Let q(x) be the state after reading x. If q(x)=q(y), determinism gives the same terminal output witness for both. Since each witness determines at most one accepted input, x=y. Thus q is injective on F. There are only 2^S states, so M<=2^S, proving the bound.\nscope: Finite witness-search streaming machines with S-bit terminal state and witnesses uniquely identifying accepted inputs. For SC_{n,s}, this applies when the decoder returns a circuit whose truth table equals the streamed truth table. It gives a state-capacity bound only; it does not bound update gates or establish a fixed-(S,D) Pareto result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

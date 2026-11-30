@@ -10554,5 +10554,23 @@
   "proved_step": "statement: EXPLICIT PREFIX-TRIE STATE COUNT AND UPDATE TABLE. Let F=(f_1,...,f_M) be an indexed family of Boolean functions on an ordered N-point domain X. For each t and bit string p of length t, define Q_p={i in [M]: f_i's values on the first t points equal p}; call p live if Q_p is nonempty. The trie of realized truth-table strings has at most NM live nodes, at most one dead state per depth, and can be encoded in ceil(log2(M+1))+ceil(log2(N+1))+O(1) bits. Its transition table has at most 2NM entries and can be constructed in O(NM) time given the M truth tables. Proof: At each depth t, the sets Q_p for live prefixes are disjoint nonempty subsets partitioning F, so there are at most M live prefixes. Encode a live node (t,p) by (t,min Q_p), and encode dead nodes by (t,dead). This encoding is injective: if two live prefixes at depth t had the same representative i, both would equal candidate i's unique length-t output prefix. The depth and representative/dead marker use the stated number of bits. Given the truth tables, insert each candidate string into a trie by scanning its N bits; this takes O(NM) time and creates at most NM live nodes. Each node has at most two outgoing edges, so recording both transitions per node, with absent edges sent to the next-depth dead state, takes O(NM) time and at most 2NM entries. Accept precisely live nodes at depth N. This recognizes exactly the strings realized by F. The theorem constructs an explicit table; it does not bound fan-in-two circuit cost for computing transitions from the encoded state and next bit.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796052643.0060694,
+  "session": "pnp-desk/research/R5148",
+  "model": "gpt-6-luna",
+  "id": "S1176",
+  "proved_step": "statement: Explicit EXT candidate-set automaton. Fix n,s and a finite, nonempty set F of M Boolean circuit descriptions on n inputs. Order the 2^n inputs as x_1,...,x_{2^n}. After reading truth-table prefix y_1,...,y_t, store q_D=1 exactly when f_D(x_j)=y_j for every j<=t. Initially all q_D=1. On the next bit b at position t+1, update q'_D=q_D AND [f_D(x_{t+1})=b] for every D. Since x_{t+1} and b are fixed for this transition, each bracket is a constant, and the entire update is implementable by at most M fan-in-two AND gates (with constants/free wires; under a gate-only constant convention use O(M) gates). After all 2^n bits, the truth table is computed by some member of F iff OR_D q_D=1, requiring at most M-1 OR gates. Thus the machine decides prefix extendibility exactly, uses M state bits, and each transition costs O(M) gates. For the descriptions of size at most s, this gives an exact EXT algorithm with M equal to their number; it gives no polynomial-in-s bound or bounded-operation simulation on arbitrary MCSP circuit H_C.\nderivation: Induct on t. At t=0 every description agrees with the empty prefix. If the invariant holds at t, a description agrees with the extended prefix iff it agreed with the old prefix and its value on x_{t+1} equals b, exactly the coordinate update. Thus the invariant holds for every t. At t=2^n, q_D=1 precisely for descriptions computing the supplied truth table, so OR_D q_D is 1 exactly when the table belongs to the image of Eval restricted to F. Each update coordinate is either q_D or 0; one AND with a constant per coordinate gives the stated O(M) bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796052766.9118686,
+  "session": "pnp-desk/research/R5148",
+  "model": "gpt-6-luna",
+  "id": "S1177",
+  "proved_step": "statement: Candidate-transition construction-cost lemma. Fix a finite family F of M Boolean circuit descriptions, each with at most s gates, and a fixed input order x_1,...,x_{2^n}. At a fixed position i and next bit b, the candidate-state update q'_D=q_D AND [D(x_i)=b] for all D in F can be constructed in O(M(s+1)) time and implemented by O(M) fan-in-two gates (constants and wires free). The update preserves exactly the descriptions consistent with the prefix. This does not bound M polynomially in s or give a bounded-cost simulation by arbitrary H_C.\nderivation: Evaluate each D in topological order on the fixed input x_i, using O(s+1) operations, and compare its output with b. For each D, output q_D if the comparison agrees and 0 otherwise. Repeating over M descriptions constructs all transition coordinates in O(M(s+1)) time. Each output is either a wire from q_D or a constant, so the transition has O(M) gates under the stated convention. Inductively, after t bits q_D=1 exactly when D agrees with the first t bits: this holds initially, and the update retains precisely those D that also agree at position t+1.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

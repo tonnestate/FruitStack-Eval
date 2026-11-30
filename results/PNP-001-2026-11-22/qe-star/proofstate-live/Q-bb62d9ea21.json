@@ -160,5 +160,49 @@
   "kind": "LEMMA",
   "closes": "G0004",
   "closes_valid": false
+ },
+ {
+  "at": 1796050913.7913504,
+  "session": "pnp-desk/research/R5145",
+  "model": "gpt-6-luna",
+  "id": "S0016",
+  "proved_step": "statement: Lemma (exponential transcript length). For fixed constants a>=1 and d>=0, a transcript containing at most 2^(a*m) oracle answers, each of length at most m^d bits, has length at most 2^((a+d)*m) bits for every integer m>=1. Proof: Since m<=2^m for every m>=1, m^d<=2^(d*m). Multiplying by 2^(a*m) gives total length at most 2^((a+d)*m). This bounds only transcript representation size; it does not establish efficient generation or verification, an oracle simulation, fixed-alternation membership of L_*, or a reduction for L_*.\nscope: All integers m>=1 and fixed constants a>=1,d>=0; number of answers <=2^(a*m), individual answer length <=m^d. Resource typed as implicit representation size only; explicit construction, composition, projection, and verification costs are not inferred.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796050983.7067628,
+  "session": "pnp-desk/research/R5145",
+  "model": "gpt-6-luna",
+  "evidence": "The stated hypotheses bound the outer reduction's calls and the length of each \u03a33SAT query, but do not bound the number of \u03a33SAT queries made per Search-MCSP call or the time to generate those queries. Query length alone does not imply that the full oracle simulation runs in 2^{m^{O(1)}} time. The proof's claimed transcript-generation and query-verification bounds therefore do not follow. This refutes the bridge as stated; it does not refute a strengthened bridge with an explicit per-call runtime and query-count bound.",
+  "review_of": "S0004",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796051058.196301,
+  "session": "pnp-desk/research/R5145",
+  "model": "gpt-6-luna",
+  "id": "S0017",
+  "proved_step": "statement: Repaired oracle-reduction bridge. Let R be a deterministic oracle reduction on inputs of length m, running in 2^{O(m)} time and making at most 2^{O(m)} adaptive queries of length poly(m). Suppose every query is answered by a uniform predicate in a fixed level Sigma_k E, with a specified machine and 2^{m^{O(1)}} runtime bound. Then the language decided by R is in Sigma_{k+O(1)} E. Proof: Nondeterministically guess the complete answer transcript and simulate R using it. The transcript has 2^{O(m)} bits. Universally select an index among the transcript's at most 2^{O(m)} queries and check that its guessed answer agrees with the fixed-level Sigma_k E predicate on that query. Query generation, transcript storage, and selected-query verification take 2^{m^{O(1)}} time by the explicit per-query bound and the polynomial query length. Consistency checks for both answer polarities and the universal index selection add at most a constant number of alternation blocks to the fixed k-level predicate. Therefore the resulting machine has fixed alternation depth and exponential time. Resource typing: explicit construction = R and its simulated query sequence; implicit representation = guessed transcript; composition = simulation with transcript; projection = universal selection of a query index; verification = the uniform fixed-level query predicate. This theorem does not establish that its strengthened hypotheses hold for the designated L_* or prove P!=NP.\nscope: Conditional theorem for deterministic reductions with the explicit time, query-count, query-length, uniformity, and per-query runtime hypotheses stated. The per-query predicate must be a uniform fixed-level Sigma_k E predicate; the conclusion is membership in Sigma_{k+O(1)} E.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796051098.9215846,
+  "session": "pnp-desk/research/R5145",
+  "model": "gpt-6-luna",
+  "id": "S0018",
+  "proved_step": "statement: Repaired closure statement with corrected time class. Let R be a deterministic oracle reduction on length-m inputs, running in 2^{O(m)} time and making at most 2^{O(m)} adaptive queries of length poly(m). Suppose the oracle predicate is uniformly decidable by a fixed-level alternating machine in time 2^{q^{O(1)}} on queries of length q. Then L(R) is in a fixed level of alternating exponential time (Sigma_j EXP for some fixed j). Proof: Guess the full transcript, simulate R, universally select a query index, and check its guessed answer against the oracle predicate, using the appropriate fixed-level check for either answer polarity. Transcript size and query generation are at most 2^{O(m)}; verification of a polynomial-length query takes 2^{m^{O(1)}} time. The resulting machine uses a fixed number of alternations and 2^{m^{O(1)}} time. If, additionally, every query has length O(m) and the oracle predicate is in fixed-level Sigma_k E, the same construction yields a fixed-level alternating E bound. This does not establish that L_* has such a reduction.\nscope: The general conclusion is fixed-alternation EXP for polynomial-length queries and exponential-time-in-query-length verification. The stronger E conclusion requires linear query length and E-time oracle verification. Explicit construction, transcript representation, composition, projection, and verification are as stated; no P-versus-NP conclusion follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796051400.7652788,
+  "session": "pnp-desk/research/R5145",
+  "model": "gpt-6-luna",
+  "id": "S0019",
+  "proved_step": "Corrected adaptive-transcript composition lemma. Fix integers j>=0 and d>=1. Let R be a deterministic oracle machine which on inputs x of length m runs in at most 2^{O(m)} time, makes at most 2^{O(m)} adaptive queries each of length at most m^d, and queries A in Sigma_j^P. Then L_R={x:R^A(x) accepts} is in Sigma_k EXP for some fixed k depending only on j and d. Proof: Existentially guess the complete answer transcript and simulate R using it. This determines every query, including adaptive queries. Universally choose one query position and check the guessed answer at that position. For guessed answer 1 use the Sigma_j^P predicate for A; for guessed answer 0 use the Pi_j^P predicate for the complement of A. The tagged disjunction of these two fixed-alternation predicates has a fixed alternation bound depending only on j. The existential transcript and universal index add only a constant number of blocks. Query length at most m^d means each predicate check takes 2^{m^{O(1)}} time. The transcript has at most 2^{O(m)} bits, and simulation and index encoding fit within 2^{m^{O(1)}} time. Hence the language lies in Sigma_k EXP for fixed k. This is a corrected resource bound; it does not imply Sigma_k E membership or membership of L_* absent further hypotheses. Resource typing: explicit transcript construction and verification; no compression, projection, or PNP consequence claimed. Diagnostic only: the stated simulation is relativizing, so it cannot alone yield a conclusion contradicted by the TQBF relativizing barrier; no natural, algebrizing, or localizing lower-bound claim is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
