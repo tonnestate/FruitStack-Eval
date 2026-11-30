@@ -56,3 +56,21 @@ Unconditional reading:
   - Relative to TQBF the compression premise is false (T190 Cor 190.3).
   - Non-relativising content would have to come from specific algebraic properties of D_U's step function. None of our laws (§4 Q2) provides a size bound of that kind.
 - **Q12 (total cost on D_U):** L · poly(s_max, S). Under P = NP, s_max > 2^{o(n²)} infinitely often (Theorem 192.1), so the cost is not 2^{o(n²)}. No contradiction; P ≠ NP not claimed.
+
+## 5. Independent review (Codex, 2026-11-30) and correction: Theorem 192.1 RETRACTED
+
+Codex flagged a GAP: no reduction from Cell to D_U at length n' = Θ(√m) was given. Checking it shows the claim is **false**, not just unproven.
+- **s_dec(n) ≤ O(2^n / n) holds unconditionally**, because every Boolean function on n bits has such circuits (Shannon–Lupanov). Since 2^n = 2^{o(n²)}, small decision circuits for D_U always exist.
+- Where the Meyer argument failed: Cell(x,t,p) has inputs of length Θ(n²). D_U's clock 2^{|x|²} is quadratic in its own input length, so a length-preserving padded reduction from Cell to D_U is impossible: Cell's input must sit inside x, which forces |x| ≥ Θ(n²) and a clock of 2^{Θ(n⁴)}. Circuit bounds for D_U at length n say nothing about Cell. The IW/E-in-SIZE remark is retracted as well.
+
+Corrected §3 (PROVED):
+- (a) **Decision semantics.** Existence is trivial (s_dec ≤ 2^n/n), so the whole difficulty is construction. Verifying "C ≡ D_U" requires D_U's values. MinCircuit applies only to explicitly given operators, not to D_U's truth table.
+- (b) **Squaring chain over configurations.** If time-constructible s_max(n), S(n) ≤ 2^{o(n²)} bound the chain C_i ≡ F^{2^i} on S-bit configurations, then the chain is a Σ_2 certificate: ∃(C_0..C_L) ∀(i,z) Valid, plus evaluation of C_L on z_0(x). So D_U ∈ Σ_2TIME(2^{o(n²)}). Under P = NP this contradicts the hierarchy.
+  - Hence P = NP ⇒ max(s_max, S) exceeds every such bound infinitely often.
+  - Unconditionally, small (s_max, S) is an instance of T190 (B) with k = 2. Existence: OPEN.
+- (c) The trivial bound s_i ≤ 2^{S}·S gives nothing. D_U needs S ≥ Ω(n²) infinitely often, since DSPACE(S) ⊆ DTIME(2^{O(S)}) and the time hierarchy apply.
+- (d) Restricting the chain to configurations reachable from z_0(x) breaks local verifiability. The check would need membership in the reachable set, i.e. succinct reachability, which P = NP does not supply.
+
+The verdict is unchanged: the compression mechanism is exact and optimal, but its premise for D_U is (B) and remains OPEN. TERMINATE this route. The earlier claim that the route "relies on a conjecturally false premise" is withdrawn.
+
+Other review items: T191 items 3, 4/6 and 9 CONFIRMED (scope: uniform oracle-free procedures, operation cost charged in the run-time model). T189 §6.1 (Lemma K via Massey) CONFIRMED.

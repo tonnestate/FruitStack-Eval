@@ -110,3 +110,9 @@ Limits (PROVED):
 - So semantic time-invariance is real (the (B)-substitution law). It does not shorten D_U's explicit chain. Skipping chronological age requires an implicit representation, which is (B) of §3. No contradiction.
 
 > Review note (2026-11-30): see T189 §6 for the independent review and accepted corrections.
+
+## 7. Review fix (Codex GAP on Theorem 190.2)
+
+Precise definition: a black-box route is a proof that D_U ∈ DTIME^{O_k}(t) for a fixed Σ_k-complete oracle O_k (Σ_kSAT) and a time-constructible t = 2^{o(n²)}, with query lengths ≤ t. Under P = NP we have O_k ∈ P.
+
+With this definition, (A) ⇔ (B) is Lemma 190.1 (i)/(ii): DTIME^{Σ_kSAT}(t) ⊆ Σ_{k+1}TIME(poly t), and conversely Σ_{k+1}TIME(t) ⊆ DTIME^{Σ_kSAT}(poly t). Lemma 190.1 and Cor 190.3 were CONFIRMED by the review.
