@@ -378,3 +378,40 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
 - Owner §5 agreed: P=NP ⇒ EXP=NEXP (padding upward), and the converse does not follow.
 - DHKKLM (STOC 2026) and "Counterexamples to the Low-Norm Nullstellensatz Hypothesis": NOT REVIEWED. The citations are taken from the owner and were not checked by me; no hypothesis from them is adopted.
 - OBL-Ω: OPEN.
+
+## 20. Owner computation: cryptography-free folding over F_3 (2026-11-30)
+- **Owner's counts: CORRECT and elementary.**
+  - c ↦ r is a bijection on F_3^G, because c_g = h_g(c_{<g}) − r_g is triangular.
+  - k independent linear checks have a kernel of size 3^{G−k}, so F(G,k) = 3^{G−k} − 1.
+  - M_d = [[1,0],[1,1]]^{⊗d} has det 1, so rank 2^d.
+  - Interpretation: deterministic exact binding of the residue vector needs G independent checks. This is a finite instance of Lemma 183.20; nothing new.
+- **Owner conclusion "fold the acceptance identity 1−o = Σ r_gλ_g, not the residues": agreed.** Two exact restrictions follow.
+- **Lemma 183.23 (no pointwise hitting set; PROVED).**
+  - In R = F_3[c]/(c³−c) every function F_3^G → F_3 is a polynomial; in particular every point indicator δ_p is.
+  - [Corrected 2026-11-30, owner.] The ideal (r) consists of the functions vanishing at c*, and D(c*) = 1−o(c*) for every λ. Hence, for accepted x and every S that does **not** contain F_3^G∖{c*}, there is a nonzero D = 1−o−Σr_gλ_g vanishing on S: take p ∉ S ∪ {c*} and λ with Σr_gλ_g = 1−o−δ_p. The earlier wording "every S ⊊ F_3^G" was wrong; S = F_3^G∖{c*} suffices.
+  - Hence a pointwise check of the identity for *arbitrary* λ needs all 3^G points, with |c| = G = 2^{Θ(n²)}, exceeding |j| ≤ 2^{Cn}.
+  - A compact check is possible only for λ in a restricted class 𝒞 (e.g. circuits of size 2^{Cn}).
+- **Remark 183.24 (what P=NP does supply here; PROVED from standard results).**
+  - Under P=NP, Lemma 183.19 (E-hardness) plus Impagliazzo–Wigderson give explicit hitting sets for size-s circuits, with seed O(log s) and points computable in poly(s).
+  - For D of size s = 2^{O(n²)} (G summands) the seed has O(n²) bits and fits into j.
+  - The cost moves entirely into **evaluating** D at an explicit point: Σ_{g<G} r_g(c)λ_g(c) is a Mod_3 sum over 2^{n²} indices.
+  - P=NP does not collapse Mod_3 counting. This is the same summation obstacle as §16/Lemma 183.13 (now Mod_3 instead of ⊕).
+- No contradiction derivation. OBL-Ω: OPEN.
+
+## 21. Owner: compress the acceptance proof symbolically; additive recursion B_{k+1} ≤ B_k + 2^{cn} (2026-11-30)
+- **Syzygy invariance: CORRECT.** r^T K_ij = 0 and r^T A_i = r_i − r_i³ = 0 in R. So r^Tλ = r^Tλ* for every λ ∈ λ* + Syz, symbolically and without summation.
+- **Lemma 183.25 (the symbolic derivation concentrates on one atomic fact; PROVED, restating Thm 183.3).**
+  - Since P_g = P_{g−1}(1−r_g²), telescoping gives r^Tλ* = (1−o)Σ_g r_g²P_{g−1} = (1−o)(1−P_G), with P_G = δ_{c*}.
+  - So 1−o − r^Tλ = (1−o)δ_{c*} = (1−o(c*))δ_{c*}.
+  - Every step except the last is a uniform identity with symbolic index g: proof length poly(n), independent of x.
+  - The only x-dependent atom is o(c*) = 1, i.e. D_U(x) = 1 itself.
+  - Consequence: syzygies, telescoping and self-completion compress everything *except* the acceptance fact. A compact symbolic acceptance proof is exactly a compact proof of o(c*) = 1, the original obligation (Prop 183.18). It is not a separate summation problem; owner's point accepted.
+- **Lemma 183.26 (additive recursion; PROVED).** Let block statements on level k assert "configuration a leads to b in 2^k steps".
+  - (i) Merging by an intermediate configuration m gives B_{k+1} ≤ B_k + |m| + O(1). This is the Savitch / alternation construction DSPACE(s) ⊆ ATIME(s·log T).
+    - It achieves B_{n²} = n²·2^{cn} exactly when the configurations have size 2^{O(n)}, i.e. D_U ∈ DSPACE(2^{O(n)}).
+    - That is the consequence in Remark 183.17, unproven; Williams gives 2^{n²/2}.
+  - (ii) This merge costs **one quantifier alternation per level**, n² alternations in all. P=NP collapses only constant depth: Σ_1TIME(t) ⊆ DTIME(t^a) gives Σ_kTIME(t) ⊆ DTIME(t^{a^k}), and for k = n² this is useless.
+  - (iii) So the owner's additive law must hold **at constant quantifier depth** and **without configurations of size > 2^{O(n)}** in the block statements. With constant depth it is an H in the sense of Prop 183.18.
+  - Hence the law B_{k+1} ≤ B_k + 2^{cn} at constant depth is equivalent in strength to OBL-Ω. Under P=NP it is refuted, since it would give D_U ∈ E.
+  - None of the existing laws (rank M_d full, Syz invariance, Lemma 183.25) produces a merge without either alternation or 2^{O(n)} configurations.
+- OBL-Ω: OPEN.
