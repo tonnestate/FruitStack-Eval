@@ -285,3 +285,41 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
 - This is Remark 183.14 in explicit black-box form, and it covers K1 with arbitrary local witnesses. §14 (K1, G = 6) is a finite refutation of a narrower class and is subsumed asymptotically.
 - **Scope.** The bound covers only black-box stream access. Certificates that use the concrete generator's structure (the gates of D_U that compute s) are not covered. Any such certificate must, by this bound, use non-relativizing structure (cf. Cor 183.6(a)).
 - OBL-Ω: OPEN.
+
+## 16. Owner white-box route: generator decomposition f = ⊕_i f_i(a_{−i}) (2026-11-30)
+- **Owner identities: CORRECT** (`T183/whitebox_parity_check.py`).
+  - ⊕_a f(a) = α_{[m]}, the top ANF coefficient. Checked for all f with m ≤ 3.
+  - f = ⊕_i f_i(a_{−i}) exists iff the parity is even.
+  - The accumulator elimination c_G = (1−∏A)/2 − Σ_g r_g ∏_{i>g}A_i holds as a polynomial identity for every stream. Checked for G ≤ 7, all streams and all points: 0 errors.
+  - Hence λ_g = −∏_{i>g}A_i when ∏A = 1.
+- **Structure of the resulting verifier (CORRECT).** The elimination identity is uniform: proved once, valid for every stream. The only x-dependent fact is ∏A = 1. That fact is certified by ∃u = (f_1..f_m) ∀a: f(a) = ⊕_i f_i(a_{−i}), with white-box evaluation of the generator f.
+  - The verifier never evaluates λ_g. Note that λ_g = −(1−2p_{g+1}) is the suffix-parity sign, so Lemma 183.13 (which concerns *evaluated* potentials) does not apply.
+  - The Håstad bound (§15) does not apply either: the generator is read as gates, not queried as an oracle.
+- **What is open (precisely).** CertCost ≤ poly(n, L, t_f, T_f) is correct. Everything hinges on L, t_f ≤ 2^{O(n)}.
+  - Known decompositions:
+    - partition of the ANF monomials: L = |ANF(f)|, exponential for typical poly-size f;
+    - iterated discrete derivatives, f_k = a_1⋯a_{k−1}·(∂_{1..k−1}f)(a_k=0, ·): t_f = 2^{Θ(m)} = 2^{Θ(n²)}.
+  - By universality, D_U's "actual generator" is every poly-time f on m = n² address bits, not one fixed program. So the route needs:
+    every even-parity generator f_x arising from an input x (description ≤ n = √m bits, evaluation time T_f) has a decomposition with circuits of size 2^{O(√m)}.
+    This *implies* (it is not equivalent to) a Σ_2 verifier for even parity of such generators within that budget. [Corrected 2026-11-30, owner: earlier wording said "i.e." and "poly(m)-size circuit"; the converse direction is not proved, and the scope is generators from D_U inputs.]
+  - This is an instance of the necessary speedup of T171 Thm 171.2 (⇒). No known result excludes it. It fails relative to oracle gates (§15), so a proof must use non-relativizing circuit structure.
+- **Finite test (possible, not run).** Minimum decomposition circuit size versus the circuit size of f, for all f with m ≤ 4. This gives finite evidence only; it does not decide the asymptotic statement.
+- OBL-Ω: OPEN.
+
+## 17. Owner literature synthesis: constructive decomposition, separators, Cook–Mertz/Williams (2026-11-30)
+- **Correction accepted.** §16 "equivalently ⊕CircuitSAT ∈ Σ_2TIME(2^{O(√m)})" is withdrawn and replaced by "implies" (see the edit in §16). The scope is the generators f_x from D_U inputs.
+- **Owner explicit decomposition: CORRECT, and identical to §16's iterated-derivative decomposition.**
+  - The decomposition: f_i = (∏_{j<i}a_j)·P_{i−1}(0, a_{i+1..m}) with P_i = ⊕_{b∈{0,1}^i} f(b, ·).
+  - Why identical: over F_2, ⊕_{b∈{0,1}} f(b, ·) = f(0, ·) ⊕ f(1, ·) = ∂f, so P_i is the iterated derivative.
+  - Generic cost: t_f = 2^{Θ(m)}.
+- **Lemma 183.16 (separator/DP construction cannot cover D_U; PROVED, given D_U ∉ DTIME(2^{O(n)})).**
+  - Suppose every accepted x reduced, by a 2^{O(n)}-time map, to the parity of a generator whose compiled Exact-One system has a tree decomposition of width w = O(n) and size poly(n), computable in 2^{O(n)}.
+  - Then the DP (Samer–Szeider type) computes the total parity P_m itself in 2^{O(w)}poly(s) = 2^{O(n)}. So D_U ∈ DTIME(2^{O(n)}), a contradiction.
+  - Hence the owner's §5 bound (correct as stated for bounded-width generator families) holds only for families on which D_U is easy. Bounded-width DP can serve as a *verification subroutine*, never as the construction of u for all accepted x. This is consistent with T164 Thm 164.4: u is not constructible below 2^{n²}. Same pattern as Lemma 183.8.
+- **Remark 183.17 (where Williams 2025 enters; PROVED as a consequence).**
+  - Σ_3TIME(t) ⊆ DSPACE(t). So OBL-Ω ⇒ D_U ∈ DSPACE(2^{O(n)}). With T171 Thm 171.2 (⇒) this gives: universal simulation of 2^{n²}-time computations in space 2^{O(n)} = 2^{O(√log T)}.
+  - Williams (STOC 2025, DTIME(T) ⊆ DSPACE(√(T log T))) gives 2^{n²/2+O(log n)}.
+  - So OBL-Ω *implies* a time–space simulation exponentially stronger than Williams in this regime. Williams/Cook–Mertz are the strongest known tools in that direction, and they are far from sufficient.
+  - This is a necessary consequence, not a new obligation. No contradiction with known results is known to us.
+- **Owner §7 (parity route must not assume D_U = ⊕ of a small generator): agreed.** Parity instances are a subfamily used to test candidate rules. They are not a reduction of D_U.
+- OBL-Ω: OPEN.
