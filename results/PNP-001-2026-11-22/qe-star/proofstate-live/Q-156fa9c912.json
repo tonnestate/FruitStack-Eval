@@ -10440,5 +10440,42 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S1163: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The geometric-sum argument is clear, but no Lean proof was accepted. The last check failed because a `rw` could not find its target; earlier checks reported unsolved goals. No kernel-verified (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796038378.395047,
+  "session": "pnp-desk/research/R5124",
+  "model": "gpt-6-luna",
+  "id": "S1166",
+  "proved_step": "statement: RESIDUAL EQUIVALENCE IS THE EXACT STATE REQUIREMENT. Let L be any subset of {0,1}^N and, for each prefix p, let R_p={z in {0,1}^{N-|p|}: pz\u2208L}. In an exact deterministic layered recognizer reading left to right, two same-depth prefixes reaching the same state must have equal residuals. Conversely, the distinct residual sets at each depth form an exact recognizer with transition \u03b4(R_p,b)=R_{pb}; thus the minimum width at depth t is exactly the number of distinct residuals at that depth. Proof: If p and q reach the same state, every common suffix z produces the same final state and acceptance, so pz\u2208L iff qz\u2208L for every z, giving R_p=R_q. For the converse, define the state after p to be R_p. If R_p=R_q, then for either bit b, R_{pb}={z': bz'\u2208R_p}={z': bz'\u2208R_q}=R_{qb}, so the transition is well-defined. Accept at depth N exactly when the empty suffix belongs to the residual. This recognizes L and meets the lower bound. It characterizes exact information required by EXT, but makes no claim about short state encodings or fan-in-two transition cost.\nderivation: Equal states force equal acceptance for all continuations, hence equal residual sets. Residuals update by taking the b-slice, which is independent of the representative; the resulting recognizer is exact and attains the lower bound.\nscope: All finite N and L\u2286{0,1}^N; exact deterministic layered streaming recognizers.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796038602.4592361,
+  "session": "pnp-desk/research/R5124",
+  "model": "gpt-6-luna",
+  "evidence": "Finite workflow run wf-f1a203dffb71, experiment cm-d06efb0dd36149ce, checked 4,355 transition tables through three states and reported PASS; finite sanity check only, not proof.",
+  "id": "S1167",
+  "proved_step": "statement: LAYERED AUTOMATON ONE-HOT TRANSITION CIRCUIT BOUND. Let \u03b4_t:Q_t\u00d7{0,1}\u2192Q_{t+1} be a deterministic transition map between finite layers of sizes q_t and q_{t+1}. Given the one-hot encoding x_u of the current state and input bit b, the next one-hot encoding can be computed by a fan-in-two {AND,OR,NOT} circuit with at most 2q_t+3q_{t+1}+O(1) gates. For each v\u2208Q_{t+1}, let A_{v,0}=OR_{u:\u03b4_t(u,0)=v} x_u and A_{v,1}=OR_{u:\u03b4_t(u,1)=v} x_u, interpreting an empty OR as 0. Output y_v=(\u00acb\u2227A_{v,0})\u2228(b\u2227A_{v,1}). The OR gates across all v for either input symbol total at most q_t, since the transition edges partition Q_t; both symbols therefore use at most 2q_t gates. The selectors use at most 3q_{t+1} gates, plus one shared NOT for b. Because x is one-hot, exactly one y_v is 1, namely v=\u03b4_t(u,b) for the encoded state u. This is an upper bound for the one-hot representation and makes no claim about the minimum transition complexity of other encodings.\nderivation: For each input symbol \u03c3\u2208{0,1}, the sets {u:\u03b4_t(u,\u03c3)=v} partition Q_t as v ranges over Q_{t+1}. An OR over a set of size d requires at most max(d\u22121,0) fan-in-two OR gates, hence at most q_t gates summed over v for each \u03c3. For each v, use two AND gates and one OR gate to select A_{v,b}; share \u00acb. The resulting y_v is 1 exactly when the unique active x_u has \u03b4_t(u,b)=v. Summing the gates gives 2q_t+3q_{t+1}+1.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796038895.4378006,
+  "session": "pnp-desk/research/R5124",
+  "model": "gpt-6-luna",
+  "id": "S1168",
+  "proved_step": "statement: LAYERED ONE-HOT AUTOMATON COMPOSITION BOUND. Let A be a deterministic layered automaton over {0,1} with layers 0,...,N, nonempty state sets Q_t of widths q_t, and transition maps \u03b4_t:Q_t\u00d7{0,1}\u2192Q_{t+1}. Given a one-hot encoding of the current state and the next input bit, each layer transition is computable by a fan-in-two {AND,OR,NOT} circuit of at most 2q_t+3q_{t+1}+1 gates. Consequently, the full state evolution has a layered circuit of at most \u03a3_{t=0}^{N-1}(2q_t+3q_{t+1}+1) gates. Proof: For b\u2208{0,1} and v\u2208Q_{t+1}, let F_{b,v}={u\u2208Q_t:\u03b4_t(u,b)=v}; for fixed b these sets partition Q_t. Compute a_{b,v}=OR_{u\u2208F_{b,v}} x_u, using max(|F_{b,v}|\u22121,0) binary OR gates per fiber, with the empty fiber represented by constant 0. Since the fibers partition Q_t, the total for one b is at most q_t; both b values cost at most 2q_t. For each v compute y_v=(\u00acb\u2227a_{0,v})\u2228(b\u2227a_{1,v}) using three gates, and share one NOT gate for \u00acb. On every valid one-hot input x=e_u, exactly y=e_{\u03b4_t(u,b)}, proving correctness. Concatenating these circuits for t=0,...,N\u22121 proves the sum bound. This concerns the explicit layered automaton and its one-hot representation only; it implies no transition-cost bound for arbitrary MCSP decision circuits or for eliminating existential witnesses.\nderivation: Partition Q_t by each symbol's transition fibers; compute all fiber ORs with total at most q_t gates per symbol, then use three selector gates per next state and one shared inversion. Correctness follows by evaluating on each one-hot basis state. Sequential composition adds layer costs.\nscope: Every finite deterministic binary layered automaton with nonempty layers and the one-hot state representation; gate basis fan-in-two AND/OR/NOT; bound counts constants as free and one shared NOT per layer.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796039031.3538547,
+  "session": "pnp-desk/research/R5124",
+  "model": "gpt-6-luna",
+  "id": "S1169",
+  "proved_step": "statement: WITNESS-INDEXED RESIDUAL DECOMPOSITION AND DERIVATIVE. Let X={0,1}^N, Y be any finite set, and H:X\u00d7Y\u2192{0,1}. For each y\u2208Y let L_y={x\u2208X:H(x,y)=1}, and let L=\u22c3_{y\u2208Y}L_y. For a prefix p\u2208{0,1}^t (0\u2264t\u2264N), define R_{p,y}={z\u2208{0,1}^{N\u2212t}:H(pz,y)=1} and R_p={z:\u2203y H(pz,y)=1}. Then (i) R_p=\u22c3_{y\u2208Y}R_{p,y}; (ii) for t<N and b\u2208{0,1}, R_{pb,y}={z'\u2208{0,1}^{N\u2212t\u22121}:bz'\u2208R_{p,y}}, and hence R_{pb}=\u22c3_{y\u2208Y}{z':bz'\u2208R_{p,y}}. Thus the exact existential-projection residual is determined by the tuple (R_{p,y})_{y\u2208Y}, and its child is obtained by taking the b-derivative of every coordinate and then unioning. Proof: For any suffix z of length N\u2212t, z\u2208R_p iff \u2203y H(pz,y)=1 iff \u2203y z\u2208R_{p,y}, which is exactly membership in the union. For any z' of length N\u2212t\u22121, z'\u2208R_{pb,y} iff H(pb z',y)=1 iff bz'\u2208R_{p,y}; taking the union over y proves the child identity. This is an exact information representation, not a compressed one: the tuple may be exponentially large, and no ordinary circuit cost for computing or updating it is claimed.\nderivation: Split the existential quantifier over the finite witness set into a union of fixed-witness languages. Prefix extension by b acts coordinatewise as the left derivative z'\u21a6(bz'\u2208R_{p,y}); existential projection is union over coordinates. The two membership equivalences prove both identities.\nscope: All finite N, finite witness sets Y, Boolean relations H; exact residual languages only. No size bound on representation and no Boolean circuit complexity claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
