@@ -110,5 +110,27 @@
   "proved_step": "statement: Cost-sensitive prefix decoding. Let R(x,w) be a relation with witnesses w in {0,1}^b, and let E(x,p) decide whether some witness extends p. Suppose a deterministic decoder makes the standard b prefix queries, with query i costing at most T_i steps on every execution, and spends at most c steps per bit to update its prefix. Then it outputs a witness in at most sum_{i=1}^b(T_i+c)+O(b) steps. If the decoder is required to emit bit i within one streaming update after query i becomes available, and that update permits at most U steps of decoder work, then necessarily T_i+c<=U for every i whose query work is performed in that update. Proof: There are exactly b query rounds; charge query i its worst-case T_i and its prefix update at most c, and charge output and loop overhead O(b), giving the total bound. Under the stated one-update emission rule, query i and its associated update must fit in that update's work budget; if T_i+c>U, that round exceeds the budget. Scope: this is a resource-accounting lemma for sequential prefix decoders under the explicitly stated query-cost and emission-schedule assumptions. It does not bound T_i for canonical Search-MCSP or show that its query work is performed during streaming updates.\nproof: For each i, the decoder performs one E query and one prefix update. Summing their stated worst-case costs over i=1,...,b gives at most sum_i(T_i+c). Writing b output bits and executing the fixed loop overhead costs O(b), proving the total bound. In the one-update emission model, query i's work and its associated prefix update must be completed in the single update preceding emission of bit i. If T_i+c>U, that update necessarily exceeds its budget U. This proves the necessary per-query condition. The assumptions do not assert that canonical prefix queries have bounded T_i or that the W-FG streaming system uses this emission schedule.\nevidence: Direct cost accounting from the specified sequential decoder; no experimental claim.\nscope: Deterministic sequential prefix decoding with per-query worst-case costs T_i and the stated one-update emission condition.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796001046.6392622,
+  "session": "pnp-desk/research/R5061",
+  "model": "gpt-6-luna",
+  "id": "S0013",
+  "proved_step": "statement: Precedence obstruction for decoder jobs. Let two unit jobs u,v have integer time windows [r_u,d_u] and [r_v,d_v], and require u to finish strictly before v starts, with one job per integer slot. If r_u >= d_v, no feasible schedule exists, even when the independent-job interval-demand inequalities hold. Proof: every eligible slot for u is at least r_u, and every eligible slot for v is at most d_v. The assumption r_u >= d_v implies every eligible slot of u is at least every eligible slot of v, contradicting the required strict order. For the instance H=2, window(u)=[1,1], window(v)=[0,0], and precedence u\u227av, each interval-demand inequality holds: each singleton interval contains at most one job whose full window lies inside it, and the full horizon has demand 2 equal to capacity 2. Yet the precedence makes the schedule impossible. This identifies a missing hypothesis in applying the independent-job criterion to decoder computations: interval demand alone does not account for precedence. It does not characterize feasibility for general precedence DAGs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "OBL-W-FG",
+  "closes_valid": false
+ },
+ {
+  "at": 1796001197.8859005,
+  "session": "pnp-desk/research/R5061",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "statement: Chain scheduling lemma (unit jobs with release times and deadlines). Let J=(j_1,...,j_k) be a chain of unit jobs that must execute in this order, in integer slots. Job j_i may use any slot in its integer window [r_i,d_i], where 0 <= r_i <= d_i. Define g_1=r_1 and g_i=max(r_i,g_{i-1}+1) for 2<=i<=k. A feasible schedule exists if and only if g_i<=d_i for every i. When feasible, assigning j_i to slot g_i is a feasible schedule. Proof: The recurrence gives g_i>=r_i and g_i>=g_{i-1}+1, so if every g_i<=d_i, the assignments lie in their windows and are strictly increasing, hence feasible. Conversely, let (t_1,...,t_k) be any feasible schedule. By induction, g_i<=t_i: for i=1, g_1=r_1<=t_1; and if g_{i-1}<=t_{i-1}, then g_i=max(r_i,g_{i-1}+1)<=max(t_i,t_{i-1}+1)=t_i, since t_i>=r_i and t_i>=t_{i-1}+1. Thus g_i<=t_i<=d_i for all i. This proves necessity and sufficiency, and the recurrence computes the test and schedule in O(k) arithmetic operations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-aea782b366",
+  "closes_valid": true
  }
 ]

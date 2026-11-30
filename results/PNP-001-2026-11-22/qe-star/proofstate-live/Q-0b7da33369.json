@@ -8413,5 +8413,23 @@
   "kind": "LEMMA",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1796001713.7199965,
+  "session": "pnp-desk/research/R5062",
+  "model": "gpt-6-luna",
+  "id": "S0942",
+  "proved_step": "statement: HAMMING-WEIGHTED CYCLE-BOUND. Let Q have m>=2 elements and let delta be a permutation with c cycles. Set S=ceil(log2 m). List the cycles consecutively in cyclic order as q_0,...,q_{m-1}, and encode q_i by the S-bit binary representation of i. Let E be the set of indices i that are last in their cycle; for i in E let b_i be the index of delta(q_i), and put h_i=dist_H(i+1 mod 2^S,b_i). Let A be the set of distinct S-bit strings representing indices in E, and let T(A) be its prefix-trie non-root node count. Then the encoded transition has a total extension on {0,1}^S computable with O(S+T(A)+sum_{i in E} h_i) fan-in-two AND/NOT gates. Proof: Define I(x)=x+1 mod 2^S by a binary increment circuit of O(S) fan-in-two AND/NOT gates, using shared prefix carries and constant-size AND/NOT realizations of XOR. Build all endpoint equality tests e_i(x)=[x=i] from their shared prefix trie: compute each trie-node prefix conjunction once, extending a parent conjunction by one input literal and sharing input negations. This costs O(T(A)+S), and yields e_i at every endpoint leaf. For each output bit j, let B_j={i in E: the jth bit of i+1 mod 2^S differs from the jth bit of b_i}. Set F_j(x)=I_j(x) XOR OR_{i in B_j} e_i(x), with an empty OR equal to 0. OR trees and XOR implementations use O(|B_j|+1) gates per nonempty coordinate, hence total correction cost O(sum_j |B_j|+S)=O(sum_i h_i+S). At a valid non-endpoint code i, the cycle-concatenation ordering gives delta(q_i)=q_{i+1}, so I(i)=i+1 is correct and no endpoint indicator fires. At a valid endpoint i, exactly its own endpoint indicator fires by injectivity, and the selected XOR mask changes precisely the coordinates where I(i) differs from b_i; thus F(i)=b_i, the required successor code. The circuit defines outputs on all unused codes as well, so it is a total extension. This proves the stated bound. This refines the O(S(c+1)) bound because T(A)<=Sc and sum_i h_i<=Sc, while retaining a data-dependent potentially smaller exact correction parameter.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796001799.6949418,
+  "session": "pnp-desk/research/R5062",
+  "model": "gpt-6-luna",
+  "id": "S0943",
+  "proved_step": "statement: SINGLE-CYCLE LOGARITHMIC UPDATE. For every m>=2 and every permutation delta of an m-element set Q consisting of one cycle, there is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that psi delta psi^{-1} on psi(Q) extends to a total map F:{0,1}^S->{0,1}^S computed by O(S) fan-in-two AND/NOT gates. Proof: Write the cycle in successor order q_0,...,q_{m-1}, with delta(q_i)=q_{i+1 mod m}, and set psi(q_i) to the S-bit binary representation of i. Let inc(x) be S-bit increment modulo 2^S. Its bit 0 is NOT x_0; for j>=1 its bit j is x_j XOR (AND_{k<j}x_k). Successive prefix conjunctions compute all carries with O(S) gates, and each XOR has a constant-size AND/NOT implementation. Let e(x)=[x=m-1], computed by an S-literal equality test using O(S) gates, shared across coordinates. Define F_j(x)=inc_j(x) XOR (e(x) AND inc_j(x)); this is inc_j(x) when e=0 and 0 when e=1. Thus F(x)=inc(x) except that F(m-1)=0. For valid code i<m-1, F(i)=i+1=psi(delta(q_i)); for i=m-1, F(i)=0=psi(delta(q_{m-1})). The formulas define F on every S-bit string, so it is a total extension. The incrementer costs O(S), the shared equality test O(S), and the coordinate masking O(S), proving the bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
