@@ -102,7 +102,8 @@ No claim that P != NP is proved.
 **Proposition 160.5 (canonical propagation certificate = path counts).**
 - Unit propagation in the LP derives, gate by gate, c ≤ a (via p10 ≥ 0 and row 3) or c ≥ a+b−1 (via p00 ≥ 0). Each step uses one or both input bounds with multiplier 1.
 - Expanding the derivation into one static combination gives each row r a multiplier equal to the number of derivation paths from r to the target (static LP proofs are tree-like in multiplicity).
-- For a tableau cell whose value uses both parents, the path count from depth d below the target is ≥ 2^d. Over the light cone d reaches t ≈ T′, so the multipliers have bit-length Θ(T′) = 2^{Θ(n³)}.
+- If every derivation step on a depth-d stretch uses at least two parent bounds (as for cells determined jointly by two neighbours), the path count at depth d is ≥ 2^d. The depth reaches t ≈ T′, so the canonical multipliers can reach bit-length Θ(T′) = 2^{Θ(n³)}.
+- This is an upper estimate for the canonical certificate in the worst case, not a lower bound for all certificates.
 - **Failing line:** the canonical y violates the bit-length bound 2^{O(n)} by a full exponential. Any certificate satisfying OBL-160 must use cancellation: free-sign equality multipliers whose large path counts cancel.
 - No such cancellation law is known for E_x. Its existence is OBL-160.
 
@@ -153,3 +154,8 @@ No claim that P != NP is proved.
 - No complete chain to P != NP. P != NP is NOT claimed.
 
 COMBINATIONS: TEOSC.gadget_unique+T101-complement+LP-duality -> RESULT (Thm 160.2, Cor 160.3); Cor160.3+T156-C1'(soundness frame)+T124 -> RESULT (Thm 160.4: Σ2 certified access, OBL-160 ⇒ P≠NP); T140-identity+E_x -> FAILED_AT P_m ≡ 0 mod (y²−y) at τ3 scale; T151-F3+gadget -> FAILED_AT linear rows leave p11 free; T156-C1'+DAG proofs -> RESULT (equivalence with OBL-155, Prop 160.9); T159-Thm159.3+certificate y -> RESULT (generators = circuit size of y); D-018 -> NOT_EXAMINED beyond status correction
+
+## Corrections 2026-11-30 (owner review; T161 §0)
+- Prop 160.5, sentence "Any certificate satisfying OBL-160 must use cancellation": WITHDRAWN. A short certificate may instead restrict its support to a forcing subset. Necessity is not proved.
+- Prop 160.6, "the global sum is the computation": WITHDRAWN as a lower-bound claim. The identity only shows dependence on z* restricted to supp(g).
+- Prop 160.9, "compact DAG proofs = OBL-155": WITHDRAWN as too general. The lines lie on a forcing-closed subset. See T161 (LFC, sandwich NE[n³/2] ⊆ LFC ⊆ Σ2E).
