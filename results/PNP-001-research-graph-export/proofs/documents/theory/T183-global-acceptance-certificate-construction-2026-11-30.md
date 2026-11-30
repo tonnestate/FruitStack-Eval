@@ -113,3 +113,36 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   ∀x ∈ D_U ∃λ ∈ Z(x) ∃u : CertCost(u, λ) ≤ 2^{Cn},
   where CertCost covers the global description length, the local witness lengths and the deterministic local check time in the existing ∃u∀j∃v format.
 - Cor 183.6(b) (algebrization) stays a conditional heuristic. Its exact premises (the implication must hold relative to every AW oracle pair) are NOT checked.
+
+## 8. Owner brute-force archive: reproduction, 4-gate extension, sensitivity lemma (2026-11-30)
+- **Archive.** The owner's `pnp183_bruteforce_bundle.zip` (4 scripts and 3 results) is stored unchanged in `T183/owner_bruteforce/`.
+  - Re-running `pnp183_sweep.py` gives a byte-identical result (`sweep_rerun.json`).
+- **Independent re-implementation.** `T183/independent_sweep.py` (Claude) shares no code with the owner's scripts.
+  - Circuit family: gate = product of two inputs from {0, 1, c_i, 1−c_i}; the output is the last gate.
+  - Computed per accepted circuit:
+    - minimum multiplier degree d* (exact F_3 elimination);
+    - exact minimum monomial count at d*, by meet-in-the-middle, exact up to 2·CAP;
+    - canonical T175 multipliers;
+    - output-sensitive gates;
+    - exact minimum gate support.
+- **G = 3** (`independent_sweep_G3.json`): reproduces the owner exactly.
+  - 630 circuits: 450 rejected, 180 accepted.
+  - Histogram (degree, terms) identical to the owner's.
+  - 17 representatives have fewer terms than canonical; 0 have lower degree.
+- **G = 4, exhaustive** (`independent_sweep_G4_cap2.json`): 22,680 circuits, 16,380 rejected, 6,300 accepted.
+  - Minimum degree: 0 for 2,013 circuits, 1 for 3,681, 2 for 606.
+  - 504 have lower minimum degree than canonical.
+  - Minimum term count exact up to 4 terms; 1,458 need more than 4 terms (open at CAP = 2).
+- **Lemma 183.7 (sensitivity lower bound; PROVED).**
+  - Definition: gate g is *sensitive* for accepted x if some v ≠ c*_g, with later gates recomputed honestly, gives output ≠ 1.
+  - Statement: every λ ∈ Z(x) has λ_g ≢ 0 for every sensitive g. Hence |supp λ| ≥ s(x), the number of sensitive gates, and the monomial count is ≥ s(x).
+  - Proof: at the point c′ = (c*_{<g}, v, honest continuation), only r_g(c′) ≠ 0. So 1 − o(c′) = r_g(c′)λ_g(c′) ≠ 0.
+  - Checks:
+    - G=3: min support = s(x) on all 180 owner circuits and on 1,980 further circuits (`sensitivity_lower_bound.py`).
+    - G=4: no violation in 6,300 accepted circuits. Min support = s(x) in 6,258; min support > s(x) in 42.
+  - The 42 cases are redundancy: two gates that are individually insensitive but jointly sensitive. So equality is not general.
+- **Consequence for OBL-Ω (conditional; not a new obligation).**
+  - If D_U has s(x) > 2^{Cn} sensitive gates for some accepted x, no explicitly listed representative (monomials, nonzero multipliers) has CertCost ≤ 2^{Cn}.
+  - In that case u must describe λ implicitly, by a uniform rule g ↦ λ_g, whose validity is checked per gate in the ∀j block.
+  - Whether s(x) is that large for D_U: NOT determined.
+- Finite data are evidence only. OBL-Ω remains OPEN.
