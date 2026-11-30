@@ -9034,5 +9034,51 @@
   "kind": "LEMMA",
   "closes": "G0015",
   "closes_valid": true
+ },
+ {
+  "at": 1796041612.5809944,
+  "session": "pnp-desk/research/R5130",
+  "model": "gpt-6-luna",
+  "id": "S0990",
+  "proved_step": "Affine streaming upper bound. For each n>=1, let F be the truth tables of all affine Boolean functions f_a,c(x)=c+sum_{i=1}^n a_i x_i over F_2, listed in lexicographic order of x in {0,1}^n. There is a deterministic one-pass transducer that, after each prefix, stores the reduced row-echelon basis of the observed affine equations, uses O(n^2) state bits, and updates with O(n^2) fan-in-two AND/XOR/NOT gates per input bit. After the full stream the decoder returns the unique coefficient vector. Proof: Start with the empty system. On input point x_t and bit b_t, add c+sum_i a_i x_{t,i}=b_t and reduce by the current canonical reduced row-echelon basis in fixed column order over F_2. If consistent and dependent, leave the basis unchanged; if independent, insert its normalized pivot row and eliminate that pivot from the other rows. For a valid affine stream inconsistency never occurs. There are at most n+1 equations, each of length n+1, so the basis occupies O(n^2) bits. Reduction and elimination inspect O(n^2) entries and use O(n^2) XORs and conditional updates; each conditional update is a constant-size fan-in-two Boolean circuit, giving O(n^2) gates. At the end, two affine functions agreeing on all Boolean inputs have the same constant by evaluation at 0 and the same coefficient a_i by evaluation at the i-th unit vector, so the satisfying coefficient vector is unique and is a valid witness. Scope: exact affine-function streams in the specified order; upper bound only, with no update lower bound or P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796041715.8312438,
+  "session": "pnp-desk/research/R5130",
+  "model": "gpt-6-luna",
+  "id": "S0991",
+  "proved_step": "Repaired affine-stream transducer for arbitrary streams. Fix n>=1 and the prescribed lexicographic input order x_1,...,x_{2^n} in {0,1}^n. The stream is any bit string b_1,...,b_{2^n}; the required output is a coefficient vector for an affine function matching every pair (x_i,b_i), if one exists, and rejection otherwise. A deterministic time-dependent layered transducer stores the canonical reduced row-echelon basis B of the equations c+sum_j a_j(x_i)_j=b_i processed so far, together with a contradiction flag z. On each step it reduces the new equation against B. If it yields 0=1, set z=1 and leave B unchanged; otherwise insert the resulting independent row and reduce to canonical form. Once z=1 it remains 1. The state uses O(n^2) bits. Each update uses O(n^2) fan-in-two AND/XOR/NOT gates: row reduction and elimination touch O(n^2) entries, and conditional row/flag updates can be implemented by O(1) Boolean gates per entry. At the end reject iff z=1; if z=0, output the unique coefficient vector solving the complete system. Correctness: induction on the processed prefix shows B represents exactly its consistent equations unless z=1, in which case the processed equations are inconsistent. Thus z=1 exactly when no affine witness exists. If z=0 at the end, the system has a solution; because all 2^n inputs were processed, any two solutions agree at 0 and each unit vector, hence are identical. Scope: the fixed affine truth-table relation, known input position, and time-dependent updates; O(n^2) state bits and per-update gates. This repairs S0990's invalid-stream gap but does not bound G_max for SC or establish a lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1796042127.9829795,
+  "session": "pnp-desk/research/R5130",
+  "model": "gpt-6-luna",
+  "id": "S0992",
+  "proved_step": "statement: One-hot live-prefix transition upper bound. Let N>=1 and F be a nonempty subset of {0,1}^N. For each t let P_t be the set of length-t prefixes of words in F and L_t=|P_t|. Encode each live prefix p by its one-hot vector e_p in {0,1}^{L_t}, and every dead prefix by the all-zero vector. At layer t, use at most 2L_t AND gates to form terms z_p AND (x if b=1 else NOT x) for p in P_t and b in {0,1} such that pb is live. For each live destination q in P_{t+1}, XOR its incoming terms; there are at most two, so this uses at most L_{t+1} XOR gates. On a valid one-hot state the incoming terms are mutually exclusive, so XOR gives the correct next one-hot state; on the dead all-zero state all terms are zero. At the final layer accept live states and reject the dead state. Thus F is recognized with at most 2L_t+L_{t+1} fan-in-two AND/XOR gates per transition layer, with free NOT/constants and unrestricted fan-out. Scope: finite nonempty membership languages; this is a one-hot-width upper bound, not a minimum-cost result and does not meet the compact-state witness-output synthesis target.\nevidence: Complete construction and proof given in the statement. Finite exhaustive check cm-db35cd226a4f4e76 checked 798 layer instances for all nonempty F through N=3; it is corroborating finite evidence, not needed for the general proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796042200.2049887,
+  "session": "pnp-desk/research/R5130",
+  "model": "gpt-6-luna",
+  "id": "S0993",
+  "proved_step": "statement: Sharper one-hot transition bound. Let N>=1 and F be a nonempty subset of {0,1}^N. For each 0<=t<N, let P_t={p in {0,1}^t: p has an extension in F}, and L_t=|P_t|. Use one state bit z_p for each p in P_t, with valid live state e_p one-hot and every dead prefix represented by the all-zero vector. There is a transition circuit at layer t, over fan-in-two AND gates with free NOT and constants and unrestricted fan-out, that maps every valid live state e_p and next input bit x to e_{px} if px in P_{t+1}, and to zero otherwise; it maps the dead state to zero and uses at most L_{t+1} AND gates. Proof: For each q in P_{t+1}, write q=p b uniquely, where p is q with its last bit removed and b its last bit. Then p is in P_t. Set the q-coordinate of the output to z_p AND x if b=1, and to z_p AND NOT x if b=0. This uses one AND gate per q, with NOT free. On input state e_r, this coordinate is 1 exactly when r=p and x=b, equivalently when r followed by x equals q; hence the output is e_{rx} if rx is live and zero if it is dead. For the all-zero dead state every output is zero. Thus the gate count is |P_{t+1}|=L_{t+1}. Scope: finite layered membership transducers in this one-hot encoding; no compact-state bound, witness decoder, minimum-cost claim, or P-vs-NP consequence.\nevidence: Direct construction and proof. It sharpens claimed S0992 by using the unique predecessor and last bit of each destination prefix, eliminating the XOR combination. The finite check cm-db35cd226a4f4e76 checked the coarser 2L_t+L_{t+1} count through N=3; the sharper general proof does not rely on that finite check.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796042262.1029253,
+  "session": "pnp-desk/research/R5130",
+  "model": "gpt-6-luna",
+  "gap": "Open obligation: the claimed one-hot membership transition bound S0993 does not address the specified compact-state, witness-output streaming model. Need an encoding within the Lemma M bit budget, correct transitions and witness decoder, and exact minimum per-step update-cost comparison for SC_{n,s} against affine controls. S0993 remains CLAIMED and is not used as a premise. The one-hot membership construction is independent of this unresolved synthesis obligation.",
+  "evidence": "S0993 explicitly scopes itself to one-hot membership transducers and excludes compact-state bounds and witness decoders. The assigned question asks for minimum update cost in the systematic synthesis model; no such construction or exact synthesis result is present in the current recorded evidence.",
+  "gap_id": "G0209"
  }
 ]
