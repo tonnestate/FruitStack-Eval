@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20790 entries from 6405 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20810 entries from 6413 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For fixed injective layer codes, minterm interpolation is an exact generic upper bound for transition cost in the binding AND/XOR basis; any useful reduction in G_max for SC_{n,s} must exploit structure in the code assignment or transition rows rather than mer
   - For a fixed layer and a fixed injective assignment of codes to live prefixes plus a shared dead code, minimum update-circuit size may depend on the Boolean geometry of the induced next-state table, beyond the number of reachable rows.
   - For some families of state transitions, every injective stationary encoding into ceil(log2 m) bits has either large prefix-trie size on changed states or a large sum_j max(0,|D_j|-1), so the sparse-transition construction cannot yield a sublinear total circuit
   - For deterministic one-pass transducers with fixed suffix and list outputs of size at most b, the number of post-prefix states is at least ceil(|g(X)|/D_b), where D_b is the sum of the b largest counts of g-values related to any output symbol.
   - For every n,s and prefix level t, the number d_t of distinct residual functions of EXT_{n,s} is at most 2^{poly(s,log n)}; if true, the one-hot residual transition lemma gives a transition circuit of size at most 2^{poly(s,log n)}, though this is not necessari
   - Some independently surviving SLOT FORWARD or D7 result can be instantiated as a transcript generator for L_* with outer transcript length 2^{O(m)}, induced query count and generation time 2^{O(m)}, query length O(m), and a fixed-level checker for each claimed 
-  - For any deterministic one-pass transducer, fixed suffix z, finite input set X, list output L(x) of size at most b, and relation R such that each x is R-related to some y in L(x), if each output y is R-related to at most a elements of X, then each post-prefix s
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -37,14 +37,14 @@ REFUTED:
   - D6 (seq 16770) counting claim: 'reused gates with d_g <= N^{1-beta-eta} contribute <= N^{-2eta}, so only wide reused gates survive the restriction' - REFUTED. The per-gate bound Pr <= p^2 d_g^2/2 is right; the number of narrow reused gates is not bounded. Coun
 APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
+  - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
   - None -> None
   - None -> None
   - None -> None
   - None -> None
-  - None -> None
-NUMERICAL EVIDENCE on file: 3601 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3604 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
   - Q-ab188e6912 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c
