@@ -276,3 +276,12 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
 - **Reading.** K1 is REFUTED (finite, G = 6) as a uniform verification rule for non-forced parity. A rule that works must carry global stream information beyond local types. This matches Remark 183.14 (relativized parity barrier), and the mirror rule's success is confined to forced outcomes.
   - Exhausting this finite class does not exclude other rule languages. It removes K1 from the search space.
 - OBL-Ω: OPEN.
+
+## 15. Owner: black-box parity bound for arbitrary local witnesses (precision of Remark 183.14) (2026-11-30)
+- **Claim (owner; CHECKED).** Suppose R reads the stream s ∈ {0,1}^N, N = 2^{n²}, only by bit queries, in the format ∃u∀j∃v with |u|, |j|, |v|, T_R ≤ B.
+  - Expanding the three blocks: OR over u, AND over j, OR over v, then the decision tree of depth ≤ B written as a DNF (merged into the v-OR). This gives a depth-4 circuit of size ≤ 2^{4B+O(1)} with bottom fan-in ≤ B.
+  - Håstad: depth-4 parity needs size 2^{Ω(N^{1/3})}.
+  - Hence B = Ω(N^{1/3}) = 2^{Ω(n²)}, which contradicts B = 2^{Cn}.
+- This is Remark 183.14 in explicit black-box form, and it covers K1 with arbitrary local witnesses. §14 (K1, G = 6) is a finite refutation of a narrower class and is subsumed asymptotically.
+- **Scope.** The bound covers only black-box stream access. Certificates that use the concrete generator's structure (the gates of D_U that compute s) are not covered. Any such certificate must, by this bound, use non-relativizing structure (cf. Cor 183.6(a)).
+- OBL-Ω: OPEN.
