@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20603 entries from 6351 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20628 entries from 6358 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - Some independently surviving SLOT FORWARD or D7 result can be instantiated as a transcript generator for L_* with outer transcript length 2^{O(m)}, induced query count and generation time 2^{O(m)}, query length O(m), and a fixed-level checker for each claimed 
   - For any deterministic one-pass transducer, fixed suffix z, finite input set X, list output L(x) of size at most b, and relation R such that each x is R-related to some y in L(x), if each output y is R-related to at most a elements of X, then each post-prefix s
   - For every finite language F subset {0,1}^N and each layer, the minimal update gate count among one-hot live-prefix membership encodings is at most L_{t+1}, and this sharper bound is attained by some languages/layers under the specified AND/NOT basis.
   - For a finite set X and a relation R between g(X) and output symbols, let d(y)=|{v in g(X):(v,y) in R}| and let D_b be the sum of the b largest d(y). In any deterministic one-pass transducer with a fixed suffix, if each x outputs at most b symbols and its list 
   - For layered finite-language automata, one-hot state encodings give a uniformly constructible transition circuit of size O(q_t+q_{t+1}) per layer, where q_t is the source-state count and q_{t+1} includes a rejecting sink if needed.
   - Projection-based streaming state lower-bound transfer: whenever a fixed suffix and output projection recover every t-bit prefix exactly, any deterministic one-pass implementation requires at least 2^t states after the prefix.
-  - For residual-state encodings of finite membership languages, the sparse-row construction yields update circuits with size O(K_t S) per layer, where K_t is the number of distinct length-t residuals and S is the encoded state width.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -44,7 +44,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3588 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3590 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
   - Q-ab188e6912 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c
