@@ -463,3 +463,51 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - (3) The internal mechanisms (blow-up graph, Exact-One, self-completion, Syz, separators) were classified in §§9–22. Each acts within one block or on residues; none produces a per-level exponent reduction by a constant factor.
   - (4) Appendices J/K, (5) Strassle–Subercaseaux Circuit-CSP, (6) Dias–Lima: NOT REVIEWED by me. Per the rules, no unverified external claim is used.
 - **Status.** The P=NP elimination bound is established. Combined with Lemma 183.32, the closure now hinges on exactly one property: a sound certificate scheme that reduces the time exponent by a constant factor per quantifier level with 2^{O(n)} messages. It is not constructed. No complete contradiction under P=NP. OBL-Ω (in its variable-depth form H_k): OPEN.
+
+## 24. Heterogeneous elimination, quantifier structure of our certificates, Appendix J read directly (2026-11-30)
+Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The text was extracted locally from the PDF and read by me; the Lean development was not checked.
+- **Lemma 183.33 (heterogeneous elimination; PROVED).**
+  - Under P=NP, eliminating a block of b_i bits from a predicate with log circuit size L_i gives L_{i+1} ≤ min{L_i + b_i, a·L_i} + O(1). Brute force is an OR/AND of 2^{b_i} copies; the alternative is Thm 183.29.
+  - Unrolled: L_final ≤ a^ℓ·L_0 + Σ_{brute-forced i} a^{ℓ_i}·b_i + O(k·a^ℓ), where ℓ_i is the number of multiplicative eliminations outside block i.
+  - So a^ℓ(L_0 + q + k) = o(n²) suffices (owner's condition, with q the brute-forced bits). Brute-forced blocks placed outermost cost only b_i.
+  - Constraint: L_i ≥ log(length of every still-quantified variable the predicate depends on). A block of length B forces L ≥ log B for all inner stages.
+- **Quantifier structure of the temporal Exact-One certificate ∃u ∀j ∃v R.**
+  - u (global certificate, ≤ 2^{Cn} bits): multiplicative.
+  - j (address, n² or O(n³) bits): multiplicative, since brute force alone costs ≥ n².
+  - v (relational/local witness, poly(n) bits): brute force. Consistency checks are deterministic inside R.
+  - [Corrected 2026-11-30, owner.] Brute force on v is within budget only if |v| = o(n²); a poly(n)-bit witness need not be. General case: eliminate all three blocks multiplicatively (|v| ≤ 2^{Cn}, so L ≥ log|v| holds). This gives ℓ = 3 and L_final = O(a³·n) = o(n²). The earlier special case was ℓ = 2, q = |v| = o(n²), L_0 = Cn. Then L_final = O(a²n) = o(n²). **The elimination budget is not binding, with margin up to ℓ ≈ log_a n − ω(1) levels. Binding is solely soundness and completeness with |u| ≤ 2^{Cn} (OBL-Ω).**
+- **Lemma 183.34 (address consumption; PROVED for claim-splitting certificates).**
+  - Class: in each level, a ∀-block of b_i bits selects one of 2^{s_i} subclaims (consuming s_i of the n² address bits), and the preceding ∃-block lists them explicitly, so its length is ≥ 2^{s_i}. Savitch, alternation trading, tableau recursion and sumcheck/GKR all belong here; for sumcheck b_i ≥ s_i because |F| ≥ |H|.
+  - Brute-forced levels cost ≥ s_i additively. Multiplicative levels need L ≥ log(∃-length) ≥ s_i, and ∃-length ≤ 2^{O(n)} for L = O(n), so s_i = O(n).
+  - Σ s_i = n² − O(n). Hence either q ≥ n²/2, or ℓ ≥ n/(2C). In both cases a^ℓ(L_0+q+k) ≥ n². Target unreachable in this class.
+- **Appendix J, checked directly.**
+  - (i) **Scope.** §2.4 and the header of §G: J holds "in the contracting case", i.e. under the contracting hypothesis D(μ) ≤ sD(1) with s² < μ. The paper does not decide whether that hypothesis holds (thm_alt: flat or contracting). J is therefore not an unconditional cutting theorem.
+  - (ii) **Semantics.** Def J.1 is the weighted identity sum(z) = Σ_runs weight·Π_{pieces} sum(y), over a finitely generated ring A. The tree networks come from the rerouting laws G.2, i.e. tensor identities with genuine cancellation. For a deterministic Boolean computation the sum over guessed cut-packet contents does not reduce to a single nonzero run. It is a GapP-type sum over A, not an ∃.
+    - P=NP does not collapse such sums. Using J needs counting elimination, which the reductio hypothesis P=NP does not supply. Owner's warning confirmed.
+  - (iii) **Owner's adaptive scale v = τ^β, k = v^{64}: arithmetic CORRECT** (τ' ≤ τ^{1−64β+o(1)}, T_cut ≤ (s + τ^{1−192β})τ^{o(1)}). But J.3 needs τ ≥ v^{a_0}, and its bounds use τ/v^{256}, so β < 1/256.
+    - The guessed cut packets total k·Λ·τΛ/v^{300} = τ^{1−236β+o(1)} ≥ τ^{20/256} = 2^{0.078n²} bits on the first level (τ = 2^{n²}).
+    - As a Σ-certificate this is an ∃-block of length 2^{Ω(n²)}, so L ≥ Ω(n²) by Lemma 183.33. The exponent reduction per level is real for the *piece time*, but not for the *message length*. J-cuts belong to the claim-splitting class of Lemma 183.34 with explicit packets.
+  - (iv) **Owner's θ < 1/a² condition: CORRECT** for d = log h / log(1/θ) levels with two multiplicative blocks each. It applies only to certificates whose messages are ≤ 2^{O(n)} at every level, which (iii) excludes for J.
+- **Remaining escape (no new obligation; this is OBL-Ω restated).** Lemmas 183.32/183.34 exclude explicit listing. The only remaining form is ∃-blocks of size 2^{O(n)} that **implicitly** (by circuit) commit to 2^{Ω(n²)} subclaims.
+  - If the subclaims are computation contents (tableau, configurations, cut packets), then under P=NP a machine that writes and repeatedly scans the lexicographically first table of length 2^{n²/c} that is hard on all aligned subcubes makes them incompressible (Lemma 183.19 / Thm 171.1 pattern). This is PROVED for blocks whose content soundness forces to equal the true history; other blocks were not examined.
+  - Non-content subclaims (non-cut-local potentials, §11–13): OPEN.
+- No complete contradiction under P=NP. OBL-Ω: OPEN.
+
+## 25. Consolidation with the corpus (owner reconciliation, 2026-11-30); no new results
+- **T71 Thm 4** (|I'| ≤ |I| + |S| + poly, one shared SAT circuit for all calls) transports an *existing* outer invariant I. T71 §4 states that SAT calls were never the bottleneck. The remaining object is a compact inductive invariant I_D of the outer control of D, and T71's results relativize. I_D for D_U is the global certificate u of OBL-Ω. T71 does not supply it.
+- **T76 OFA/RSC/ATRC** (model limits in T85/T86): rank and formula-size compression hold only within the stated linear or bounded models. Lemma 183.34 is the corresponding statement for claim-splitting quantifier certificates.
+- **T152 reuse law (T−H)C = G** with G = 2^{n²}, T−H ≤ 2^{Cn} requires average reuse C ≥ 2^{n²−Cn}. This is a necessary condition. It is consistent with §24: explicit listing gives no such reuse (Lemma 183.34). Under P=NP, content-determined implicit reuse is refuted (§24). Non-content reuse = OBL-Ω.
+- **WStar** (w* = 2tw+1, lower bound formalized, commit 314fd17): a structural width theorem. For D_U the bounded-width route is excluded by Lemmas 183.8/183.16, so it gives no acceptance-cost bound. The owner's restriction is accepted.
+- Merged chain: every listed component is either proved under its stated model, or (the hierarchy contradiction under P=NP) proved conditionally. The single unproved link is the global composition of the acceptance proof within 2^{O(n)}, i.e. OBL-Ω in the variable-depth form of §23/§24. No earlier closure of it exists. OBL-Ω: OPEN.
+
+## 26. Owner: is the universal diagonaliser necessary? (2026-11-30)
+- **Proposition 183.35 (freedom of D does not lower the target; PROVED).**
+  - Let U_3 be the universal Σ_3E language {⟨M, x, t⟩ : the Σ_3 machine M accepts x within t steps, |t| = O(|⟨M,x⟩|)}. Every L ∈ Σ_3E reduces to U_3 by a reduction of linear output length.
+  - Hence for every D: [D ∈ Σ_3E ∧ D ∉ E] ⇒ U_3 ∈ Σ_3E ∖ E, and U_3 is itself a witness. So "∃ D ∈ Σ_3E ∖ E" ⟺ "U_3 ∉ E" ⟺ Σ_3E ≠ E (OBL-3C). Choosing D freely changes *where* universality sits, not the strength.
+- **Proposition 183.36 (the two halves; PROVED).**
+  - Old route: D_U ∉ E is free (hierarchy); D_U ∈ Σ_3E is the hard half (OBL-Ω).
+  - New route: D is built from our laws so that D ∈ Σ_3E is easy; then D ∉ E is the hard half.
+  - (a) If D ∉ E is proved by diagonalisation against DTIME(2^{cn}) for all c, D must compute ¬M_i on inputs of M_i for every c. This requires DTIME(2^{cn}) ⊆ Σ_3TIME(2^{C n}) for one fixed C and all c, i.e. exactly the old three-clock obligation (T171 Thm 171.2 pattern).
+  - (b) Any other proof must be non-relativising: Σ_3E^A = E^A for A = TQBF.
+  - (c) The corpus laws (Exact-One, Syz, self-completion, recursive factorisation, T152, WStar) are upper-bound / certificate tools. None of them yields a uniform time lower bound. The only lower-bound tool in the corpus is the hierarchy theorem, which leads back to (a).
+- Consequence: the universal diagonaliser is not necessary as an object, but under the only available lower-bound method its obligation is necessary. The proposed redesign is sound as a question. It needs a non-relativising lower bound for a Σ_3E language, which the corpus does not contain. OBL-Ω / OBL-3C: OPEN.
