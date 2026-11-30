@@ -55,3 +55,9 @@ The owner's point is correct: existence of a developed state requires neither a 
 - P = NP opens exactly the uniformly PH-characterised ones (Lemma 193.1).
 - For D_U such a characterisation of size 2^{o(n²)} is (B). It cannot be obtained from P = NP used as a black box (§5). It needs a non-relativising unconditional proof or a non-black-box use of A.
 - OPEN. No contradiction; P ≠ NP not claimed.
+
+## 8. Independent review (Codex, 2026-12-01)
+
+**Confirmed:** Lemma 193.1 (bounds made explicit), the E_x circularity, all of §5, and history-independence (conditional on Π).
+
+**GAP accepted.** The step "D_U(x) = 1 ⟺ ∃H [Π ∧ D(H) = 1] is Σ_{k+1}", and the equivalence with T190 (B), additionally require that D(H) be decidable within the base class, with time ≤ 2^{o(n²)}, and that Π have uniform size and time bounds. Without that condition the equivalence is only the direction "(B) ⇒ access".
