@@ -99,3 +99,8 @@ Computation: `T155/swap.py` (check A). Status labels as in the PNP-001 rules. No
 - B2: PROVED (correction of T124 §3).
 - OBL-155: OPEN, non-relativizing, stronger than or equal to OBL-3C.
 - No complete chain to P != NP. P != NP is NOT claimed.
+
+## Corrections 2026-11-30 (T156)
+- Table row "explicit construction of u (run D)": withdrawn; running D gives the history, not a compact u (T156 Corr. A).
+- Table row "coNP predicate u valid": correct only for deterministic projection; witnessed projection gives Pi_2^P after padding (T156 Corr. B).
+- D1 "compression must be non-compositional": too strong; replaced by T156 Thm 156.1 (recursion-compatible block sharing is uniformly constructible).

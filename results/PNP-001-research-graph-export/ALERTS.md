@@ -775,3 +775,11 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 4c85c72909, seq 20424)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-11-30T10:17:10+0100  VERIFIED  `VERIFIED:20478`
+- finding: independent verification recorded: statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP. derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_
+- significance: a claim gained review status
+- affected: see statement
+- proofbook ids: [20478]
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 6fd1504153, seq 20474)
+- autonomous action: dependent steps are re-evaluated by the graph sync's revalidation_impact on its next run
