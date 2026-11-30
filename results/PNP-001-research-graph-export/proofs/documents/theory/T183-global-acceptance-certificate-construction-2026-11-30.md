@@ -146,3 +146,73 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - In that case u must describe λ implicitly, by a uniform rule g ↦ λ_g, whose validity is checked per gate in the ∀j block.
   - Whether s(x) is that large for D_U: NOT determined.
 - Finite data are evidence only. OBL-Ω remains OPEN.
+
+## 9. Owner route via blow-up / positive 1-in-3 coding (owner message 2026-11-30): assessment
+- **Correct steps:**
+  - The edge auxiliary variables can be eliminated.
+  - The selector χ(z) = (z−2)² leaves exactly 3 vertex states, so q_v ∈ F_3.
+  - The edge condition becomes (q_u − q_v)² = 1.
+  - V_G = ∏_E (q_u − q_v)²; V_G = 1 ⇔ q is a proper 3-colouring.
+  - Trivially, compact C_u ⇒ T_R ≤ T_E + 2T_C + O(1) ⇒ D_U ∈ Σ_2TIME(2^{O(n)}).
+- **Lemma 183.8 (the DP condition of owner §5 is unsatisfiable for D_U; PROVED, given D_U ∉ DTIME(2^{O(n)})).**
+  - Suppose G_x, a tree decomposition with w_B = O(n), and N_B ≤ 2^{O(n)} were computable in 2^{O(n)}.
+  - Then dynamic programming decides D_U deterministically in 2^{O(n)}, which contradicts the construction.
+  - Independently: N_B(w+1) ≥ |V(G_x)|. A computation-derived G_x of a 2^{n²}-time computation has |V| ≥ 2^{n²}, so N_B ≤ 2^{O(n)} together with w = O(n) is impossible anyway.
+- **Lemma 183.9 (compact colouring = compact trace; PROVED for standard wire-gadget reductions).**
+  - Let G_x come from D_U's computation by a reduction in which each wire has a vertex whose colour, relative to the palette triangle, is the wire value.
+  - Because the computation is deterministic, every proper colouring restricted to wire vertices is the honest trace c*.
+  - So C_u with |u|, T_C ≤ 2^{Cn} is a 2^{O(n)}-size circuit for the trace.
+  - This is the full-trace (TT) route. By T171 Thm 171.1 it implies E ⊆ SIZE(2^{O(√N)}) almost everywhere (sweep diagonaliser), which conflicts with i.o. circuit hardness of E.
+  - The mandate excludes TT. The route is therefore not a new path to OBL-Ω. It is the trace extreme of §3; compare λ* = trace indicator.
+- **Contrast.** OBL-Ω asks for certificates of *acceptance* (T171 Thm 171.2: equivalent to DTIME(2^{n²}·n) ⊆ Σ_kE, OPEN, no conflict with known conjectures), not of the trace. Any compact acceptance certificate must therefore avoid determining c* locally.
+  - Connection to Lemma 183.7: the multipliers must be nonzero on all sensitive gates, but need not encode c*.
+- OBL-Ω remains OPEN.
+
+## 10. Owner: minimum support = transversal number; explicit-support verifier (owner message 2026-11-30): check and refutation for D_U
+- **Owner Thm (min support = τ(H_x); PROVED, checked).** Define H_x = ([G], {E(c) : o(c) ≠ 1}), where E(c) = {g : r_g(c) ≠ 0}. Then
+  min_{λ∈Z(x)} |supp λ| = τ(H_x).
+  - Necessity: as in Lemma 183.7.
+  - Sufficiency: the owner's λ^S, the prefix telescoping restricted to a transversal S.
+  - Lemma 183.7 is the singleton-edge case. The 42 G=4 cases are non-singleton edges.
+  - Same object as T180's transversal.
+  - `independent_sweep.py` computes exactly this hitting set, so the G=3/4 data agree by construction.
+- **Owner explicit-support verifier (CORRECT as an implication).**
+  - u lists S. j assigns the ≤ 3k+1 variables of S's equations and of o. R checks [∧_{g∈S} r_g = 0 ⇒ o = 1].
+  - This is sound because the equations of S depend only on those variables. It is equivalent to S being a transversal, i.e. S *forces* o = 1 from x.
+  - CertCost ≤ poly(n, k), so τ(H_x) ≤ 2^{O(n)} ⇒ CertCost ≤ 2^{O(n)} (Σ_2 format).
+- **Lemma 183.10 (the condition τ(H_x) ≤ 2^{O(n)} FAILS for D_U infinitely often; PROVED under the standard tableau encoding).**
+  - Assumption: D_U(x) = 1 − M_x(x), with M_x simulated for t(n) ≥ 2^{n²} steps. The circuit has one wire per simulated tape cell per step (standard tableau), and every machine M occurs as M_x for infinitely many lengths n.
+  - Take M = a parity machine. It runs ≈ 2^{n²}/poly(n) steps, XOR-ing a self-generated bit stream into an accumulator cell, and rejects iff the final parity is 0, with the stream chosen so that the parity is 0. Then D_U(x) = 1.
+  - Changing the accumulator wire at any step t and continuing honestly flips the final parity, so D_U's output becomes 0 ≠ 1. Every accumulator wire is therefore sensitive.
+  - Hence s(x) ≥ 2^{n²}/poly(n), and by Lemma 183.7, τ(H_x) ≥ s(x) ≥ 2^{Ω(n²)} for infinitely many n.
+  - Consequence: no explicitly listed support (owner verifier) and no representative with explicitly listed nonzero multipliers gives CertCost ≤ 2^{Cn} for all accepted x. This is **REFUTED** for D_U.
+  - Not excluded: implicit, uniformly described representatives. They must
+    - (a) be nonzero on ≥ 2^{Ω(n²)} gates (Lemma 183.7),
+    - (b) not determine c* locally (Lemma 183.9), and
+    - (c) be verified without the ∀ block assigning all variables of a forcing set: |j| ≤ 2^{Cn} < 3τ + 1.
+- Owner remark (blow-up structural optimality ≠ small semantic support): agreed. Lemma 183.10 shows the semantic support is large for D_U.
+- OBL-Ω: OPEN. P != NP: NOT claimed. Not independently reviewed.
+
+## 11. Owner: chain with exponential support but poly(n) local verification; potentials Q_g (owner message 2026-11-30)
+- **Owner chain example: CORRECT.**
+  - Setup: c_0 = 1, c_g = c_{g−1}², λ_g = h_g + c_g (g < G), λ_G = 1.
+  - Step: r_gλ_g = h_g² − c_g² = c_{g−1}² − c_g², using h_g² = h_g and c⁴ = c².
+  - Sum: Σ_g r_gλ_g = 1 − c_G.
+  - Result: support G = 2^{n²}, every gate sensitive, CertCost poly(n).
+  - So exponential support is no obstacle *per se*. This is consistent with Lemma 183.10, which refutes only *explicitly listed* supports.
+- **Identification.** The owner's λ is the canonical T175 certificate L.
+  - For the chain F_g = c_g², so α = 0, β = 0, γ = 1 and L_g = c_g + h_g.
+  - The owner's potentials are Q_g = F_g, the T175 telescoping functions.
+- **Remark 183.11 (potential form is no restriction).**
+  - Every λ ∈ Z(x) has the potentials Q_g := 1 − Σ_{i≤g} r_iλ_i, with Q_0 = 1, Q_G = o and r_gλ_g = Q_{g−1} − Q_g.
+  - So the owner's §6 condition is Z(x) itself. All content lies in *compact evaluability* of the Q_g together with a local check of r_gλ_g = Q_{g−1} − Q_g.
+- **Lemma 183.12 (potentials are forced on honest-suffix points; PROVED).**
+  - Statement: if r_i(c) = 0 for all i > g, then Q_g(c) = o(c) = F_g(c), the honest-continuation output from the wires up to g.
+  - Proof: Q_g − Q_G = Σ_{i>g} r_iλ_i vanishes there.
+  - Hence a compactly evaluable potential gives a compactly evaluable future-output function F_g on the honest-suffix slice.
+  - For the chain F_g = c_g², which is trivial. For D_U this is exactly the compact inductive invariant of T177/T182 (Q_g ↔ invariant χ, Cor 183.5). The potential route is therefore OBL-Ω itself, not a reduction of it. Not refuted.
+- **Concrete next test case (counterexample search, no new obligation).**
+  - Take the parity machine of Lemma 183.10. On the slice, F_g carries the suffix parity p_g of the self-generated stream, and p_g = p_{g+1} ⊕ s_g is locally consistent.
+  - The question: does a potential exist whose evaluation needs neither p_g nor the trace up to g in time 2^{Cn}? If it needs them, T171 Thm 171.1 applies (trace route).
+  - OPEN.
+- OBL-Ω: OPEN.
