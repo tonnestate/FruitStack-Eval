@@ -1,0 +1,115 @@
+# T183 - Global acceptance certificate: explicit representative, complete syzygies, the residual theorem, and the exact failure point (2026-11-30)
+
+Authors: owner (explicit representative λ*, complete syzygy generators with constructive proof; owner message 2026-11-30) and Claude (Opus 5.5): verification, the T175 sign correction, Thm 183.3 (residual theorem), Cor 183.4–183.6, and the exact finite-instance extraction. NOT independently reviewed (an independent audit has been requested; see §7). P != NP is NOT claimed.
+Order: owner research directive "Global Acceptance Certificate Construction" (2026-11-30), tasks A–E.
+Base: T163 Cor 163.3(v), T174, T175, T177, T180–T182.
+
+## 0. Correction to T175 and T182 (sign)
+- From F_g − F_{g−1} = (c_g−h_g)L_g, telescoping gives o − D = Σ(c_g−h_g)L_g. For D = 1 this is 1 − o = Σ_g (h_g−c_g)L_g.
+- So the canonical point of Z(x) = {λ : 1 − o = Σ (h_g−c_g)λ_g} is **λ^(0) = +L**, and Z(x) = L + Syz.
+- T175 Prop 175.4(b) and T182 wrote "−L + Syz". That sign is CORRECTED here; nothing else depends on it.
+- The finite extraction (§5) uses +L and confirms the identity on every instance.
+
+## 1. Task A: explicit representative and complete syzygies (owner; PROVED; checked)
+- **Notation.** r_g = h_g − c_g and P_g = ∏_{i≤g}(1 − r_i²). Over F_3, P_g ∈ {0,1} is the indicator that the first g gates are error-free.
+- **Explicit representative (owner).** λ*_g = (1−o)·r_g·P_{g−1}.
+  - From P_{g−1} − P_g = r_g²P_{g−1} we get 1 − P_G = Σ_g r_g²P_{g−1}.
+  - Hence 1 − o − Σ r_gλ*_g = (1−o)P_G.
+  - Pointwise, at most one λ*_g(c) is nonzero: the first deviating gate.
+- **Complete generators (owner).** Syz(r) = ⟨K_ij = r_ie_j − r_je_i, A_i = (1−r_i²)e_i⟩_R.
+  - Constructive proof: with q_i = r_iP_{i−1}, every syzygy satisfies s = Σ_{i,j} q_is_jK_ij + Σ_i P_Gs_iA_i.
+  - This uses (1−P_G)s from the Koszul part, and P_G(1−r_i²) = P_G because the values lie in {0,1}.
+- **Independent pointwise proof (Claude).** R is the ring of all functions F_3^G → F_3, so modules are pointwise families.
+  - At c ≠ c*, r(c) ≠ 0 and the Koszul vectors span r(c)^⊥.
+  - At c = c*, r = 0 and the A_i span F_3^G.
+  - Checked at every point of every instance in §5 (`syz_complete: True`).
+- **General solution (owner).** Z(x) = (1−o)q + Σθ_ij K_ij + Σμ_i A_i, with θ, μ ∈ R, for accepted x.
+
+## 2. Theorem 183.3 (residual theorem; PROVED; checked)
+- Statement: for **every** input x, accepted or rejected, and every λ ∈ λ* + Syz(r),
+  - 1 − o − Σ_g r_gλ_g = (1 − D(x))·δ_{c*}, where δ_{c*} is the indicator of the honest trace.
+- Proof: syzygies do not change Σ r_gλ_g, and (1−o)P_G = (1 − o(c*))·[c = c*].
+- Consequences:
+  - The coset λ* + Syz is defined **uniformly for all x**: the same closed formula, the same generators.
+  - For every x the residual vanishes off c*; its only possibly nonzero value is 1 − D(x) at c*. (r, o, c* and the coset depend on x.)
+  - Remark (audit): the value at c* is 1 − D for *every* λ ∈ R^G, since r(c*) = 0. The only real content of the theorem is that λ* + Syz has zero residual off c*.
+  - Check: `owner_residual_is_delta_cstar: True` on all 33 instances, both accepted and rejected.
+
+## 3. Corollaries: the exact failure point (PROVED)
+- **183.4 (syzygy compression is powerless for verification).** (Elementary: no λ at all changes the value at c*, because r(c*) = 0.)
+  - Every transformation in Syz leaves the residual unchanged. So no choice of θ, μ, and no compression of the multipliers, changes *what must be verified*: the single value 1 − o(c*) = 1 − D(x).
+  - Compressing λ shortens the *description* of the certificate, not the verification task.
+  - This is the exact mathematical point where tasks A/B stop: algebraically the certificate is computed (closed formula, uniform in x, maximally sparse pointwise), but it carries no information about acceptance beyond its validity at c*.
+- **183.5 (what a verifier must do).**
+  - By 183.4 and T175 Lemma 175.2, a deterministic verifier of "λ ∈ Z(x)" must either
+    - (i) access c*, or statements true at c*, on the support where the residual lives (LFC / trace / ranked statements, T174, T177); or
+    - (ii) restrict λ to a class whose local checks *propagate* to c*.
+  - The only propagating classes known here are invariant-induced certificates (T182: the induction carries truth from z_0 to c*), including the witnessed, coordinate and affine ones (T180, T181).
+  - Bounded-degree classes propagate algebraically, since a nonzero function of degree ≤ d is nonzero at a point of support ≤ d. But one point check sums r_g(c)λ_g(c) over all G = 2^{O(n³)} gates, and support-≤d points are taken relative to coordinates, not to c*. Their per-point cost is not bounded by τ1.
+  - (i)/(ii) is a framing of T175 Lemma 175.2, not a proved dichotomy. We reformulate OBL-Ω as the existence of a compact propagating representative; this holds by definition. Within known classes this is a compact inductive invariant for D_U (T182 182.4).
+  - The owner's λ* is the trace extreme (P_{g−1} is the indicator "c agrees with the honest computation up to g"). It is the T182 certificate of the trace invariant, up to Syz.
+- **183.6 (barriers any closing proof must pass).**
+  - OBL-Ω ⇒ P ≠ NP by a relativizing argument (padding plus the time hierarchy).
+  - (a) **Non-relativizing.** Relative to TQBF the conclusion of T163 Thm 163.2 is false (T163 Cor 163.3(v)). So compact certificates in any format whose verifier and soundness relativize (oracle gates as local transitions) do not exist for D_U^{TQBF}.
+  - (b) **Non-algebrizing (heuristic barrier).** If the implication OBL-Ω ⇒ P ≠ NP holds relative to every Aaronson–Wigderson oracle pair (A, Ã), then by AW (2009) OBL-Ω has no algebrizing proof. Algebrization is asymmetric and not known to be closed under composition, so this is not a theorem as stated. In particular a proof cannot rest only on arithmetization of the gates in the IP = PSPACE style.
+  - Hence the existence proof of a compact invariant must use a property of D_U's concrete, non-oracle gate structure that fails for algebraic oracles. Lemma 181.1 (forcing, tying, cancellation) is such a structural property for *affine* invariants. Whether it suffices is open.
+
+## 4. Tasks C and E: status of the three required properties
+- **Soundness: PROVED.** For any invariant-induced certificate the verifier R checks χ_0(x) = 1, inductiveness, and χ_T ⇒ o (T177, T182). For witnessed invariants it checks the witnesses (T180 §5). This holds for D_U and all x.
+- **Completeness without bound: PROVED.** The trace invariant gives |u| ≈ τ3·s.
+- **Completeness with |u|, |j|, |v|, T_R ≤ 2^{Cn}: OPEN.**
+  - This is exactly the existence of a compact inductive invariant for D_U (183.5), and it must be non-relativizing and non-algebrizing (183.6).
+  - Space: the affine/witnessed constructions need |z| ≤ 2^{O(n)}. This holds for a diagonaliser *chosen* to be space-efficient. For the concrete D_U of T171 it is not proved (T180 §2 correction (a)).
+- OBL-Ω is NOT closed.
+
+## 5. Task D: exact finite extraction (checked)
+- Script `T183/certificate_extraction.py`, output `T183/certificate_extraction.out`.
+- Method: exact F_3 Gaussian elimination, with no randomised identity testing.
+- Instances: 30 random circuits (3–5 gates, AND/NOT, operands mostly gate wires so that AND gates are quadratic in c) and an AND/NOT chain family.
+- Per instance the script computes:
+  - the canonical +L and its degree and terms;
+  - the minimum Nullstellensatz degree over all λ ∈ Z(x);
+  - the minimum gate support, by an exact hitting set over points;
+  - pointwise syzygy completeness;
+  - the owner's λ* (identity residual, pointwise support, degree).
+- Results (33 instances: 12 accepted, 21 rejected):
+  - Rejected inputs: Z(x) is empty at every degree in all 21 cases; **no rejected input received a certificate**.
+  - The residual of λ* is exactly (1−D)δ_{c*} in all 33 cases.
+  - Syzygy generators are complete at every point in all cases.
+  - Degrees on accepted instances:
+    - canonical L: max degree 0–2;
+    - minimum NS degree: 0–2 (once strictly below canonical: rand22, 1 < 2);
+    - owner's λ*: degree 2G, the maximum, because P_{G−1} is the full trace indicator.
+  - Pointwise support of λ* is 1 everywhere (owner §4 confirmed). The global support of λ* is all gates, while the minimum global support is 2–4.
+- Reading: λ* is the sparsest certificate pointwise but has the highest degree and is a full trace indicator. The canonical and minimum-degree representatives are algebraically much smaller on these instances. Per 183.4 this does not change the verification task. Finite evidence; no asymptotic claim.
+
+## 6. Final status
+- Owner identities (λ*, complete syzygies, general solution): PROVED (checked).
+- T175/T182 sign: CORRECTED (Z = L + Syz).
+- Thm 183.3, Cor 183.4: PROVED (elementary). Cor 183.5: reformulation. Cor 183.6(a): PROVED, conditional on T163 Cor 163.3(v). Cor 183.6(b): heuristic barrier (conditional, see §3).
+- Constructed certificate Ω_x = (u, λ*, R):
+  - soundness PROVED;
+  - completeness PROVED without the bound;
+  - resource bound OPEN.
+- Exact failure point: the residual (1−D)δ_{c*} is invariant under all syzygy transformations. Verification therefore needs a compact propagating (invariant-induced) representative, and its existence for D_U must be shown by a non-relativizing, non-algebrizing argument.
+- OBL-Ω: OPEN. P != NP is NOT claimed.
+
+## 7. Independent review
+- Read-only independent audit (Claude subagent, 2026-11-30):
+  - CONFIRMED: §0 sign; λ* identity and pointwise support 1 (also minimal pointwise support); Syz generators (constructive and pointwise); P_G = δ_{c*}; Thm 183.3; 183.6(a); script residual and completeness checks.
+  - OVERCLAIMS corrected above: §2 wording; 183.5 as reformulation; 183.6(b) as a heuristic, conditional barrier.
+  - Audit remarks: Thm 183.3 / 183.4 are elementary; the finite checks (≤ 5 gates) are a sanity check, not evidence at scale; natural proofs not discussed.
+  - Same model family: not an independent verification in the INDEPENDENTLY VERIFIED sense.
+
+COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative, pointwise support 1); owner Koszul+field generators -> RESULT (complete Syz, constructive and pointwise proofs); λ*+Syz uniform in x -> RESULT (Thm 183.3 residual = (1−D)δ_{c*}); residual invariance -> RESULT (Cor 183.4 syzygy compression cannot reduce verification); T175-Lemma175.2 + T182 -> RESULT (Cor 183.5 propagating representative = compact invariant); T163-Cor163.3(v) + Aaronson–Wigderson -> RESULT (Cor 183.6 non-relativizing; non-algebrizing heuristic); finite extraction -> RESULT (33 instances, 0 rejected certificates; degrees canonical/min-NS ≤2, λ* = 2G); compact invariant for D_U -> OPEN (OBL-Ω)
+
+## Correction 2026-11-30 (owner review): Cor 183.4 and 183.5 weakened
+- Cor 183.4 as titled ("syzygy compression is powerless for verification") is WITHDRAWN. What is proved is only this:
+  - every syzygy transformation leaves the residual unchanged, so the *truth value* certified (1 − D(x) at c*) does not depend on the representative;
+  - it does **not** follow that all representatives in λ* + Syz have the same verification cost. Algebraically equal functions can have very different description and verification complexity.
+- Cor 183.5 is a description of the known routes, not an exclusion. T182 invariant-induced representatives are the *known* compactly checkable ones. That *only* such representatives can be compactly verifiable is NOT proved.
+- So the parametrised space λ = λ* + Σθ_ij K_ij + Σμ_i A_i remains the object of attack.
+- Remaining statement (OBL-Ω in certificate form, OPEN):
+  ∀x ∈ D_U ∃λ ∈ Z(x) ∃u : CertCost(u, λ) ≤ 2^{Cn},
+  where CertCost covers the global description length, the local witness lengths and the deterministic local check time in the existing ∃u∀j∃v format.
+- Cor 183.6(b) (algebrization) stays a conditional heuristic. Its exact premises (the implication must hold relative to every AW oracle pair) are NOT checked.

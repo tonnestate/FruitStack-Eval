@@ -95,3 +95,6 @@ COMBINATIONS: owner-telescoping+T174-Lemma174.1 -> RESULT (F_g = partial contrac
   - In the terms of Lemma 175.2 this is branch (i): address-fixed statements are statements about the honest point c* on the support S_u.
   - Branch (ii) (a global Φ without c*) leads to T173 §2. So the owner's form is the right one within Σ_k.
 - OBL-Ω, final form (OPEN): for D_U(⟨i,y⟩) = 1, a ranked statement set (S_u, ρ_u) exists such that membership and rank are decidable from u in time 2^{O(n)}, and each local EO derivation has a witness v of size 2^{O(n)}.
+
+## Correction 2026-11-30 (T183 §0)
+- Prop 175.4(b): the sign is CORRECTED. From o − D = Σ(c_g−h_g)L_g, for accepted x we get 1 − o = Σ(h_g−c_g)L_g. So Z(x) = **+L** + Syz, not −L + Syz. In §1, "λ_g = −L_g" refers to the T172 sign convention and is unaffected.

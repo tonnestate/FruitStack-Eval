@@ -54,3 +54,6 @@ Base: T175 (identity, Lemma 175.2, Prop 175.4), T177 Lemma 177.2, T180 Remarks 1
 - OBL-Ω: OPEN. P != NP is NOT claimed.
 
 COMBINATIONS: T175-Z(x) + T177-invariants -> RESULT (Thm 182.1 invariant multipliers λ^χ ∈ Z(x)); trace/backward extremes -> RESULT (182.2 LFC and partial-contraction certificates as endpoints); invariant checks + T175-Lemma175.2 -> RESULT (182.3 checks = global constraint Φ); compact χ for D_U -> OPEN (OBL-Ω); Syz beyond invariant-induced certificates -> NOT_EXAMINED
+
+## Correction 2026-11-30 (T183 §0)
+- §0 and 182.2: Z(x) = +L + Syz, not −L + Syz (sign corrected in T175). Theorem 182.1 is unaffected.
