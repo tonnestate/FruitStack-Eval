@@ -84,3 +84,7 @@ COMBINATIONS: owner-backward recursion+T177-Lemma177.2 -> RESULT (Prop 179.1 bid
 - OBL-Ω: OPEN. P != NP is NOT claimed.
 
 COMBINATIONS (addendum): owner-∀ boundary+Prop179.2 -> RESULT (same statement; O(n³) or 2^{O(n)} boundary); Δ_b partition -> RESULT (Boolean cube only); ∀b soundness+T171 freedom -> RESULT; boundary fixed by (x,u,j) -> RESULT (necessary); case split vs block check -> RESULT (no extra power, Remark 179.4); compact invariants for D_U -> OPEN
+
+## Corrections 2026-11-30 (owner review; T180 §2)
+- Prop 179.3, "no new restriction appears": holds only for a diagonaliser chosen to be space-efficient. T163 Cor 163.3(ii) bounds the space of the language, not of the concrete machine.
+- Prop 179.3, "the exact predicate {z*_t} costs t steps to decide": WITHDRAWN. Simulation gives an upper bound only, not a lower bound.
