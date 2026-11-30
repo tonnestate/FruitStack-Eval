@@ -100,3 +100,7 @@ Base: T160 (E_x, Thm 160.2, Thm 160.4), T156 (C1′), T155 (B1, C2, D), T124.
 - No complete chain to P != NP. P != NP is NOT claimed.
 
 COMBINATIONS: owner-LFC+T160-E_x -> RESULT (Thm 161.1/161.2, Σ2); LFC+oblivious enumeration (Pippenger–Fischer) -> RESULT (Thm 161.3 NE[n³/2] ⊆ LFC); Thm161.3+Thm161.2+T124 -> RESULT (Cor 161.4 sandwich); NTIME-hierarchy+LFC -> FAILED_AT witness length 2^{n³} (NE ⊆ NTIME(2^{n²})); T157-P157+LFC -> RESULT (P157 ⇒ OBL-161)
+
+## Corrections 2026-11-30 (owner review; T162 §0)
+- Cor 161.4, parenthetical "no OR-shortcut" for diagonal D: WITHDRAWN as unproved. Hardness is available for diagonal D. Whether their certificates can be compact is not established either way.
+- Thm 161.3 lower end improved to Σ2E[n³/3] ⊆ LFC-class (T162 Thm 162.5). Relational certificates: T162.
