@@ -216,3 +216,43 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - The question: does a potential exist whose evaluation needs neither p_g nor the trace up to g in time 2^{Cn}? If it needs them, T171 Thm 171.1 applies (trace route).
   - OPEN.
 - OBL-Ω: OPEN.
+
+## 12. Owner toggle chain (degree-0 alternating multipliers) and the parity test with a nontrivial stream (2026-11-30)
+- **Owner toggle chain: CORRECT.**
+  - Setup: c_0 = 0, c_g = 1 − c_{g−1}, G even, λ_g = (−1)^{G−g+1}.
+  - Result: Σ r_gλ_g = c_G = 1 − o.
+  - Checked exactly on all 3^G points for G = 2, 4, 6, 8: 0 errors.
+  - This is the canonical T175 certificate of an affine chain (F_g affine ⇒ γ = 0), i.e. a T181 affine invariant.
+- **But it is the trivial stream.** Here the suffix parity is p_g = (G−g) mod 2, computable from the address g. The parity test of §11 concerns a *nontrivial* stream: acc_g = acc_{g−1} ⊕ f(g) with f a poly-time predicate computed inside the simulation. Over F_3, a ⊕ b = a + b + ab on {0,1}.
+- **Lemma 183.13 (cut-local potentials force ⊕-compression; PROVED; conditional consequence).**
+  - Definition: a potential family Q_g is *cut-local* if Q_g depends only on the wires of the configuration at step g (acc_g, counter g, the generator state). It must also be evaluable in time 2^{Cn} from u with |u| ≤ 2^{Cn}.
+  - By Lemma 183.12, Q_g(acc, state_g) = 1 − (acc ⊕ p_{g+1}) on honest points, where p_{g+1} = ⊕_{i>g} f(i).
+  - Hence g ↦ p_g has circuits of size 2^{O(n)} on index length m = Θ(n²).
+  - Take any L ∈ ⊕E with L(y) = ⊕_w V(y, w), V poly-time and |w| = O(|y|). Index the stream by (y, w). Then L(y) = p_{start(y)} ⊕ p_{end(y)}.
+  - Universality (M_x ranges over all such stream machines) then gives ⊕E ⊆ SIZE(2^{O(√N)}) on the lengths where the construction applies. That gives E ⊆ SIZE(2^{O(√N)}), the same conflict as T171 Thm 171.1 (a.e. or i.o. according to the sweep construction).
+  - So compact potentials for D_U must be **non-cut-local**: they depend on variables away from the step-g configuration. The ∀ block must then supply or check those values within |j| ≤ 2^{Cn}.
+  - Not excluded: non-cut-local, uniformly described potentials. OPEN.
+- Owner §3/§4 (forcing + tying + cancellation across AND gates): agreed that this is the open part. The toggle chain shows the affine case only.
+- OBL-Ω: OPEN.
+
+## 13. Owner mirror-pair certificate (non-chronological elimination) (2026-11-30)
+- **Owner construction: CORRECT.**
+  - Setup: palindromic stream s_g = s_{G+1−g}, with a_k = 1 − 2s_k, d_k = c_k − c_{G−k}, B_k = c_G(a_kd_{k−1} + d_k), λ_k = B_k, λ_{G+1−k} = a_kB_k.
+  - Pair identity: r_k + a_kr_{G+1−k} = a_kd_{k−1} − d_k, using s(1 + a) = 0 on {0,1}.
+  - Each pair contributes c_G(d_{k−1}² − d_k²), so the sum is c_G³ = c_G.
+  - Checked exactly by `T183/mirror_parity_check.py` (all palindromic streams, all points, G ≤ 8): 111,150 checks, 0 errors. Same counts as the owner.
+- **Significance (PROVED by the example).** This is a compact *non-cut-local* potential: the partial sums couple steps k and G−k. It is exactly the escape route left open by Lemma 183.13. It needs neither p_g nor c*. The algebraic elimination order may differ from the time order.
+- **Limitation (checked).**
+  - For a palindromic stream of even length the parity is 0 by symmetry, so the honest c_G = 0 for every stream (script output).
+  - Acceptance is therefore *structurally forced*. The certificate certifies the symmetry, not the outcome of a computation whose result depends on the stream.
+- **Remark 183.14 (relativized barrier for genuine parity instances; PROVED from standard results).**
+  - Let the stream be read from an oracle A, with ≈ 2^{n²} bits per length, and accept iff the parity is 0.
+  - A Σ_3TIME(2^{O(n)})^A certificate would give depth-4 circuits of size 2^{2^{O(n)}} for parity of N = 2^{n²} bits.
+  - By Håstad (1986), parity needs size 2^{Ω(N^{1/3})} = 2^{2^{Ω(n²)}}. So for suitable A, no such certificate exists.
+  - Hence compact certificates for *non-forced* parity streams must use non-relativizing properties of the concrete stream generator. This is consistent with Cor 183.6(a), and here it is concrete.
+  - The mirror example evades the barrier only because the outcome does not depend on the stream.
+- **Next exact question.**
+  - Find a stream family where the outcome is *not* forced but a non-chronological pairing still cancels, e.g. pairings driven by an algebraic involution of the generator rather than of the stream.
+  - Remark 183.14 says this must exploit the generator's concrete (non-oracle) structure.
+  - OPEN.
+- OBL-Ω: OPEN.
