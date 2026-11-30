@@ -323,3 +323,58 @@ COMBINATIONS: owner λ* + telescoping of P_g -> RESULT (explicit representative,
   - This is a necessary consequence, not a new obligation. No contradiction with known results is known to us.
 - **Owner §7 (parity route must not assume D_U = ⊕ of a small generator): agreed.** Parity instances are a subfamily used to test candidate rules. They are not a reduction of D_U.
 - OBL-Ω: OPEN.
+
+## 18. Owner correction: derive the bound under the hypothesis P = NP (2026-11-30)
+- **Proposition 183.18 (PROVED).** Let H be any statement with H ⇒ D_U ∈ Σ_kTIME(2^{O(n)}) for a fixed k. Examples: OBL-Ω, OBL-166 (full-trace circuits), cut-local potentials (183.13), bounded-width separators (183.16). Then (P=NP ⇒ H) ⟺ P≠NP.
+  - Proof (⇒): P=NP gives PH = P. Padding then gives Σ_kTIME(2^{O(n)}) = DTIME(2^{O(n)}). So H gives D_U ∈ DTIME(2^{O(n)}), contradicting the time hierarchy (T171). Hence ¬(P=NP).
+  - Proof (⇐): the implication is vacuous.
+  - Consequence: conditioning on P=NP is a legitimate proof form, but it lowers the strength of the obligation by nothing. Under P=NP every compression statement H is equivalent to ⊥.
+- **Lemma 183.19 (PROVED; Kannan-type, standard).** P=NP ⇒ there is L ∈ E with circuit complexity > 2^N/(2N) at **every** length N.
+  - Proof: for each length, take the lexicographically first hard truth table (it exists by Shannon). Build it by prefix search: "some hard extension of this prefix exists" is a Σ_2 question on a 2^{O(N)}-size input, and each such question is answered in time 2^{O(N)} under P=NP.
+- **Obstacles under P=NP: classification.**
+  - **Vanish:**
+    - (a) The quantifier gap Σ_3 vs E, since Σ_kE = E.
+    - (b) The construction cost of u (T164 Thm 164.4). If a small u exists, a minimal one is found in E by prefix search (MCSP and search-MCSP ∈ P).
+    - (c) The verifier format: every Σ_k verifier of size 2^{O(n)} suffices, at any constant depth.
+    - (d) The Williams space gap (Remark 183.17).
+  - **Remain unchanged (unconditional):**
+    - Lemma 183.7 (sensitivity) and Lemma 183.10 (explicit supports τ ≥ 2^{Ω(n²)}).
+    - The §15 Håstad black-box bound.
+    - Lemmas 183.8/183.16 (bounded-width DP, via the hierarchy theorem).
+  - **Become refuted under P=NP (P=NP ⇒ ¬H):**
+    - OBL-166 / compact full traces, since Thm 171.1 gives E ⊆ SIZE(2^{O(√N)}) a.e., against Lemma 183.19.
+    - Cut-local potentials (183.13, same conflict).
+    - OBL-Ω itself, by Prop 183.18.
+    - So P=NP cannot *supply* a compact certificate. Each compression route becomes, under P=NP, a contradiction **with** P=NP, never a construction **from** it.
+- **Remaining single step (PROVED necessary properties).** The derivation needed is "P=NP ⇒ D_U ∈ DTIME(2^{O(n)})". It must be:
+  - **Non-relativizing:** for A = TQBF, P^A = NP^A, while D_U^A ∉ E^A by the relativized hierarchy theorem.
+  - **Non-algebrizing:** Aaronson–Wigderson 2009, P≠NP needs non-algebrizing techniques; internal AW-world row 17590.
+  - The tools named for this step (PH collapse, circuit minimization, Exact-One, blow-up, Syz) are all used only in relativizing/algebrizing form in T160–T183. None supplies the non-relativizing step.
+- No contradiction derivation from P=NP is obtained. OBL-Ω: OPEN.
+
+## 19. Owner proposal: recursive SNARKs / folding (Nova) and no-signaling MIP (KRR) (2026-11-30)
+- **Nova folding identity: CORRECT (checked by expansion).**
+  - With z' = z_1 + r z_2 and u' = u_1 + r u_2: F(z',u') = F(z_1,u_1) + rK + r²F(z_2,u_2), with K as stated by the owner.
+  - It is a degree-2 identity in r, so over F_3 the three values r ∈ {0,1,2} determine E_1, K, E_2.
+  - However, if the certificate lists z_1 and z_2 explicitly, ∀r∈F_3 checking is the same as checking both systems. **There is no compression without binding:** the gain comes only from the verifier not seeing z.
+- **Lemma 183.20 (binding collapses under P=NP; PROVED).** Take an argument system for D_U with these properties:
+  - verifier V: deterministic, or public-coin with a constant number of rounds;
+  - V runs in time 2^{Cn} on messages of length ≤ 2^{Cn};
+  - soundness against provers running in time 2^{O(n)}, which may rest on commitments or hashes.
+
+  Then under P=NP:
+  - (i) For any x with an accepting transcript, a 2^{O(n)}-time prover finds one. Reason: optimal strategies of constant-round public-coin games are Σ_k-computable on 2^{O(n)}-size inputs, hence in E by padding.
+  - (ii) No commitment of 2^{O(n)}-length messages is binding against 2^{O(n)}-time adversaries: collisions and openings are NP-search problems, hence in E after padding.
+  - So computational soundness = perfect soundness, and the system is a Σ_k certificate of size 2^{O(n)}, i.e. an H in the sense of Prop 183.18.
+  - Consequence: "replace cryptographic binding by exact binding" is **exactly** OBL-Ω. Under P=NP no weaker binding exists.
+- **Lemma 183.21 (no-signaling MIP / PCP oracles; PROVED for systematic encodings).**
+  - In KRR (MIP_NS = EXP), V needs only poly(n) time for T = 2^{n²}. But the prover answers are functions of queries of length ≥ log T = n². Written out in full they have size ≥ 2^{n²}.
+  - For a 2^{O(n)} certificate the answer functions would need circuits of size 2^{O(n)}.
+  - For systematic encodings (the trace is readable at fixed points of the oracle, as in low-degree extensions of the tableau), this gives trace circuits of size 2^{O(n)}. Then Thm 171.1 applies (E ⊆ SIZE(2^{O(√N)})), which Lemma 183.19 refutes under P=NP.
+  - Non-systematic encodings: NOT REVIEWED.
+- **Remark 183.22 (barrier; PROVED as classification).**
+  - Folding (random linear combinations), sumcheck, low-degree extensions and MIP/PCP arithmetization are algebrizing techniques (Aaronson–Wigderson 2009: IP=PSPACE and MIP=NEXP algebrize).
+  - By §18 the remaining step must be non-algebrizing. These mechanisms can therefore be at most components of the step, never the step itself.
+- Owner §5 agreed: P=NP ⇒ EXP=NEXP (padding upward), and the converse does not follow.
+- DHKKLM (STOC 2026) and "Counterexamples to the Low-Norm Nullstellensatz Hypothesis": NOT REVIEWED. The citations are taken from the owner and were not checked by me; no hypothesis from them is adopted.
+- OBL-Ω: OPEN.
