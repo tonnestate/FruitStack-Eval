@@ -670,3 +670,72 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
   - At the same time this must be impossible uniformly (183.53). So the property must use what is specific to the diagonal run: a tally input with O(log n) description, and self-reference of M_k to its own verifier.
   - No such property is known. Plain Kolmogorov smallness (§1) does not suffice, because its decoder is the full simulation (η ≥ a).
 - **Status.** 183.52 and 183.53 PROVED. Run-specific structural certificates for M_k: OPEN. No contradiction.
+
+## 36. Mission 23 core results: selective space-time certification (Claude, 2026-11-30)
+
+- **Theorem 183.54 (selective certificate, head model; PROVED).**
+  - Setting: a deterministic multitape TM run of length T and space S. Boundary descriptions w_j (length c) at t_j = jℓ. A decoder D of description size A returns z_{t_j}(p) in time d. Addresses cost log S bits.
+  - Existential part: (D, w_0..w_b), length A + (T/ℓ)·c.
+  - Universal part: (j, p). Simulate ℓ steps from w_j, decoding each newly visited cell once: O(ℓ·(d + log S)). Then check that D(w_{j+1}, p) equals the simulated value at p, or equals D(w_j, p) if p was not visited. For j = 0 also check D(w_0, p) = initial cell. For j = b check the output.
+  - Soundness: by induction on j, every decoded boundary state equals the true configuration. D is a fixed algorithm, so decoding consistency is automatic. Edge cells are blank-padded.
+  - Cost Õ(A + Tc/ℓ + ℓd). Unlike the CA formulation of §35 there is no ℓ² term, because a TM changes ≤ 1 cell per tape per step.
+  - With ℓ* = √(Tc/d) ≤ T: **B_cert = Õ(A + √(Tcd))**.
+  - The classical case c = S, d = O(log S) gives Õ(√(TS)) (183.47). Selective reconstruction improves on checkpointing exactly when c·d < S, up to polylog factors, and A < √(TS).
+- **Piecewise optimum for the local CA model of §35 (PROVED).** Minimise f(ℓ) = Tc/ℓ + ℓd + ℓ².
+  - If d³ ≥ Tc: ℓ = √(Tc/d) and f = Θ(√(Tcd)) (the ℓd term dominates).
+  - If d³ ≤ Tc: ℓ = (Tc)^{1/3} and f = Θ((Tc)^{2/3}) (the ℓ² term dominates).
+  - The Tc/ℓ term always balances against the larger of the other two. The head model removes the second regime.
+- **Exponent form.** With T = B^a, c = B^γ, d = B^η:
+  - Head model: B_cert ≤ B^{1−Ω(1)} iff a + γ + η < 2 and A ≤ B^{1−Ω(1)}. Strict inequalities are needed because of polylog factors; at equality the bound fails by a polylog factor.
+  - The owner's CA condition a + γ − 1 < min(1/2, 1 − η) is correct for that model and strictly stronger. The second constraint, a + γ < 3/2, is an artefact of the ℓ² term.
+  - Answer to §8 of the mission: the ℓ² term disappears for TM runs. Below ℓ·d no further improvement is possible in general, since ℓ steps can visit ℓ distinct cells, each needing a decode.
+- **Lemma 183.55 (uniform exclusion, sharpened; PROVED).** For every Σ2 solver, a + γ + η < 2 cannot hold on all runs (nor on all tally-input runs). The argument is that of 183.53: the Σ2 time hierarchy. This contains 183.48 (γ = σ, η = 0) and 183.53.
+- **Lemma 183.56 (forced property under P=NP; PROVED).**
+  - Under P=NP, for all but finitely many n, the run of M_k on x_{k,n} has **no** selective certificate with A + √(Tcd) ≤ B (otherwise T183 §32 gives the contradiction).
+  - Hence c·d ≥ B^{2−a}/polylog for every decoder scheme with A ≤ B on these runs.
+  - This is a P=NP-forced structural incompressibility of the solver's own diagonal runs: resource time-bounded local decodability, passing filter 183.40.
+  - A contradiction needs the opposite bound on the same runs: c·d < B^{2−a}. That is OPEN.
+- **Lemma 183.57 (relativisation; PROVED).**
+  - The certificate scheme of 183.54 relativises: oracle queries are recorded in the run and checked by a query in the universal branch.
+  - Relative to TQBF, P = NP and 183.56 holds relative to the oracle. So any proof that M_k's diagonal runs are selectively compressible must be non-relativising.
+- **Stress tests.**
+  - (a) Long XOR accumulator / linear CA (rule 90): z_t(p) = Σ_i [binom(t, (p−i+t)/2) odd]·x_i by Lucas. So c = n and d = Õ(n) for every t. These histories are maximally selectively compressible (exact check: 200 random instances, n ≤ 8, T ≤ 40, all cells of all steps).
+    - This is consistent with 183.55: linear local rules cannot simulate a Σ2 solver.
+    - Structural mechanism identified: linearity, i.e. a closed-form transfer operator with a locally computable kernel.
+  - (b) Point indicators, OR-dense ANFs, independent tensor factors: the decoder must output a point-dependent value. These require c ≥ log of the number of reachable configurations (§35, log₂ q ≤ h), i.e. no gain without a small reachable set.
+  - (c) Exact-One-correlated factors (T138 (o)): reachable dimension m gives c ≤ m coordinates. Decoding costs d = O(m·T_v), so the gain is c·d = O(m²T_v) against S. This is effective only when m²T_v < S.
+  - (d) High-complexity history with simple acceptance: Σ2 certificates for acceptance need not decode the history. But any sound certificate for a deterministic run's output is a certificate in the sense of 183.55, so the uniform bound applies regardless of format.
+  - (e) Self-referential M_k: governed by 183.56 (forced incompressibility). (f) TQBF-relativised: 183.57.
+- **Classification of corpus mechanisms by (c, d, A).**
+  - Mechanisms that produce linear/closed-form transfer give small c·d: exact-one self-completion (T138), reachable tensor spaces (T138 (o)), observational rank quotients (T74–T76).
+  - Mechanisms that produce only existence or search give nothing for c·d: 183.37–183.43 witnesses, range avoidance (183.50).
+  - P=NP-specific resources (witness search) can **find** a compressed scheme if one exists. They give no bound on c·d. This is filter 183.40 again: finding ≠ existing.
+- **Remaining unsupported inference (precise).** It is not known that the run of M_k on ⟨k, 0^n⟩ has a transfer structure (linear, low-rank or closed-form) with c·d < B^{2−a}. 183.56 shows that under P=NP it does not. A contradiction therefore requires proving, from P=NP, that it does.
+- Status: 183.54–183.57 PROVED. Stress tests (a)–(f) done; (a) checked exactly. The closing direction is OPEN. No contradiction.
+
+## 37. Shared space-time decoder and the diagonal self-reference (owner, 2026-11-30), checked
+
+- **Correction to 183.52: the track-shifting claim is NOT PROVED.** The owner's objection holds. The shift direction is decided at the head and is not locally available at distant cells. So a real-time simulation of a multitape TM by a 1D CA does not follow from the argument given.
+  - 183.52 remains valid for computations that are genuinely local CA runs.
+  - The TM application is carried by 183.54 (head model) and 183.58, which do not use the CA simulation.
+- **Lemma 183.58 (succinct space-time certificate; PROVED).**
+  - Dec(u, t, p) returns Q(t), H_j(t), Z_j(t, p), each in time d.
+  - R checks, for universal (t, j, p): the initial state; that the states and head positions are valid; Q(t+1) and H_j(t+1) via Δ applied to the decoded symbols s_j(t) = Z_j(t, H_j(t)); Z_j(t+1, p) = w_j if p = H_j(t), else Z_j(t, p); halted runs repeat their final state; the final decision.
+  - Soundness: by induction on t, Dec equals the true run.
+  - Cost: Õ(|u| + k·d + log T). This is the T/ℓ-free form of 183.54.
+  - The uniform version over all runs of a Σ2 solver is excluded unconditionally (as in 183.55).
+- **Lemma 183.59 (diagonal local-complexity separation; PROVED under P=NP).**
+  - Take B = 2^{⌈n^{3/2}⌉} and M_k := the P=NP solver for E(x) = [∃u with |u| ≤ B and d ≤ B certifying non-acceptance of the addressed machine within τ_2].
+  - Then on x_{k,n}: E ≤ D_U = 1 − M_k = 1 − E. So E = 0 and D_U(x_{k,n}) = 1.
+  - Hence K_lok(H_{k,n}) > B for all large n, while K(H_{k,n}) = O(log n) and K_lok(H_{k,n}) ≤ Õ(B^{a'}) (the history as a table).
+  - This is the format-specific form of 183.56. It relativises (it holds relative to TQBF), so it is a forced property, not a contradiction source.
+- **Lemma 183.60 (format independence; PROVED).**
+  - The same argument applies verbatim to every uniform sound verifier V with budget B = 2^{o(n^2)} and a fixed number of quantifier blocks. This covers reconstruction formats Dec(u, t, p), relational formats Proof(u, j), and algebraic or witness-based formats.
+  - Under P=NP, V is incomplete on the diagonal inputs of its own solver M_{k_V} for all large n.
+  - So passing from state reconstruction to "acceptance-relevant relations" (owner §7–8) does not escape the self-reference. For every format, completeness on its own diagonal is exactly (W) for that format, and proving it refutes P=NP.
+  - No choice of certificate format turns the remaining gap into a weaker statement. The gap is P≠NP-strength in every format (consistent with filter 183.40: a format change is not a new resource).
+- **Consequence for the research line.**
+  - The lossless reconstruction strategy is closed in the strong sense: under P=NP it provably fails on the diagonal run (183.59).
+  - Relational certificates are not closed. Their completeness is equivalent in difficulty to the goal itself (183.60).
+  - Progress therefore requires a property of M_k that follows from P=NP and forces completeness of some fixed V on M_k's diagonal. Format engineering alone cannot supply it.
+- Status: 183.58–183.60 PROVED. The 183.52 CA simulation claim is downgraded to NOT PROVED. No contradiction.
