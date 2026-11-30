@@ -8615,5 +8615,41 @@
   "proved_step": "statement: Generic truth-table extension bound. For every m>=2, every set Q of size m, every injection \u03c8:Q\u2192{0,1}^S with S=ceil(log2 m), and every map \u03b4:Q\u2192Q, the encoded transition \u03c8\u03b4\u03c8^{-1} on \u03c8(Q) extends to a total S-bit Boolean map with O(mS) fan-in-two AND/NOT gates.\nproof: For each q, compute e_q(x)=[x=\u03c8(q)] by a conjunction of the S input literals matching \u03c8(q), sharing input negations; this uses at most S+m(S\u22121) gates. For output bit j, define F_j as the OR of e_q over states whose image \u03c8(\u03b4(q)) has bit j equal to 1, using at most m\u22121 binary OR gates. At x=\u03c8(q), injectivity makes exactly e_q true, so F(x)=\u03c8(\u03b4(q)). The formulas define outputs on every input, hence give a total extension. Total cost is at most S+m(S\u22121)+S(m\u22121)=O(mS).",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796031207.2638924,
+  "session": "pnp-desk/research/R5110",
+  "model": "gpt-6-luna",
+  "id": "S0962",
+  "proved_step": "statement: SPARSE-TRANSITION EXTENSION WITH TRIE BOUND. Let Q be a finite set of size m>=2, S=ceil(log2 m), psi:Q->{0,1}^S an injection, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). If t>=1, the encoded transition has a total extension on {0,1}^S computable by O(S+t(S-floor(log2 t))+H) fan-in-two AND/NOT gates; if t=0, the identity extension uses no gates beyond wires. Proof: Let A=psi(D). Build the prefix trie of A. At depth d it has at most min(t,2^d) nodes. Writing k=floor(log2 t), depths 1 through k contribute at most 2^(k+1)-2<=2t-2 nodes, and the remaining S-k depths contribute at most t(S-k), so the trie has at most t(S-k)+2t-2 nodes. Compute each leaf indicator e_q(x)=[x=psi(q)] by conjunction along its trie path, sharing prefixes and input negations. For each bit j, let D_j={q in D:psi(q)_j!=psi(delta(q))_j}, form g_j=OR_{q in D_j}e_q (constant zero if empty), and output x_j XOR g_j. Fan-in-two OR and XOR have constant-size AND/NOT implementations per aggregation gate. At an unchanged encoded state every e_q is zero, so output equals input. At psi(q) for q in D, exactly e_q is one by injectivity, so precisely the coordinates in which psi(q) differs from psi(delta(q)) toggle. Thus the output is the required successor on every encoded state. The formulas define a total map on all strings. The trie costs O(S+t(S-floor(log2 t))+t), and the aggregations cost at most sum_j |D_j|=H, by counting each changed state once per flipped bit. Absorbing the additive O(t) into the trie bound proves the claimed estimate. This is an upper bound for a fixed encoding, not a circuit lower bound or a P-vs-NP result.\nproof: The prefix trie shares equality-test work among changed states; its level-d node count is bounded by both t and 2^d. For k=floor(log2 t), summing the first k levels gives at most 2^(k+1)-2<=2t-2 and the rest at most t(S-k). Each output bit toggles exactly for changed states whose successor differs in that bit. Injectivity makes the leaf indicators mutually exclusive on encoded states, while unchanged states trigger none. The circuit is total because these Boolean formulas are defined on every input. Summing the per-bit aggregation sizes counts exactly H state-bit changes, hence gives at most H fan-in-two gates up to constant basis conversion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796031488.6646168,
+  "session": "pnp-desk/research/R5110",
+  "model": "gpt-6-luna",
+  "id": "S0963",
+  "proved_step": "statement: BOUNDED-COORDINATE-CHANGE CONSEQUENCE. Let Q be a finite set of size m>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. Let D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). If every changed state changes at most r coordinates, then the encoded transition has a total extension using O(S+t(S-floor(log2 t))+tr) fan-in-two AND/NOT gates for t>=1 (and the identity extension when t=0). Proof: For each q in D let h_q=dist_H(psi(q),psi(delta(q))). By hypothesis h_q<=r, hence H=sum_q h_q<=tr. Apply S0962's trie-indicator construction: the prefix trie for psi(D) uses O(S+t(S-floor(log2 t))) gates; for coordinate j, OR the leaf indicators for exactly those q whose transition flips j, then XOR that indicator OR with input bit j. Summed over coordinates, the aggregation cost is at most sum_j |D_j|=H<=tr. On each encoded state, injectivity activates exactly its own indicator if it is changed, while unchanged states activate none, so the output agrees with psi composed with delta; on unused codes the same formulas define a total Boolean map. This proves the claimed bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796031693.6308334,
+  "session": "pnp-desk/research/R5110",
+  "model": "gpt-6-luna",
+  "id": "S0964",
+  "proved_step": "statement: COORDINATE-SPARSE TRANSITION EXTENSION. Let Q have m>=2 states, S=ceil(log2 m), and let psi:Q->{0,1}^S be injective. For delta:Q->Q set D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). Let T be the number of non-root nodes in the prefix trie of {psi(q):q in D}. Then the encoded transition has a total extension computable with O(S+T+H) fan-in-two AND/NOT gates. Consequently, if every q in D changes at most r coordinates, its extension has a circuit of O(S+t(S-floor(log2 t))+tr) gates for t>=1; if t=0, identity suffices. Proof: Share the S input negations. For each trie node, compute its prefix indicator from its parent\u2019s indicator and the next input literal, using O(T) AND gates total. The leaf indicators are e_q(x)=[x=psi(q)]. For each coordinate j, OR the e_q with q in D whose encoded transition flips j, using max(0,|D_j|-1) binary OR gates, or constant zero if D_j is empty. XOR this OR with x_j, using O(1) AND/NOT gates per coordinate. On an encoded changed state exactly its own leaf indicator is true by injectivity, so precisely its differing coordinates flip; on an encoded unchanged state all indicators are false. Thus the map agrees on psi(Q), and the formula defines it on every S-bit string. Since sum_j |D_j|=H, the OR gates total at most H, proving O(S+T+H). For the corollary H<=tr. At depth d the trie has at most min(t,2^d) nodes. With k=floor(log2 t), levels 1..k contribute at most 2^(k+1)-2<=2t-2, and the remaining S-k levels at most t each. Hence T<=t(S-k)+2t-2, yielding the stated bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796031810.6642725,
+  "session": "pnp-desk/research/R5110",
+  "model": "gpt-6-luna",
+  "id": "S0965",
+  "proved_step": "statement: FIXED-POINT-FREE INVOLUTION RECoding. Let Q have m=2p states, p>=1, and let delta:Q->Q satisfy delta(delta(q))=q and delta(q)!=q for every q. There is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that the encoded transition has a total extension computed by one NOT gate. Proof: The orbits of delta are p disjoint pairs. Label them i=0,...,p-1 and choose an ordering (q_i^0,q_i^1) of each pair. Encode q_i^b by the concatenation of the ceil(log2 p)-bit binary representation of i and the bit b. The length is ceil(log2 p)+1=ceil(log2(2p))=S. Codes are distinct, so psi is injective. Since delta swaps q_i^0 and q_i^1, the encoded transition maps (i,b) to (i,1-b). Define the total map on every S-bit string by preserving the first S-1 bits and complementing the last bit. This agrees on every valid code and is computed by a single NOT gate on the tag bit, with the other output bits wired through.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
