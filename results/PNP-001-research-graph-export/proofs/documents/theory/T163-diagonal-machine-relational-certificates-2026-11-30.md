@@ -95,3 +95,8 @@ Applied to the residual (R4)/(R5) gates, i.e. to an arbitrary M_i:
 - No complete chain to P != NP. P != NP is NOT claimed.
 
 COMBINATIONS: owner-WRFC+T156-C1'(b)+T162-Thm162.1 -> RESULT (Σ3 WRFC soundness); D_sp+T161-oblivious-clocked -> RESULT (Lemma 163.1 overhead elimination); Lemma163.1+WRFC+tally translation -> RESULT (Thm 163.2); Thm163.2+T155-B3 -> RESULT (gap τ2^{1/(2j)}); T162-Thm162.4+parity M_i -> RESULT (no cancelling dependencies for universal M_i); coupling law for arbitrary tableaux -> NOT_EXAMINED (would be an unconditional alternation lower/upper bound; OPEN)
+
+## Corrections 2026-11-30 (owner review; T165 §0)
+- §4, "the WRFC must carry the full dependency of the halt bit on all steps": WITHDRAWN as overstated. Dependencies must be covered, not represented step by step. The owner's closed parity evolution is a counterexample to the stronger reading.
+- Cor 163.3 (iv): τ2^{1/(2j)} is the cost of the checkpoint construction, not a lower bound for alternative constructions.
+- The coupling law: owner interface algebra and the interface-count law are in T165.
