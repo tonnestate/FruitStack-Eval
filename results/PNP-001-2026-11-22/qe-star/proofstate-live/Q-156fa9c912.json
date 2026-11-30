@@ -10572,5 +10572,39 @@
   "proved_step": "statement: Candidate-transition construction-cost lemma. Fix a finite family F of M Boolean circuit descriptions, each with at most s gates, and a fixed input order x_1,...,x_{2^n}. At a fixed position i and next bit b, the candidate-state update q'_D=q_D AND [D(x_i)=b] for all D in F can be constructed in O(M(s+1)) time and implemented by O(M) fan-in-two gates (constants and wires free). The update preserves exactly the descriptions consistent with the prefix. This does not bound M polynomially in s or give a bounded-cost simulation by arbitrary H_C.\nderivation: Evaluate each D in topological order on the fixed input x_i, using O(s+1) operations, and compare its output with b. For each D, output q_D if the comparison agrees and 0 otherwise. Repeating over M descriptions constructs all transition coordinates in O(M(s+1)) time. Each output is either a wire from q_D or a constant, so the transition has O(M) gates under the stated convention. Inductively, after t bits q_D=1 exactly when D agrees with the first t bits: this holds initially, and the update retains precisely those D that also agree at position t+1.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796059003.3044431,
+  "session": "pnp-desk/research/R5156",
+  "model": "gpt-6-luna",
+  "id": "S1178",
+  "proved_step": "statement: EXACT TRACE ENCODING FOR A COMPLETE INPUT. Let C be a deterministic fan-in-two Boolean circuit with g gates, one output, and input x. There is a Boolean relation H_C(x,y) represented by O(g) fan-in-two operations such that for every fixed x exactly one y satisfies H_C(x,y), and the output bit of y equals C(x). Proof: Introduce one trace bit y_i per gate i in topological order. For each gate, impose a constant-size Boolean constraint equating y_i to that gate's operation on its predecessor trace bits or input bits. Conjoin all gate constraints. By induction on the topological order, each y_i is forced to the value of gate i on x; these forced values satisfy all constraints, so the trace exists and is unique. The output trace bit therefore equals C(x). The O(g) bound follows because each local constraint has constant-size fan-in-two implementation and there are g constraints. This lemma concerns complete-input executions only and gives no EXT prefix-extension transition bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796059116.404697,
+  "session": "pnp-desk/research/R5156",
+  "model": "gpt-6-luna",
+  "id": "S1179",
+  "proved_step": "statement: ONE-HOT IMPLEMENTATION OF A FIXED RESIDUAL MAP. Let R be a finite set of D residual classes, let \u03a3={0,1}, and suppose \u03b4_b:R\u2192R is a fixed deterministic transition for each b\u2208\u03a3. Encode a current class r by the D-bit one-hot vector q, where q_r=1 and all other coordinates are 0. For each b, a fan-in-two Boolean circuit computes the one-hot vector of \u03b4_b(r) from q using at most D gates, assuming constants and wires are free. Proof: For each target class u\u2208R, define q'_u= OR_{r:\u03b4_b(r)=u} q_r, with an empty OR interpreted as 0 and a singleton OR as its input wire. Implement each nonempty OR by a binary tree, using max(k_u\u22121,0) gates when k_u source classes map to u. The sets {r:\u03b4_b(r)=u} partition R, so the sum of their sizes is D, and the total gate count is at most \u03a3_u max(k_u\u22121,0)\u2264D. Since q is one-hot, exactly the coordinate u=\u03b4_b(r) is 1 after the update. This establishes transition cost only when \u03b4_b is already fixed and available; it does not bound the cost of identifying or constructing the EXT residual map.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796059214.277423,
+  "session": "pnp-desk/research/R5156",
+  "model": "gpt-6-luna",
+  "id": "S1180",
+  "proved_step": "statement: EXT RESIDUAL AS A SET OF DISTINCT COMPLETABLE SUFFIX TABLES. Fix N and a finite family F of M Boolean circuits on N-bit inputs. Let a_1,...,a_{2^n} be the truth-table input positions in the fixed order used by EXT, and let T_D=(D(a_1),...,D(a_{2^n})) be the truth table of D. For a prefix p of length t, define W_p={T_D[t+1..2^n] : D in F and T_D[1..t]=p}, as a set, so duplicate suffix tables are stored only once. Then the residual language of EXT_F after p is exactly W_p: a remaining string z is accepted after p iff z\u2208W_p. For t<2^n and b\u2208{0,1}, its next residual is represented exactly by W_{pb}={tail(w): w\u2208W_p and first(w)=b}. Proof: z is accepted after p precisely when some D\u2208F has T_D[1..t]=p and T_D[t+1..]=z, which is precisely z\u2208W_p. For the update, z'\u2208W_{pb} iff some D has prefix pb and remaining suffix z'; this holds iff some w\u2208W_p begins with b and has tail z', which is exactly z'\u2208{tail(w):w\u2208W_p, first(w)=b}. Thus this representation computes the derivative of the EXT residual using only the current set of distinct completable suffix tables; it does not require retaining circuit identities. In particular |W_p|\u2264M, and the transition can be implemented from an explicit list of W_p by scanning it, filtering on the first bit, and deleting that bit. This is an exact EXT-specific representation and update rule, but it gives no polynomial-size bound when M is large and no bounded fan-in circuit for the scan in a succinct encoding.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796059403.0252256,
+  "session": "pnp-desk/research/R5156",
+  "model": "gpt-6-luna",
+  "lemma": "Finite verification only: the existing workflow checked the residual-transition identity for all Boolean truth-table families on three-bit inputs (256 families; 3,584 transitions) and found no failure. This corroborates the set identity at that finite size but establishes no general transition-circuit cost or bridge to arbitrary MCSP decision circuits.",
+  "evidence": "workflow_run verify_membership_residual_transitions(n=3), run wf-47552df528bd, experiment cm-359b833ec3b5428c; all 3,584 checks passed."
  }
 ]

@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20704 entries from 6380 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20739 entries from 6389 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For some families of state transitions, every injective stationary encoding into ceil(log2 m) bits has either large prefix-trie size on changed states or a large sum_j max(0,|D_j|-1), so the sparse-transition construction cannot yield a sublinear total circuit
   - For deterministic one-pass transducers with fixed suffix and list outputs of size at most b, the number of post-prefix states is at least ceil(|g(X)|/D_b), where D_b is the sum of the b largest counts of g-values related to any output symbol.
   - For every n,s and prefix level t, the number d_t of distinct residual functions of EXT_{n,s} is at most 2^{poly(s,log n)}; if true, the one-hot residual transition lemma gives a transition circuit of size at most 2^{poly(s,log n)}, though this is not necessari
   - Some independently surviving SLOT FORWARD or D7 result can be instantiated as a transcript generator for L_* with outer transcript length 2^{O(m)}, induced query count and generation time 2^{O(m)}, query length O(m), and a fixed-level checker for each claimed 
   - For any deterministic one-pass transducer, fixed suffix z, finite input set X, list output L(x) of size at most b, and relation R such that each x is R-related to some y in L(x), if each output y is R-related to at most a elements of X, then each post-prefix s
   - For every finite language F subset {0,1}^N and each layer, the minimal update gate count among one-hot live-prefix membership encodings is at most L_{t+1}, and this sharper bound is attained by some languages/layers under the specified AND/NOT basis.
-  - For a finite set X and a relation R between g(X) and output symbols, let d(y)=|{v in g(X):(v,y) in R}| and let D_b be the sum of the b largest d(y). In any deterministic one-pass transducer with a fixed suffix, if each x outputs at most b symbols and its list 
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
