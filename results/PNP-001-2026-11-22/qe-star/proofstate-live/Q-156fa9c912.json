@@ -10275,5 +10275,41 @@
   "proved_step": "statement: LEMMA (suffix-table slice update). Let F=(f_1,...,f_M) be Boolean functions on {0,1}^N. At a prefix p of length t, represent candidate i by its full residual truth table R_p^i indexed by z in {0,1}^{N-t}, where R_p^i(z)=f_i(pz). After reading bit b, the child residual table is exactly the slice R_{pb}^i(z')=R_p^i(bz'). Thus, given all parent residual tables explicitly, all child tables are obtained by copying one half of each table, in M*2^{N-t-1} bit copies; storing the parent tables takes M*2^{N-t} bits. The construction of the initial tables from circuit descriptions may require M*2^N circuit evaluations, each costing the circuit evaluation time. Proof: By definition, R_p^i(bz')=f_i(pbz')=R_{pb}^i(z'). The indices beginning with b are precisely one half of the parent table's indices, so copying that slice gives the child table exactly. This representation makes the update cost explicit but can be exponentially large in the remaining suffix length and does not provide a succinct transition for EXT_{n,s}.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796025245.7202613,
+  "session": "pnp-desk/research/R5100",
+  "model": "gpt-6-luna",
+  "id": "S1150",
+  "proved_step": "statement: BOUNDED-CIRCUIT CANDIDATE FILTER IDENTITY. Fix n,s and let C_{n,s} be any finite, explicitly indexed family of Boolean circuits on n input bits, each with at most s fan-in-two gates, with M=|C_{n,s}|. For a prefix p of length t<n, let B_p={i : the truth table of C_i begins with p}. Let A_{t,b}={i : C_i's (t+1)-st truth-table bit is b}. Then B_{pb}=B_p \u2229 A_{t,b}. Given the two M-bit characteristic vectors, this filter uses M two-input AND gates. Proof: If i\u2208B_{pb}, its truth table begins with p and its next bit is b, so i belongs to both B_p and A_{t,b}. Conversely, membership in both says exactly that the truth table begins with p followed by b. The identity is exact for every prefix and bit. Its stated gate cost excludes constructing A_{t,b}, enumerating C_{n,s}, and storing the M-bit state; since M may be exponential in s log(n+s), it yields no polynomial transition bound for EXT or arbitrary MCSP decision circuits.\nderivation: For each indexed circuit, membership in B_{pb} is equivalent to the conjunction of (i) its first t truth-table bits equal p and (ii) its next truth-table bit equals b. These are precisely membership in B_p and A_{t,b}. Coordinatewise conjunction computes the intersection using M AND gates. The identity is only a conditional filtering cost; no bound is asserted for obtaining the mask or representing the candidate family.\nscope: Finite explicitly indexed circuit family C_{n,s}; exact truth-table prefixes. This does not provide a compact encoding of B_p, a cheap construction of A_{t,b}, or a transition bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796025310.6176767,
+  "session": "pnp-desk/research/R5100",
+  "model": "gpt-6-luna",
+  "id": "S1151",
+  "proved_step": "statement: EXACT RESIDUAL-STATE CHARACTERIZATION. Let L be any subset of {0,1}^N. For a prefix p of length t, define R_p={u\u2208{0,1}^{N\u2212t}: pu\u2208L}. Any deterministic streaming recognizer that, after reading p, must correctly decide membership for every possible remaining suffix needs different states for any two prefixes p,q of the same length whose residual functions differ. Conversely, there is a deterministic layered machine whose states at depth t are exactly the distinct residual functions R_p at that depth, and whose transition on b sends R to R_b={u:bu\u2208R}; it recognizes L exactly. Thus, at each depth, the minimum number of states is exactly the number of distinct residual functions at that depth. Proof: If R_p\u2260R_q, choose u in their symmetric difference. The same continuation u must be accepted after one prefix and rejected after the other, so a deterministic machine cannot be in the same state after p and q. For sufficiency, define the transition by R\u21a6R_b. If R=R_p, then R_b={u:bu\u2208R_p}={u:bup\u2208L}=R_{pb}, so the transition is well-defined on residual functions, independent of the representative prefix. At depth N accept precisely when the residual contains the empty string; this is equivalent to p\u2208L. The construction uses no bound on how residuals are encoded or transitions implemented as Boolean circuits.\nderivation: Necessity follows by selecting a distinguishing suffix for any unequal residual pair. For sufficiency, the residual after appending b is determined solely by the old residual via left-derivative R_b={u:bu\u2208R}; therefore quotienting prefixes by equality of residuals gives a well-defined exact layered recognizer. The terminal residual decides acceptance.\nscope: Every finite Boolean language L\u2286{0,1}^N and every depth t. Applied to EXT_{n,s}, this identifies its exact abstract state information; it gives no circuit-size, initialization-cost, or transition-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796025409.0232592,
+  "session": "pnp-desk/research/R5100",
+  "model": "gpt-6-luna",
+  "id": "S1152",
+  "proved_step": "statement: FULL-RESIDUAL-TABLE WIRING UPDATE. Let L\u2286{0,1}^N, let p have length t<N, and encode its residual R_p(u)=1 iff pu\u2208L as the lexicographically ordered bit table indexed by u\u2208{0,1}^{N\u2212t}. For b\u2208{0,1}, the child table satisfies R_{pb}[j]=R_p[2j+b] for every 0\u2264j<2^{N\u2212t\u22121}. Thus, in a layered register model where fixed wires may select state bits without gate cost, the child residual is computed with zero Boolean gates. Proof: The jth child suffix is the lexicographic suffix v of length N\u2212t\u22121. Its bit is 1 iff pbv\u2208L, which is exactly the parent residual bit indexed by the length-(N\u2212t) suffix bv. Lexicographic indexing maps bv to 2j+b. This construction stores 2^{N\u2212t} bits at depth t and gives no compact-state or polynomial-cost result for EXT.\nderivation: By definition R_{pb}(v)=1 iff pbv\u2208L iff R_p(bv)=1. Under lexicographic bit indexing, the index of bv equals 2j+b when v has index j. The update is therefore a fixed projection/wiring map; its gate cost is zero only in a register model where wires are free.\nscope: All finite Boolean languages L\u2286{0,1}^N, all t<N, lexicographic suffix indexing. State size is 2^{N\u2212t} bits; no compact encoding or arbitrary MCSP transition bound is implied.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796025464.6384254,
+  "session": "pnp-desk/research/R5100",
+  "model": "gpt-6-luna",
+  "id": "S1153",
+  "proved_step": "statement: CORRECTED FULL-RESIDUAL-TABLE WIRING UPDATE. Let L\u2286{0,1}^N, let p have length t<N, and put k=N\u2212t. Encode R_p(u)=1 iff pu\u2208L by a bit table in lexicographic order on u\u2208{0,1}^k. For b\u2208{0,1}, the child residual table obeys R_{pb}[j]=R_p[b\u00b72^{k\u22121}+j] for every 0\u2264j<2^{k\u22121}. Thus the child is a fixed wiring projection of the parent table, with zero Boolean gates in a register model allowing free fixed wires; the state width is 2^k bits. Proof: Write each length-k suffix as u=cv where c is its first bit and v has length k\u22121. Lexicographic order lists all c=0 suffixes first and then all c=1 suffixes, so the index of bv is b\u00b72^{k\u22121}+j when v has index j. By definition R_{pb}(v)=1 iff pbv\u2208L iff R_p(bv)=1, giving the formula. This gives no compact-state or polynomial-cost result for EXT.\nderivation: For each child suffix v, R_{pb}(v)=R_p(bv). In lexicographic order the parent table is partitioned into two contiguous blocks according to its first suffix bit, each of length 2^{k\u22121}; the block for b starts at b\u00b72^{k\u22121}. Selecting that block is a fixed wiring projection.\nscope: All finite Boolean languages L\u2286{0,1}^N and all t<N, lexicographic suffix indexing. State size at depth t is 2^{N\u2212t}; no compact encoding or arbitrary MCSP transition bound is implied.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

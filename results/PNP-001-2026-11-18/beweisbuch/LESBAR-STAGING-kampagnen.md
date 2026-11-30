@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 20406 entries from 6303 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 20427 entries from 6306 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - T66 sec.10 Thm 10.1: for u'=Au, v'=Bv+h(Au)-Bh(u) with arbitrary h, w=v-h(u) satisfies w'=Bw, v_T=B^T(v_0-h(u_0))+h(A^T u_0) (also time-dependent A_t,B_t and towers). Thm 10.4: pulse h(u)=[u=e] on a primitive n-bit LFSR has Hankel rank exactly 2^n-1 over every
   - T66 sec.9 Thm 9.3: the absorbing halting observation a_t=[t>=tau] has infinite Hankel rank exactly tau+1 over every field (anti-triangular submatrix, determinant +-1; Kronecker for the eventually-constant generalisation: rank tau+1 iff c != 0 and a_{tau-1} != 
@@ -35,7 +35,6 @@ REFUTED:
   - ERRATUM to Proofbook 17584 (construction text, not the representation theorem). The AND gadget as written there, EO(t,u,~a), EO(t,v,~b), EO(u,v,w) with fresh Boolean t,u,v,w, has a unique internal extension for every input (4/4) but computes XNOR(a,b), not AND
   - D6 (seq 16770) counting claim: 'reused gates with d_g <= N^{1-beta-eta} contribute <= N^{-2eta}, so only wide reused gates survive the restriction' - REFUTED. The per-gate bound Pr <= p^2 d_g^2/2 is right; the number of narrow reused gates is not bounded. Coun
 APPROACHES already examined (do not repeat one without a new idea):
-  - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
   - None -> None
@@ -43,13 +42,14 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3571 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3573 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
-  - Q-cabba769ee [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-28) Constructive merge-level elimination (T73, continues Q-e6509d0ab9). The bottom layers of the MMW tree are replaced exactly by fixed mux blocks; remaining depth ceil(log_d(N/b)); levels above Th
-  - Q-1e4d5d7658 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 weighted reference reconstruction on the MMW merge tree (extends Q-8a5babaa8d; T72 sec.7). Unfolding the d-ary MMW tree (d = l/(100 s log s), l = s^c) costs N^{log_d F_m} where F_m is
-  - Q-99bf5bbf32 [MISSING_PROOF, OPEN] CLOSURE (owner 2026-11-26) REGEX-001 simultaneous reference elimination on the MMW merge architecture (T72 sec.6). Collapse all affine regions of the Stream-Merge circuit simultaneously ((I+A)^{-1}, path-parity cancellat
-  - Q-9854c8f7f3 [MISSING_PROOF, PURSUED] UNIFORM-QE (owner 2026-11-26) REGEX-001 derivative update (T72 sec.1). The Nerode index of alive prefixes is <= 2^{O(s log s)}, so space is not the issue; the obligation is the poly(s) update class(u)->class(ub) without 
-  - Q-040e7e3854 [MISSING_PROOF, PURSUED] CLOSURE (owner 2026-11-26) REGEX-001 reference elimination for the R10 x CJW20 bridge (T72). Arden/Kleene elimination removes recursion but the expression-tree (formula) size duplicates shared results (T72 sec.2d, comple
+  - Q-05e1188990 [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D8 SYNTHESIS): Combine at least two PROVED theorems from different documents (graph seqs or T-n
+  - Q-d0a077b90b [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D7 DIRECT): A route to P!=NP that uses neither B nor Search-MCSP (Search-MCSP is sufficient, no
+  - Q-2cd4873b0c [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D6 ALGEBRA): Cross-characteristic proof transfer (F2/F3/Z/Q, T151 modular certificates) as a no
+  - Q-f43e454e9d [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D5 USCCL/TACCL): A cross-model conservation condition with an explicit time term that survives 
+  - Q-35d2ce9655 [MISSING_PROOF, OPEN] PRIORITY (owner 2026-11-30, FINAL SYNTHESIS, contract /root/contracts/PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md, direction D4 UGR/UAF): Shared recursive computation structures: a construction theorem (construction cost
 STOPPED BRANCHES (no new information after a bounded escalation; reopen only under the stated condition):
   - RECON-REMAINDER Route G (owner 2026-11-23, target (8)): PIT, GCT, permanent/determinant, algebraic natural proofs, Williams-type transfers, algebraic vs Boolean -> reopen if: A source-checked polynomial-size conversion preserving the Boolean-cube identity predicate, together with a transfer theorem matching its ex
   - CLOSURE (owner 2026-11-26) O*-CE: Core obligation O* of route M (results/PNP-001-2026-11-26/closure/PNP-001-PROOF-CLOSURE-REPORT.md (FruitStack-Eval branch cc/p -> reopen if: None
