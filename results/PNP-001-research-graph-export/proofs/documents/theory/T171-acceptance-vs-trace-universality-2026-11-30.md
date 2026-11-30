@@ -45,3 +45,18 @@ Origin:
 - P != NP is NOT claimed.
 
 COMBINATIONS: owner-a.e.-construction+T166-readout -> RESULT (Thm 171.1: E ⊆ SIZE(2^{O(√N)}) a.e.); T169+composition with layouts -> CORRECTED (TT order-free only for power-of-two block layouts); owner-acceptance-vs-trace+T170-Thm170.1 -> RESULT (Accept-only quotients = partial certificates; T169 inapplicable); universal D_U+T162-Thm162.6 -> RESULT (Thm 171.2: route ⇔ DTIME(2^{n²}·n) ⊆ Σ_kE)
+
+## Addendum 2026-11-30 (owner review: OBL-Ω as the single obligation)
+- **Construction cost (correction).**
+  - "Existence must be non-constructive" (T164 Thm 164.4 consequence, T168/T170/T171 wording): IMPRECISE.
+  - Thm 164.4 excludes only constructions in time 2^{εn²} with efficient read-out. A construction of u in time τ3 = 2^{n³}, or more, is admissible. The owner is correct.
+  - Read every "non-constructive" in T164–T171 as "not constructible in time below 2^{n²}".
+- **Non-unique derivations (owner scheme; VERIFIED).**
+  - Setup: u describes a set S_u of statement addresses, with membership and rank ρ efficiently computable from u, and acc ∈ S_u. The statement φ_j is fixed by its address j, not chosen by a witness. For j ∈ S_u, v supplies premise addresses j_1..j_k ∈ S_u with ρ(j_i) < ρ(j) and an Exact-One derivation φ_{j_1}, …, φ_{j_k} ⊢ φ_j.
+  - Soundness: induction on ρ. Different j may use different derivations.
+  - No single-valuedness check is needed, because statements are not witness-chosen. This removes the SV ∀-block of the WRFC (T163 §0 b).
+  - Form: ∃u ∀j ∃v, with j of O(n³) bits and v of 2^{O(n)} bits. This is OBL-Ω.
+- **Thm 171.2, precision of "iff".**
+  - (⇒) holds for every sound format with a 2^{O(n)} verifier and blocks of length ≤ 2^{O(n)}, including the Exact-One format with O(n³)-bit addresses: OBL-Ω for D_U ⇒ DTIME(2^{n²/2}) ⊆ Σ3TIME(2^{O(n)}).
+  - (⇐) is proved only for formats that may encode an arbitrary 2^{O(n)}-time verifier, e.g. TEOSC compilation of V(x,a,b,c). For statements restricted to D_U's **own** computation graph, (⇐) is not proved.
+  - Only (⇒) is used: the speedup is a **necessary consequence** of OBL-Ω, not an additional obligation.
