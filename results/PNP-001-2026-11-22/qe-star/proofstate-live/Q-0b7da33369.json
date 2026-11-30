@@ -8467,5 +8467,37 @@
   "kind": "LEMMA",
   "closes": "none",
   "closes_valid": false
+ },
+ {
+  "at": 1796010389.1584656,
+  "session": "pnp-desk/research/R5078",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive residual-distinguishability proof. Exact scope: DISJ_n at the cut after k Alice bits, with arbitrary position-dependent encodings and deterministic continuation. Establishes memory only; total update-circuit cost remains open.",
+  "id": "S0947",
+  "proved_step": "statement: CUT-WIDTH LOWER BOUND FOR TIME-DEPENDENT ENCODINGS OF DISJOINTNESS. Fix n\u22651. Consider a deterministic one-pass streaming algorithm for DISJ_n whose state at cut k, after reading Alice\u2019s first k membership bits, lies in Q_k. Transition functions and injective state encodings may depend arbitrarily on stream position. If the algorithm correctly decides whether A\u2229B=\u2205 for every A,B\u2286[n], then |Q_k|\u22652^k for each 0\u2264k\u2264n. Proof: For every X\u2286[k], let q_X be the state after Alice\u2019s first k bits encode X. If X\u2260Y and q_X=q_Y, choose i in their symmetric difference; assume i\u2208X\\Y. Give both runs the same suffix: remaining Alice bits all zero, followed by Bob\u2019s membership vector for {i}. The completed input from X has nonempty intersection, while the one from Y is disjoint. But equal cut states and identical suffixes force identical outputs, contradicting correctness. Thus X\u21a6q_X is injective, so |Q_k|\u22652^k. Therefore a fixed-width encoding of the cut state needs at least k bits. This applies to arbitrary position-dependent transition maps and encodings. It is a memory lower bound, not an update-circuit lower bound.\nderivation: For each pair of distinct prefixes X,Y, choose i in their symmetric difference and complete both with the identical suffix consisting of zero remaining Alice bits and Bob\u2019s singleton {i}. The resulting DISJ answers differ. Hence the prefixes must induce distinct cut states. There are 2^k prefixes, yielding |Q_k|\u22652^k and the stated bit bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796010482.370948,
+  "session": "pnp-desk/research/R5078",
+  "model": "gpt-6-luna",
+  "evidence": "Explicit construction and correctness argument; no computation claimed. This formalizes the table-scan upper bound described in section D2 of STATE-RECODING-BOUNDS-CHECK-2026-11-21.md and records its precise time-space/model assumptions.",
+  "id": "S0948",
+  "proved_step": "statement: TABLE-SCAN UPPER BOUND FOR TIME-DEPENDENT TRANSITIONS. Let Q be a set of m states and let \u03b4:Q\u00d7{0,1}\u2192Q be any transition function. In a deterministic circuit streaming model that permits time-dependent wiring and microsteps between abstract input symbols, \u03b4 can be implemented with O(log m) gates per microstep, O(m log m) gates total per abstract update, and O(m log m) persistent bits, with exact readout of the resulting state. Proof: Fix an indexing Q={q_0,...,q_{m-1}} and store the 2m table entries \u03b4(q_i,b) as binary state labels, using 2m\u2308log\u2082m\u2309 bits. Store the current state label q and the current input bit b in registers. For each i=0,...,m-1, use one microstep to test whether q=i and whether the stored input equals b; equality of two \u2308log\u2082m\u2309-bit labels uses O(log m) fan-in-two gates. If both tests hold, copy the table entry for (i,b) into a result register; otherwise preserve the register. Since exactly one i matches q and \u03b4 is total, after m microsteps the result register contains \u03b4(q,b). Copy that label to the current-state register and read it out. The equality test, match condition, and conditional register update require O(log m) gates per microstep; table entries are supplied by time-dependent wiring. There are m microsteps, so the total is O(m log m). The table and registers use O(m log m) bits. For m=1, the transition is constant and requires O(1) bits and gates. This is an upper bound for a time-dependent, multi-microstep model; it gives no lower bound for that model or the stationary one-step model.\nderivation: Index the states and store the transition table. At microstep i compare the current label and input with row (i,b), latching its table output on a match. Exactly one row matches; after the scan the latched label is \u03b4(q,b). Each comparison and latch update costs O(log m) gates, and scanning m rows costs O(m log m) total gates. Table storage is O(m log m) bits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796010738.981236,
+  "session": "pnp-desk/research/R5078",
+  "model": "gpt-6-luna",
+  "evidence": "Direct pair-index/tag-bit construction with exact state count and total Boolean extension; does not establish a lower bound for general permutations or arbitrary update models.",
+  "id": "S0949",
+  "proved_step": "statement: FIXED-POINT-FREE INVOLUTION RECODING WITH ONE-GATE TRANSITION. For every finite set Q of even cardinality m=2p>=2 and every fixed-point-free involution \u03b4:Q\u2192Q, there is an injective stationary encoding \u03c8:Q\u2192{0,1}^S, S=ceil(log\u2082m), such that \u03c8(\u03b4(q)) is obtained from \u03c8(q) by complementing one designated bit. Consequently the encoded transition has a total extension on {0,1}^S computed by one NOT gate and wires. Proof: Partition Q into the p unordered pairs {q,\u03b4(q)}. Index these pairs by i\u2208{0,\u2026,p\u22121}, and choose either member of each pair as its tag-0 representative. Set r=ceil(log\u2082p), encode the two members of pair i as (bin_r(i),0) and (bin_r(i),1). This is injective. Since m=2p, ceil(log\u2082m)=ceil(log\u2082p)+1=r+1, including p=1, so these are exactly S-bit codes. The involution exchanges the two members of each pair, hence preserves the index and complements the tag bit. Define the total extension on every S-bit string by leaving its first r bits unchanged and complementing the last bit; it agrees with \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 on every valid code and uses one NOT gate. No assumption is made about behavior on invalid codes beyond this extension.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
