@@ -113,3 +113,30 @@ Status: F1–F4 and B3–B14 PROVED (B13 by the owner, checked). §3 theorem PRO
 - **B18 (owner; PROVED, special case of F2).** A disjoint (or, more generally, odd) affine cover F_2^d = ⊔L_j with L_j ⊆ F_{i(j)} gives D_min ≤ max codim L_j. Affine hitting proofs are the disjoint case of the F2 characterization (odd covers by flats inside forbidden flats), so they add no degree information beyond F2.
 - F16 values (dims 10/26 and 8/26/25, D_min = 3): owner recomputation, not re-run here.
 - Consequence: by B16/§3, the only tests that constrain dual witnesses are elements of V_D, each of weight ≥ 2^{d−D}. Any contradiction must come from global (mod-2 counting) information about such sets, and P = NP is not assumed to supply that. Status unchanged: no contradiction derived.
+
+## Addendum 2026-11-30 (f): consequences of P = NP as witness sources (owner list, checked)
+
+- **Owner list (checked against standard results, recalled, not re-read).** FP = FNP, NP = coNP = P, PH = P, BPP = P (BPP ⊆ Σ_2), Stockmeyer approximate counting to within 1 ± 1/poly, almost uniform sampling (Jerrum–Valiant–Vazirani for self-reducible relations), and MCSP ∈ P for explicit truth tables all follow from P = NP. Items 1–18 are correct under the owner's stated condition: polynomial-length witnesses and checks in PH. Item 10 (derivatives) is polynomial only for order O(log n).
+- **Basis theorem (owner; PROVED).** For R ∈ P and Φ: X → F_2^K computable in poly time, a basis of span Φ(X) is found with ≤ K+1 NP-search calls. "Φ(y) ∉ span B" is Gaussian elimination, so the search is in NP. Total cost poly(n, K).
+- **Lemma (flat-parity form of dual witnesses; PROVED, corollary of F2).** f ∈ W_D^⊥ iff f has even weight on every flat L of dimension d−D contained in some F_i. An odd dual witness additionally has odd total weight. So every dual condition is a mod-2 count over 2^{d−D} points. This is the exact dual of the primal statement "odd cover by codim-D flats", and it matches the threshold of the invisibility theorem (d).
+- **Consequences for the owner's sources.**
+  - (i) Basis construction applies only to spaces with K = poly. For the dual problem, the relevant space V_D ⊆ RM(D,d) has dimension up to K_D = Σ_{j≤D} C(d,j), so it is usable only for D = O(1), where 1 ∈ W_D is already decidable in poly time unconditionally.
+  - (ii) Samples, canonical, extremal and exclusive witnesses are point sets of size poly(N). By invisibility (d §3), they constrain no dual witness for D ≤ d−ω(log N); this holds for random and adaptively chosen points alike.
+  - (iii) Approximate counts Z_b determine no parity.
+  - (iv) For f given succinctly as a circuit, each dual condition is a parity over 2^{d−D} points, a ⊕-type predicate. P = NP gives PH = P but is not assumed to give ⊕P = P.
+- **Precise unsupported inference (unchanged, sharpened).** Every consequence of P = NP is an algorithmic object: a poly-time algorithm, a witness or an approximation. Every lower bound in B1–B18 is a statement about static or dynamic certificate degree. A contradiction needs a bridge "the P = NP solver lies in a class against which the degree bound holds", e.g. algorithms certifiable in low NS/PC degree. For a general algorithm this bridge is a lower bound against general computation, which is excluded by the rules and not available.
+- Status: basis theorem and flat-parity lemma PROVED. No contradiction.
+
+## Addendum 2026-11-30 (g): counter-witness identity for search circuits (owner), checked
+
+- **Proof search under P=NP (owner; PROVED).** "∃π, |π| ≤ L: V(F,π)=1" is in NP in (F, 1^L). By search-to-decision, a shortest proof is found in time poly(|F| + L_min). Every Cook–Reckhow system becomes automatable. This is consistent with de Rezende et al. (STOC 2021, recalled): NP-hardness of automating NS/PC/SA has no force under P=NP. It yields no short proofs, since L_min may be exponential, and for PC degree it is Ω(N) by T138.
+- **Counter-witness identity (owner; PROVED).** R(F,y) = ∏(1−q_i(y)) and E(C,F,y) = R(F,y)(1−R(F,C(F))). Under P=NP a circuit A finds (F*,y*) with E = 1 whenever one exists, and e_C := E(C,A(C)). Then (1−e_C)·R(F,y)·(1−R(F,C(F))) = 0 on all Boolean (F,y).
+- **Filter (T183 Lemma 183.40).** Passed. The circuit A, and a correct poly-size search circuit C, exist only under P=NP (resource type (c)).
+- **Lemma (search reflection; PROVED).** Let C be correct, so e_C = 0. Then the identity is Corr^s_n(C) := ∀F,y: R(F,y) → R(F,C(F)). If Corr^s_n(C) has a proof of size π in a substitution-closed system with extension variables, then every unsatisfiable F of size n has a degree-2 extended refutation of size O(|C|) + π. Proof: extension variables for the gates of C on the fixed F; evaluation gives R(F,C(F)) = 0. The instance of Corr^s gives R(F,y) = 0 for the variables y, while the clauses of F give R(F,y) = 1, so 1 = 0. ∎ This is simpler than the Cons/Base form of (d) §4: one instance instead of an N-step chain.
+- **Why this does not reach T138.** The identity is a semantic Boolean identity; its proof needs extension variables to evaluate C. With extension, degree is ≤ 2 (Lemma B), so the T138 degree bound does not apply. Without extension, C cannot be expressed in low degree.
+- **The opposing bound needed (type (c)).** A lower bound on proof size of Corr^s_n in an extended system (EF/IPS strength). Recalled from the literature, not used as premises:
+  - Grochow–Pitassi: superpolynomial IPS lower bounds ⇒ VP ≠ VNP.
+  - Pich–Santhanam (ECCC 2023/199): links EF lower bounds to P ≠ NP under additional hypotheses.
+  - The corpus contains no such lower bound.
+- **Owner corrections table: all correct.** In particular PIT ∈ coRP ⊆ BPP ⊆ Σ_2 ⇒ PIT ∈ P under P=NP; restricted-IPS lower bounds do not imply VP ≠ VNP in general; arithmetization does not avoid relativization automatically (cf. Remark 183.22).
+- Status: identity and search reflection PROVED. Exact gap: poly(n) bound on extended proofs of Corr^s_n(C) vs. a lower bound for that system. Not available. No contradiction.

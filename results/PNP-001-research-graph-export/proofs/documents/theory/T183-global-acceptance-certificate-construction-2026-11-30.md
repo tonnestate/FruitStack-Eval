@@ -511,3 +511,43 @@ Source: Appendix J (J.1–J.4), §2.4, §G.2 of the VP≠VNP manuscript. The tex
   - (b) Any other proof must be non-relativising: Σ_3E^A = E^A for A = TQBF.
   - (c) The corpus laws (Exact-One, Syz, self-completion, recursive factorisation, T152, WStar) are upper-bound / certificate tools. None of them yields a uniform time lower bound. The only lower-bound tool in the corpus is the hierarchy theorem, which leads back to (a).
 - Consequence: the universal diagonaliser is not necessary as an object, but under the only available lower-bound method its obligation is necessary. The proposed redesign is sound as a question. It needs a non-relativising lower bound for a Σ_3E language, which the corpus does not contain. OBL-Ω / OBL-3C: OPEN.
+
+## 27. Hard truth tables under P = NP against compact verification (owner, 2026-11-30)
+
+- **Owner precisions (checked).**
+  - PH = P is meant level by level; unbounded alternation is not covered.
+  - P=NP ⇒ E = NE and EXP = NEXP (padding).
+  - Hierarchy: t_1 log t_1 = o(t_2).
+  - Inversion: preimages of polynomial length are found in poly time when they exist.
+- **Lemma 183.37 (hard tables; PROVED, classical Kannan-type argument).** Let s(m) = 2^m/(cm). The lexicographically first table H_m ∈ {0,1}^{2^m} with no circuit of size ≤ s(m) exists by counting. Its prefix extension "∃z ∀C, |C| ≤ s: tt(C) ≠ pz" is Σ_2 in M = 2^m, since circuits have O(M) bits and evaluation costs poly(M). Under P = NP, H_m is constructible in time 2^{O(m)}.
+- **Lemma 183.38 (tableau incompressibility inside the diagonal clock; PROVED under P = NP).** Fix ε > 0 small and m = ⌊εn²⌋. Let M_ε, on every input of length n, construct H_m and write it to tape. Under P = NP, M_ε runs in time 2^{O(εn²)} ≤ 2^{n²} and is simulated by D_U. Its final tape content, as a function of the address, is H_m, so every circuit for its tableau function has size ≥ 2^{m}/(cm) = 2^{Ω(n²)} > 2^{Cn}. Hence, under the contradiction assumption, no global certificate that commits to the full tableau by a circuit of size ≤ 2^{Cn} exists for D_U. The remaining open form of §26 must commit only to non-content subclaims (functions not determined by the tape content).
+- **Lemma 183.39 (P = NP cannot build the verification structure; PROVED).** Suppose the compact verification exists, i.e. DTIME(2^{n²}) ⊆ NTIME(2^{O(n)}) or Σ_kTIME(2^{O(n)}) for fixed k. Together with P=NP this gives DTIME(2^{n²}) ⊆ E, contradicting the hierarchy. So in a world with P=NP the structure does not exist, and no witness search under P=NP can construct it: witness search finds only witnesses that exist. Its existence must be proved unconditionally, and then it alone gives P≠NP (and, by Lemma 183.31, DTIME(2^{nh/2}) ⊆ DSPACE(2^{O(n)})). This sharpens Prop 183.18. Constructive witnesses under P=NP can serve only as an adversary or control (Lemma 183.38), not as a building block.
+- Status: 183.37–183.39 PROVED. Contradiction: not derived (OBL-Ω unchanged).
+
+## 28. Owner principle "P = NP as a witness source" and its necessary condition (2026-11-30)
+
+- **Owner principle (adopted).** P=NP ⇒ constructively accessible witnesses and counter-witnesses (fixed quantifier depth) ⇒ algebraic combination ⇒ jointly forced properties ⇒ test against our bounds. Combination is the decisive step.
+- **Lemma 183.40 (existence invariance; PROVED).** For a fixed relation R ∈ P (or in PH with fixed depth) and a fixed length bound, the witness set {w : R(x,w)} is the same set whether or not P = NP. Hence every property derived from the witnesses alone holds unconditionally. Such a property cannot contradict a correct unconditional bound (T138, B1–B18). If it did, it would refute that bound, not P = NP.
+- **Corollary (necessary condition for the principle).** The chain can yield a contradiction only if the combination step uses a resource property that holds only under P=NP:
+  - (a) Description complexity: canonical (lexicographically first, extremal, basis) witnesses satisfy K^{poly}(w | x) ≤ O(1).
+  - (b) Uniformity: one algorithm serves all lengths.
+  - (c) Compressed witness families: x ↦ canonical witness has circuits of size poly(|x|).
+  - The opposing bound must then be a lower bound on exactly that resource. Examples are the selection complexity of witness functions, or the proof size of Cons_n from the reflection lemma.
+  - The degree and invariant bounds B1–B18 are not of this kind. Hard tables (Lemma 183.38) are of this kind but are themselves only P=NP consequences.
+- Status: Lemma 183.40 PROVED. It is a filter for future steps; no contradiction.
+
+## 29. Self-verified shared solver: from ∃u∀j∃v to ∃(u,S)∀w (owner, 2026-11-30), checked
+
+- **Lemma 183.41 (PROVED; Karp–Lipton-type).** Let 𝒬_B be the class of circuits of size ≤ B^{O(1)} that contains every Q_{x,u,j}(v) = R(x,u,j,v). V(x,u,S,w) checks, according to the type of w:
+  - Type 0: the recursion residual r_rec = 0 for all (Q,p) with Q ∈ 𝒬_B.
+  - Type 1: the boundary residual r_end = 0.
+  - Type 2: S(Q_{x,u,j}, ∅) = 1 for all j.
+  - **Soundness (unconditional):** if (u,S) passes all w, then by backward induction on the number of free variables S equals true SAT on 𝒬_B, so ∀j∃v R holds.
+  - **Completeness:** needs a correct S of size B^{a}. Under P=NP (indeed under NP ⊆ SIZE(poly)) this exists.
+  - Hence, under P=NP: [∃u∀j∃v R, sizes ≤ B = 2^{Cn}] ⇔ ∃(u,S)∀w V with T_V = 2^{O(n)}.
+- **Assessment.**
+  - (i) Correct, but redundant for the contradiction. Under P=NP, Σ_kTIME(2^{O(n)}) = E already holds by padding for every fixed k (used since 183.18/183.29), so removing one quantifier block gains nothing.
+  - (ii) The only open premise is unchanged: the existence of u with |u|, |j|, |v|, T_R ≤ 2^{Cn} characterizing D_U (OBL-Ω).
+  - (iii) By existence invariance (183.40), OBL-Ω is a statement about D_U and R alone. By 183.39 it cannot be produced by witness search under P=NP. Proved unconditionally, it alone gives P≠NP (equivalence 183.18).
+  - (iv) Useful by-product: soundness of the Σ_2 form is unconditional. A candidate pair (u,S) can therefore be checked for D_U without assuming P=NP.
+- Status: Lemma 183.41 PROVED. OBL-Ω OPEN. No contradiction.
