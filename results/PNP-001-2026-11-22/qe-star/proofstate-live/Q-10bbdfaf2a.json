@@ -8579,5 +8579,56 @@
   "proved_step": "statement: Fix m>=1, s>=0 and N=2^m. Let MCSP_{m,s}:{0,1}^N->{0,1} accept exactly truth tables of m-input Boolean functions computable with at most s gates in the fan-in-two AND/OR/NOT basis with constants and free fan-out. In the same basis on N input bits, MCSP_{m,s} has circuit size at most N B(m,s)-1 whenever B(m,s)>=1, where B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g.\nscope: An explicit upper bound for the MCSP decision predicate under the stated truth-table encoding and circuit model; it does not establish a lower bound.\nproof: Let A be the set of accepted N-bit strings and M=|A|. Each a in A has an N-literal minterm that is 1 exactly on input a; a binary AND tree computes it with N-1 gates. OR the M minterms with M-1 gates, obtaining a circuit for the predicate of size M(N-1)+(M-1)=MN-1. Circuit-description counting bounds the number of distinct m-input functions of size at most s by B(m,s), so M<=B(m,s). Therefore the constructed decision circuit has size at most NB(m,s)-1. If A is empty, the predicate is constant 0 and needs zero gates.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796077888.0251174,
+  "session": "pnp-desk/research/R5192",
+  "model": "gpt-6-luna",
+  "gap": "The small-support construction supplies a corrected bound when NOT gates are charged, but yields no restriction-stable invariant or superlinear lower bound for CC(MCSP[m^c]); G0001/G0002 remain open.",
+  "evidence": "Complete direct construction and gate count in the recorded proved_step; no computational evidence is used.",
+  "gap_note_on": [
+   "G0001",
+   "G0002"
+  ],
+  "id": "S0943",
+  "proved_step": "statement: For every m>=1 and Boolean function f:{0,1}^m->{0,1}, let q=min(|f^{-1}(1)|,|f^{-1}(0)|). In the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and an output that may be an input, constant, or gate, C(f)<=mq+m-1. Proof: If t=|f^{-1}(1)|<=|f^{-1}(0)| and t>0, write f as the OR of t minterms, one for each satisfying assignment. The m literals in each minterm require at most m-1 binary AND gates; combine the t terms with t-1 OR gates. Across all minterms, each negated input can be computed once and shared, requiring at most m NOT gates. Total is at most t(m-1)+(t-1)+m=mt+m-1=mq+m-1. If q=0, f is constant and has size 0, satisfying the bound. If |f^{-1}(0)|<|f^{-1}(1)|, apply the same construction to the zero set as a CNF: for each zero assignment form a clause false exactly there, build its m literals with at most m-1 OR gates, and AND the clauses with q-1 gates, sharing at most m NOT gates. This costs at most mq+m-1. This is a support-size upper bound in the specified B2 model; it does not imply a lower bound for MCSP's decision function.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796078241.7331612,
+  "session": "pnp-desk/research/R5192",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive analytic corollary of the exact circuit encoding count S0870: bound every term by the largest term, take logarithms, and compare O(m^c log m) with 2^m.",
+  "id": "S0944",
+  "proved_step": "statement: For every fixed integer c>=1, in the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out, if s=m^c then the fraction of Boolean functions f:{0,1}^m->{0,1} having circuit size at most s is at most 2^{-2^m+O(m^c log m)}; in particular this fraction tends to zero as m tends to infinity.\nproof: Let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g as in the circuit-description count. For m>=2 and s=m^c, each summand is at most (m+s+2)[3(m+s+2)^2]^s, so B<= (s+1)(m+s+2)[3(m+s+2)^2]^s. Taking base-2 logarithms gives log2 B <= log2(s+1)+log2(m+s+2)+s(log2 3+2log2(m+s+2))=O(m^c log m), with the implicit constant depending only on c. There are exactly 2^(2^m) Boolean functions, so the fraction computed by size-s circuits is at most B/2^(2^m) <= 2^(-2^m+O(m^c log m)). Since m^c log m=o(2^m), the exponent tends to negative infinity. This only bounds the proportion of easy truth tables; it does not lower-bound the circuit size of the MCSP decision function or close the target obligation.\nscope: Every fixed integer c>=1, asymptotically in m, for the explicit fan-in-at-most-two AND/OR/NOT/constant basis with free fan-out and the circuit-count bound stated in S0870. It is not a circuit lower bound for MCSP[m^c].",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796078575.1451578,
+  "session": "pnp-desk/research/R5192",
+  "model": "gpt-6-luna",
+  "gap": "S0944's hard-function counting corollary is only a count of easy truth tables; it does not yield a circuit lower bound for the MCSP[m^c] decision predicate. The direct MCSP circuit-lower-bound target remains open. Next constructive target: find a verified bridge from the MCSP predicate to a lower-bound measure, or prove a restricted predicate property that narrows this gap.",
+  "gap_id": "G0234"
+ },
+ {
+  "at": 1796078637.369394,
+  "session": "pnp-desk/research/R5192",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive proof included; independent finite truth-table check requested as cm run in this session.",
+  "id": "S0945",
+  "proved_step": "statement: For m>=1 and integers s,t>=0, if an m-bit Boolean function f has a fan-in-two AND/OR/NOT/constant circuit of size at most s, then every m-bit Boolean function g at Hamming distance at most t from f has such a circuit of size at most s+t(2m+4).\nproof: For each input a in {0,1}^m, its point indicator I_a is the conjunction of m literals specifying a. It can be built with at most m NOT gates and m-1 binary AND gates, hence at most 2m-1 gates. Given a circuit for f, the function f XOR I_a is computed as (f AND NOT I_a) OR (NOT f AND I_a), using at most two NOT gates, two AND gates, and one OR gate beyond the circuits for f and I_a. Thus changing one truth-table bit increases circuit size by at most (2m-1)+5=2m+4. If f and g differ on d<=t inputs, toggle those d points one at a time; after each toggle apply the same construction. The resulting circuit computes g and has size at most s+d(2m+4)<=s+t(2m+4).\nscope: All m>=1, s,t>=0, and Boolean functions in the explicitly stated fan-in-two AND/OR/NOT/constant basis with free fan-out; circuit size counts gates. This gives containment of Hamming neighborhoods across different MCSP thresholds, not a lower bound for the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796078796.8980093,
+  "session": "pnp-desk/research/R5192",
+  "model": "gpt-6-luna",
+  "id": "S0946",
+  "proved_step": "statement: For m>=1, N=2^m, and the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out, let E_s={f:{0,1}^m->{0,1}: C(f)<=s}. For every integer t>=0, |{g: min_{f in E_s} dist_H(g,f)<=t}| <= min(2^N, B(m,s) sum_{j=0}^{min(t,N)} binom(N,j)), where B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g.\nscope: All m>=1, integer s,t>=0, Boolean truth tables of length N=2^m; circuit basis and free-fanout convention as stated.\nproof: By the circuit-description count, |E_s|<=B(m,s). For each f in E_s, the number of g at Hamming distance at most t from f is exactly sum_{j=0}^{min(t,N)} binom(N,j). The union of these balls has cardinality at most the sum of their cardinalities, hence at most B(m,s) times that binomial sum. It is also a subset of all 2^N truth tables. Taking the smaller upper bound proves the claim.\nlimitation: This bounds the neighborhood of the easy-function set only; it gives no lower bound on the circuit complexity of the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
