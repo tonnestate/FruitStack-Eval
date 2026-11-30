@@ -10149,5 +10149,59 @@
   "model": "gpt-6-luna",
   "gap": "The finite-union verifier construction is claimed as S1135, but no independent validation has yet been recorded. Even if validated, its O(Mh+M log M) size is exponential when the candidate-circuit family has exponential cardinality; a transition-cost bound for the canonical EXT residual automaton in terms of one arbitrary MCSP decision circuit H_C remains open.",
   "gap_id": "G0231"
+ },
+ {
+  "at": 1795995224.7236347,
+  "session": "pnp-desk/research/R5052",
+  "model": "gpt-6-luna",
+  "id": "S1136",
+  "proved_step": "statement: EXPLICIT ENUMERATIVE CHILD-MASK CONSTRUCTION. Let F=(f_1,...,f_M) be Boolean circuits on {0,1}^N, each of fan-in two and size at most h. For a prefix p of length t<N and bit b, the child viability vector v has v_i=1 iff there exists z in {0,1}^{N-t-1} with f_i(pb z)=1. There is a fan-in-two circuit computing v from p,b with at most M\u00b72^{N-t-1}\u00b7(h+1) gates up to an absolute constant factor. Proof: for each i and each suffix z, instantiate a copy of f_i with the constants pbz at its input and take the OR of the resulting 2^{N-t-1} output bits using a binary OR tree. The OR is 1 exactly when some suffix makes f_i accept. Summing the copy and OR-tree costs over i yields the stated bound. This repairs the missing construction in the supplied-mask argument with an explicit, generally valid bound, but the bound is exponential in the number of unobserved input bits and gives no polynomial or P-vs-NP-strength transition bound.\nderivation: Enumerate all suffixes, evaluate each circuit on each completed input via a separate copy, and OR the outputs per candidate. Correctness follows directly from the existential definition; size is M times the number of suffixes times the circuit-evaluation plus reduction cost.\nscope: All finite N,t,M and explicit fan-in-two circuits of size at most h; ordinary circuit model; exponential upper bound only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795995279.9504464,
+  "session": "pnp-desk/research/R5051",
+  "model": "gpt-6-luna",
+  "id": "S1137",
+  "proved_step": "statement: Explicit candidate-table prefix update lemma. Let F=(f_1,...,f_M) be an explicitly given indexed family of Boolean functions on {0,1}^N, represented by their complete truth tables. For a prefix p of length t<N, let B_p be the indices i for which f_i has an accepting completion extending p; let A_{p,b} be the indices i for which f_i has an accepting completion extending pb. Then B_{pb}=B_p intersect A_{p,b}. Given both sets as M-bit characteristic vectors, computing B_{pb} uses M binary AND operations. Directly constructing A_{p,b} by scanning the truth tables takes at most M*2^(N-t-1) bit inspections; if every relevant block is zero, the scan examines all those bits. Proof: An accepting completion extending pb also extends p, so A_{p,b} is a subset of B_p and B_p intersect A_{p,b}=A_{p,b}=B_{pb}. Coordinatewise intersection computes the vector with M ANDs. For the scan bound, each of M functions has 2^(N-t-1) suffixes after pb, and each inspected table bit is a membership test; a zero block requires scanning it completely. This separates the cost of updating from already computed child-viability data from the cost of obtaining that data.\nderivation: Use the prefix-extension relation to establish A_{p,b}=B_{pb} and A_{p,b} subseteq B_p. Compute the characteristic-vector intersection coordinatewise. Count the suffix table entries inspected by the direct scan.\nscope: Finite N, M, and 0<=t<N; complete explicit truth tables; AND-operation count assumes B_p and A_{p,b} are already available.\nlimitation: This gives no compact circuit for constructing A_{p,b}, and no lower bound or transfer for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1795995300.1525338,
+  "session": "pnp-desk/research/R5052",
+  "model": "gpt-6-luna",
+  "id": "S1138",
+  "proved_step": "statement: VARIABLE-PREFIX ENUMERATIVE CHILD-MASK TRANSITION. Let F=(f_1,...,f_M) be Boolean circuits on {0,1}^N, each of fan-in two and size at most h, with unrestricted fan-out. Fix t<N. There is a fan-in-two circuit with inputs p in {0,1}^t and b in {0,1} whose i-th output equals 1 iff there exists z in {0,1}^{N-t-1} such that f_i(pb z)=1. Its size is O(M 2^{N-t-1}(h+1)). Proof: for each i and each suffix z, make a copy of f_i, wire the first t+1 input positions to the variable inputs p,b, and fix the remaining positions to z. OR the 2^{N-t-1} output wires for that i with a binary OR tree. For every p,b the resulting output is 1 exactly when at least one suffix z makes f_i(pb z)=1. Each copy costs at most h gates and each OR tree costs at most 2^{N-t-1}-1 gates, giving the stated total. If a characteristic vector for B_p is separately supplied, B_{pb}=B_p intersect A_{p,b} can then be computed with M additional AND gates. This is an exact transition construction but remains exponential in the suffix length; it establishes no efficient EXT transition bound or implication for arbitrary MCSP decision circuits.\nderivation: Keep p,b symbolic inputs in every enumerated-suffix copy; fix only z, and OR the evaluations. Verify the existential condition output-by-output. Gate count is M times the sum of copy and OR-tree costs.\nscope: All finite N,t,M,h with t<N; explicit fan-in-two Boolean circuits; unrestricted fan-out; enumerative bound only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795995544.1955614,
+  "session": "pnp-desk/research/R5052",
+  "model": "gpt-6-luna",
+  "id": "S1139",
+  "proved_step": "statement: EXPLICIT WITNESS-ELIMINATION CIRCUIT FOR PREFIX RESIDUALS. Let H:{0,1}^N x {0,1}^q -> {0,1} be a fan-in-two Boolean circuit with g gates. For every prefix p of length t, the residual F_p(z)=1 iff there exists y in {0,1}^q with H(pz,y)=1 has an AND/OR/NOT circuit of at most 2^q g + 2^q - 1 gates. Proof: For each a in {0,1}^q, substitute a for the witness inputs of H, obtaining H_a with at most g gates. OR the 2^q outputs using a binary OR tree of at most 2^q-1 gates. This computes existential quantification over y. Substitute p into the first t remaining inputs; constant substitution adds no gates, yielding F_p. Splitting the suffix as (b,z') gives F_{pb}(z')=1 iff exists y H(pb z',y)=1, which equals F_p(bz'). Thus the bound applies to every child residual as well. The construction is exponential in q and provides no polynomial transition bound for EXT or reduction to arbitrary MCSP decision circuits.\nderivation: Enumerate all witness assignments, specialize H, OR the specialized outputs, then substitute the prefix. Each cofactor retains at most g gates; the OR tree costs at most 2^q-1 gates.\nscope: All finite fan-in-two Boolean circuits H with N ordinary input bits, q witness bits, g gates, and all prefixes p of length 0 through N.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795995692.0197947,
+  "session": "pnp-desk/research/R5052",
+  "model": "gpt-6-luna",
+  "id": "S1140",
+  "proved_step": "statement: PREFIX RESIDUAL RECURSION AND ACCEPTANCE COUNT. Let H:{0,1}^N\u00d7{0,1}^q\u2192{0,1} be any Boolean relation and define F_p(z)=1 iff \u2203y H(pz,y)=1 for every prefix p. For p of length t<N and b\u2208{0,1}, F_{pb}(z')=F_p(bz') for every z'\u2208{0,1}^{N-t-1}. Consequently, the number of accepted length-N strings extending p equals the sum of the numbers extending pb, over b\u2208{0,1}. Proof: By definition, both F_{pb}(z') and F_p(bz') are true exactly when some y satisfies H(pb z',y). For the count identity, partition the extensions of p by their next bit; the two parts are disjoint and exhaustive. This gives an exact recursive characterization of EXT residuals, but no circuit-size bound for computing a residual or its transition.\nderivation: Unfold F_p and substitute the first suffix bit b. Partition extensions of p into the disjoint sets beginning with 0 and 1 to obtain the count identity.\nscope: All finite N,q, Boolean relations H, prefixes p of length less than N, and b\u2208{0,1}.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795995742.6432083,
+  "session": "pnp-desk/research/R5052",
+  "model": "gpt-6-luna",
+  "id": "S1141",
+  "proved_step": "statement: CIRCUIT-REPRESENTED PREFIX RESIDUALS HAVE NONINCREASING RESTRICTION COST. Let F:{0,1}^k\u2192{0,1} be represented by a fan-in-two Boolean circuit with g gates. For b\u2208{0,1}, define F_b(z)=F(b,z), where z\u2208{0,1}^{k\u22121}. Then F_b has a circuit with at most g gates. Proof: Replace the input wire for the first variable by the constant b. This changes no gate and computes F_b by direct substitution. Repeating this operation for a prefix p gives the residual F_p(z)=F(p,z) with at most g gates. Thus, if a prefix residual is already supplied as an ordinary circuit, its next residual can be represented by restricting that circuit at no increase in gate count. The result does not construct the initial circuit for an existential projection F_p(z)=\u2203y H(pz,y); it therefore gives no transition bound from H_C or for arbitrary MCSP decision circuits.\nderivation: For a circuit D computing F, substitute b at its first input wire. The resulting circuit computes z\u21a6F(b,z) and has the same gate list, hence at most g gates. Iterating proves the prefix statement.\nscope: All finite fan-in-two Boolean circuits and fixed prefixes; the cost counts gates after constant substitution and excludes the cost of obtaining an initial circuit for the projected residual.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
