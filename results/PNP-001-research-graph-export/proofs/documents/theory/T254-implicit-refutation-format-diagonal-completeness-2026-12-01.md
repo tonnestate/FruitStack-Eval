@@ -202,3 +202,13 @@ COMBINATIONS (§11):
 - Every fixed format tried so far (trace, doubling, Ω refutation, addressable affine invariant) meets L2 on its own diagonal. That is T254 §4 / 183.45 again, not a new measure.
 - No further missions that restate this obligation.
 - **P ≠ NP is NOT established.**
+
+## 13. Pivot parametrisation: nonlinear steps between affine spaces (owner note 2026-12-01; checked)
+
+- **Claim.** Let V_t = u_t + B_tλ with pivot set P_t, (B_t)_{P_t} = I_d. Set λ′ = F(u_t + B_tλ)_{P_{t+1}} ⊕ (u_{t+1})_{P_{t+1}}. Then invariance is ∀t,p,λ: F(u_t + B_tλ)_p = u_{t+1,p} ⊕ B_{t+1,p}λ′. No affine step matrix H_t is needed.
+- **Check.** On V_{t+1}, the pivot coordinates determine λ′ uniquely, so λ′ is well defined. Each pivot coordinate is a local function of O(1) cells, each affine in λ. So λ′ is a polynomial map of degree ≤ deg F, and the identity has degree ≤ deg F. The coefficient check costs O(d^{deg F}) per (t,p), plus decoding d pivot addresses. **PROVED.** It strictly generalises §12(3).
+- **Position.** The §12(4) dichotomy carries over unchanged.
+  - (a) If the polynomial parameter dynamics λ_t has a shared description, the result is a trace decoder, and L4 applies.
+  - (b) Otherwise the format ∃(decoders, pivots) ∀(t,p,·) is uniform, sound and of fixed quantifier depth, and L2 (183.60) applies on its own diagonal.
+- The existence step remains the only open obligation (T183 §43: not excluded, not derived).
+- **P ≠ NP is NOT established.**
