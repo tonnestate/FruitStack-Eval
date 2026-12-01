@@ -9457,5 +9457,60 @@
   "proved_step": "statement: Fix S>=0 and a reachable transition row set R subseteq {0,1}^{S+1}, with required map F:R->{0,1}^S. In the binding basis AND, XOR, NOT, constants, with every non-constant gate counted and free fan-out, F has a zero-gate circuit extension if and only if each coordinate F_j on R is the restriction of a constant 0 or 1 or one of the direct input coordinates q_1,...,q_S,b.\nproof: A circuit with zero non-constant gates consists only of constants and direct input wires, so each output coordinate restricted to R must equal one of those functions. Conversely, if each coordinate has that form on R, wire the corresponding constant or input to that output. Since behavior outside R is unconstrained, these wires define a valid total extension. Thus the criterion is necessary and sufficient for this fixed reachable row set and fixed encoding.\nscope: One fixed encoding and one transition layer; this does not optimize over encodings, establish a G_max lower bound for SC_{n,s}, or imply P != NP.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796094579.6133888,
+  "session": "pnp-desk/research/R5225",
+  "model": "gpt-6-luna",
+  "id": "S1029",
+  "proved_step": "statement: Partition characterization of witness-output transducers. Let N\u22650, let Y be a finite witness set, and let W(x)\u2286Y be the valid witnesses for each x\u2208{0,1}^N. For each t, let \u03a0_t be a partition of {0,1}^t. There is a deterministic layered transducer whose layer-t states are the blocks of \u03a0_t and whose common final decoder is correct on every input if and only if (i) \u03a0_0 has one block, (ii) for every t<N, p,q in one \u03a0_t block and b\u2208{0,1} imply pb,qb lie in one \u03a0_{t+1} block, and (iii) for every block B\u2208\u03a0_t and every suffix u\u2208{0,1}^{N\u2212t}, either W(pu)=\u2205 for every p\u2208B, or \u22c2_{p\u2208B}W(pu)\u2260\u2205.\nproof: For sufficiency, initialize in the unique \u03a0_0 block and on bit b move from block B to the \u03a0_{t+1} block containing pb. Condition (ii) makes this independent of the chosen p\u2208B. At the end, given a reached block B and the fully read suffix u (empty at t=N), condition (iii) says either all represented inputs are invalid, in which case reject, or there is a common valid witness. Fix an ordering of finite Y and output the least member of that intersection. Thus the decoder is correct for every represented input. For necessity, take the partition into prefixes reaching each transducer state. Determinism gives (i) and (ii). If p,q reach the same state and are followed by the same suffix u, the terminal decoder has the same output on both. Correctness therefore forbids one of W(pu),W(qu) being empty while the other is nonempty, and when they are nonempty the common output belongs to every W(ru) for prefixes r in that state block. Hence (iii).\nscope: Finite witness relations, deterministic layered transducers, arbitrary transition maps, and a common final decoder; no gate-size or update-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796094670.9969568,
+  "session": "pnp-desk/research/R5225",
+  "model": "gpt-6-luna",
+  "id": "S1030",
+  "proved_step": "statement: Canonical residual-witness transducer. Let N\u22650, let Y be finite, and let W(x)\u2286Y be the valid witnesses for x\u2208{0,1}^N. At layer t, define p\u2248_t q iff W(pu)=W(qu) for every suffix u\u2208{0,1}^{N\u2212t}. Then these equivalence classes are states of a deterministic layered transducer correct on every input: on bit b, [p] maps to [pb]; at layer N, reject if W(p)=\u2205 and otherwise output the least element of W(p) in a fixed ordering of Y. The number of states at layer t is at most min(2^t, 2^{|Y|\u00b72^{N\u2212t}}).\nproof: If p\u2248_t q, then for every suffix v of length N\u2212t\u22121, W(pb v)=W(p b v)=W(q b v)=W(qb v), so pb\u2248_{t+1}qb. Thus the transition on b is independent of the representative. At t=N, the only suffix is the empty string, so prefixes in one class have identical witness sets. The stated decoder is therefore well-defined and correct, including rejection exactly when the witness set is empty. There are at most 2^t prefixes. Also each class is determined by a function from the 2^{N\u2212t} suffixes to the 2^{|Y|} possible subsets of Y, giving at most (2^{|Y|})^{2^{N\u2212t}} classes.\nscope: Finite witness relations; exact residual-set equivalence, arbitrary layered transitions, and a common final decoder. The bound concerns state counts only and gives no Boolean update-gate bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796094944.8810303,
+  "session": "pnp-desk/research/R5225",
+  "model": "gpt-6-luna",
+  "id": "S1031",
+  "proved_step": "statement: Reachable-row update-circuit bound for layered binary-input transducers. Let a layer have r reachable states encoded injectively by q-bit strings, and let the next-state map be defined on every reachable state/input pair, with the input bit included in the circuit input. In the fan-in-two AND/OR basis with free NOT and constants and unrestricted fan-out, the partial next-state map has a total extension circuit of size at most 2r(q+1)+q max(2r-1,0).\nproof: There are at most 2r reachable state/input pairs, each represented by a distinct (q+1)-bit string. Let r' be the number of such pairs, so r'<=2r. For each of the r' strings construct its exact minterm, costing q gates (a conjunction of q+1 literals). For each of q output bits, OR the minterms whose specified successor code has that bit equal to 1, costing at most max(r'-1,0) gates. The circuit agrees with the specified successor code on every reachable pair, since exactly its minterm is true there. Elsewhere it defines an arbitrary extension. The total is at most r'q+q max(r'-1,0) <= 2rq+q max(2r-1,0), which is no larger than the stated bound 2r(q+1)+q max(2r-1,0).\nscope: Finite layered transducers with binary input, q-bit state encodings, and arbitrary prescribed transitions on reachable state/input pairs; fan-in-two AND/OR, free NOT/constants, unrestricted fan-out. This is a generic upper bound only; it does not establish a lower bound for SC_{n,s} or determine G_max.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796095615.2516284,
+  "session": "pnp-desk/research/R5226",
+  "model": "gpt-6-luna",
+  "id": "S1032",
+  "proved_step": "statement: For every integer S>=1 and every partially specified map F:A->{0,1}^S, where A is any subset of {0,1}^{S+1}, there is a total extension Fhat:{0,1}^{S+1}->{0,1}^S computable by at most S*2^(S+1)*(S+3) gates over {AND, XOR, NOT, constants}. In particular, each time-dependent streaming update map specified only on reachable (state,input) pairs has such a completion, so G_max is at most this bound for any fixed S, independently of the prefix family or its encoding. Proof: extend each output bit arbitrarily, say by zero, outside A. For one output bit let k<=2^(S+1) be the number of inputs on which it is 1. Express it as the OR of its k satisfying-assignment minterms. Each minterm on S+1 variables is an AND of S+1 literals and costs at most S AND gates, with negative literals supplied by NOT gates; share the at most S+1 input negations for that output. Combine k minterms by binary ORs, each implemented as NOT(AND(NOT(a),NOT(b))), costing at most 3 gates per merge. Thus the output costs at most k*S+3(k-1)+(S+1) <= 2^(S+1)*(S+3) gates. Summing this bound over S output bits proves the claim. If k=0, use the constant-zero output, which only lowers the bound. The construction is explicit by enumerating the truth table, and its gate count is the stated bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
+ },
+ {
+  "at": 1796095692.804969,
+  "session": "pnp-desk/research/R5226",
+  "model": "gpt-6-luna",
+  "id": "S1033",
+  "proved_step": "statement: For every integer S>=1 and every partially specified map F:A->{0,1}^S with A subset {0,1}^{S+1}, there is a total extension Fhat computable with at most S*(2^(S+1)*(S+3)+S+1) gates over {AND, XOR, NOT, constants}. Proof: Set unspecified output vectors to zero. For one output coordinate, let k be its number of 1-inputs, so 0<=k<=2^(S+1). If k=0, use the constant zero. Otherwise share NOT gates for the S+1 input negations. For each of the k satisfying assignments, form its minterm by ANDing its S+1 literals, using S binary AND gates. Combine the k minterms by k-1 binary ORs; each OR(a,b)=NOT(AND(NOT(a),NOT(b))) uses at most three gates. Thus this output uses at most (S+1)+k*S+3(k-1) <= (S+1)+2^(S+1)*(S+3) gates. Summing over S output coordinates gives the stated total. This is an upper bound for every completed transition table and hence for any fixed streaming encoding with S state bits and one input bit; it is not an optimum or a family-sensitive bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": true
  }
 ]

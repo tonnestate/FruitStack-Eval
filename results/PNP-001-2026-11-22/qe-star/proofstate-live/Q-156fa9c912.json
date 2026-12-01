@@ -10779,5 +10779,42 @@
   "proved_step": "statement: EXPLICIT RESIDUAL-TABLE TRANSITION (finite exact construction). Fix N and any Boolean language L:{0,1}^N\u2192{0,1}. At level t, represent the residual R_p by its truth-table vector v_p indexed by suffixes z\u2208{0,1}^{N\u2212t}, with v_p[z]=L(pz). On reading bit b, the next state is the vector v' indexed by z'\u2208{0,1}^{N\u2212t\u22121} defined by v'[z']=v_p[bz']. Thus the transition is a coordinate projection: every output bit is wired to one input bit, so it uses zero Boolean gates when wires and state-length changes are free, and at most 2^{N\u2212t\u22121} copy gates if each output copy is charged one gate. The state has 2^{N\u2212t} bits before the transition and 2^{N\u2212t\u22121} after it. Proof: for every suffix z', v'[z']=v_p[bz']=L(pbz'), which is exactly the truth-table entry of residual R_{pb}; hence the transition preserves the exact residual at every level. This construction shrinks the assigned gap by giving an explicit exact transition representation, but its exponentially large state does not imply a compact EXT transition bound or a transfer to arbitrary MCSP circuits.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796096253.5937915,
+  "session": "pnp-desk/research/R5228",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof from residual-function definitions and suffix concatenation. This general construction does not resolve the update-computation lower bound; no circuit implementation cost is claimed.",
+  "id": "S1197",
+  "proved_step": "statement: CANONICAL RESIDUAL TRANSITION LEMMA. Let L be any language on fixed-length strings {0,1}^N. For each t\u2264N and prefix p of length t, define R_p(z)=1 iff pz\u2208L for suffixes z of length N\u2212t. The layered quotient transition \u03b4_t([R_p],b)=[R_{pb}] is well-defined for t<N: if R_p=R_q, then R_{pb}=R_{qb}. The resulting quotient automaton recognizes L exactly. Proof: for every suffix z of length N\u2212t\u22121, R_{pb}(z)=R_p(bz). Thus R_p=R_q implies R_{pb}(z)=R_{qb}(z) for all z, so the transition is independent of the chosen representative. Iterating from [R_\u03b5] on input x reaches [R_x], whose value on the empty suffix is 1 exactly when x\u2208L. This establishes an exact semantic transition only; it gives no Boolean circuit size bound for encoding or computing that transition, and hence no transition-cost bound for EXT or H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796096608.3285046,
+  "session": "pnp-desk/research/R5228",
+  "model": "gpt-6-luna",
+  "id": "S1198",
+  "proved_step": "statement: SHARED-OUTPUT CANDIDATE UPDATE LEMMA. Let F=(f_1,...,f_M) be Boolean functions and let x be the next input position. Suppose a fan-in-two Boolean circuit DAG with S gates computes the vector (f_1(x),...,f_M(x)) from the current input representation. Given the M-bit consistency state q, where q_i=1 exactly when candidate f_i agrees with all previously read bits, the updated consistency vector after observing b is computable with at most S+M additional gates, assuming constants and wires are free. Proof: retain the shared DAG's M outputs e_i=f_i(x). For each i, set q'_i=q_i if e_i=b and q'_i=0 otherwise. These are precisely the candidates consistent with the old prefix and the new observation. This uses at most one two-input AND gate per i if constants are implemented by a shared fixed-zero wire; the shared evaluation circuit costs S gates, for a total of at most S+M. The bound is conditional on the stated shared-output DAG and representation of x; it does not bound the cost of constructing that DAG or encoding the state.\nderivation: For each i, consistency after appending b is equivalent to (consistency before appending b) AND (f_i(x)=b). Since x and b are fixed for the transition, each equality is a constant. The shared DAG computes all f_i(x) once, and one AND per candidate combines that constant predicate with q_i. Hence the vector is updated correctly at the claimed cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796096725.853354,
+  "session": "pnp-desk/research/R5228",
+  "model": "gpt-6-luna",
+  "id": "S1199",
+  "proved_step": "statement: REPAIRED SHARED-EVALUATOR UPDATE BOUND. Let F=(f_1,...,f_M) be Boolean functions, let x be a fixed evaluator input, and let b\u2208{0,1} be the observed bit. Suppose a fan-in-two Boolean circuit DAG with S gates computes e_i=f_i(x) for all i from the current input representation. Given consistency bits q_i, the updated bits q'_i=q_i\u2227[e_i=b] can be computed using at most S+2M gates in the AND/OR/NOT basis with free wires and constants. Proof: retain the S-gate evaluator. For each i, if b=1 compute q_i\u2227e_i using one AND gate. If b=0 compute q_i\u2227\u00ace_i using one NOT and one AND gate. Thus at most two gates per coordinate suffice, and q'_i=1 exactly when candidate i was previously consistent and its evaluator agrees with the newly observed bit. This bound is conditional on the shared evaluator being available; it does not bound its construction or the number of candidate state bits.\nderivation: Coordinatewise consistency gives q'_i=q_i\u2227[f_i(x)=b]. The assumed DAG supplies each f_i(x); the two cases for b require respectively one AND or a NOT followed by an AND. Summing yields S+2M.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796096826.6765587,
+  "session": "pnp-desk/research/R5228",
+  "model": "gpt-6-luna",
+  "id": "S1200",
+  "proved_step": "statement: EXPLICIT CANDIDATE-SET UPDATE BOUND. Let F=(f_1,...,f_M) be Boolean functions on {0,1}^r, each computed by an AND/OR/NOT circuit with at most s gates. Given input x\u2208{0,1}^r, a consistency vector q\u2208{0,1}^M, and a fixed observed bit b\u2208{0,1}, the next vector q'_i=q_i\u2227[f_i(x)=b] is computable by an AND/OR/NOT circuit with at most M(s+2) gates, with wires and constants free. Proof: Make a disjoint copy of each candidate's at-most-s-gate circuit, sharing the r input wires. This computes all e_i=f_i(x) using at most Ms gates. For each i, if b=1, append the gate q_i\u2227e_i; if b=0, append NOT(e_i) and then q_i\u2227NOT(e_i). This uses at most two gates per coordinate. The resulting output is 1 exactly when q_i=1 and f_i(x)=b, which is the defining consistency condition after observing b. Thus the total is at most Ms+2M. This bound concerns the explicit M-bit candidate-set representation; it does not bound M, the cost of constructing the circuits, or the state/update cost of a compact EXT representation.\nderivation: Disjointly compose the M candidate circuits over common input wires, costing at most Ms gates. For each output use one AND when b=1, or one NOT and one AND when b=0, costing at most 2M further gates. Coordinatewise, q'_i=q_i\u2227[f_i(x)=b], so the computed vector is exactly the updated consistency vector.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
