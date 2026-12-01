@@ -9262,5 +9262,29 @@
   "proved_step": "statement: SINGLE-CYCLE SUCCESSOR EXTENSION. For every integer m>=2, let S=ceil(log2 m). On Q={0,...,m-1}, let delta(i)=i+1 mod m and encode i by its S-bit binary representation psi(i). The encoded transition on psi(Q) extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Let B(x)=x+1 mod 2^S, computed by the standard ripple incrementer using O(S) gates. Let E(x) be the equality test [x=m-1], computed using O(S) input literals and fan-in-two gates. Define each output coordinate F_j(x)=B_j(x) AND NOT E(x). This is a total Boolean map. For i<m-1, E(i)=0 and B(i)=i+1, so F(i)=i+1=delta(i). For i=m-1, E(i)=1 and F(i)=0=delta(i), including when m=2^S, where B already equals zero. The circuit uses O(S) gates for B, E, and the S output gates, establishing the bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796161291.9146006,
+  "session": "pnp-desk/research/R5366",
+  "model": "gpt-6-luna",
+  "evidence": "Direct distinguishability proof with suffix e_i; it uses only determinism, exact output, and that the final output is a function of the state after the common suffix. The conclusion is stronger than any update-work lower bound in the polylog-state regime.",
+  "id": "S1026",
+  "proved_step": "statement: STREAMING STATE INJECTIVITY FOR DISJOINTNESS. For n>=1, any deterministic one-pass algorithm that reads (a_1,...,a_n,b_1,...,b_n) in order, has a state in {0,1}^s after the first n bits, and outputs DISJ_n(a,b)=1 iff no i has a_i=b_i=1 exactly for every a,b, must satisfy s>=n, regardless of update circuit sizes. Proof: For each a in {0,1}^n let z(a) be the state after reading a. If a!=a', choose i with a_i!=a'_i and, exchanging the names if needed, assume a_i=0 and a'_i=1. Feed the common suffix b=e_i. Then DISJ_n(a,e_i)=1 and DISJ_n(a',e_i)=0. If z(a)=z(a'), determinism and identical suffix imply the same final state and output, contradiction. Thus a -> z(a) is injective, so 2^s>=|{z(a)}|=2^n and s>=n. In particular no exact algorithm with s(n)=polylog(n) state bits exists, even with arbitrary time-dependent non-injective updates and uncharged readout; hence the G0002 polylog-state setting has no feasible algorithm for which a work bound is needed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796161474.72981,
+  "session": "pnp-desk/research/R5366",
+  "model": "gpt-6-luna",
+  "evidence": "The proof directly establishes both the necessary state count and the abstract sufficiency of the equivalence-class representation. For DISJ_n, every two distinct prefixes a,a' are separated by a suffix e_i at a differing coordinate, so r=2^n and the bound gives s\u2265n.",
+  "id": "S1027",
+  "proved_step": "statement: DISTINGUISHABILITY CLASS STATE BOUND. Let F:X\u00d7Y\u2192{0,1} be any Boolean function, and define x~x' iff F(x,y)=F(x',y) for every y\u2208Y. If a deterministic exact one-pass algorithm reads x first, then y, and its state after x has at most 2^s possible values, then 2^s is at least the number r of equivalence classes of ~. Proof: If x and x' are in different classes, the definition gives some y with F(x,y)\u2260F(x',y). If the algorithm reached the same state after x and x', determinism and the identical suffix y would force the same final output, contradicting exactness. Thus distinct classes require distinct states, so there are at least r states and 2^s\u2265r; hence s\u2265ceil(log2 r). Conversely, as a communication-state abstraction, storing the equivalence class of x suffices: for each class C and suffix y, output F(x,y) for any x\u2208C, which is well-defined by the definition of ~. This converse asserts existence of a decoder, not an efficient streaming update for computing the class.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
  }
 ]

@@ -9071,5 +9071,40 @@
   "proved_step": "statement: Cofactor Hamming-distance averaging lemma. For m>=1, Boolean functions f,g:{0,1}^m->{0,1}, and coordinate i, define d(f,g)=Pr_x[f(x)!=g(x)] and d_b=Pr_{x|x_i=b}[f(x)!=g(x)] for b in {0,1}. Then d(f,g)=(d_0+d_1)/2. Consequently, if d(f,g)>=\u03b4, at least one of d_0,d_1 is >=\u03b4. Proof: partition the uniform cube into the two equal-size slices x_i=0 and x_i=1. The number of disagreements on the full cube is the sum of the disagreement counts in the slices, while each slice has 2^(m-1) points. Dividing by 2^m gives the displayed average. If both d_0<\u03b4 and d_1<\u03b4, their average is <\u03b4, contradicting d>=\u03b4. Exact scope: uniform Hamming distance, one coordinate, arbitrary Boolean functions and real \u03b4. This supplies one surviving cofactor for a distance promise; it does not assert both cofactors survive and does not imply any circuit-size lower bound.\nscope: All Boolean f,g on {0,1}^m for m>=1; one coordinate; normalized uniform Hamming distance.\nproof: Partition {0,1}^m into equal slices by x_i. The total disagreement count is the sum of the two slice disagreement counts. Normalize by 2^m and use that each slice has size 2^(m-1), obtaining d=(d_0+d_1)/2. If both slice distances were below \u03b4, their average would be below \u03b4, contradicting d>=\u03b4.\nlimitation: Only guarantees one distance-preserving branch. It does not show both restricted promise problems remain hard, does not count circuit gates killed by restriction, and does not close G0001 or G0002.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796161202.3983731,
+  "session": "pnp-desk/research/R5367",
+  "model": "gpt-6-luna",
+  "evidence": "Proof: If q=0, f is constant. Otherwise represent the smaller of the 1-set and 0-set, of size q. For each assignment in that set, form its minterm (for the 1-set) or the clause false exactly there (for the 0-set). Share the at most m negated input literals, costing at most m NOT gates. Each term uses m-1 binary AND gates (minterms) or OR gates (clauses), totaling q(m-1). Combine the q terms with q-1 OR gates for the DNF or q-1 AND gates for the CNF. Total cost is at most m+q(m-1)+(q-1)=mq+m-1. The truth-table characterization shows the circuit computes f.",
+  "id": "S0990",
+  "proved_step": "statement_start: Charged-NOT sparse-support upper bound. For every m>=1 and Boolean function f:{0,1}^m->{0,1}, define q=min(|f^{-1}(1)|, 2^m-|f^{-1}(1)|).\nstatement_end: This is only an upper bound on individual function complexity and gives no lower bound for the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796161296.1658287,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0990: OPEN_UNPROVEN - no counterexample found; formal proof attempt NOT_FORMALIZED: GIVE_UP: The requested ledger search returned unrelated synthesis entries and did not recover the missing inequality. The prompt defines \\(q\\) and gives an endpoint caveat, but does not state the comp (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796162169.0425923,
+  "session": "pnp-desk/research/R5368",
+  "model": "gpt-6-luna",
+  "evidence": "Complete minterm/maxterm construction and exact gate count supplied in the proved_step. No experiment was needed; this is a direct finite combinatorial construction valid for every m.",
+  "id": "S0991",
+  "proved_step": "statement: Boundary lemma for the explicit minterm/maxterm construction. For every m>=1 and every Boolean function f:{0,1}^m->{0,1}, in the fan-in-two AND/OR circuit model with free input negations, constants, and free fan-out, C(f)<=m*2^(m-1)-1. Consequently, MCSP[m2^(m-1)-1] is identically yes on truth tables of m-bit functions. Proof: Let t=|f^{-1}(1)| and q=min(t,2^m-t). If t=0 or t=2^m, f is constant and has size 0. Otherwise q>=1. When t<=2^(m-1), make one minterm for each satisfying assignment, each using m-1 binary AND gates, and OR the t minterms using t-1 gates, for mt-1<=m*2^(m-1)-1. When t>2^(m-1), for each zero assignment make the clause that is false exactly there, using m-1 binary OR gates, then AND the q clauses using q-1 gates, for mq-1<=m*2^(m-1)-1. These constructions agree with f on every input. This boundary lemma does not imply a lower bound at threshold m^c.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796162482.2962883,
+  "session": "pnp-desk/research/R5368",
+  "model": "gpt-6-luna",
+  "id": "S0992",
+  "proved_step": "statement: Restriction inheritance for the complement of MCSP. Fix m>=2, the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and NOT gates counted, and an integer s>=0. Let C_m(f) be the minimum gate count computing f:{0,1}^m->{0,1}. For each i in [m], let f_{i,0}, f_{i,1} be the two (m-1)-variable cofactors obtained by fixing input i. If C_m(f)>2s+4, then for every coordinate i at least one of C_{m-1}(f_{i,0}), C_{m-1}(f_{i,1}) is greater than s. Proof: Fix i. Suppose both cofactor complexities are at most s. Take circuits of sizes at most s for the two cofactors. Using free fan-out, form (NOT x_i AND f_{i,0}) OR (x_i AND f_{i,1}); this uses one NOT gate, two AND gates, and one OR gate, hence at most 2s+4 gates. On inputs with x_i=0 the output is f_{i,0}; on inputs with x_i=1 it is f_{i,1}; these are exactly the two restrictions defining f. Thus C_m(f)<=2s+4, contradicting the premise. Since i was arbitrary, the conclusion holds for every coordinate. Consequence: for s_m>=0, every truth table rejected by MCSP threshold 2s_m+4 has, along every single-coordinate restriction, at least one child truth table rejected by MCSP threshold s_m. This is a one-sided local propagation statement; it gives no circuit lower bound for the MCSP decision predicate.\nscope: All m>=2, all Boolean functions on m inputs, all integer s>=0, under the explicitly stated gate-count convention. It makes no P-vs-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

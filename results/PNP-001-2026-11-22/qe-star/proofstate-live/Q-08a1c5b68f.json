@@ -10057,5 +10057,38 @@
   "proved_step": "statement: For integers n>=2 and 0<=s<n-1, let SC_{n,s} be the set of truth tables of n-input circuits with at most s binary gates, allowing free inputs, constants, and unary negations. Every one of the N=2^n truth-table coordinates is essential for membership in SC_{n,s}. Consequently, any deterministic layered membership transducer with a fixed initial state, arbitrary final decoder, and zero counted binary transition gates needs at least N state bits to decide SC_{n,s}. Proof: The zero function belongs to SC_{n,s}. For each assignment a in {0,1}^n, flipping only truth-table coordinate a produces the singleton function 1_{x=a}. This function depends on all n input variables. A circuit with s binary gates can have output support on at most s+1 distinct input variables: initially each wire has support at most one; a unary negation preserves support, and each binary gate combines two supports, increasing the maximum support reachable after g binary gates to at most g+1. Thus 1_{x=a} is not in SC_{n,s} when s<n-1, proving coordinate essentiality. With zero counted transition gates, each next-state bit is a constant or a copy/negation of one current-state or input bit. Induction shows that after all N stream bits, each of S state bits depends on at most one stream coordinate, so the final state depends on at most S coordinates. If S<N, some essential coordinate is absent, contradicting exact membership decision. Scope: zero counted binary transition gates only; this gives no positive-gate lower bound and no bound on decoder cost. Barrier diagnostic: relativizing\u2014no oracle argument; natural\u2014no circuit lower-bound measure claimed; algebrizing\u2014no algebraic oracle argument; localizing\u2014no proof-complexity localization argument. Circumvention tests are diagnostic only; this lemma uses a direct support argument and makes no P!=NP claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796158904.5586948,
+  "session": "pnp-desk/research/R5362",
+  "model": "gpt-6-luna",
+  "gap": "Positive transition-gate Pareto minima at the contract's fixed (S,D) remain open.",
+  "gap_id": "G0213",
+  "id": "S1081",
+  "proved_step": "statement: Repair of S1080 under the binding transition cost model. Let n>=2, 0<=s<n-1, and F=SC_{n,s}, the truth tables of n-input circuits with at most s binary gates, allowing free inputs, constants, and unary negations in represented circuits. Every one of the 2^n table coordinates is essential for membership in F. A deterministic layered membership transducer with fixed initial state, S state bits, arbitrary final decoder, and zero counted transition gates in AND, XOR, NOT, constants requires S>=2^n. Proof: The zero function is in F. Flipping its coordinate at assignment a gives singleton 1_{x=a}. A circuit with g binary gates has output support on at most g+1 variables: its output cone has at most g binary nodes, and a binary-node DAG has at most g+1 source leaves; unary negations preserve support. The singleton depends on all n variables, so needs at least n-1 binary gates and is outside F when s<n-1. Thus each coordinate is essential. With zero counted transition gates, each next-state bit is a constant or a wire, since AND/XOR/NOT each count when nonconstant. By induction each final state bit depends on at most one stream coordinate. If S<2^n, a stream coordinate is absent from all state bits; toggling it cannot change the decoded decision, contradicting essentiality. Scope: only zero total counted transition gates; no positive-gate tradeoff or decoder bound follows. This repairs the free-NOT mismatch in S1080.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796159027.0460632,
+  "session": "pnp-desk/research/R5362",
+  "model": "gpt-6-luna",
+  "gap": "Generic constructive upper bound for each fixed state encoding; the exact minimum over encodings and positive-gate fixed-(S,D) Pareto optimum in G0213 remain open.",
+  "gap_note_on": [
+   "G0213"
+  ],
+  "id": "S1082",
+  "proved_step": "statement: Generic truth-table upper bound for transition cost. Let r>=0 and s>=1. Every Boolean map F:{0,1}^{r+1}->{0,1}^s is computable by a circuit over AND, XOR, NOT, constants with fan-out free and every nonconstant gate counted, using at most 2^{r+1}r + s(2^{r+1}-1) gates. Proof: For each input word z in {0,1}^{r+1}, construct its equality indicator m_z as the conjunction of its r+1 literals, using at most r AND gates (the r+1=1 boundary requires zero gates; for r=0, each one-bit literal is free). For output j, OR the m_z over the words with F(z)_j=1, using at most 2^{r+1}-1 binary OR gates, each implemented as NOT(AND(NOT a,NOT b)) with two NOT gates free and one AND gate. Constants handle empty/full sets. This yields the stated total. Applied independently at each layer, it gives G_max <= 2^{S+1}S + S(2^{S+1}-1) for an S-bit streaming state. This is only an upper bound; it neither minimizes over encodings nor measures the exact SC_{3,1} Pareto point. Barrier diagnostic: relativizing no; natural no; algebrizing no; localizing no; no P!=NP progress is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796159398.9823916,
+  "session": "pnp-desk/research/R5362",
+  "model": "gpt-6-luna",
+  "id": "S1083",
+  "proved_step": "statement: Let Q be a finite set of r>=1 states and let delta_0,delta_1:Q->Q be injective. For valid one-hot state input x in {0,1}^Q and symbol a in {0,1}, the next-state vector (1[delta_a(q)=j])_{j in Q} is computed by a fan-in-two AND/OR circuit with at most 3r counted gates, where NOT and fan-out are free. Proof: Since Q is finite and each delta_b is injective, each delta_b is bijective. For each j let p_b(j) be its unique preimage. Define t_{0,j}=x_{p_0(j)} AND NOT a and t_{1,j}=x_{p_1(j)} AND a, and y_j=t_{0,j} OR t_{1,j}. This uses 2r AND gates and r OR gates. If x is the one-hot vector for q, then for a=0 exactly t_{0,delta_0(q)} is true and all t_1 terms are false; for a=1 exactly t_{1,delta_1(q)} is true and all t_0 terms are false. Thus y is exactly the one-hot vector for delta_a(q). Scope: This is an upper bound on valid one-hot inputs only; it does not claim behavior on invalid encodings, minimize gates, hold for noninjective transitions, or establish a fixed-(S,D) Pareto optimum for SC_{n,s}.\nbarrier_diagnostic: Relativizing: no oracle argument. Natural: no lower-bound measure. Algebrizing: no algebraic oracle argument. Localizing: no proof-complexity localization argument. Five circumvention tests in PNP-001-CROSS-FIELD-TOOLS-2026-11-20.md are diagnostic and remain unchecked.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
