@@ -10749,5 +10749,35 @@
   "proved_step": "statement: CORRECT FULL-RESIDUAL-TABLE COFACTOR IDENTITY. Let L be any Boolean language on fixed-length strings of length N, and let T_p[j]=L(pz_j), where z_j is the length-k suffix at lexicographic index j and k=N-|p|. For k>=1, after reading bit b, the next residual table satisfies T_{pb}[i]=T_p[b*2^(k-1)+i] for every 0<=i<2^(k-1). Proof: the suffix with prefix b and tail index i has lexicographic index b*2^(k-1)+i, so both sides equal L(pbz_i). Hence the update is a coordinate projection requiring zero Boolean gates when wiring is free, while the representation has 2^k bits. This repairs S1192's indexing error but does not bound updates for succinct representations.\nderivation: Lexicographic binary indexing puts the newly read prefix bit in the most significant suffix position, so concatenation b z_i has index b*2^(k-1)+i. By definition both table entries equal L(p b z_i).",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796092270.8693445,
+  "session": "pnp-desk/research/R5220",
+  "model": "gpt-6-luna",
+  "evidence": "Direct finite proof by splitting equality of a length-N string into equality on its first t coordinates and its remaining N\u2212t coordinates. The scope is arbitrary finite F and fixed N,t; no computational or P-versus-NP conclusion is asserted.",
+  "id": "S1194",
+  "proved_step": "statement: FINITE PREFIX\u2013SUFFIX FACTORIZATION. Let F be a finite family of Boolean strings of length N, and split each string after t bits. Define M[p,z]=1 iff some y in F equals the concatenation pz. For y in F, let a_y(p)=1 iff y's first t bits equal p, and b_y(z)=1 iff y's last N\u2212t bits equal z. Then M[p,z]=OR_{y in F}(a_y(p) AND b_y(z)). Thus M has a Boolean rectangle cover of size at most |F|. Proof: For each y, the term a_y(p) AND b_y(z) is 1 exactly when y=pz. Taking the OR over y is therefore equivalent to asking whether pz belongs to F. Each term is a rectangle, since its 1-entries are the Cartesian product of the prefixes matching y and the suffixes matching y; here each set is a singleton. This identity gives no bound on a compact representation or transition cost for the residuals.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796092521.7901204,
+  "session": "pnp-desk/research/R5220",
+  "model": "gpt-6-luna",
+  "evidence": "Elementary proof supplied in full; requested independent finite sanity check checks residual signatures directly for every Boolean language through N=4.",
+  "id": "S1195",
+  "proved_step": "statement: RESIDUAL DISTINGUISHABILITY LOWER BOUND (exact finite-length form). Let L:{0,1}^N\u2192{0,1} be any Boolean language and fix 0\u2264t\u2264N. For each prefix p\u2208{0,1}^t define R_p:{0,1}^{N\u2212t}\u2192{0,1} by R_p(z)=L(pz), and let K_t=|{R_p:p\u2208{0,1}^t}|. In every deterministic exact streaming machine that reads the N bits left-to-right and outputs L, the number of internal configurations reachable after exactly t bits is at least K_t; hence any fixed-width encoding of those configurations requires at least ceil(log\u2082 K_t) bits. Proof: If two prefixes p,q reach the same configuration, determinism implies that for every common continuation z the two runs have identical future configurations and final output. Therefore L(pz)=L(qz) for every z, so R_p=R_q. The map from reachable configurations to residual functions is consequently well-defined and surjective onto the K_t residuals, giving the configuration lower bound. This statement measures information required by exact streaming computation; it gives no lower bound for MCSP decision circuits or transition-circuit cost absent a proved transfer.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796092625.471021,
+  "session": "pnp-desk/research/R5220",
+  "model": "gpt-6-luna",
+  "evidence": "Direct coordinate identity: v_p[bz']=L(pbz') by definition of v_p; this equals the required next residual-table entry. The construction is exact for every N,t,p,b.",
+  "id": "S1196",
+  "proved_step": "statement: EXPLICIT RESIDUAL-TABLE TRANSITION (finite exact construction). Fix N and any Boolean language L:{0,1}^N\u2192{0,1}. At level t, represent the residual R_p by its truth-table vector v_p indexed by suffixes z\u2208{0,1}^{N\u2212t}, with v_p[z]=L(pz). On reading bit b, the next state is the vector v' indexed by z'\u2208{0,1}^{N\u2212t\u22121} defined by v'[z']=v_p[bz']. Thus the transition is a coordinate projection: every output bit is wired to one input bit, so it uses zero Boolean gates when wires and state-length changes are free, and at most 2^{N\u2212t\u22121} copy gates if each output copy is charged one gate. The state has 2^{N\u2212t} bits before the transition and 2^{N\u2212t\u22121} after it. Proof: for every suffix z', v'[z']=v_p[bz']=L(pbz'), which is exactly the truth-table entry of residual R_{pb}; hence the transition preserves the exact residual at every level. This construction shrinks the assigned gap by giving an explicit exact transition representation, but its exponentially large state does not imply a compact EXT transition bound or a transfer to arbitrary MCSP circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
