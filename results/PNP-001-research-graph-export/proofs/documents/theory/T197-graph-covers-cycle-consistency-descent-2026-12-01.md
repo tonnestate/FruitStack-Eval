@@ -49,3 +49,20 @@ Worked by Claude (Opus 5.5). Evidence: `checks/T197/cover.py` → `cover.out`. S
 - The owner's two claims are CONFIRMED.
 - New consequence: cover / LP relaxations are information-free for positive 1-in-3. The whole difficulty is the descent, i.e. the nonlinear nowhere-zero condition on the linear tension space.
 - No subdiagonal bound for D_U. OPEN; no contradiction.
+
+## 4. Independent review (Codex, 2026-12-01) and corrections
+
+**CONFIRMED:**
+- §1 cover construction, including repeated variables;
+- §2 descent and the Z_3 tension criterion;
+- 3COL = tension subspace ∩ {d² = 1};
+- the script, as a bounded plausibility check (not a proof).
+
+**Corrections accepted:**
+- **§1 "LP relaxations are information-free": REFUTED as stated.** For (x, x, x) no satisfying local tuple exists, so x ≡ 1/3 is not LP-feasible when a clause repeats a variable.
+  - Corrected: the cover claim holds in general.
+  - The LP / pseudo-distribution claim holds for instances with **three distinct variables per clause**. T198 uses only such instances.
+  - "Bethe-type" is withdrawn as undefined.
+- **§3 GAP.** T138 gives an Exact-One system for 3COL with a reduction caveat, not a positive 1-in-3 encoding of D_U.
+  - Corrected: D_U's tableau reaches positive 1-in-3 (with distinct variables per clause) only through a standard polynomial reduction (positive 1-in-3 is NP-complete by Schaefer), of size poly(2^{Θ(n²)}).
+  - The explicit-size argument stays the same.
