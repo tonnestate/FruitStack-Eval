@@ -10897,5 +10897,38 @@
   "kind": "LEMMA",
   "closes": "Q-156fa9c912",
   "closes_valid": true
+ },
+ {
+  "at": 1796108630.1371746,
+  "session": "pnp-desk/research/R5252",
+  "model": "gpt-6-luna",
+  "id": "S1208",
+  "proved_step": "statement: COSTED LITERAL-PREFIX EXT MACHINE. Fix n,s, let N=2^n, and let D_{n,s} be a finite list of M valid encodings of n-input Boolean circuits of at most s gates. There is a deterministic exact streaming machine for EXT_{n,s} using N+ceil(log_2(N+1)) state bits, O(N log N) fan-in-two gates per input-bit update, and O(MN(s+1)) fan-in-two gates for its terminal decision. Proof: keep a counter t and an N-bit register P, initially zero. After t inputs p, maintain P[0:t]=p and P[t:N]=0. On the next bit b, compare t with each cell index j, preserve P_j for j<t, write b for j=t, and write zero for j>t; increment the counter. This invariant holds initially and is preserved by each update. The N equality tests cost O(N log N) gates, selection costs O(N), and the counter increment costs O(log N). At t=N, for every d in D_{n,s}, evaluate its circuit on each of the N possible inputs, compare each output bit with P, AND the N comparisons, then OR the M resulting match bits. Each evaluation costs O(s+1), so the terminal circuit costs O(MN(s+1)) gates, including comparisons and aggregation. It accepts exactly when P is the truth table of some circuit described by D_{n,s}, which is EXT membership. This is an exhaustive finite construction and yields neither a compact-state bound nor a bounded transition through a fixed H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796109264.4459338,
+  "session": "pnp-desk/research/R5252",
+  "model": "gpt-6-luna",
+  "id": "S1209",
+  "proved_step": "statement: FINITE-FAMILY PREFIX CANDIDATE AUTOMATON. Let N>=1 and let F=(f_1,...,f_M) be a finite indexed family of Boolean strings in {0,1}^N, allowing M=0. After reading a prefix p of length t<=N, represent the surviving candidates by the M-bit vector q_p, where q_p(i)=1 iff f_i has prefix p. On reading bit b at position t<N, set q'_p(i)=q_p(i) AND [f_i[t]=b]. With the position-t selector constants precomputed, this uses O(M) fan-in-two gates; the terminal predicate OR_i q_p(i) also uses O(M) gates. The construction exactly recognizes prefixes of members of F and uses M state bits. Proof: Initially every candidate matches the empty prefix. If q_p(i)=1 exactly when f_i has prefix p, then q'_p(i)=1 iff f_i has prefix p and its next bit equals b, which is equivalent to f_i having prefix pb. Thus the invariant holds by induction. At termination, some coordinate is 1 exactly when the observed string is in F. Each update coordinate is one AND with a fixed selector; the terminal OR takes M-1 binary gates when M>0. This is a finite-family result only; it gives no polynomial-size or uniform-in-(n,s) construction for circuit descriptions or the H_C bridge.\nevidence: Exhaustive finite check cm-91afc17404f1422f enumerated all 65,536 families of Boolean strings on N=4 positions and all prefixes of lengths 0 through 4, totaling 2,031,616 prefix cases. The candidate invariant, residual identity, and next-bit updates matched direct recomputation. This is finite sanity evidence; the induction proves the general finite-family statement. The state dimension remains M, so the compact H_C obligation remains open.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796109404.1362765,
+  "session": "pnp-desk/research/R5252",
+  "model": "gpt-6-luna",
+  "id": "S1210",
+  "proved_step": "statement: EXT RESIDUAL QUOTIENT LEMMA. Fix N>=1 and any set A subseteq {0,1}^N, in particular A=Im(Eval_{n,s}) for EXT_{n,s}. For 0<=t<=N and p in {0,1}^t define R_p={z in {0,1}^{N-t}: pz in A}, and let K_t be the number of distinct R_p. The minimum number of deterministic streaming configurations needed after exactly t bits to decide membership in A is exactly K_t, hence the minimum fixed-length state register at that cut has ceil(log2 K_t) bits (with zero bits when K_t=1). Further, the quotient states R_p have a well-defined position-t transition on bit b given by delta_t(R_p,b)=R_{pb}, because R_{pb}={z': bz' in R_p}; thus the quotient yields an exact streaming automaton with K_t states at each level. Proof: If two prefixes p,q have different residuals, some suffix z satisfies exactly one of pz,qz in A; a deterministic exact streamer in the same configuration after p and q would produce identical outputs on the common continuation z, contradiction. Therefore all distinct residuals require distinct configurations. Conversely assign one configuration to each residual; terminal residual acceptance is membership of the empty string, and the displayed identity makes each transition well-defined and correct. Encoding K_t configurations needs ceil(log2 K_t) bits and is information-theoretically minimal. This is an exact information requirement only; it gives no bound on Boolean gate complexity or uniform construction of delta_t.\nevidence: Direct proof from residual definitions: R_{pb}={z':pbz' in A}={z':bz' in R_p}; distinct residuals are separated by a suffix and therefore cannot share a deterministic exact state. Applies to every finite A, including the circuit-truth-table image defining EXT.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
  }
 ]

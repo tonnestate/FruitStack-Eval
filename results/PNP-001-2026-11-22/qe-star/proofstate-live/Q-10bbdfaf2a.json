@@ -8839,5 +8839,53 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S0965: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The ledger search found no usable circuit formalization. I verified a small Boolean identity, but the Lean check failed because `Bool.xor` and function equality did not typecheck as written.  (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796110929.5316026,
+  "session": "pnp-desk/research/R5256",
+  "model": "gpt-6-luna",
+  "gap": "The assigned direct MCSP circuit lower bound remains open: this construction identifies a hard truth table but gives no superlinear lower bound on circuits deciding MCSP[m^c].",
+  "evidence": "The finite arithmetic discovery run cm-658c2d3f2aa14543 agreed with the counting prediction on its tested small pairs. The proof of the general consequence is the explicit circuit enumeration and counting argument included in the step; no independent review has occurred yet.",
+  "gap_id": "G0239",
+  "id": "S0966",
+  "proved_step": "statement: Constructive hard-truth-table consequence of circuit counting. Fix m>=1 and s>=0 in the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and input wires allowed as outputs. Let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. If B(m,s)<2^(2^m), then a deterministic exhaustive procedure outputs an m-bit Boolean truth table whose circuit size exceeds s. Proof: Enumerate every circuit description with at most s gates in topological order, evaluate each on all 2^m inputs, and mark the resulting truth tables. The description count is at most B(m,s): for g gates, each gate has at most three type choices and (m+g+2)^2 ordered source choices, and the output has at most m+g+2 choices. Thus fewer than 2^(2^m) truth tables are marked under the stated inequality. Output the lexicographically first unmarked table; by construction no circuit of size at most s computes it. For each fixed c>=1 and s=m^c, log2 B(m,m^c)=O(m^c log m)=o(2^m), so the inequality holds for all sufficiently large m. Scope: an exhaustive, generally exponential-time construction of hard functions in the specified basis; it is not a lower bound for the MCSP decision predicate and does not close Q-10bbdfaf2a.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796111119.597569,
+  "session": "pnp-desk/research/R5256",
+  "model": "gpt-6-luna",
+  "id": "S0967",
+  "proved_step": "statement: Point-flip upper bound. Let m>=1 and let f,g:{0,1}^m->{0,1} differ at exactly one input a. In the fan-in-at-most-two AND/OR/NOT circuit basis with constants, free fan-out, and input wires allowed as outputs, if C(f)=s then C(g)<=s+2m. Proof: Let M_a be the conjunction of the m literals specifying x=a. It is built with at most m NOT gates to create negated literals, m-1 binary AND gates, and one final OR/AND gate as follows. If f(a)=0 and g(a)=1, set g=f OR M_a; this agrees with f off a and is 1 at a. If f(a)=1 and g(a)=0, let K_a be the disjunction of m literals each opposite to a's corresponding bit; K_a is false exactly at a, and set g=f AND K_a. K_a uses at most m NOT gates, m-1 binary OR gates, and one final AND gate. Thus either construction adds at most 2m gates, and has the required truth table.\nscope: All m>=1 and all pairs of Boolean functions differing at one truth-table entry; NOT gates counted; constants and free fan-out; gate count only.\nproof: The minterm M_a is true only at a, and K_a is false only at a. The two constructions change the output exactly at a. The literals cost at most m NOT gates, their conjunction/disjunction costs m-1 gates, and combining with the existing output costs one gate, totaling at most 2m.\nlimitation: This bounds complexity change between neighboring truth tables. It does not lower-bound the circuit complexity of the MCSP decision function or close the direct MCSP obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796111304.07778,
+  "session": "pnp-desk/research/R5256",
+  "model": "gpt-6-luna",
+  "id": "S0968",
+  "proved_step": "statement: Boundary-edge band lemma for MCSP. Fix m>=1, an integer threshold s>=0, and let MCSP_{m,s}(f)=1 iff the fan-in-two AND/OR/NOT circuit complexity C(f) of f:{0,1}^m->{0,1} is at most s. Join two truth tables by an edge when they differ at exactly one input. Every edge whose endpoints have different MCSP_{m,s} labels has both endpoint complexities in [max(0,s-2m+1), s+2m]. Proof: For any neighboring f,g, C(g)<=C(f)+2m. If f(a)=0,g(a)=1, use g=f OR M_a, where M_a is the conjunction of m literals specifying a. This takes at most m NOT gates, m-1 binary AND gates and one OR gate, totaling 2m gates. If f(a)=1,g(a)=0, use g=f AND K_a, where K_a is the disjunction of m literals each opposite to a's bit; it takes at most m NOT gates, m-1 OR gates and one AND gate, again 2m. Interchanging f and g proves |C(f)-C(g)|<=2m. Now suppose labels differ, and orient the edge so C(f)<=s<C(g). Since complexities are integers, C(f)>=s-2m+1; also C(g)<=s+2m. Nonnegative complexity gives the stated lower endpoint max(0,s-2m+1). Both endpoint values lie in the claimed interval. The case s=0 is included. This constrains only the location of boundary edges in complexity strata; it gives no lower bound on circuits computing MCSP_{m,s}.\nscope: All m>=1 and s>=0, in the fan-in-at-most-two AND/OR/NOT basis with constants, free fan-out, counted NOT gates, and input wires allowed as outputs. The edge graph is the Hamming graph on truth tables.\nlimitation: Does not close the direct MCSP circuit lower-bound obligation Q-10bbdfaf2a; it is a local boundary localization statement only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796111440.314485,
+  "session": "pnp-desk/research/R5256",
+  "model": "gpt-6-luna",
+  "id": "S0969",
+  "proved_step": "statement: Hamming-distance Lipschitz lemma for circuit complexity. Fix m>=1 and the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, counted NOT gates, and input wires allowed as outputs. For Boolean functions f,g:{0,1}^m->{0,1}, let d=|{x:f(x) != g(x)}|. Then |C(f)-C(g)| <= 2md. Proof: Enumerate the d points where f and g differ and form f=f_0,...,f_d=g by changing those output values one at a time. For a step changing value at a, if the change is 0 to 1, use f_{j+1}=f_j OR M_a, where M_a is the minterm true exactly at a; it costs at most m NOT gates, m-1 AND gates, and one OR gate, at most 2m. If the change is 1 to 0, use f_{j+1}=f_j AND K_a, where K_a is the clause false exactly at a; it costs at most m NOT gates, m-1 OR gates, and one AND gate, at most 2m. Thus C(f_{j+1})<=C(f_j)+2m, and summing gives C(g)<=C(f)+2md. Applying the same argument to the reverse sequence gives C(f)<=C(g)+2md.\nscope: All m>=1 and all pairs of Boolean functions on m input bits, in the specified basis and size convention.\nlimitation: This Lipschitz bound controls complexity variation between truth tables; it does not lower-bound the circuit complexity of the MCSP decision function or close Q-10bbdfaf2a.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796111548.4062605,
+  "session": "pnp-desk/research/R5256",
+  "model": "gpt-6-luna",
+  "id": "S0970",
+  "proved_step": "statement: Zero-sensitivity band for the MCSP threshold predicate. Fix m>=1, s>=0 and the stated fan-in-two AND/OR/NOT circuit model with constants, free fan-out, counted NOT gates. Let M_s(f)=1 iff C(f)<=s, and let sens(M_s,f) be the number of inputs a in {0,1}^m for which M_s(f) differs from M_s(f with its truth-table bit at a flipped). If C(f)<=s-2m, then sens(M_s,f)=0. If C(f)>s+2m, then sens(M_s,f)=0. Proof: A single truth-table flip changes circuit complexity by at most 2m (the point-minterm OR / point-excluding clause AND construction, applied in either direction). In the first case every neighbor g has C(g)<=C(f)+2m<=s, so both labels are 1. In the second case every neighbor g has C(g)>=C(f)-2m>s, so both labels are 0. Thus any nonzero sensitivity is confined to complexities max(0,s-2m+1)<=C(f)<=s+2m. This is a local structural consequence and does not imply a circuit lower bound for M_s.\nscope: All m>=1 and integers s>=0; if s-2m<0 the first condition is vacuous. Complexity and sensitivity use the specified truth-table and circuit conventions.\nlimitation: The result only localizes the support of the sensitivity of the MCSP threshold predicate; it does not establish a general circuit lower bound or close Q-10bbdfaf2a.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
