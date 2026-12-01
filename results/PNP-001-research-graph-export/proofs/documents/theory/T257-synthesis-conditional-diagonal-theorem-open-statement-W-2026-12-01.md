@@ -121,3 +121,101 @@ Under the assumption of a polynomial-time SAT algorithm, every uniform sound cer
 - The result relativises. So the missing converse (W) needs a non-relativising ingredient.
 - (W) is equivalent to the target.
 - **P ≠ NP is NOT established.**
+
+## 6. Arithmetised local check as the non-relativising ingredient? (DeepSeek note + refinement, checked 2026-12-01)
+
+- **What the note answers.** It addresses arithmetisation **of TQBF formulas**: Shamir's protocol, where the degree doubles per quantifier and linearisation repairs it. The refinement's round equation is v = (1−a)h(0) + a·h(1), with the check g(r) = h(r) after a fresh r. Both are standard and correct. That is a different question from Cor 257.1, which concerns the world **relative to the oracle TQBF**.
+- **Answer to the 257.1 question.** An oracle query step is not a fixed low-degree local rule. The T254 §12/§13 identity can include it only through a low-degree extension Ã of the oracle. So the random-point check is non-relativising but **algebrising** at best. By Aaronson–Wigderson (FROM MEMORY), an algebrising ingredient alone does not suffice for (W). Status: CONDITIONAL on AW.
+- **Binding (refinement's last point), made quantitative.** Arithmetise the run with r variables, where r ≥ log(#cells) ≥ n². There are three ways to turn the protocol into a certificate.
+  1. **Interactive, r rounds.** The quantifier depth grows with n. 183.60 does not apply, but the searcher is fast only if PSPACE-type alternation collapses. (A) gives that only for fixed depth.
+  2. **Static strategy table.** Any batching into rounds of b variables keeps the table at ≥ |F|^{r−1} ≥ 2^{Ω(n²)} entries, which exceeds B = 2^{o(n²)}. Constant depth means b = Θ(n²), and the single messages then have (d+1)^{b} = 2^{Ω(n²)} coefficients.
+  3. **Succinct strategy circuit C: ∃C ∀(r₁,…,r_k) [transcript of C accepted].** This form is sound and has fixed depth 2. So it is a uniform sound fixed-depth format, and 183.60 makes it incomplete on its own diagonal.
+- **Result (PROVED, case 3 via 183.60; cases 1–2 elementary).** The arithmetised local check reproduces the known trade-off: fixed depth ⇒ L2; growing depth ⇒ no fast searcher from (A). It is not by itself the ingredient Cor 257.1 requires.
+- **P ≠ NP is NOT established.**
+- **Addendum (owner's 1-in-3 → TQBF note, checked).**
+  - The forward encoding E_C = (a∨b∨c) ∧ pairwise (¬x∨¬y) is exact.
+  - n self-reduction queries recover a Yes-witness, checked by a+b+c = 1. Correct; this is standard search-to-decision.
+  - The No side has no such recovery. It is exactly the open side of (W): an implicit refutation (C,R) within B (T254 §4).
+  - **Does AW capture (W) itself?** Yes, given the skeleton.
+    - (W) ⇒ target goes through `W_excludes_searcher`, which is parametric in `acc` and therefore relativises. A relativising step also algebrises.
+    - An algebrising proof of (W) would therefore give an algebrising proof of the target, which AW exclude (FROM MEMORY).
+    - Status: CONDITIONAL on AW.
+
+## Appendix A. Lean source (`PNP-001/lean/Diagonal183.lean`, checked with Lean 4.35.0)
+
+```lean
+/-!
+# PNP-001, Lemmas 183.59 / 183.60 / (W): logical skeleton, machine-checked
+
+Abstract setting, parametric in the clocked run predicate `acc`:
+* `acc M x = true`  ⇔  machine `M` accepts input `x` within the clock τ₂ = n·2^{n²}.
+* `code x`          :  the machine addressed by input `x` (diagonal coding).
+* `D x := !acc (code x) x`  (the diagonaliser D_U).
+* A certificate format is a predicate `E` ("a certificate of size ≤ B exists").
+  * **Soundness:** `E x → acc (code x) x = false`.
+* A searcher `k` decides `E` **within the clock**: `acc k x = true ↔ E x`.
+  * This is the quantitative premise. Paper proof: under the assumption, k runs in poly(B)^c ≪ τ₂ (T183 §37).
+  * It enters here only as a hypothesis.
+
+Because every statement is parametric in `acc`, each proof is valid for every
+oracle model: the skeleton **relativises** (formal form of the remark in T183 183.59).
+-/
+
+namespace PNP001
+
+variable {X Mach : Type} (acc : Mach → X → Bool) (code : X → Mach)
+
+/-- The diagonaliser D_U. -/
+def D (x : X) : Bool := !acc (code x) x
+
+/-- **Lemma 183.59 / 183.60 (skeleton).** A sound format whose clocked searcher is `k`
+is incomplete on the diagonal input of `k`: no certificate exists, yet `D x = true`. -/
+theorem diagonal_incomplete (E : X → Prop)
+    (sound : ∀ x, E x → acc (code x) x = false)
+    (k : Mach) (decides : ∀ x, acc k x = true ↔ E x)
+    (x : X) (hx : code x = k) :
+    ¬ E x ∧ D acc code x = true := by
+  have hE : ¬ E x := by
+    intro h
+    have h1 := sound x h
+    rw [hx] at h1
+    have h2 := (decides x).mpr h
+    rw [h1] at h2
+    exact Bool.false_ne_true h2
+  refine ⟨hE, ?_⟩
+  have h3 : acc k x = false := by
+    cases h : acc k x with
+    | false => rfl
+    | true => exact absurd ((decides x).mp h) hE
+  simp [D, hx, h3]
+
+/-- **(W) cannot hold together with a clocked searcher.** Completeness on the
+searcher's own diagonal input contradicts 183.60. This is the formal content of
+"(W) ⇔ no fast searcher". -/
+theorem W_excludes_searcher (E : X → Prop)
+    (sound : ∀ x, E x → acc (code x) x = false)
+    (k : Mach) (decides : ∀ x, acc k x = true ↔ E x)
+    (x : X) (hx : code x = k)
+    (complete : D acc code x = true → E x) : False :=
+  let h := diagonal_incomplete acc code E sound k decides x hx
+  h.1 (complete h.2)
+
+/-- Uniform form (183.60): for every sound format and every clocked searcher of it,
+completeness fails on some diagonal input, provided the coding is surjective onto machines. -/
+theorem every_format_incomplete (surj : ∀ M : Mach, ∃ x, code x = M)
+    (E : X → Prop) (sound : ∀ x, E x → acc (code x) x = false)
+    (k : Mach) (decides : ∀ x, acc k x = true ↔ E x) :
+    ∃ x, ¬ E x ∧ D acc code x = true :=
+  let ⟨x, hx⟩ := surj k
+  ⟨x, diagonal_incomplete acc code E sound k decides x hx⟩
+
+end PNP001
+```
+
+## 7. No side by restriction recursion (owner note 2026-12-01, checked)
+
+- **Rule.** SAT(F|ρ) = SAT(F|ρ,x=0) ∨ SAT(F|ρ,x=1). Two child refutations give one of the parent: derive x under ρ from the x=0 branch, ¬x from the x=1 branch, then resolve to the empty clause. Correct; this is tree-like resolution / DPLL.
+- **Size.** Depth d = n² gives ≤ 2^{n²} leaves when unfolded. That is an upper bound, not a lower bound on addressable (C,R). Correct.
+- **Reuse, precisely.** Reusing one subproof for two sub-instances needs a checkable axiom mapping and its back-substitutions. This is the step tree-like Res → DAG Res → resolution with a symmetry/renaming rule → substitution Frege, which is p-equivalent to extended Frege (Krishnamurthy 1985; Cook–Reckhow / Krajíček–Pudlák, FROM MEMORY). So the owner's reuse mechanism has the power of renaming/substitution systems.
+- **Position w.r.t. (W).** Any addressable encoding of such a reuse-proof is a uniform sound fixed-depth format. Under (A), 183.60 applies to it on its own diagonal. The global budget is exactly (W). OPEN.
+- **P ≠ NP is NOT established.**
