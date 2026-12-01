@@ -9050,5 +9050,42 @@
   "proved_step": "statement: PAIR-TAG ENCODING FOR FIXED-POINT-FREE INVOLUTIONS. For every integer p>=1, every set Q of size 2p, and every fixed-point-free involution \u03b4:Q\u2192Q, with S=ceil(log2(2p)), there is an injective encoding \u03c8:Q\u2192{0,1}^S whose transition has a total extension computable with one fan-in-two AND/NOT gate (output wires and constants are free). Proof: The orbits of \u03b4 are p disjoint unordered pairs; enumerate them as P_0,...,P_{p-1}, and choose an ordering (q_i^0,q_i^1) of each pair. Put r=ceil(log2 p), with r=0 when p=1. Encode q_i^b by the concatenation of the r-bit binary representation of i and bit b. Since r+1=ceil(log2(2p))=S, these are S-bit strings and are distinct, so \u03c8 is injective. For each q_i^b, \u03b4(q_i^b)=q_i^(1-b), so the encoded transition preserves the first r bits and complements the last bit. The total map F(z_1,...,z_r,b)=(z_1,...,z_r,NOT b) agrees with \u03c8\u03b4\u03c8^{-1} on \u03c8(Q), including when p is not a power of two; it is defined on unused codes too. F uses one NOT gate and wires. Thus this subclass has an encoding with constant extension size independent of p.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796123754.190742,
+  "session": "pnp-desk/research/R5285",
+  "model": "gpt-6-luna",
+  "id": "S1005",
+  "proved_step": "statement: Prefix-trie node bound. Let A be a set of t distinct binary strings, each of length S, where S is a nonnegative integer. Let T(A) be the number of non-root nodes in the prefix trie of A. If t=0, then T(A)=0. If t>=1, then T(A) <= sum_{d=1}^S min(t,2^d) <= t(S-floor(log2 t))+2t-2. Proof: At depth d, every trie node is the length-d prefix of at least one member of A, so there are at most t such nodes. There are also only 2^d binary strings of length d, so there are at most 2^d nodes. Thus the number of nodes at depth d is at most min(t,2^d); summing over d=1,...,S proves the first inequality. For the second, put k=floor(log2 t). The depths d<=k contribute at most sum_{d=1}^k 2^d = 2^(k+1)-2 <= 2t-2, since 2^k<=t. The remaining depths k+1,...,S contribute at most t each, for a total of t(S-k). Adding these bounds gives the claimed inequality. If k>=S, the remaining-depth sum is empty and the same bound holds. The empty set has no trie nodes, proving the t=0 case.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796124115.6830697,
+  "session": "pnp-desk/research/R5286",
+  "model": "gpt-6-luna",
+  "id": "S1006",
+  "proved_step": "statement: Universal truth-table extension bound. For every finite set Q of size m>=1, S=ceil(log2(max(2,m))), every injection psi:Q->{0,1}^S, and every transition delta:Q->Q, the encoded transition on psi(Q) extends to a total S-output Boolean circuit with fan-in-two AND/NOT gates and O(mS) gates.\nproof: For each q in Q form the equality predicate E_q(x)=[x=psi(q)] by conjoining the S literals matching psi(q), with shared input negations; this uses O(mS) gates. For each output coordinate j, form y_j=OR_{q: psi(delta(q))_j=1} E_q(x), using at most m-1 binary OR gates, each expressible with constant many AND/NOT gates by De Morgan. On x=psi(q0), injectivity gives E_q0=1 and every other E_q=0, so y=psi(delta(q0)). These formulas define an output for every x, hence a total extension. Total size is O(mS). For m=1 the constant map uses O(1) gates.\nscope: All finite deterministic transition maps, all injective stationary encodings of length S=ceil(log2(max(2,m))). This is an upper bound only; it does not imply a lower bound or close either recoding cost gap.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796124172.7550604,
+  "session": "pnp-desk/research/R5286",
+  "model": "gpt-6-luna",
+  "id": "S1007",
+  "proved_step": "statement: Fixed-point-free involution recoding. For every even m=2p>=2 and every fixed-point-free involution delta on an m-element set Q, there exists an injection psi:Q->{0,1}^S, S=ceil(log2 m), such that the encoded transition extends to an S-bit map computed by one NOT gate, with all other output bits wires.\nproof: The orbits of delta are p disjoint pairs. Assign each pair a distinct index in {0,1}^ceil(log2 p), and assign the two elements of that pair tag bits 0 and 1. The concatenated code has ceil(log2 p)+1=ceil(log2(2p))=S bits, so it is an injection. Define the total map on all S-bit strings to copy the index bits and negate the tag bit. For every encoded state this preserves its pair index and swaps the tag, exactly applying delta. The map uses one NOT gate and wires.\nscope: Even m>=2; fixed-point-free involutions; stationary injective encodings of length ceil(log2 m). Makes no lower-bound or P-versus-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796124370.5547824,
+  "session": "pnp-desk/research/R5286",
+  "model": "gpt-6-luna",
+  "evidence": "Independent exhaustive verification experiment cm-19d9f8f4b6544f56 checked the earlier pair-slot construction for every involution at m=1,...,8, finding counts 1,2,4,10,26,76,232,764 and no failure. The proof above gives the general argument; the experiment is finite sanity evidence, not proof of the quantified lemma.",
+  "id": "S1008",
+  "proved_step": "statement: INVOLUTION WITH FIXED POINTS, LOGARITHMIC GATE UPPER BOUND. Let Q have m>=2 elements and let delta:Q->Q satisfy delta(delta(q))=q for every q. With S=ceil(log2 m), there is an injective encoding psi:Q->{0,1}^S such that the encoded transition extends to a total S-bit Boolean map using O(S) fan-in-two AND/NOT gates. Proof: Let p be the number of two-element orbits and f=m-2p the number of fixed points. Since m<=2^S, we have p+f=m-p<=2^S-p, hence f<=2^S-2p. Assign the p pairs distinct indices i in {0,...,p-1}; encode their two elements by the S-bit representations of 2i and 2i+1. Assign the fixed points distinct remaining codes, which is possible because there are 2^S-2p remaining codes. Define the total map on every S-bit string x by toggling its least significant bit exactly when floor(x/2)<p; otherwise leave x unchanged. The predicate floor(x/2)<p is computed by an O(S)-gate binary comparator (for p=0 it is constantly false). Toggling the low bit under this predicate, with the other bits wired through, costs O(S) gates over AND/NOT (conditional toggle uses constant-size Boolean logic). On pair codes the index is i<p, so the map exchanges 2i and 2i+1, exactly implementing delta. On fixed-point codes, the index is at least p, so the map fixes the code. This defines the required total extension and proves the bound. Scope: stationary injective encodings of length ceil(log2 m), arbitrary involutions including the identity; this is an upper bound only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

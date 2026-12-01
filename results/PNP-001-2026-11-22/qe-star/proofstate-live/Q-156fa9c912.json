@@ -11002,5 +11002,28 @@
   "proved_step": "statement: Truth-table residual transition lemma. Let L:{0,1}^N->{0,1} be any Boolean function. At level t, encode its residual R_p(z)=L(pz), for p in {0,1}^t, as the 2^(N-t)-bit truth table in suffix order. For t<N, a fan-in-two Boolean circuit with the next input bit b can compute the next residual table R_{pb} using at most 3\u00b72^(N-t-1) gates, with the old table as data input and b as the only transition input. Proof: Write q=2^(N-t-1). For each suffix z of length N-t-1, the output coordinate is R_{pb}(z)=R_p(bz). The old table therefore supplies two candidate bits, R_p(0z) and R_p(1z), for this coordinate. Implement their selection by a standard 2:1 multiplexer using at most three fan-in-two gates: (\u00acb\u2227R_p(0z))\u2228(b\u2227R_p(1z)). Repeating independently for all q suffixes uses at most 3q gates and outputs exactly the truth table of R_{pb}. This bound applies to every L, but the state width is 2^(N-t) bits and the gate bound is exponential in the remaining input length; it gives no polynomial-cost EXT or arbitrary-MCSP transition bound.\nderivation: Store each residual as its truth table. Each next-level coordinate selects one of the two old coordinates indexed by the same remaining suffix, according to b. A fan-in-two mux uses at most three gates, so q coordinates require at most 3q gates.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796123419.5469913,
+  "session": "pnp-desk/research/R5284",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct counting and canonical-residual transition proof. Explicitly limited to a finite family F and makes no complexity claim for computing its transition table.",
+  "id": "S1216",
+  "proved_step": "statement: EXPLICIT-FAMILY RESIDUAL-COUNT BOUND. Let F=(f_1,...,f_M) be a finite indexed family of Boolean strings of length N, and let L_F consist of the length-N strings equal to some member of F. At each prefix length t, the number K_t of distinct residual functions z -> 1[L_F(pz)] over prefixes p in {0,1}^t satisfies K_t <= min(2^t, M+1). Consequently a deterministic exact streaming algorithm for L_F needs at most ceil(log2(min(2^t,M+1))) bits if it stores the canonical residual-function identity (allowing a singleton state to use zero bits). Proof: There are only 2^t prefixes, so K_t<=2^t. Every prefix p whose residual is nonempty is a prefix of at least one f_i. At fixed length t, there are at most M such prefixes, since each f_i has exactly one length-t prefix; therefore there are at most M nonempty residual functions. All prefixes with empty residual induce the same zero function, adding at most one. For the upper-bound automaton, after reading p retain the identity of its residual function in a fixed canonical list of the K_t possibilities. On reading b, map that identity to the identity of z -> R_p(bz), which is exactly the residual after pb. This finite transition table establishes existence of the automaton but gives no uniformity or Boolean-gate-cost bound for constructing or evaluating the table.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796123701.9772584,
+  "session": "pnp-desk/research/R5284",
+  "model": "gpt-6-luna",
+  "id": "S1217",
+  "proved_step": "statement: FINITE EXPLICIT PREFIX TRIE. For M distinct Boolean strings of length N, let P be their set of prefixes, including the empty prefix and full strings. Then the prefix trie has at most 1+MN nodes and at most MN edges. Given the strings explicitly, insertion builds it in O(MN) time on a pointer machine. Proof: each of the M strings contributes at most N nonempty prefixes and N edges; taking their union cannot increase either count. Inserting a string creates at most N nodes and edges, so all insertions take O(MN) time. This concerns explicitly listed strings, not succinctly represented circuit families.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
  }
 ]
