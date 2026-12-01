@@ -40,7 +40,10 @@ Symmetrically, a certificate for b ∈ R_n is a witness x. Joint growth of the t
 
 ## 3. Results
 
-**3a. Hard objects (VERIFIED by execution, finite).** No branching was used anywhere.
+**3a. Hard objects (VERIFIED by execution, finite; RE-VERIFIED 2026-12-02).**
+- The first run had a soundness bug: the fixing rule for negative coefficients was swapped, and a SAT instance was reported UNSAT.
+- After the fix: a soundness check against the DPLL reference on 3000 random instances gives 0 wrong answers. The table below was reproduced identically.
+- No branching was used anywhere.
 
 | Instance | Earlier status | Library S=4 | Library S=6 |
 |---|---|---|---|
@@ -67,3 +70,90 @@ Symmetrically, a certificate for b ∈ R_n is a witness x. Joint growth of the t
 - 260.1 and 260.2: PROVED and VERIFIED.
 - The evolving library is sound by construction. Its asymptotic behaviour is measured, not proved, in §3.
 - **P = NP is NOT established. P ≠ NP is NOT established.**
+
+## 5. Restriction audit of T258/T259 for a recursively evolving hypergraph (owner P0, 2026-12-02)
+
+Each limitation stated earlier, the model restriction it depends on, and whether it survives removing that restriction.
+
+| Earlier conclusion | Depends on restriction | After removal |
+|---|---|---|
+| 258.5/258.6: ≥ 2^{r−dim H} classes | Exact representation of R_n by cosets of a subspace | **Does not transfer.** Hyperedges that are integer relations, polynomials or composed subgraphs describe R_n from outside (outer descriptions, 260.1 dual) and are not covered. Only the coset class is bounded. |
+| 258.9: deletion rules remove no core | Rules that only delete clauses | **Does not transfer** to rules that add hyperedges. The §2 library adds derived relations; deletion is not used. |
+| 259.4/259.5: self-connection = span (inexact) | Composition rule "u + v" over F₃ without multiplicity tags | **Removed in §2.** Composition over ℤ with scalar weights, cancellation and 0/1 bounds keeps integrality information that F₃ forgets. |
+| 259 §3: only constant factors improve | Fixed library (already CORRECTED in T259) | Withdrawn as a general claim. |
+| 259 §5: EF non-automatable | Conditional and EF-specific | Applies to the architecture only through a proved simulation. See below. |
+
+**What still holds unconditionally (PROVED, model-independent):**
+- (U1) For every **fixed** finite rule set with polynomial cost per step and a polynomial bound on the number of steps, completeness on positive 1-in-3 is equivalent to positive 1-in-3 ∈ P. This is not a boundary, only a target statement.
+- (U2) Cost accounting: a hyperedge of support s with integer coefficients of bit length β costs Θ(s·β) to store and evaluate. A hyperedge that "encodes a whole subcomputation" costs at least the description length of what it encodes (counting). Unit-cost oracles are excluded.
+
+**Combination of corpus laws in the §2 library (new object, named here: ℤ-cancellation hypergraph).**
+- 258.1: the clause sum over ℤ lies in {0,1,2,3}, so the equality Σ = 1 is exact over ℤ, not only mod 3.
+- T151 cross-characteristic coupling over {0,1} ⊂ ℤ: the gcd test checks **all primes at once** on each derived relation. Every F_p linear certificate is a special case: an integer combination with all coefficients ≡ 0 (mod p) and right-hand side ≢ 0.
+- Kernel-direction elimination: cancelling composition is exactly the elimination of one direction per step.
+- 258.7 cycle saturation: bound fixing removes satisfiable slack, as 258.8 did.
+- Dual growth 260.1: contradictions grow the outer description (UNSAT); forced values grow the inner point (SAT). Both run in the same structure.
+
+**Simulation statement (PROVED, elementary).**
+- Each §2 step is a Cutting Planes step of size O(support): sum, scalar multiple, and division with rounding for bound fixing (x_u ≤ ⌊(k−lo)/c⌋ = 0).
+- So the **current** §2 rule set is simulated by Cutting Planes. Known CP lower bounds apply to it **only** for formula families that have them.
+- For positive 1-in-3 families no CP lower bound is known to me (NOT REVIEWED in literature). So no boundary is imported.
+- Evolving the rule set beyond CP (new rule types, e.g. products of relations = degree growth, or substitution of derived definitions = extension variables) leaves this simulation. Each new rule type needs its own cost proof.
+
+**Open constructive question, made precise.**
+- Find a rule-generating process P together with a polynomial p.
+- The derivation graph produced by P must decide every positive 1-in-3 instance of size N within p(N) total cost, with all hyperedge costs counted per (U2).
+- The evolutionary search over rule types is the experimental approach. The §2 library is generation 1; products and extension definitions are generation 2.
+
+## 6. Asymmetry of the dual growth (VERIFIED + PROVED, 2026-12-02)
+
+- Measured: random positive 1-in-3 instances, n = 12, m/n = 0.62, S = 4. All 12 were SAT, and the library decided none of them (8 CAP at 200,000 members, 4 OPEN). Without a contradiction the library grows without limit.
+- **Lemma 260.3 (PROVED).** If an instance has two solutions that differ in variable u, then no sound fixing rule forces u.
+  - Proof: a sound rule forces only values common to all solutions.
+  - So inner growth by forcing alone yields a witness only for uniquely satisfiable instances.
+- Consequence: the SAT side needs choice, i.e. self-reduction.
+  - Fix x_u = 1 and ask the UNSAT side. If it refutes, fix x_u = 0. This takes n calls.
+  - So SAT witness construction is polynomial **if and only if** the UNSAT side is complete and polynomial.
+  - The dual growth thereby reduces to a single object: the outer (UNSAT) description.
+- Next measurement: UNSAT-side completeness as n grows (m/n = 0.9, `checks/evolving_library_scaling.py`).
+
+## 7. UNSAT-side measurements (VERIFIED by execution, finite)
+
+**Dense regime (m/n = 0.9, S = 4):** every UNSAT instance refuted for n = 12..36 (56/56). Median library size 200–540 members, roughly flat in n.
+
+**Near the threshold (m/n = 0.65, S = 4, UNSAT instances only, `checks/evolving_library_threshold.py`):**
+
+| n | UNSAT refuted | F₃-blind among them | DPLL proof size (median) | library size (median) | time (median) |
+|---|---|---|---|---|---|
+| 20 | 12/12 | 11 | 32 | 178 | 0.03 s |
+| 30 | 12/12 | 12 | 45.5 | 245.5 | 0.02 s |
+| 40 | 12/12 | 12 | 64.5 | 426 | 0.10 s |
+| 50 | 11/12 (1 CAP at 60,000) | 11 | 74 | 378 | 0.09 s |
+| 60 | 12/12 | 12 | 85.5 | 821.5 | 0.19 s |
+
+**Reading:**
+- The ℤ-cancellation library decides, without branching, almost all UNSAT instances that the F₃ certificate cannot see. This is a genuine capability gain over the F₃/NS₂ operators.
+- At these sizes the DPLL proofs are also small. **No evidence of an asymptotic advantage over branching** has been obtained yet.
+- The decisive test needs a family on which branching provably or measurably grows exponentially.
+
+**Larger n (m/n = 0.65, S = 4, cap 100,000, 6 UNSAT instances per n):**
+
+| n | refuted | DPLL proof size (median) | library size (median) |
+|---|---|---|---|
+| 80 | 5/6 | 161 | 685 |
+| 100 | 3/6 (3 CAP) | 268 | 51,450 |
+| 130 | 2/6 | 364.5 | 50,809 |
+| 160 | 1/6 | 370.5 | 611 |
+
+- **Generation 1 (fixed S = 4, cancellation + bounds) is incomplete, and its coverage falls with n.** This matches the proved (S,B) remark in §3.
+- Larger S blows up the library (cap).
+- On these instances generation 1 is weaker than branching, whose proofs remain a few hundred nodes.
+- **REFUTED (finite):** "generation 1 alone decides UNSAT at scale".
+- What survives: generation 1 closes F₃-blind and NS₂-blind small cores without branching.
+- Next generation (gen 2): use the library **inside** branching (at nodes) and measure whether proof size shrinks asymptotically. The GA now carries the library as gene `zlib` (`checks/evolve_pipelines.py`, hard per-genome budget added).
+
+**Correction to §7 (2026-12-02).**
+- The "DPLL proof size" column counts forced literals as well.
+- Branching nodes of plain DPLL on these random near-threshold instances are only 3–8 (n = 60..180, `checks/zlib_in_branching.py`). So these instances are easy for branching, and the §7 table says nothing about asymptotic advantage.
+- Gen 2 (library at each node) reduced nodes from 3–8 to 1–6 but cost 0.1–2 s versus ≈ 0 s. No gain.
+- The asymptotic test moves to 3-SAT(4.26) reductions, where branching grows (§8b).
