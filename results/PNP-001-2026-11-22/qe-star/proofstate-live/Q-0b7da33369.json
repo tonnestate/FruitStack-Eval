@@ -9115,5 +9115,44 @@
   "proved_step": "statement: FIXED-POINT-FREE INVOLUTION TAG ENCODING. For every integer p>=1 and every fixed-point-free involution \u03b4 on a set Q of size 2p, there is an injective encoding \u03c8:Q\u2192{0,1}^S, S=ceil(log2(2p)), such that \u03c8\u2218\u03b4\u2218\u03c8^{-1} on \u03c8(Q) extends to a total S-bit Boolean map computed with one NOT gate and wires. Proof: The orbits of \u03b4 are p disjoint unordered pairs, since \u03b4\u00b2 is the identity and \u03b4 has no fixed points. Enumerate these pairs and assign each a distinct index in {0,1}^r, where r=ceil(log2 p); choose either member of each pair as tag 0 and its partner as tag 1. Encode a member by its pair index followed by its tag. This is injective. Since S=ceil(log2(2p))=r+1, the encoding has exactly S bits. Under \u03b4, the pair index is unchanged and the tag is complemented. Thus the total map on {0,1}^S that copies the first r bits and negates the final bit extends the encoded transition; it uses one NOT gate. This includes p=1, with r=0.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796135337.225372,
+  "session": "pnp-desk/research/R5310",
+  "model": "gpt-6-luna",
+  "evidence": "Direct combinatorial proof. The earlier exhaustive diagnostic cm-c5f55aad578640f4 timed out and is not evidence for the lemma.",
+  "id": "S1012",
+  "proved_step": "Let A be any set of t distinct binary strings of length S, and let T be the number of non-root nodes in its prefix trie. Then T <= sum_{d=1}^S min(t,2^d). For t>=1, writing k=floor(log2 t), this gives T <= 2^(k+1)-2 + t(S-k) <= 2t-2 + t(S-k). For t=0, T=0. Proof: At depth d, every trie node is a distinct length-d prefix of a member of A. There are at most t such prefixes and at most 2^d possible binary prefixes, so that depth has at most min(t,2^d) nodes. Summing proves the first inequality. For the consequence, depths 1 through k contribute at most sum_{d=1}^k 2^d = 2^(k+1)-2; each remaining depth contributes at most t. Since 2^k <= t, 2^(k+1)-2 <= 2t-2. The empty set has no trie nodes. This includes k=0 and the power-of-two boundaries.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796135705.4069986,
+  "session": "pnp-desk/research/R5310",
+  "model": "gpt-6-luna",
+  "gap": "This constructive special case does not close the general single-permutation lower-bound gap in Claim A, nor the time-varying/redundant-encoding gap D. It establishes an O(S) implementation for one transposition under every stationary injective encoding.",
+  "gap_id": "G0226",
+  "id": "S1013",
+  "proved_step": "statement: Single-transposition extension lemma. Let Q be a finite set with |Q|=m>=2, let S=ceil(log2 m), let psi:Q->{0,1}^S be any injection, and let delta exchange two states a,b while fixing every other state. Then the encoded transition on psi(Q) extends to a total S-bit Boolean map using O(S) fan-in-two AND/NOT gates. Proof: Put u=psi(a), v=psi(b), and let D be the set of coordinates where u and v differ. For each x in {0,1}^S, compute E_u(x)=[x=u] and E_v(x)=[x=v], each with O(S) gates by ANDing the S matching literals. For each j in D define F_j(x)=x_j XOR (E_u(x) OR E_v(x)); for j outside D define F_j(x)=x_j. XOR and OR have constant-size AND/NOT implementations, so the total gate count is O(S). At x=u or v, the equality tests select that input and toggling exactly the coordinates in D maps u to v and v to u. At every other encoded state neither equality test is true, so the output is x, as required. These formulas define the map on every unused code as well, hence give a total extension. The proof uses no assumption on the placement of the two codes.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796136935.289669,
+  "session": "pnp-desk/research/R5313",
+  "model": "gpt-6-luna",
+  "id": "S1014",
+  "proved_step": "statement: Fixed-point-free involution encoding lemma. For every even m=2p>=2 and every fixed-point-free involution delta on an m-element set Q, there is an injective encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that psi delta psi^{-1} on psi(Q) extends to a total S-bit Boolean map with one NOT gate and wires/constants. Proof: Partition Q into the p unordered pairs {q,delta(q)} and index them by i=0,...,p-1. Set k=ceil(log2 p), and encode the two members of pair i by (bin_k(i),b), where b in {0,1} distinguishes the members. Since k+1=ceil(log2(2p))=S, these are S-bit words. Pair indices are distinct and the tag distinguishes the two members, so psi is injective. Define F(z_1,...,z_k,b)=(z_1,...,z_k,NOT b) on all S-bit strings. For every q, delta swaps q with its paired member, so F(psi(q))=psi(delta(q)). F is total and uses one NOT gate; all other output bits are wires. This includes p=1, with k=0 and F=NOT.\nevidence: The direct construction proves the general statement. The finite check cm-8253c839fd674206 checked the pair-index/tag-bit encoding for sizes 2,4,6,8,10 and matched the prediction; it is sanity evidence, not the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796137032.440584,
+  "session": "pnp-desk/research/R5313",
+  "model": "gpt-6-luna",
+  "id": "S1015",
+  "proved_step": "statement: One-fixed-point involution encoding lemma. Let m=2p+1 with p>=1, let Q be an m-element set, and let delta:Q->Q be an involution with exactly one fixed point. Put S=ceil(log2 m). There is an injective encoding psi:Q->{0,1}^S such that the encoded transition extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Write k=ceil(log2(p+1)). Since 2p+1 lies strictly between 2p and 2(p+1), ceil(log2(2p+1))=ceil(log2(p+1))+1=k+1, so S=k+1. Index the p transposition pairs by i=1,...,p, and encode their two elements as (bin_k(i),b), b in {0,1}. Encode the unique fixed point as (0^k,0). These codes are all distinct, so psi is injective. Define h(z)=OR_{j=1}^k z_j, implemented by a binary OR tree with O(k) gates (OR is expressible using AND and NOT). Define F(z,b)=(z, b XOR h(z)); XOR is expressible by a constant-size AND/NOT circuit. This is a total map on all S-bit strings. For z=0^k it fixes (z,b), in particular the fixed point code. For every pair index i>=1, h(z)=1, so F flips the tag and swaps exactly the two codes assigned to that transposition pair. Thus F(psi(q))=psi(delta(q)) for every q, and circuit size is O(k+1)=O(S).\nevidence: The direct construction and proof establish the claim for every odd m>=3 with exactly one fixed point. It extends the pair-index/tag-bit involution construction; no finite data is needed for the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -9872,5 +9872,52 @@
   "proved_step": "statement: Fixed-code update upper bound. Let F be nonempty in {0,1}^N, S>=1, and fix at each layer t<N distinct S-bit codes for its L_t live prefixes and one extra code if dead prefixes exist. If h_t=L_t+delta_t<=2^S, the transition has a fan-in-two AND/OR circuit of at most 4Sh_t-S gates, with free NOT/constants and unrestricted fan-out. Proof: There are r=2h_t constrained state/symbol rows. Extend their prescribed next-code map arbitrarily to all (S+1)-bit inputs. For each constrained row form its exact minterm using S AND gates. For each output bit OR the minterms labeled 1, using at most r-1 OR gates. Total is rS+S(r-1)=2Sr-S=4Sh_t-S. This is only an upper bound for the selected codes; it gives no minimum or fixed decoder-budget Pareto point.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796133847.9202988,
+  "session": "pnp-desk/research/R5306",
+  "model": "gpt-6-luna",
+  "id": "S1065",
+  "proved_step": "statement: Fixed-code update upper bound in the specified basis. Let F be nonempty in {0,1}^N, S>=1, and fix at each layer t<N distinct S-bit codes for its L_t live prefixes and one extra code if dead prefixes exist. If h_t=L_t+delta_t<=2^S, the transition has an AND/XOR/NOT circuit of at most 4Sh_t-S non-constant gates, with NOT free and unrestricted fan-out. Proof: There are r=2h_t constrained state/symbol rows. Extend the prescribed next-code map arbitrarily to all (S+1)-bit inputs. For each constrained row form its exact minterm using S-1 AND gates to combine its S+1 literals. For each output bit, combine the minterms labeled 1 by an AND of their negations, then negate the result (De Morgan); this uses at most r AND gates per output bit, with empty/full cases implemented by constants. Total is at most r(S-1)+Sr=2Sr-S=4Sh_t-S. This is an upper bound for the selected codes, not a minimum or a fixed-(S,D) Pareto result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796133965.8638375,
+  "session": "pnp-desk/research/R5306",
+  "model": "gpt-6-luna",
+  "id": "S1066",
+  "proved_step": "statement: Disjoint-indicator extension in the specified AND/XOR basis. Let d,q>=1, let R be any subset of {0,1}^d with |R|=r, and let g:R->{0,1}^q be any partial map. With free NOT and constants, unrestricted fan-out, and fan-in-two AND and XOR gates, g has a total extension circuit of size at most r(d-1)+q max(r-1,0). Proof: For each a in R compute the minterm I_a(x)=AND_{i=1}^d (x_i when a_i=1, NOT x_i otherwise), using d-1 AND gates (zero when d=1). For each output coordinate j, XOR the indicators I_a for the rows a with g(a)_j=1, using max(r_j-1,0) XOR gates, where r_j is the number of such rows; if r_j=0 use constant 0. For every x in R exactly one indicator I_a is 1, namely I_x, while all other indicators vanish. Thus their XOR equals g(x)_j. The total is r(d-1)+sum_j max(r_j-1,0) <= r(d-1)+q max(r-1,0). When R is empty, output constants give size zero. This is an upper bound only; it does not minimize transition cost or impose a decoder budget.\nscope: All finite partial Boolean maps with d,q>=1 in fan-in-two AND/XOR, free NOT/constants and unrestricted fan-out. For a streaming transition, R must include every reachable state/input pair constrained by the model.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796134346.5581136,
+  "session": "pnp-desk/research/R5306",
+  "model": "gpt-6-luna",
+  "id": "S1067",
+  "proved_step": "statement: Destination-sensitive one-hot update bound. Let Q be a set of r>=1 states and let delta: Q x {0,1}->Q be any deterministic binary transition map. Encode states by one-hot bits x_q. Let s=|{q: delta(q,0) != delta(q,1)}|. Then the next-state vector is computed on valid one-hot inputs by a fan-in-two AND/OR circuit with free NOT, constants, and unrestricted fan-out using at most r+3s-1 gates. Proof: For each q with equal destinations d, the contribution x_q is wired directly to output d. For each q with unequal destinations d0,d1, form u_q0=x_q AND NOT a and u_q1=x_q AND a, costing two AND gates; these terms contribute to outputs d0 and d1 respectively. For each destination j, OR all its contribution terms, using max(k_j-1,0) gates when it receives k_j terms. The terms form a partition of the r+s contributions, and at least one destination is nonempty, so total OR cost is sum_j max(k_j-1,0)=r+s-|Im(delta)| <= r+s-1. Total cost is at most 2s+(r+s-1)=r+3s-1. On a valid one-hot input x_q=1 for the current state q, exactly its contribution is active, and it goes to delta(q,a); all other contributions vanish, proving correctness. For s=r this recovers 4r-1; for s=0 it gives r-1. This is an upper bound only, with correctness required on valid one-hot encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796137065.4457421,
+  "session": "pnp-desk/research/R5314",
+  "model": "gpt-6-luna",
+  "id": "S1068",
+  "proved_step": "statement: Let S>=1 and let R be any set of r distinct rows in {0,1}^{S+1}, interpreted as an S-bit state followed by one input bit. For any partial next-state map g:R->{0,1}^S, there is a total circuit in the AND, XOR, NOT, constant basis, with fan-out free, agreeing with g on R and using at most rS + sum_{j=1}^S max(k_j-1,0) gates, where k_j=|{z in R:g(z)_j=1}|. In particular its size is at most rS+S max(r-1,0); for r=0 it is zero.\nderivation: For each row z in R form its exact indicator m_z on the S+1 input bits: negate coordinates whose value in z is 0, then AND the S+1 corresponding literals with a binary tree, using S gates. On any row in R, exactly its own indicator is 1 and every other row indicator is 0. For output coordinate j, XOR the indicators m_z for which g(z)_j=1; this uses max(k_j-1,0) XOR gates, or the free constant 0 if k_j=0. Because the indicators are mutually exclusive on R, this output equals g(z)_j for every z in R. The construction defines a total circuit, with unconstrained values off R. Summing the indicator and output-combination gates gives the claimed bound. Since k_j<=r, the stated coarser bound follows. This argument is direct and does not assume any earlier claimed step.\nscope: Finite partial transition maps on any specified set of distinct (state,input) rows, S>=1, with AND/XOR/NOT/constants, fan-in two for AND and XOR, free fan-out. It is an upper bound only; it does not bound the minimum over encodings or decoder cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796137212.634236,
+  "session": "pnp-desk/research/R5314",
+  "model": "gpt-6-luna",
+  "id": "S1069",
+  "proved_step": "statement: Finite live/dead streaming realization upper bound. Let N>=1, let L_t be the number of live prefixes at length t of a Boolean language on {0,1}^N, and assume each live prefix has a required distinct output label at length N. Put M=max_{0<=t<=N}(L_t + 1_{L_t<2^t}) and S=ceil(log2 M), with S>=1. There exists a deterministic S-bit time-dependent transducer that assigns distinct states to all live prefixes at every t and a separate state to dead prefixes whenever any exist. At layer t, its update map is implementable in AND/XOR/NOT/constants, fan-in two and free fan-out, using at most r_t S + sum_{j=1}^S max(k_{t,j}-1,0) gates. Here r_t is the number of prescribed state/input rows, and k_{t,j} counts prescribed rows whose next-state bit j is 1. Its final decoder outputs each live string's required label and rejects dead strings.\nderivation: For each t choose an injection c_t from the L_t live prefixes into {0,1}^S. When dead prefixes exist, choose one additional code c_t^dead outside that image; the definition of M ensures enough codes. For every live prefix p and input bit b, prescribe the transition from (c_t(p),b) to c_{t+1}(pb) if pb is live, or to c_{t+1}^dead if pb is dead. Prescribe both transitions from the dead code to the next dead code when dead prefixes exist. These prescriptions are consistent because live prefixes have distinct codes, and all dead prefixes share the same dead code and destination. For each prescribed row z among the S+1 input bits, construct its exact indicator by ANDing its literals with S binary AND gates. For output bit j, XOR the indicators of rows whose prescribed next-state bit j is 1; this uses at most max(k_{t,j}-1,0) XOR gates, with constant 0 when k_{t,j}=0. On any prescribed row exactly its own indicator is 1, so the resulting circuit gives the prescribed transition. Induction on t shows every live prefix reaches its assigned code and every dead prefix reaches the dead code. At t=N, define the decoder on these codes to output their required labels or rejection, then extend it arbitrarily elsewhere. Summing the indicator and output-combination gate counts gives the stated bound.\nscope: Finite horizon N and arbitrary binary language with distinct required labels for live terminal strings. This is a realizability upper bound only; it gives no lower bound, efficient decoder, or asymptotic separation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
  }
 ]
