@@ -10008,5 +10008,33 @@
   "evidence": "Construction verified verbatim from proof_state_read: minterms for each row in R use d-1 AND gates each (r(d-1) total); each of q outputs ORs up to r minterms (q*max(r-1,0)); total r(d-1)+q*max(r-1,0). For x in R exactly one minterm is true; outside R the all-zero extension applies. For r=0 the empty map extends to constant 0. This is an upper bound only, no minimum/lower bound claimed.",
   "review_of": "S0677",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796152277.91726,
+  "session": "pnp-desk/research/R5346",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive residual automaton proof included in the step statement. It sharpens the state-count lower bound by giving a matching construction; no G_max claim is made.",
+  "id": "S1076",
+  "proved_step": "For a finite language F subset {0,1}^N, let R(p)={u:pu in F}. At layer t, if K_t is the number of distinct nonempty residuals of length-t prefixes and at least one prefix has empty residual, the minimum number of reachable states in a deterministic layered membership transducer for F is K_t+1. Proof: distinct residuals force distinct states because a suffix distinguishing them would have identical continuations from a shared state. For the upper bound, make one state for each residual (including the empty residual), and on bit b transition R to R_b={u:bu in R}. This is well-defined, and induction on remaining suffix length proves recognition of F; accept exactly residual {epsilon} at the final layer. Thus K_t+1 states suffice. This concerns state count only and does not bound transition gate cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796155092.140151,
+  "session": "pnp-desk/research/R5354",
+  "model": "gpt-6-luna",
+  "id": "S1077",
+  "proved_step": "statement: One-hot residual update bound. Let F\u2286{0,1}^N. At level t, let R_t be the set of distinct residual languages after length-t prefixes, with r_t=|R_t|. There is a deterministic layered membership transducer for F whose level-t state is the one-hot vector of its current residual in R_t, and whose update uses at most 4r_t\u22121 fan-in-two AND/OR gates, with NOT, constants, and fan-out free. The final acceptance decoder is a coordinate test. Proof: For R\u2208R_t and b\u2208{0,1}, define \u03b4_t(R,b)={u\u2208{0,1}^{N\u2212t\u22121}: bu\u2208R}. This is the residual of an extended prefix, so it belongs to R_{t+1}, and \u03b4_t is a well-defined transition table. Given a valid one-hot state (x_R) and input a, form u_{R,0}=x_R AND NOT a and u_{R,1}=x_R AND a, using 2r_t AND gates. For each destination R'\u2208R_{t+1}, output y_{R'} as the OR of all terms u_{R,b} for which \u03b4_t(R,b)=R'. These groups partition the 2r_t terms. If there are h nonempty groups, their OR trees require sum_j(k_j\u22121)=2r_t\u2212h\u22642r_t\u22121 gates. The total is at most 4r_t\u22121. On a valid one-hot state exactly one term is true and is routed to its unique destination, so the output is the valid one-hot encoding of the next residual. Induction gives the correct residual after every prefix. At level N the residuals are subsets of {\u03b5}; accept iff the current residual is {\u03b5}, a coordinate test. Thus S_t=r_t and the update bound holds at each level.\nscope: All finite languages F\u2286{0,1}^N, deterministic layered decision semantics; gate basis AND/OR fan-in two, NOT/constants/fan-out free; updates need only be correct on valid one-hot states. This is an upper bound, not an optimality result, SEARCH transducer bound, or lower bound for SC_{n,s}. Diagnostic: relativizing=no oracle method; natural=no lower-bound measure claimed; algebrizing=no algebraic oracle method; localizing=no proof-complexity argument. No P\u2260NP progress is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796155212.1434855,
+  "session": "pnp-desk/research/R5354",
+  "model": "gpt-6-luna",
+  "id": "S1078",
+  "proved_step": "statement: Binary-coded residual update bound. Let F\u2286{0,1}^N, and let r_t be the number of distinct residual languages after length-t prefixes. Put S=max(1, ceil(log2(max_t r_t))). There is an exact deterministic layered membership transducer using S state bits and, at a layer with r=r_t residuals, at most r(S\u22121)+2r+S(2r\u22121) fan-in-two AND/OR gates per update; NOT and constants are free. Proof: Assign distinct S-bit codes c(R) to the r residuals at level t and to the r' residuals at level t+1. For each current residual R, compute its equality indicator E_R as the AND of the S literals specifying c(R), costing at most S\u22121 AND gates. For each R and input bit b, form T_{R,b}=E_R AND (b if b=1, otherwise NOT b), costing 2r AND gates total. For each output coordinate j, define that output as the OR of precisely those T_{R,b} for which coordinate j of c(\u03b4_t(R,b)) is 1. This uses at most 2r\u22121 OR gates per coordinate, hence at most S(2r\u22121). On a valid encoded residual exactly one E_R is true and exactly one of its two input terms is true, so the outputs equal the code of the next residual. Induction proves correct operation from the fixed initial residual code. At level N the decoder accepts exactly the codes assigned to accepting residuals; this is a finite Boolean function of S bits. Thus state width is S, and the stated update bound holds at every layer.\nscope: All finite languages F\u2286{0,1}^N, decision semantics, fan-in-two AND/OR counted, NOT/constants/fan-out free; updates required only on valid residual codes. State width is ceil(log2(max_t r_t)) except the one-residual zero-bit edge is padded to one bit. This is an upper bound, not an optimality result, SEARCH result, or SC-specific lower bound. Barrier diagnostic: relativizing=no oracle method; natural=no lower-bound measure claimed; algebrizing=no algebraic oracle method; localizing=no proof-complexity argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

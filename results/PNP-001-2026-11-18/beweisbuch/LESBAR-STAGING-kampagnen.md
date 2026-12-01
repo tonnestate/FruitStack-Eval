@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 21389 entries from 6584 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 21398 entries from 6589 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For fixed fan-in-two basis, n, s and fixed truth-table order, the explicit-family EXT automaton transition can be implemented with O(M(s+n)) gates per stream bit, where M is the number of listed size-at-most-s circuits; the exact candidate-match invariant hold
   - For a permutation with c cycles under an injective S-bit encoding, grouping endpoint corrections by shared binary prefixes may improve the O(S(c+1)) upper bound to O(S+T), where T counts prefix-trie nodes and output-coordinate correction aggregation after shar
   - For involutions with t=o(m/log m) nontrivial transpositions, an arbitrary injective encoding admits a total fan-in-two extension of size o(m). Test: establish the SPARSE INVOLUTION EXTENSION BOUND generally, then substitute an explicit t(m) satisfying t(m)log 
   - For the size-s predicate MCSP[m,s], a truth-table input and any one-bit neighbor have different labels only if the original function's circuit complexity lies within 2m+4 of threshold s.
   - For an explicit truth-table family, the prefix-candidate update circuit uses at most M AND gates plus one NOT gate, with the next observed bit shared across all candidates.
   - For s=m^c, the elementary ordered-DAG encoding count is exponentially smaller than 2^(2^m) for all sufficiently large m, but this existential scarcity alone does not imply a circuit lower bound for the MCSP[m^c] predicate on length-2^m truth tables.
-  - For every fixed j, a deterministic 2^{O(m)}-time adaptive reduction making at most 2^{O(m)} queries of polynomial length to a Sigma_j^P oracle has its acceptance language in Sigma_kE for some fixed k. The guessed-transcript argument in S0025 is intended to est
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -44,7 +44,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3663 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3664 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
   - Q-ab188e6912 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c
