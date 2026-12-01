@@ -9687,5 +9687,46 @@
   "proved_step": "statement: Sparse-output extension lemma for a finite transition table. Let d,q>=1, let R be any subset of {0,1}^d with |R|=r, and let g:R->{0,1}^q be prescribed. Put k_j=|{a in R:g(a)_j=1}|. In the fan-in-two AND/OR basis with free NOT, constants, and unrestricted fan-out, g extends to a total map on {0,1}^d with at most r(d-1)+sum_{j=1}^q max(k_j-1,0) nonconstant gates. Proof: For each a in R form its equality minterm m_a as the AND of its d literals, using d-1 AND gates (zero when d=1). For output j, OR exactly the k_j minterms whose rows have g(a)_j=1, using k_j-1 OR gates when k_j>=1; when k_j=0 use constant 0. For every x in R exactly m_x is true among the minterms indexed by R, so the resulting jth output equals g(x)_j. Values off R are unconstrained and are set to zero in every output. Counting the shared minterms once gives the stated total. For r=0, use all-zero outputs and zero gates. This is a constructive upper bound for transition tables restricted to any finite reachable-row set; it makes no lower-bound or asymptotic claim.\nscope: Finite partial Boolean maps R subset {0,1}^d to {0,1}^q; AND/OR fan-in two, free NOT and constants, unrestricted fan-out. Applicable to a layered transducer only when R contains all constrained reachable state/input encodings for that layer. It does not establish optimal G_max or witness-search correctness.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796115662.4922414,
+  "session": "pnp-desk/research/R5266",
+  "model": "gpt-6-luna",
+  "id": "S1049",
+  "proved_step": "statement: Reachable-row transition cost bound for a layered S-bit transducer. Let a single update layer have S state bits and one input bit, and suppose its transition is constrained on r reachable state/input pairs R subset {0,1}^{S+1}. Let k_j be the number of these pairs whose prescribed next-state output bit j equals 1, for j=1,...,S. In the fan-in-two AND/OR basis with free NOT and constants and unrestricted fan-out, the layer has a total transition circuit with at most rS + sum_{j=1}^S max(k_j-1,0) nonconstant gates. Proof: For each row a in R form its equality minterm from its S+1 literals using S AND gates, so all row minterms cost rS gates. For output j, OR the minterms of exactly the k_j rows whose prescribed bit is 1, costing k_j-1 gates if k_j>0 and zero if k_j=0. On any constrained row exactly its own minterm is true, so every output matches the required next state. Values on inputs outside R are unconstrained and the construction assigns zero there. Summing the shared minterm cost and per-output OR costs proves the bound. The statement concerns an upper bound for a fixed reachable-row transition table; it gives no lower bound or asymptotic separation result.\nscope: One update layer of a deterministic layered transducer with S state bits, one input bit, constrained only on a specified set R of reachable state/input pairs, using fan-in-two AND/OR, free NOT/constants, unrestricted fan-out. It does not impose decoder size D or prove optimality of (S,G_max,D).\nevidence: Constructive derivation; specialization of the finite partial-map construction S1048 to input dimension S+1 and output dimension S. The independent finite check cm-a8d4bae93adb4894 checked only dimensions 1 and 2, so it is supplementary and not the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796115806.614243,
+  "session": "pnp-desk/research/R5266",
+  "model": "gpt-6-luna",
+  "id": "S1050",
+  "proved_step": "statement: Zero-gate dependence bound for layered Boolean transducers. Fix N input bits, S state bits, and N deterministic update layers. Suppose every update output is restricted to a wire, a negated wire, or a constant (equivalently, zero nonconstant gates in the basis where wires, NOT, and constants are free). Then after every t updates each state coordinate is either constant or a signed copy of one of the first t input bits. Consequently the final acceptance function, for any decoder D:{0,1}^S->{0,1}, depends on at most S input coordinates. Proof: Induct on t. At t=0 every state coordinate is a constant fixed initial-state bit. At update t+1, each new coordinate is either constant, a signed copy of an old state coordinate, or a signed copy of the newly read input bit. By the induction hypothesis, the first two cases remain constant or a signed copy of one of the first t bits, and the last case is a signed copy of bit t+1. Thus the assertion holds at t+1. At t=N the S state coordinates collectively involve at most S distinct input positions. If two inputs agree on those positions, all final state coordinates agree and the decoder outputs agree, which is exactly the asserted dependence bound.\nscope: Deterministic layered transducers with fixed initial state, N one-bit updates, S registers; zero gates means each update output is a wire, negated wire, or constant, with arbitrary final Boolean decoder. Does not constrain decoder size D and applies only to the zero-gate boundary.\nevidence: Inductive proof. A finite discovery check is requested for AND_3 with S=2 as a diagnostic only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796118979.181054,
+  "session": "pnp-desk/research/R5274",
+  "model": "gpt-6-luna",
+  "id": "S1051",
+  "proved_step": "statement: Final-state information lower bound for SC_{3,1}. Let F be any family of M distinct Boolean functions on n input bits, and let a deterministic one-pass transducer read their truth tables in a fixed order. Suppose its deterministic final decoder outputs a circuit representing the function whose table was read. Then the transducer has at least M distinct final states on these inputs and requires at least ceil(log2 M) state bits. In particular, for the spec's n=3, s=1 family with M=38 distinct truth tables, at least 6 final-state bits are necessary, regardless of redundant or time-dependent encodings. Proof: If two distinct functions f and g ended in the same state, the deterministic decoder would output the same circuit on both inputs. That circuit cannot represent both distinct functions, contradicting decoder correctness. Thus the final-state map is injective on the M truth tables. With S bits there are at most 2^S states, so 2^S >= M and S >= ceil(log2 M). This bound concerns only final-state storage; it implies no lower bound on G_max and does not establish a transition-cost trade-off.\nscope: Finite families of distinct truth tables; deterministic fixed-order one-pass transducer; deterministic decoder returning a circuit for the represented function. For SC_{3,1}, uses the spec's stated exact family size 38. No update-circuit or P vs NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796119201.3170407,
+  "session": "pnp-desk/research/R5274",
+  "model": "gpt-6-luna",
+  "evidence": "Complete basis-level proof above. The finite computation cm-af2cc3f5c608458b enumerated zero-gate coordinate functions for d=1,2,3,4 in explicitly coded AND/OR/free-NOT syntax, not the binding AND/XOR/NOT basis. It is not relied on for this lemma; the lemma follows directly from the specified basis.",
+  "id": "S1052",
+  "proved_step": "statement: Zero-gate reachable-row characterization. Let R be any nonempty subset of {0,1}^d and g:R->{0,1} be one output coordinate of an update in the specified AND/XOR/NOT/constant basis, where wires and constants are free and every nonconstant gate is counted. Then g has a zero-gate implementation on R if and only if g|_R equals the restriction to R of one of the functions 0, 1, x_1,...,x_d. Consequently, if g differs on R from every such restricted function, every implementation of g on R uses at least one counted gate.\nProof. A circuit with zero counted gates can contain only free constants and input wires; with one output its value is therefore one of 0, 1, or x_i, proving necessity. Conversely each listed function is available directly as a free constant or wire, proving sufficiency. The consequence is the contrapositive of necessity together with integrality of gate count. This applies to reachable rows because behavior outside R is unconstrained and cannot change the value of the circuit on R.\nScope: One Boolean output coordinate, arbitrary nonempty reachable row set R in the exact Lemma M update basis. It is only a local one-gate lower bound; it does not lower-bound G_max for a whole encoding or include decoder cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
  }
 ]
