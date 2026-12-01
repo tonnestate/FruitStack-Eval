@@ -256,5 +256,7 @@ Owner question: is there a proved statement that puts Lemma K's inputs and obser
 - L1 and L3 live on x*_A for the machines in their own proofs: no collision with S_V at matching levels.
 - L2 and L4 are stated on x*_{S_V} itself. They are the only ledger rows whose lower bounds share the searcher's inputs, and their missing upper bound is (W) (T257 §3).
 - Filter for any further search of the graph: keep only lower bounds proved on x*_{S_V} (or on inputs reducible to it for the same V, ε and k), and record for each which machine's diagonal it lives on.
+- **Refinement (owner, 2026-12-01): applicability test, not a name filter.** A result qualifies when its premises provably hold on x*_{S_V} for the same V, budget and ε; a general theorem over a class of machines or inputs qualifies even if it never names S_V. The hierarchy argument alone guarantees witnesses on x*_{A_g}; it does not by itself give transfer or global disjointness of all witness sets. For the relevant threshold g ≥ s+1, Lemma 254.2 decides the question.
+- **L2 ≠ L4.** L2 measures a certificate in the fixed format V; L4 measures local decoding of the whole run history. An upper bound on K_lok can give a certificate through the trace checker when format, budget and diagonal match. The converse is OPEN: a short refutation of acceptance need not reconstruct any cell of the history. A search for (W) witnesses must therefore not filter for compressed traces only; derivations that certify non-acceptance directly remain in scope.
 
 **P ≠ NP is NOT established.** (W) is unchanged.
