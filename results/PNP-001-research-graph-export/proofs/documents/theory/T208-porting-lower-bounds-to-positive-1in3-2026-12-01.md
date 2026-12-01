@@ -44,3 +44,7 @@
 - **Claim.** P = NP ⇒ Circuit-SAT ∈ P ⇒ NEXP ⊄ P/poly (Williams, "Improving exhaustive search implies superpolynomial lower bounds"). With NEXP = EXP under P = NP, this gives EXP ⊄ P/poly.
 - **Status: CONFIRMED.**
 - **Caveat: nothing new.** The same conclusion already follows by a relativizing route: under P = NP, Σ_2EXP = EXP by padding, and Kannan gives Σ_2EXP ⊄ P/poly. The proof uses a non-relativizing tool, but the conclusion is relativizingly available. It yields a lower bound, not an upper bound, so it gives no contradiction.
+
+## 6. Owner correction (2026-12-01), accepted
+
+§2 is reworded. A superpolynomial lower bound for every Cook–Reckhow system gives NP ≠ coNP, which is **stronger** than P ≠ NP. P ≠ NP does not require it; it is one, stronger, route. What §2 keeps: a lower bound for one system bounds that system's proof search, not all algorithms.
