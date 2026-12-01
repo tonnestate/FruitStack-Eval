@@ -8821,5 +8821,23 @@
   "proved_step": "statement: SPARSE TRANSITION EXTENSION WITH A CLUSTERED SUPPORT. Let Q be a finite set of m>=1 states, S=ceil(log2 m), psi:Q->{0,1}^S injective, delta:Q->Q, and D={q:delta(q)!=q}, t=|D|. Let A={psi(q):q in D}, and let T(A) be the number of non-root nodes in its prefix trie. Define H=sum_{q in D} dist_H(psi(q),psi(delta(q))). There is a total fan-in-two AND/NOT Boolean map F:{0,1}^S->{0,1}^S agreeing with psi delta psi^{-1} on psi(Q), of size O(S+T(A)+H); in particular, for t>=1 its size is O(S+t(S-floor(log2 t))+H), and for t=0 it is O(S). Proof: For each trie node compute its prefix-match conjunction from its parent conjunction by adding the next matching literal; share the S input negations. This uses O(S+T(A)) gates and produces e_q(x)=[x=psi(q)] at every leaf for q in D. For each coordinate j form z_j(x)=OR_{q in D:psi(q)_j!=psi(delta(q))_j} e_q(x), taking z_j=0 for an empty set, and set F_j(x)=x_j XOR z_j(x). Implement OR and XOR with constant-size AND/NOT circuits per binary operation. At a moved valid state psi(q), injectivity makes exactly its indicator true, so F toggles precisely its differing successor coordinates and equals psi(delta(q)). At a fixed valid state none of the indicators is true, so F leaves its code unchanged. These formulas are total on every S-bit input, including unused codes. The number of OR gates is at most sum_j |{q in D:psi(q)_j!=psi(delta(q))_j}|=H, by counting each moved state once per changed coordinate. If t>=1, at depth d the trie has at most min(t,2^d) nodes. With k=floor(log2 t), summing depths gives T(A)<=2^(k+1)-2+t(S-k)<=2t-2+t(S-k), yielding the displayed bound. When t=0, F is the identity on valid codes and the identity map itself is a total extension. The bound is a construction-size statement only; it implies no circuit lower bound or P-versus-NP consequence.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796084540.904557,
+  "session": "pnp-desk/research/R5206",
+  "model": "gpt-6-luna",
+  "id": "S0982",
+  "proved_step": "statement: Fixed-point-free involution encoding lemma: For every finite set Q of even size m=2p>=2 and every fixed-point-free involution delta:Q->Q, there exists an injection psi:Q->{0,1}^S, S=ceil(log2 m), such that psi(delta(q))=psi(q) XOR 1 for every q. Consequently the encoded transition has a total extension computable by O(1) fan-in-two AND/NOT gates.\nproof: Partition Q into its p two-element orbits {u_i,v_i}, 0<=i<p. Set psi(u_i) to the S-bit binary representation of 2i and psi(v_i) to that of 2i+1. These m codes are distinct and lie in [0,m-1], which is contained in [0,2^S-1], so psi is injective. Since delta exchanges u_i and v_i, their codes differ exactly in the least significant bit; hence psi(delta(q))=psi(q) XOR 1. The total Boolean map toggling that bit and copying all other bits extends the transition to all S-bit strings and needs only constant-size fan-in-two AND/NOT circuitry.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796084645.4565187,
+  "session": "pnp-desk/research/R5206",
+  "model": "gpt-6-luna",
+  "id": "S0983",
+  "proved_step": "statement: INVOLUTION WITH FIXED POINTS, O(S)-GATE RECODING. For every finite set Q of size m>=2 and every involution delta:Q->Q, there is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that the encoded transition on psi(Q) extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Let k be the number of transposition pairs and f=m-2k the number of fixed points. Enumerate the pairs {u_i,v_i}, i=0,...,k-1, and fixed points w_r, r=0,...,f-1. Set psi(u_i)=2i and psi(v_i)=2i+1, and psi(w_r)=2k+r. These are exactly distinct integers in [0,m), hence their S-bit representations define an injection. Define the total extension F on all S-bit strings by F(x)=x xor 1 when x<2k and F(x)=x otherwise. For each transposition pair, its two codes are 2i and 2i+1, so F exchanges them; each fixed point has code at least 2k, so F fixes it. Thus F agrees with psi delta psi^{-1} on every valid code. A comparison of an S-bit unsigned input with the constant 2k has an O(S)-gate fan-in-two AND/NOT circuit; toggling the low bit conditionally uses O(1) further gates and the other bits are wires. Hence F has O(S) gates. If k=0 the comparison condition is always false and F is identity. This generalizes the fixed-point-free involution construction to arbitrary involutions; it makes no lower-bound claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

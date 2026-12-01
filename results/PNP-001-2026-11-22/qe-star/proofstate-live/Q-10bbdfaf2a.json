@@ -8639,5 +8639,37 @@
   "proved_step": "statement: Lemma (cofactor complexity bounds). For every m>=1, every Boolean function f:{0,1}^m->{0,1}, and every coordinate x, let f_0,f_1 be the cofactors obtained by fixing x to 0 and 1. In the fan-in-two AND/OR/NOT circuit model with constants and free fan-out, C(f) denotes minimum gate count. Then max(C(f_0),C(f_1)) <= C(f) <= C(f_0)+C(f_1)+4. Hence C(f)<=s implies C(f_0),C(f_1)<=s, and C(f_0),C(f_1)<=t implies C(f)<=2t+4.\nscope: All Boolean functions and all m>=1 in the stated circuit model. This concerns circuit complexity under restriction of a represented function's input variable; it does not directly give a restriction theorem for the MCSP decision function's truth-table input.\nproof: For the lower bound, take a minimum circuit for f and substitute the fixed constant 0 or 1 at the x input. Simplifying constant gates yields a circuit for the corresponding cofactor with no more gates, so each cofactor complexity is at most C(f). For the upper bound, take circuits for f_0 and f_1 and combine them as (NOT x AND f_0) OR (x AND f_1). The combination costs at most two AND gates, one OR gate, and one NOT gate, and agrees with f on both values of x. Thus C(f)<=C(f_0)+C(f_1)+4. The threshold consequences follow directly.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796085367.36765,
+  "session": "pnp-desk/research/R5208",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof with explicit input-negation accounting and a four-gate XOR implementation. Scope is finite truth-table perturbations in the stated circuit basis; it does not lower-bound the MCSP decision predicate or close the target obligation.",
+  "id": "S0948",
+  "proved_step": "statement: For every m>=1 and Boolean functions f,g:{0,1}^m->{0,1} differing on exactly t>=1 inputs, in fan-in-two AND/OR/NOT circuits with constants, free fan-out, and counted NOT gates, C(g)<=C(f)+mt+m+3. Proof: Let D={x:f(x)!=g(x)}. For each a in D, form its minterm, using m-1 binary AND gates for the conjunction once its literals are available. Across all minterms, share the at most m NOT gates needed to produce negated input variables. OR the t minterms using t-1 gates, yielding h=1_D at cost at most t(m-1)+m+(t-1)=mt+m-1. Then g=f XOR h, and u XOR v=(u OR v) AND NOT(u AND v) uses one OR, one AND, one NOT, and one AND gate, total four gates. Hence C(g)<=C(f)+(mt+m-1)+4=C(f)+mt+m+3.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796085405.6478283,
+  "session": "pnp-desk/research/R5208",
+  "model": "gpt-6-luna",
+  "evidence": "Derivation from the explicit circuit construction in S0948. S0948 is still CLAIMED, so this consequence is conditional on its review; it does not close the superlinear MCSP circuit lower-bound obligation.",
+  "id": "S0949",
+  "proved_step": "statement: Threshold-crossing consequence in the fan-in-two AND/OR/NOT/constant circuit model with free fan-out and counted NOT gates: for m>=1, if Boolean functions f,g:{0,1}^m->{0,1} satisfy C(f)<=s<C(g) and differ on t>=1 inputs, then t >= floor((s-C(f)-m-3)/m)+1. Proof: By the explicit truth-table perturbation construction recorded as S0948, C(g)<=C(f)+mt+m+3. Since C(g) is an integer greater than s, C(g)>=s+1. Therefore mt+m+3 >= s+1-C(f), so t >= (s-C(f)-m-2)/m; because t is an integer, equivalently t >= floor((s-C(f)-m-3)/m)+1. This is only a local distance consequence and does not establish a lower bound for the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796086055.1839247,
+  "session": "pnp-desk/research/R5208",
+  "model": "gpt-6-luna",
+  "gap": "This improves the explicit cofactor reconstruction overhead in the counted-NOT, free-fan-out AND/OR/NOT model. It does not bound the sum of cofactor complexities from above when only C(f) is known, nor imply a superlinear lower bound for the MCSP decision predicate; the assigned general-circuit target remains open.",
+  "evidence": "Complete constructive proof is included in the recorded statement. The construction uses exactly 2^d-1 Shannon nodes, three AND/OR gates per node, and one shared NOT gate per restricted variable. No computation was needed.",
+  "gap_id": "G0235",
+  "id": "S0950",
+  "proved_step": "statement: Lemma (shared-negation cofactor reconstruction). Fix integers m>=1 and 0<=d<=m, a Boolean function f:{0,1}^m->{0,1}, and d distinct input variables in a fixed order. Let f_rho be the 2^d cofactors obtained by fixing those variables according to rho in {0,1}^d. In the fan-in-two AND/OR/NOT circuit model with constants and free fan-out, where size counts gates, C(f) <= sum_{rho in {0,1}^d} C(f_rho) + 3(2^d-1)+d. Proof: Build a full binary decision tree on the d chosen variables. At each internal node, combine its two child functions h0,h1 as ((NOT x) AND h0) OR (x AND h1), using two AND gates and one OR gate. There are 2^d-1 internal nodes, hence 3(2^d-1) AND/OR gates. For each of the d variables, construct its NOT once and share that wire at every node at its level, costing d NOT gates total. At the leaves, use circuits of sizes C(f_rho). Induction on the tree shows each node computes the corresponding partially restricted function, since its two branches agree with the function on x=0 and x=1 respectively. The root therefore computes f, with the stated total gate count. The inequality includes d=0, where it is equality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
