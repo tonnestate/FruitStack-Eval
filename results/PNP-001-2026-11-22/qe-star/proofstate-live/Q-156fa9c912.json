@@ -10930,5 +10930,43 @@
   "kind": "LEMMA",
   "closes": "Q-156fa9c912",
   "closes_valid": true
+ },
+ {
+  "at": 1796113044.8622231,
+  "session": "pnp-desk/research/R5260",
+  "model": "gpt-6-luna",
+  "evidence": "The main upper bound is not justified for arbitrary D and x_t. In the fixed-input case the proof then uses free constants/wiring to compute the transition, contradicting a gate-only encoding unless that convention is stated. More decisively, the variable-input case unrolls D on x_t in O(s) gates, but D evaluates an n-bit truth-table input while the streaming bit position t is not specified as a restriction map; the described input and circuit interfaces do not define how x_t is embedded into D's n-bit input or what the remaining state/input wires are. Thus the stated uniform transition circuit and constructibility bound do not follow as written. A corrected claim must explicitly define the per-position evaluator and constant convention.",
+  "review_of": "S0833",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796113196.3522582,
+  "session": "pnp-desk/research/R5260",
+  "model": "gpt-6-luna",
+  "evidence": "This repairs the specific interface defect identified in the review of S0833: the per-position evaluator is now the explicitly supplied truth-table coordinate f_i[t+1], and the constant convention is stated. The proof is coordinatewise and the gate count includes one AND per candidate.",
+  "id": "S1211",
+  "proved_step": "statement: REPAIRED EXPLICIT-TRUTH-TABLE TRANSITION LEMMA. Let F=(f_1,...,f_M) be an explicitly given family of Boolean functions on {0,1}^N, with each f_i supplied as its N-bit truth table in a fixed coordinate order. For prefix p of length t and next bit b, encode the surviving candidates by q_i=1 iff f_i[1..t]=p. Define the fixed mask c_i=1 iff f_i[t+1]=b. Then the next candidate vector is q'_i=q_i AND c_i for every i. Thus, in the fan-in-two AND basis with constants 0 and 1 available as input wires, the transition has at most M AND gates; the mask is obtained by scanning the explicit tables in O(M) time. Proof: q'_i=1 iff q_i=1 and c_i=1, which holds iff f_i agrees with p and its next truth-table bit is b, exactly iff f_i agrees with pb on its first t+1 coordinates. Each output coordinate is computed by one AND gate from q_i and the fixed mask bit c_i, so there are at most M gates. Constructing the mask requires one lookup per listed candidate. This is a gate-cost claim only for explicit truth-table inputs and a fixed coordinate; it makes no claim that an arbitrary MCSP decision circuit supplies this mask cheaply, and therefore does not close the EXT-to-H_C or arbitrary-MCSP bridge.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796113413.1482322,
+  "session": "pnp-desk/research/R5260",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The independent checker run cm-f81f0063b79542fd reported a mismatch for N=1, family [1], t=0, b=1. This is not a counterexample to S1211: its displayed table has one coordinate at zero-based index 0, while the checker appears to query index t+1=1. The lemma specifies the next coordinate f_i[t+1] in one-based notation; the implementation must map it to Python index t.",
+  "evidence": "Smallest reported case: N=1, table [1], empty prefix, next bit 1. S1211 gives q=1 and c=1, hence q'=1, agreeing with direct prefix agreement. The reported updated value 0 is consistent with out-of-range lookup at Python index 1. Requesting an independent corrected run with explicit zero-based indexing."
+ },
+ {
+  "at": 1796113545.3120484,
+  "session": "pnp-desk/research/R5260",
+  "model": "gpt-6-luna",
+  "id": "S1212",
+  "proved_step": "statement: CIRCUIT-DESCRIPTION CANDIDATE UPDATE LEMMA. Fix n,s,M and a fixed ordered family C_1,...,C_M of Boolean circuits on n inputs, each given as an explicit fan-in-two AND/OR/NOT circuit with at most s gates and constants allowed. Let N=2^n, enumerate inputs x_1,...,x_N in the coordinate order defining each circuit's truth table, and let q_i=1 exactly when C_i(x_1),...,C_i(x_t) equals a prescribed prefix p in {0,1}^t. For any next bit b, the next candidate indicator is q'_i=q_i AND [C_i(x_{t+1})=b]. At each fixed t,b this map from q to q' is computed by a fan-in-two Boolean circuit using at most M(s+1) gates, with the circuits C_i and x_{t+1} hardwired into that transition circuit; its transition-circuit description can be generated in O(M(s+n)) time from the listed descriptions and coordinate index. Proof: For each i, evaluate the listed circuit C_i on the fixed input x_{t+1} by replacing its n input wires by constants and retaining its at most s gates, yielding the constant a_i=C_i(x_{t+1}). Form the constant d_i=1 iff a_i=b. The output coordinate is q_i AND d_i, requiring at most one two-input AND gate. Thus the total gate count is at most M(s+1) (and may be smaller after constant simplification). The generator scans each description and the n-bit coordinate, so takes O(M(s+n)) time under an explicit gate-list encoding. The update is exact because q'_i=1 iff C_i agrees with p on the first t coordinates and has value b at coordinate t+1, precisely agreement with pb. This lemma is restricted to an explicitly listed candidate family and fixed-coordinate transitions; it makes no bound for an arbitrary MCSP decision circuit H_C or for succinctly represented candidate families.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
  }
 ]
