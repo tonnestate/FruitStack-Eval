@@ -49,3 +49,12 @@ Write w_i = z'_i / b_i. Then (b) says that the values (w_i)_{i ∈ supp b} **do 
 - It unifies T199 (weight ≤ 2) and T191 §9 (weight ≥ 3) into **one** operation. Its non-linear part is exactly the fill-in relation "≤ 2 values", of size 3·2^k − 3.
 - What remains open is the same as before: compact access to the composed relations on Ω, i.e. (B).
 - No contradiction; P ≠ NP not claimed.
+
+## 5. Independent review (Codex, 2026-12-01)
+
+**CONFIRMED:** the fibre rule, the count 3·2^k − 3, the weight ≤ 2 characterisation, the identity with T191 §9, and the 3COL kernel vector.
+
+**Corrections accepted:**
+- **"General F_3 CSP": GAP.** Narrowed to "a CSP over F_3 with non-linear fill-in relations". That arbitrary F_3 relations arise is not shown.
+- **3COL kernel vector.** The weight 2 + 2·deg(v), and the statement that every elimination creates fill-in, assume no isolated vertices.
+- **"No corpus law keeps fill-in compact".** This is an observation about the scope of the corpus, not a theorem.
