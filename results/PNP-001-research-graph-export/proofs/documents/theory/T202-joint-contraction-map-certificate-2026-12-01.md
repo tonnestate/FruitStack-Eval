@@ -28,7 +28,7 @@
 
 ## 3. Classification (PROVED)
 
-- The architecture is a Σ_3 certificate ∃u ∀j ∃v with |u| = s_f + s_g + s_ρ. This is **exactly the form of T155 Lemma C1 (OBL-155 / OBL-Ω)**, specialised to diamond identifications. In T190 terms it is (B) with k = 3.
+- The architecture is a Σ_3 certificate ∃u ∀j ∃v with |u| = s_f + s_g + s_ρ (+ s_r after the §5 root-circuit repair). This is **exactly the form of T155 Lemma C1 (OBL-155 / OBL-Ω)**, specialised to diamond identifications. In T190 terms it is (B) with k = 3.
 - **Under P = NP** (hierarchy, T190 Cor 190.3 pattern): max(s_f + s_g + s_ρ, s_*) > 2^{o(n²)} infinitely often for D_U's instances (given L = poly(n), log h ≤ poly(n)). In the P = NP world such a compact joint map does not exist.
 - **Unconditionally:** existence is OPEN. It is a compact-certificate question; not re-examined, by owner instruction. A proof must be non-relativising.
 - **Reach of the rule set.** The diamond rule is a 4-vertex window rule (T201 §3). Whether diamond closure, together with T199 contraction and row reduction, drives D_U's instances down to s_* = 2^{o(n²)} is OPEN. This is the part not covered by any existing law.
