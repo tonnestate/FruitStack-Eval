@@ -119,3 +119,32 @@ Each row needs one implication that is not derived. Existence and non-existence 
 COMBINATIONS:
 - §7(i) × §5(c): use constant axiom width inside the (Def) blocks. Example: a definition whose correctness proof uses that every axiom touches ≤ w₀ cells. Then test whether the resulting compression on M_k's run contradicts a P = NP consequence such as 183.75.
 - Lemma K row × search-version M_k: compute L(x) for x_{k,n} under P = NP. M_k's acceptance sequence is constant after halting, so L is small there. Check whether this low L on the diagonal combines with Lemma K's i.o. lower bound into a contradiction. That needs Lemma K's inputs to include the diagonal inputs.
+
+## 9. Certified affine contraction of (Def) blocks (owner note 2026-12-01; T256 used as a tool)
+
+**Rule (PROVED, all 4 cases checked by truth table).** Take a block e ↔ (a ∧ b). Suppose the proof prefix derives the clause that excludes (α,β). Then the block may be replaced by an affine definition:
+
+| excluded (a,b) | required clause | replacement |
+|---|---|---|
+| (0,0) | a ∨ b | e ↔ a ⊕ b ⊕ 1 |
+| (0,1) | a ∨ ¬b | e ↔ b |
+| (1,0) | ¬a ∨ b | e ↔ a |
+| (1,1) | ¬a ∨ ¬b | e ↔ 0 |
+
+The three original clauses (¬e∨a, ¬e∨b, ¬a∨¬b∨e) follow from the replacement plus the clause in O(1) resolution/weakening steps. The exclusion must be **derived from the prefix**. Being absent from the computed trace is not enough (owner).
+
+| # | Consequence | Status |
+|---|---|---|
+| 1 | **Size-neutral per block.** In an ER-type format an AND definition and an affine definition both cost O(1) clauses, so replacing one block saves nothing. A gain can only come from **composition**: affine blocks compose to one affine map over F₂ (T174 column contraction). Its explicit size is ≤ (inputs+1)·outputs, independent of depth. Budget reductions must therefore be measured on composed affine regions, not on block counts. | PROVED (elementary) |
+| 2 | **The verification cost depends on the format.** Composed XOR regions are exponentially hard for resolution (Tseitin/Urquhart 1987; Ben-Sasson–Wigderson 2001; FROM MEMORY). They are polynomial in ER/Frege (FROM MEMORY). So B_Verifikation forces a format with parity reasoning, at least ER. Otherwise contraction raises B_total. | Candidate bound (literature from memory) |
+| 3 | **For unsatisfiable F every combination is logically excluded** (F ⊨ every clause). So "consequence of the formula" cannot be the criterion either. The criterion is derivability from the **prefix within the budget**. The trivial strategy (refute F, then weaken) makes every block contractible only after the refutation is complete, and gains nothing. So contraction lowers B_total only if the exclusion proofs are cheaper than the refutation and shared. | PROVED (trivial); sharpens the owner's point 1 |
+| 4 | **Exclusions are restricted refutations.** P ⊢ (exclusion of (α,β) at v) is equivalent to refuting P ∧ a_v=α ∧ b_v=β. For the run formula of M_k, fixing a cell gives again a run instance with one cell fixed. The joint encoding the owner asks for is therefore a **recursive refutation over restrictions** (a decision-tree shape). Its size depends on the number of distinct restricted sub-instances up to the format's symmetries, not on the number of blocks. | Equivalence: PROVED for resolution; for ER, closure under restriction of input variables (FROM MEMORY). Size: OPEN |
+| 5 | **Control test 256.16.** The contraction is a proof transformation and exists without P = NP. P = NP enters only through the **existence of short exclusion proofs**. NP = coNP gives a p-bounded proof system (Cook–Reckhow), but **not necessarily in the T254 format**. This is the same quantifier gap as §4 (diagonal completeness). | PROVED (position) |
+
+- **Status.** The local rule is PROVED. Global compression is OPEN. No budget reduction derived from P = NP exists yet.
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§9):
+- (4) × Q4 × clock: Q4 maps a run instance with one cell fixed to a run instance of the same format. If the restricted instance at depth d has a description shorter than the parent's, the recursion has depth ≤ n² and total size Σ_d 2^{o(n²)} = 2^{o(n²)}. That is inside B. Test: does fixing a cell shorten the succinct description (address plus clock), or only the explicit one?
+- (4) × T255 row 2: explicit recovery of a segment costs Ω(L). So restrictions must be addressed succinctly, as (t,p) and value, never as a written-out segment.
+- (1) × (2): the composed affine regions of a run tableau are the cells whose transition is linear in the neighbours. Measure what fraction of the M_k transition table is affine after the certified exclusions. That gives a concrete bound on B_Definitions.
