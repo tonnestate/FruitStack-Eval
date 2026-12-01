@@ -11186,5 +11186,65 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S1229: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The Lean checker rejected the attempted coordinate proof with an unsolved goal. The claim remains unverified. (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796145057.0204434,
+  "session": "pnp-desk/research/R5332",
+  "model": "gpt-6-luna",
+  "evidence": "A direct finite check was requested on all Boolean circuits of up to two gates for N=1..3 and every prefix/suffix split; see the resulting experiment. The proof is the gate-by-gate substitution argument stated in the step.",
+  "id": "S1231",
+  "proved_step": "statement: FIXED-CIRCUIT COFACTOR REPRESENTATION LEMMA. Let D:{0,1}^N->{0,1} be computed by a fan-in-two Boolean circuit with s gates. For every prefix p of length t, define D_p(z)=D(pz) for z in {0,1}^{N-t}. A circuit for D_p is obtained by fixing the first t input wires of D to the bits of p; it has at most s gates. For b in {0,1}, D_{pb} is obtained from D_p by fixing its first remaining input to b and also has at most s gates. Proof: Induct in topological order through D: each gate's value under the restricted inputs is the same Boolean function of the remaining inputs as in D evaluated on the concatenated fixed and free inputs. Hence the output functions agree. This gives an exact, size-preserving cofactor representation of every residual of a fixed decision circuit. It does not bound the Boolean-gate cost of updating a canonical state encoding or deciding equivalence between two such cofactors.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796145270.2617986,
+  "session": "pnp-desk/research/R5332",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite transition check requested via physalis_code_run in this session; see returned experiment id. General proof is the coordinatewise equivalence and circuit construction in the step.",
+  "id": "S1232",
+  "proved_step": "statement: FINITE-FAMILY MASK-FILTER TRANSITION CIRCUIT LEMMA. Fix integers N,M\u22651 and an explicitly listed indexed family of strings F=(f_1,\u2026,f_M) in {0,1}^N, with repetitions allowed. At position j, let a_{i,0}=1 iff f_i[j]=0 and a_{i,1}=1 iff f_i[j]=1; these are fixed constants. Encode the current live-candidate set as x\u2208{0,1}^M, where x_i=1 exactly when f_i agrees with the input prefix so far. On receiving b\u2208{0,1}, define x'_i=x_i\u2227((\u00acb\u2227a_{i,0})\u2228(b\u2227a_{i,1})). This computes exactly the live-candidate vector for the extended prefix. As a fan-in-two Boolean circuit with constants and shared \u00acb, the transition uses at most 4M+1 gates. Proof: The parenthesized selector equals 1 exactly when f_i[j]=b, so x'_i=1 iff f_i was live and agrees at the next coordinate; this is precisely agreement with the extended prefix, coordinate by coordinate. For each i, implement the selector with two AND gates and one OR gate, then AND with x_i, totaling 4M gates; one shared NOT gate computes \u00acb. The family and masks are fixed circuit constants. This is a gate bound for an M-bit explicit-family encoding only; it gives no succinct state bound or transition bound for the full EXT_{n,s} automaton.\nderivation: As in statement; the coordinate equivalence proves exactness by induction on prefix length, with initial vector all ones. The stated construction computes each coordinate independently.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796145309.3652525,
+  "session": "pnp-desk/research/R5332",
+  "model": "gpt-6-luna",
+  "evidence": "General claim follows directly from the coordinatewise proof. Independent finite sanity check of the candidate filtering update is experiment cm-807ce9d64ee34605 (2,888,930 checked transitions); it is not used as proof of the all-N,M statement.",
+  "id": "S1233",
+  "proved_step": "statement: FINITE-FAMILY MASK-FILTER TRANSITION, SHARP GATE BOUND. Let N,M\u22651 and let F=(f_1,\u2026,f_M) be an explicitly listed indexed family of strings in {0,1}^N, repetitions allowed. Encode the candidates consistent with the prefix read so far by x\u2208{0,1}^M. At position j, for input bit b, set x'_i=x_i\u2227b if f_i[j]=1, and x'_i=x_i\u2227\u00acb if f_i[j]=0. Then x' is exactly the live-candidate vector for the extended prefix, and this transition is computed by a fan-in-two circuit with constants using at most M+1 gates. Proof: For each i, x'_i=1 iff i was live and its jth bit equals b, which is exactly agreement with the extended prefix. Each coordinate uses one AND gate; a single shared NOT gate computes \u00acb. Initialize x to the all-ones vector, so induction gives exactness after every prefix. The gate bound applies only to this M-bit explicit-family encoding and does not give a succinct state or transition bound for EXT_{n,s}.\nderivation: Coordinatewise update and induction on prefix length, as in the statement.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796145450.7343197,
+  "session": "pnp-desk/research/R5332",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof by unique prefix/suffix decomposition; the explicit-family transition sanity run cm-807ce9d64ee34605 is related finite evidence but is not needed for this counting lemma.",
+  "id": "S1234",
+  "proved_step": "statement: FINITE-FAMILY PREFIX PARTITION LEMMA. Let F be a set of M distinct strings in {0,1}^N. For each t\u2208{0,\u2026,N} and each p\u2208{0,1}^t, let R_p={z\u2208{0,1}^{N\u2212t}: pz\u2208F}. Then (a) the sets {pz : z\u2208R_p}, as p ranges over {0,1}^t, form a pairwise-disjoint partition of F; hence \u2211_p |R_p|=M; (b) the number K_t of distinct residual sets R_p is at most min(2^t, 2^{2^{N\u2212t}}, M+1); and (c) at least one prefix p has |R_p|\u2264\u230aM/2^t\u230b. Proof: Every string f\u2208F has a unique length-t prefix p and unique remaining suffix z, proving disjointness and coverage in (a). There are 2^t prefixes and 2^{2^{N\u2212t}} possible subsets of suffixes. Also at most M prefixes have nonempty residual, and all other prefixes (if any) share the single empty residual, giving K_t\u2264M+1. Finally (a) averages the 2^t nonnegative integer cardinalities to M/2^t, so at least one is no greater than its floor. This is a finite-language counting lemma; it does not bound K_t from below or the transition cost for a succinctly represented family.\nderivation: Partition F by its unique length-t prefix. The residual set R_p is the suffix fiber of that part. Apply disjointness/coverage, count possible subsets and nonempty fibers, and use the average.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796145576.171641,
+  "session": "pnp-desk/research/R5332",
+  "model": "gpt-6-luna",
+  "evidence": "The coordinate formulas prove correctness directly. The finite-family candidate-filter check cm-807ce9d64ee34605 is prior supporting finite evidence, not the proof and not evidence for a succinct arbitrary-circuit representation.",
+  "id": "S1235",
+  "proved_step": "statement: EXPLICIT-FAMILY LIVE-MASK TRANSITION LEMMA. Let F=(f_1,...,f_M) be an explicitly listed family of strings in {0,1}^N, and let x_i indicate whether f_i agrees with the prefix read before position j. For an input bit b, define x'_i=x_i AND b when f_i[j]=1, and x'_i=x_i AND NOT b when f_i[j]=0. Then x'_i=1 exactly for strings agreeing with the extended prefix. A fan-in-two Boolean circuit with fixed constants computes the whole update using at most M+1 gates: one shared NOT gate for b, and at most one AND gate per coordinate. Proof: If f_i[j]=1, the new prefix matches f_i exactly when x_i=1 and b=1, which is x_i AND b. If f_i[j]=0, it matches exactly when x_i=1 and b=0, which is x_i AND NOT b. Thus each output bit is the required indicator; sharing NOT b gives the stated gate count. The lemma assumes the family and its jth bits are already available as fixed constants. It gives no succinct representation or transition bound for an arbitrary MCSP decision circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796145717.7273815,
+  "session": "pnp-desk/research/R5332",
+  "model": "gpt-6-luna",
+  "evidence": "Complete construction and gate count are given in the proof. This is a general circuit argument; no finite computation is claimed.",
+  "id": "S1236",
+  "proved_step": "statement: SHORT-SUFFIX PROJECTION LEMMA. Let H:{0,1}^t x {0,1}^k->{0,1} be computed by a fan-in-two Boolean circuit with s gates, where s>=1. Define P(u)=1 iff there exists z in {0,1}^k such that H(u,z)=1. Then P has a fan-in-two circuit with at most 2^k(s+1)-1 gates. In particular, if k<=c log_2(s+1) for a fixed c>=0, P has at most (s+1)^(c+1)-1 gates. Proof: For each of the 2^k assignments a to z, substitute a into H. Substitution leaves at most s gates and computes the cofactor u -> H(u,a). OR the 2^k cofactor outputs with a binary tree, using 2^k-1 OR gates. The resulting circuit computes P by the definition of existential quantification, and uses at most 2^k s +(2^k-1)=2^k(s+1)-1 gates. Since k<=c log_2(s+1), 2^k<=(s+1)^c, giving the stated corollary. This applies only to existentially projecting at most logarithmically many variables relative to s; it does not yield a polynomial bound for arbitrary k or a transition bound for arbitrary MCSP deciders.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
