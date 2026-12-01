@@ -9154,5 +9154,25 @@
   "proved_step": "statement: One-fixed-point involution encoding lemma. Let m=2p+1 with p>=1, let Q be an m-element set, and let delta:Q->Q be an involution with exactly one fixed point. Put S=ceil(log2 m). There is an injective encoding psi:Q->{0,1}^S such that the encoded transition extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Write k=ceil(log2(p+1)). Since 2p+1 lies strictly between 2p and 2(p+1), ceil(log2(2p+1))=ceil(log2(p+1))+1=k+1, so S=k+1. Index the p transposition pairs by i=1,...,p, and encode their two elements as (bin_k(i),b), b in {0,1}. Encode the unique fixed point as (0^k,0). These codes are all distinct, so psi is injective. Define h(z)=OR_{j=1}^k z_j, implemented by a binary OR tree with O(k) gates (OR is expressible using AND and NOT). Define F(z,b)=(z, b XOR h(z)); XOR is expressible by a constant-size AND/NOT circuit. This is a total map on all S-bit strings. For z=0^k it fixes (z,b), in particular the fixed point code. For every pair index i>=1, h(z)=1, so F flips the tag and swaps exactly the two codes assigned to that transposition pair. Thus F(psi(q))=psi(delta(q)) for every q, and circuit size is O(k+1)=O(S).\nevidence: The direct construction and proof establish the claim for every odd m>=3 with exactly one fixed point. It extends the pair-index/tag-bit involution construction; no finite data is needed for the proof.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796138910.2174337,
+  "session": "pnp-desk/research/R5318",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check requested in this session: cm-17ca179cb69a482c failed to execute due to a wrapper SyntaxError, so it provides no evidence. A corrected exhaustive verification was requested in this session; it is only a sanity check and not used in the proof.",
+  "id": "S1016",
+  "proved_step": "statement: BOUNDED-HORIZON TABLE-AND-HISTORY RECODING. Fix m>=1, a deterministic binary transition system with state set [m], transition table \u03b4:[m]\u00d7{0,1}\u2192[m], initial state q0, and horizon h>=0. There is a time-dependent representation for each time t\u2264h consisting of the fixed table \u03b4 and the input prefix w\u2208{0,1}^t, using R=2m\u2308log2 m\u2309+h bits (with the table entries encoded in \u2308log2 m\u2309 bits; for m=1 use zero bits per entry). The transition from time t to t+1 is wiring plus insertion of the new input bit, so uses zero Boolean gates. The exact current state is recoverable by a circuit of O(hm\u2308log2 m\u2309) fan-in-two gates. Proof: encode the table as its 2m output labels and store the prefix in h fixed history slots, with unused suffix slots padded by 0; t is part of the representation's time index. The update copies the table, shifts/copies the prefix slots, and inserts the new bit in the next slot, all by wires. To read out q_t, start from q0 and replay the t stored input bits. For each replayed bit b, implement \u03b4(q,b) by a table-selection circuit: for each r\u2208[m], test whether the current state label equals r using O(log m) gates, AND that test with the table entry's output bits, and OR the selected outputs. This costs O(m log m) gates per replay step, hence O(hm log m) overall. Induction on t proves replay returns q_t: it is q0 at t=0, and the next replay operation applies exactly \u03b4(\u00b7,w_t). Thus the construction exposes an explicit memory/readout tradeoff; it does not prove a lower bound for arbitrary polynomial-space encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796139128.0823238,
+  "session": "pnp-desk/research/R5318",
+  "model": "gpt-6-luna",
+  "evidence": "Direct finite counting proof: exact decoding of r distinct outputs forces the chosen representation strings to be pairwise distinct. This is a general argument, independent of finite experiments. It only constrains the number of representations available at the fixed time and gives no transition-circuit lower bound.",
+  "id": "S1017",
+  "proved_step": "statement: FIXED-TIME READOUT REQUIRES ENOUGH REPRESENTATION STRINGS. Let X be a set of r distinct abstract states, let C be a finite set of representation strings of length at most R bits, and let dec:C\u2192X be a deterministic readout map. If every x\u2208X has at least one representation c_x\u2208C with dec(c_x)=x, then |C|\u2265r. In particular, if representations are fixed-length R-bit strings, then R\u2265\u2308log\u2082 r\u2309. Proof: Choose one representation c_x for each x\u2208X. If x\u2260y, then c_x\u2260c_y, since a function dec cannot map the same representation to two different outputs. Thus x\u21a6c_x is injective, so |C|\u2265|X|=r. For fixed-length R-bit strings, |C|\u22642^R, hence 2^R\u2265r and R\u2265\u2308log\u2082r\u2309. For variable lengths at most R, the number of binary strings is 1+2+\u22ef+2^R=2^{R+1}\u22121, so the corresponding bound is 2^{R+1}\u22121\u2265r.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
