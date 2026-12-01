@@ -29,3 +29,13 @@
 - Bingo export: the owner reports T66 / koopman–lucas period duality found; the full live set (379 syntheses) was not accessible to the owner. NOT REVIEWED here.
 
 P ≠ NP not claimed.
+
+## 4. Owner follow-up: one constant suffices (PROVED; supersedes the budget form of §1)
+
+- Use h_b(t) = b + t/(2T), with b ∈ [0, ½).
+- Edge v = (t,x) → w = (t+1, F(x)) crosses upward ⟺ b ∈ J_vw = [u(v) − t/(2T), u(w) − (t+1)/(2T)). Its length is max(0, δ − 1/(2T)).
+- **Interval bound.** δ − 1/(2T) ≤ (T/2)δ², since (T/2)δ² − δ + 1/(2T) = (T/2)(δ − 1/T)² ≥ 0.
+- **Union.** |∪J_vw| ≤ Σ|J_vw| ≤ U/2 < ½. So some b ∈ [0, ½) lies in no J_vw.
+- **Boundary.** u(x₀) = 0 ≤ b, and at an accepting end u = 1 > b + ½. So I_b = {u ≤ h_b} is an exact inductive invariant.
+- **Choice of b.** b can be taken as 0 or as a right endpoint of some J_vw, so it has the bit length of u-values plus O(log T). Finding b is ∃b ∀edges (Σ₂): poly(s, m, log T) under P = NP. The owner's run (312/312) is NOT REPRODUCED, but the proof is complete.
+- **Consequence (as §2, now without the budget circuit).** A compact approximate potential of size s gives a compact exact invariant of size s + O(s + log T). On M_k's diagonal under P = NP, both are excluded (183.65). Unconditional existence of a compact u for D_U's rejecting instances = (B), reject side. OPEN.
