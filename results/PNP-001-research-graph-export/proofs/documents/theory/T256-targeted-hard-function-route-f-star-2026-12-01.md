@@ -218,3 +218,86 @@ A is the SAT algorithm assumed under P = NP, taken as a circuit family.
 COMBINATIONS (§12):
 - 3′ × A's structure: write A(Φ₃(x)) = A₃ ∘ Tseitin(A₂ ∘ …, A₁ ∘ …). Every AND gate of the specialized circuit descends from an AND gate of A's circuit at some instance length. Under P = NP, MC(A at length L) ≤ L^a. Test whether the AND gates fed only by constants after specialization can be counted. The surviving ANDs are bounded by the number of A-gates whose both inputs still depend on x. That is the concrete counting problem that would have to come out at ≤ ⅓·2^{m/2}. By 3′ it must fail unless P ≠ NP; the place where it fails is then a lower bound on A's x-dependent core.
 - 3′ × §11 (merge lemma): apply Lemma 256.11 at the level of AND gates in affine normal form. Two neighbour circuits that differ in one AND gate's affine inputs give an affine version of the fibre condition. Test whether it bounds MC(g_i) from below by MC(g) − O(1).
+
+## 13. Owner note: general merge theorem via a conflict graph (checked)
+
+Setting: C_i (computes g_i) and C_j (computes g_j) have the same wiring and differ in the types of k gates v.
+- c_v^i(x), c_v^j(x): the input pair of gate v on input x in C_i and in C_j. They may differ, since earlier changes propagate.
+- D_v = {u : φ_v^i(u) ≠ φ_v^j(u)}, with |D_v| ≤ 4.
+- A **trace-faithful merge** chooses for every x a side σ(x) ∈ {i, j}. The merged circuit (same wiring, new gate types) must reproduce at x the complete trace of C_{σ(x)}.
+
+**Theorem 256.13 (merge ⇔ non-reachability; PROVED, owner, with two precisions).**
+- S := {x : σ(x) = j} must contain i (at x = i only C_j outputs g(i) = 1) and must not contain j.
+- Constraint: if y ∈ S, c_v^j(y) = u ∈ D_v and c_v^i(x) = u, then x ∈ S. Otherwise gate v would need both values at u.
+- Define the edge y → x iff ∃v, u ∈ D_v: c_v^j(y) = u = c_v^i(x).
+- **A trace-faithful merge exists ⇔ j is not reachable from i.**
+  - (⇒) S is closed under the edges, so it contains everything reachable from i, and hence j would be in S.
+  - (⇐) Take S = closure of {i}. Then φ*_v(u) is well defined: for u ∈ D_v only one side uses u. Induction in topological order shows that the merged circuit follows the trace of σ(x) at every x. Every chosen trace outputs g(x). ∎
+- *Precisions.*
+  - (1) The edge needs u ∈ D_v. For u ∉ D_v the two gate types agree and there is no conflict.
+  - (2) The owner's orientation (x → y iff c_v^i(x) = c_v^j(y), "no path j ⇝ i") is the reverse of this one. The two statements are equivalent.
+- Lemma 256.11 is the case k = 1 (then c^i = c^j = c). There, c(i) ∈ D automatically, because C_i(i) ≠ C_j(i).
+
+**Compression (PROVED).**
+- Nodes: conflict types (v, u) with u ∈ D_v, plus i and j.
+- Edge (v, u) → (w, z) iff ∃x: c_v^i(x) = u ∧ c_w^j(x) = z.
+- Reachability is preserved: within one type, every x with c_v^j(x) = u reaches every x′ with c_v^i(x′) = u in one step. So the type is a complete bipartite hub.
+- |V| ≤ 4k + 2, |E| ≤ 16k² + 8k. Exact and decision-preserving (Q4).
+
+**Corollary 256.14 (unconditional).** For any two neighbour circuits of g_i and g_j with ≤ r gates and the same wiring: j is reachable from i in K. This generalizes Cor 256.12. Not found in the corpus (grep for conflict graph and merge, 2026-12-01).
+
+**Two points that do not hold as stated.**
+- **(a) "k ≥ ⌈(d_K − 1)/4⌉" carries no information.** In any graph with ≤ 4k + 2 vertices a shortest path has ≤ 4k + 1 edges. The inequality holds for every pair of circuits, whether or not CC(g) > r. The content of Cor 256.14 is the **existence** of the path, not its length.
+- **(b) "P = NP enters through the construction of K" does not hold.** Each edge question ∃x ∈ {0,1}^m is decided by brute force in time O(2^m · r). So K costs O(k² · M · r) deterministically, polynomial in the explicit size, without SAT. The SAT route O(k² (r log r)^a) is not cheaper: r log r ≈ M. And by §10 3′ the construction of K is a correct computation. It shows that a path exists; it cannot create a small circuit.
+
+- **Usable content.**
+  - Cor 256.14 is a structural invariant of all near-threshold neighbour circuits with shared wiring. Every such pair carries a conflict path i ⇝ j through at most 4k gate types.
+  - Merges that are **not** trace-faithful (the merged circuit follows neither trace at some x) are not covered. They remain the open part of "two neighbours give a circuit of g".
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§13):
+- 256.14 × §12 (A(Φ₃)): the specialized circuits of g_i and g_j obtained from A share A's wiring and differ only in the constants of the instance. Test whether the instance constants that encode "clear position i" and "clear position j" change gate types only along a path in K. If the conflict path must pass through gates that depend only on instance constants, T174 contracts it. That would be a merge contradicting 256.14, so the place where this fails locates where A must carry x-dependence.
+- 256.14 × non-trace-faithful merges: allow at each x the trace of i up to gate v and of j afterwards (trace switching). Characterize the switching merges by a 2-SAT instance on (x, cut position). Its unsatisfiability for all near-threshold pairs is again unconditional (CC(g) > r). Its smallest unsatisfiable cores are the next structural invariant to compute on small n.
+
+## 14. Owner note: causal transfer, neighbour MC, pairwise differences (checked)
+
+μ(f) = multiplicative complexity, the minimum number of AND gates over XOR/AND/constants circuits.
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | **Causal transfer.** AND gate j reads only m + j − 1 earlier variables. With ℓ = ⌊log₂h − log₂log₂h⌋: CC ≤ (1+o(1))·h²/log₂h. | Form costs: 2·Σ_j(⌈(m+j−1)/ℓ⌉ + 1) ≈ h²/ℓ. Block tables: ⌈(m+h)/ℓ⌉·2^ℓ ≈ (h/ℓ)(h/log h) = o(h²/ℓ). Causality: a subset sum is formed when its last variable is available. ℓ = log h·(1 − o(1)) gives (1+o(1))·h²/log₂h. | PROVED (owner); replaces §12 item 2 asymptotically |
+| 1′ | μ(g) ≥ (1/√2 − o(1))·2^{m/2}. | From CC(g) > q ≈ 2^m/(m+1) and 1: h²/log₂h ≳ 2^m/m with log₂h ≈ m/2. Replaces §12 3′ (factor 1/3). | PROVED |
+| 2 | \|μ(g) − μ(g_i)\| ≤ m − 1. | δ_i is the AND of m literals (m − 1 ANDs); XOR is free. | PROVED |
+| 3 | μ(g_i ⊕ g_j) = μ(δ_i ⊕ δ_j) = m − 2 (m ≥ 2). | {i, j} = i + span(i ⊕ j) is an affine line, cut out by m − 1 independent affine equations. Upper bound: product of m − 1 affine forms, m − 2 ANDs. Lower bound: degree m − 1 (codimension), and t ANDs reach degree ≤ t + 1. | PROVED |
+| 4 | Contrast: the whole family has exponential μ, pairwise differences have linear μ. | Correct. **But generic.** It holds for every function f with ≥ 2 ones and its one-flip neighbours. It contains no information specific to g or to P = NP. The owner states the same caution: small differences do not by themselves give a small common core. | VERIFIED; carries no g-specific content |
+
+- **Owner's methodological rule (ACCEPTED, recorded).** No further equivalent targets. The open task is to derive a property of the assumed SAT algorithm A that is **not available without P = NP**, and to show that it violates a proved invariant: 1′, 256.12/256.14, or CC(g) > q.
+- **Corpus.** The causal block transfer is not found as such. The h²-type relation between MC and size is a known type (FROM MEMORY, NOT REVIEWED).
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§14), restricted to the owner's rule (only properties of A that need P = NP):
+- **A's uniformity × 1′.** The only property of A available solely under P = NP is: one fixed program of constant size |A| decides SAT at every length in time L^a. In A(Φ₃(·)) the same constant-size program runs on three levels, i.e. the circuit is the unrolling of a fixed TM. Test whether unrolling a constant-size TM, after specialization to a fixed template with m free address bits, gives an AND count bounded by a function of (|A|, a, m) **below** the generic count. A tableau-local argument: each step is a constant-size local rule, so the x-dependent nonlinear core is confined to the light cone of the m address bits (cf. T89 light-cone isolation; T89 is CLAIMED with a 2026-11-29 correction, so re-check before use). The quantitative question is the width of that light cone in A's tableau. It must exceed (1/√2)·2^{m/2} AND gates by 1′. If a P = NP-specific bound on it exists, it contradicts 1′.
+- **Light cone × T254 §7(ii):** the light-cone bound uses local checkability of the tableau through constant windows, i.e. candidate (ii) for escaping relativization. That is the step where a non-relativizing property would be used essentially.
+
+## 15. Owner note: deviation decomposition of the specialized circuit (checked)
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | T89 gives a time **lower** bound S(2vT+1)² ≥ N from information propagation, not an upper bound on the nonlinear core. | Correct (owner read T89 including the 11-29 correction). My §14 light-cone combination used T89 in the wrong direction. It is withdrawn as stated. | ACCEPTED; §14 combination 1 corrected |
+| 2 | z_v(x) = z_v(0) ⊕ d_v(x). For AND z_c = z_a z_b: d_c = z_a(0)d_b ⊕ z_b(0)d_a ⊕ d_a d_b. | Expand (z_a(0) ⊕ d_a)(z_b(0) ⊕ d_b) ⊕ z_a(0)z_b(0). This is the discrete Taylor expansion around x = 0. | PROVED (elementary; known type) |
+| 3 | No new AND is needed if d_a ≡ 0, d_b ≡ 0, d_a = d_b, or d_a·d_b ≡ 0 with both non-constant. | Correct. Uniform form (added): **all four cases mean the gate's input pair misses at least one of the 4 combinations over x ∈ {0,1}^m.** Any function on ≤ 3 points of F₂² is affine, since 3 points are affinely independent. So such a gate can be replaced by an XOR/NOT gate without changing any wire value. Cases 1–2 are T174 constant propagation, case 3 is T181 tying. Case 4 goes beyond T181 Prop 181.2: there the space is an affine subspace, here the reachable set is arbitrary. | PROVED |
+| 3′ | (added) **Corollary 256.15 (unconditional).** Call a gate **full** if its input pair takes all four values over x. Then μ(f) ≤ number of full AND/non-affine gates of any circuit for f. With §14 1′: **every** B₂ circuit for g, in particular every specialized A(Φ₃(·)) for every A, has ≥ (1/√2 − o(1))·2^{m/2} full non-affine gates. | Replace non-full gates one at a time by affine gates. Wire values are unchanged, so later full/non-full status is unchanged. | PROVED |
+| 4 | Uniformity and local rules alone do not suffice: a fixed TM can compute very complex functions. The semantic relations between the three SAT levels must be used. | Agreed. Besides uniformity, the P = NP-specific property is **correctness of A on all instances of Φ₁, Φ₂, Φ₃**. A(Φ₂(T)) = 1 ⇔ ∃T′ <_lex T with A(Φ₁(T′)) = 0. That is a constraint linking A's outputs across instance lengths, and it holds only because A is a correct SAT solver. | ACCEPTED |
+
+- **Link to §11/§13.** "Full" is the fibre notion of Lemma 256.11 applied to x ∈ {0,1}^m. Lemma 256.11 needs c(i) ≠ c(j), i.e. a gate whose fibres separate i and j. A non-full gate separates fewer pairs. So 256.11/256.14 and 256.15 constrain the same object: the fibre structure of the gates over the address space.
+- **Corpus.** Taylor decomposition and "AND on ≤ 3 points is affine" are elementary. The generalisation of T181's forcing/tying/cancellation from affine subspaces to arbitrary reachable sets is not found in this form (T181 §3 re-read l.30–42).
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§15), within the owner's rule:
+- **Correctness of A × 256.15 (precise form).**
+  - In A(Φ₃(x)) the inner A-circuits of Φ₁ and Φ₂ are **not gates** of the final circuit. They are Tseitin clauses inside the formula Φ₃(x), i.e. constant input bits of the outer A.
+  - x enters only through the encoding of the clause "T(x) = 1": O(m)·poly-log many input bits of the outer A_L (variable indices written in binary).
+  - So the specialized circuit is A_L with all inputs fixed except those bits. Every full gate (256.15) lies in their forward cone.
+  - Question: does A's correctness on the whole family {Φ₃(x)}, all satisfiable or unsatisfiable according to g(x), constrain how many gates in that cone can be full? 256.15 says ≥ (1/√2 − o(1))·2^{m/2}.
+  - A P = NP-specific upper bound would have to come from A's correctness on the family, not from the cone's geometry (item 1).
+- **256.15 × 256.11.** A pair (i, j) is separable at a gate only if the gate is full or separates them by a 2- or 3-point fibre. Count, for g's ones, how many pairs a non-full gate can separate. This gives a lower bound on the number of full gates needed to separate all one-pairs that 256.14 forces onto conflict paths.
