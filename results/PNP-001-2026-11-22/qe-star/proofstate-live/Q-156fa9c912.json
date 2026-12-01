@@ -10984,5 +10984,23 @@
   "proved_step": "statement: Corrected explicit-family transition circuit. Let F=(f_1,...,f_M) be a finite listed family of Boolean functions on {0,1}^N, represented by explicit truth tables in a fixed coordinate order. Fix a position t<N. The transition takes as input a live-candidate vector a in {0,1}^M and the next input bit b, and outputs a'_i=a_i AND [f_i(t+1)=b] for i=1,...,M. With the truth-table bits f_i(t+1) hardwired, this transition has a fan-in-two Boolean circuit using at most M AND gates and one NOT gate. This bound excludes the cost of constructing/accessing F and does not apply to arbitrary MCSP decision circuits H_C.\nderivation: For each i, let c_i=f_i(t+1), a hardwired bit. If c_i=1, set a'_i=a_i AND b. If c_i=0, set a'_i=a_i AND (NOT b), sharing the single NOT b across all such coordinates. In either case a'_i=1 exactly when candidate i was live and its next table bit equals the observed bit b. Hence all output coordinates are correct, with at most one AND per coordinate and one shared NOT. The construction assumes the c_i are already available as constants; it makes no statement about producing them or about compiling an arbitrary H_C.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796120000.7258317,
+  "session": "pnp-desk/research/R5276",
+  "model": "gpt-6-luna",
+  "id": "S1214",
+  "proved_step": "statement: Residual-count bound. Let L be a Boolean language on strings of fixed length N. For 0<=t<N, let K_t be the number of distinct functions R_p:{0,1}^{N-t}->{0,1}, where R_p(z)=L(pz) and p ranges over {0,1}^t. Then K_{t+1}<=2K_t and K_t<=min(2^t,2^(2^(N-t))). Proof: For each residual R_p, its two restrictions z'->R_p(0z') and z'->R_p(1z') are the only possible residuals at the next level arising from p. Thus the set of all next-level residuals has size at most twice the number K_t of current residuals. There are only 2^t prefixes p, so K_t<=2^t. Each R_p is a Boolean function on N-t bits; there are exactly 2^(2^(N-t)) such functions, so K_t is at most that number as well. Taking the minimum proves the claim.\nderivation: The two one-bit restrictions of any residual exhaust all children at the next level. Counting these children gives K_{t+1}<=2K_t. Counting prefixes and counting all Boolean functions on the remaining suffix give the two bounds on K_t.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796120040.599664,
+  "session": "pnp-desk/research/R5276",
+  "model": "gpt-6-luna",
+  "id": "S1215",
+  "proved_step": "statement: Truth-table residual transition lemma. Let L:{0,1}^N->{0,1} be any Boolean function. At level t, encode its residual R_p(z)=L(pz), for p in {0,1}^t, as the 2^(N-t)-bit truth table in suffix order. For t<N, a fan-in-two Boolean circuit with the next input bit b can compute the next residual table R_{pb} using at most 3\u00b72^(N-t-1) gates, with the old table as data input and b as the only transition input. Proof: Write q=2^(N-t-1). For each suffix z of length N-t-1, the output coordinate is R_{pb}(z)=R_p(bz). The old table therefore supplies two candidate bits, R_p(0z) and R_p(1z), for this coordinate. Implement their selection by a standard 2:1 multiplexer using at most three fan-in-two gates: (\u00acb\u2227R_p(0z))\u2228(b\u2227R_p(1z)). Repeating independently for all q suffixes uses at most 3q gates and outputs exactly the truth table of R_{pb}. This bound applies to every L, but the state width is 2^(N-t) bits and the gate bound is exponential in the remaining input length; it gives no polynomial-cost EXT or arbitrary-MCSP transition bound.\nderivation: Store each residual as its truth table. Each next-level coordinate selects one of the two old coordinates indexed by the same remaining suffix, according to b. A fan-in-two mux uses at most three gates, so q coordinates require at most 3q gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
