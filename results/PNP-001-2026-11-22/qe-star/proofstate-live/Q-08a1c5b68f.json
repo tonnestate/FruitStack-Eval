@@ -9938,5 +9938,33 @@
   "proved_step": "statement: Let Q be a finite state set of size r>=1 and Sigma a finite alphabet of size d>=1. For every deterministic transition map delta:Q x Sigma -> Q, encode states and symbols by one-hot vectors. In the fan-in-two AND/OR basis with free NOT, constants, and unrestricted fan-out, the next-state map agrees with delta on every valid one-hot state/symbol pair using at most 2rd-h gates, where h=|delta(Q x Sigma)|.\nderivation: For each (q,a) form the AND term u_(q,a)=x_q AND y_a, costing rd gates. For each reached destination j, OR together exactly the terms whose transition destination is j. These h nonempty groups partition all rd terms. A group of k terms costs k-1 binary OR gates, so summing over nonempty groups costs rd-h gates. On a valid one-hot pair exactly one term is true, and it is routed to precisely the output coordinate for delta(q,a); therefore the outputs equal the one-hot encoding of the next state. Total cost is rd+(rd-h)=2rd-h.\nscope: All finite deterministic transition maps with r,d>=1; correctness is required only on valid one-hot state and alphabet vectors. Upper bound for this specified encoding and basis only; no minimum update cost or lower bound is asserted.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796140943.0271938,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1070: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The Lean verifier rejected the proof on unresolved finite-cardinality and proposition-to-`decide` equality goals. The claim was not refuted, but no kernel-accepted file was obtained. (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796143929.0086377,
+  "session": "pnp-desk/research/R5330",
+  "model": "gpt-6-luna",
+  "id": "S1072",
+  "proved_step": "statement: Reachable-row transition upper bound. Let S>=1 and let R be any specified set of r distinct (S+1)-bit state/input rows, each assigned a next state in {0,1}^S. There is a total S-output transition circuit agreeing with all assignments on R using at most rS + S max(r-1,0) AND gates in the basis AND, XOR, NOT, constants, with free NOT and unrestricted fan-out. Proof: Apply the sparse reachable-row extension construction separately to each output bit. For each row a in R, form its equality minterm from the S+1 literals using S AND gates. For each output j, OR the minterms whose assigned jth bit is 1, using at most max(r-1,0) OR operations. In the required basis, each OR of two signals u,v is NOT(AND(NOT u,NOT v)), so it uses one AND gate and free NOT. The minterms are mutually exclusive, so on every row of R the selected output is exactly its assigned bit; behavior off R is unconstrained. Summing gives rS + S max(r-1,0). For r=0, use constant-zero outputs and zero gates. This is an upper bound only; it does not imply a lower bound or account for decoder cost.\nscope: Finite layered transitions with S>=1 state bits, binary input, specified next-state values on any r reachable state/input rows; AND/XOR/NOT basis with free NOT/constants and unrestricted fan-out. Applies to a chosen encoding only, and does not establish optimal G_max or Pareto trade-offs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1796143982.3410323,
+  "session": "pnp-desk/research/R5330",
+  "model": "gpt-6-luna",
+  "id": "S1073",
+  "proved_step": "statement: Finite-language streaming upper bound from residual states. Let F be a nonempty subset of {0,1}^N, and for each t let K_t be the number of distinct residual sets R_t(p)={u in {0,1}^{N-t}: pu in F} among prefixes p of length t. Let S=max_t ceil(log2 K_t). There is a layered deterministic membership transducer with S state bits, correct on every length-N input, whose t-th transition uses at most r_t S + S max(r_t-1,0) AND gates, where r_t is the number of distinct reachable (state,input) rows induced by the chosen residual encoding; in particular r_t<=2K_t. Proof: At layer t assign a distinct S-bit code to each residual class. The initial state is the code of residual F. For a class represented by prefix p and next bit b, assign the next state the code of R_{t+1}(pb). This is well-defined: if R_t(p)=R_t(q), then for each b, R_{t+1}(pb)={u:bu in R_t(p)}={u:bu in R_t(q)}=R_{t+1}(qb). Thus the transition is a partial map on at most 2K_t distinct state/input rows. Apply the minterm construction of S0677 to its S output bits; its input dimension is S+1, so the cost is r_tS+S max(r_t-1,0). At the final layer accept exactly the residual class containing the empty suffix, namely residual {epsilon}; all other residuals reject. Hence the machine recognizes F. The bound is constructive for the residual encoding and gives r_t<=2K_t, but says nothing about optimal encodings, decoder synthesis cost, or a lower bound.\nscope: Every finite nonempty membership language F subset {0,1}^N with layered transitions and AND/XOR/NOT circuits, free NOT/constants, unrestricted fan-out. This bounds update gates for one canonical residual encoding; it does not establish a Pareto optimum or Lemma M asymptotically.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
  }
 ]

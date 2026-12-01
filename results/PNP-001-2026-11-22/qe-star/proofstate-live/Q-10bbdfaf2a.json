@@ -8993,5 +8993,36 @@
   "proved_step": "statement: Lemma (MCSP label stability under truth-table perturbations). Fix m>=1. Let C count gates in fan-in-two AND/OR/NOT circuits with constants and free fan-out. If f,g:{0,1}^m->{0,1} differ on exactly d points, then for d>=1, C(f)<=C(g)+d(m-1)+(d-1)+4 when complemented input literals are free, and C(f)<=C(g)+d(m-1)+(d-1)+m+4= C(g)+dm+m+3 when NOT gates count. For d=0, C(f)=C(g). Consequently, if C(f)>s plus the corresponding radius-d cost, every g at distance at most d from f has C(g)>s.\nproof: Let D={a:f(a)!=g(a)} and h be its indicator. For each a in D, form the minterm M_a specifying a, using m-1 binary AND gates. OR the d minterms using d-1 OR gates, giving h. Pointwise f=g XOR h. Implement XOR(u,v) as (u OR v) AND NOT(u AND v), using four gates. This gives correction cost d(m-1)+(d-1)+4 when literals are free. If NOT gates count, construct each of the m complemented variables once and share them among all minterms, adding at most m NOT gates; the cost is then dm+m+3. For an actual distance e<=d, these costs are nondecreasing in e, so a nearby g with C(g)<=s would contradict the asserted strict margin. At distance zero, f=g.\nscope: All m>=1 and all Boolean f,g in the stated fan-in-two circuit model. This is a local stability lemma for the MCSP threshold label around functions with sufficient circuit-complexity margin; it does not lower-bound circuits computing MCSP.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796143284.5410485,
+  "session": "pnp-desk/research/R5328",
+  "model": "gpt-6-luna",
+  "id": "S0982",
+  "proved_step": "statement: Cofactor complexity sandwich. Let m>=1, let f:{0,1}^m->{0,1}, and let f_0,f_1 be its restrictions after fixing x_m to 0 and 1. In the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and NOT gates counted, C(f_0)<=C(f), C(f_1)<=C(f), and C(f)<=C(f_0)+C(f_1)+4. Consequently, if both cofactor truth tables have circuit complexity at most t, then f has circuit complexity at most 2t+4; if f has complexity at most s, both cofactors have complexity at most s.\nscope: Every m>=1 and every Boolean function in the stated circuit model. Truth-table split is the concatenation of the two cofactor tables in the fixed x_m order.\nproof: For the lower inequalities, take a circuit for f and substitute the constant b for x_m; this yields a circuit for f_b with no more gates. For the upper inequality, take circuits for f_0 and f_1, introduce at most one NOT gate to compute not x_m, then compute ((not x_m) AND f_0) OR (x_m AND f_1) using two AND gates and one OR gate. This computes f on both values of x_m and uses at most C(f_0)+C(f_1)+4 gates. The two stated consequences follow immediately.\nlimitation: This restriction/composition relation alone does not imply a superlinear lower bound for the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796143445.506177,
+  "session": "pnp-desk/research/R5328",
+  "model": "gpt-6-luna",
+  "gap": "The direct lower bound for the MCSP decision predicate remains open; this lemma establishes only local stability under a single truth-table-bit flip and supplies no superlinear decision-circuit lower bound.",
+  "gap_id": "G0240",
+  "id": "S0983",
+  "proved_step": "statement: Single-bit toggle lemma. Fix m>=1 and the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and NOT gates counted. For every Boolean function f:{0,1}^m->{0,1} and every address a in {0,1}^m, let f^a agree with f except that f^a(a)=1-f(a). Then C(f^a)<=C(f)+2m+4, and by symmetry |C(f^a)-C(f)|<=2m+4. Proof: Let delta_a be the indicator of the singleton {a}. Build it as the conjunction of m literals; at most m NOT gates produce negative literals and m-1 AND gates combine them, so C(delta_a)<=2m-1. A circuit for NOT f costs C(f)+1, and one for NOT delta_a costs at most C(delta_a)+1. The expression (f AND NOT delta_a) OR (NOT f AND delta_a) toggles exactly the value at a. It uses two AND and one OR gates in addition to those component circuits, giving total at most C(f)+(2m-1)+1+1+3=C(f)+2m+4. Applying the same construction to f^a toggled at a yields C(f)<=C(f^a)+2m+4, proving the absolute-difference bound. Scope is every m, f, and address in the stated basis; this is a local Lipschitz bound, not a lower bound for MCSP's decision predicate.\nscope: Boolean circuit complexity C(f) over fan-in-at-most-two AND/OR/NOT gates, constants, free fan-out, counted NOT gates; truth-table functions on m input bits; any single address toggle.\nproof: Let delta_a be the singleton indicator implemented with at most m NOT gates for negative literals and m-1 AND gates. Toggle via (f AND NOT delta_a) OR (NOT f AND delta_a). This uses C(f)+2m+4 gates total. The same construction in reverse gives the other inequality.\nlimitation: Only establishes local stability under one truth-table-bit change; it does not yield a superlinear circuit lower bound for MCSP[m^c].",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796143504.859437,
+  "session": "pnp-desk/research/R5328",
+  "model": "gpt-6-luna",
+  "gap": "The direct MCSP decision-circuit lower bound remains open. This Hamming-distance bound extends single-bit stability to arbitrary pairs of truth tables but does not close that lower-bound obligation.",
+  "gap_id": "G0241",
+  "id": "S0984",
+  "proved_step": "statement: Hamming-distance circuit-complexity bound. Fix m>=1 and the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and counted NOT gates. For any Boolean functions f,g:{0,1}^m->{0,1}, let h=|{a:f(a)\u2260g(a)}|. Then |C(f)-C(g)|\u2264h(2m+4). Proof: Enumerate the h differing addresses a_1,...,a_h and define f_0=f; for j=1,...,h let f_j be obtained from f_{j-1} by toggling its value at a_j. Thus f_h=g. For each j, let \u03b4_{a_j} be the indicator of address a_j, formed by conjoining its m literals; at most m NOT gates and m\u22121 AND gates give C(\u03b4_{a_j})\u22642m\u22121. From a circuit for f_{j\u22121}, form (f_{j\u22121} AND NOT \u03b4_{a_j}) OR (NOT f_{j\u22121} AND \u03b4_{a_j}). Two copies of the prior circuit, plus NOT gates for their outputs and for \u03b4, would be wasteful; instead use the circuit for f_{j\u22121} once, with free fan-out, and compute (f_{j\u22121} AND NOT \u03b4_{a_j}) OR (NOT f_{j\u22121} AND \u03b4_{a_j}) using two NOT gates, two AND gates, and one OR gate beyond it and \u03b4. This yields C(f_j)\u2264C(f_{j\u22121})+(2m\u22121)+5=C(f_{j\u22121})+2m+4. Iteration gives C(g)\u2264C(f)+h(2m+4). Interchanging f and g gives the reverse inequality, proving the absolute bound. This is a general finite-distance stability lemma; it does not lower-bound the MCSP decision predicate.\nscope: All m-input Boolean functions in the stated circuit model; h is their exact truth-table Hamming distance.\nproof: Toggle the h differing truth-table positions one at a time. Each singleton indicator costs at most 2m\u22121 gates, and one toggle costs at most five additional gates using the prior circuit once with free fan-out. Sum the h per-toggle bounds; reverse the roles of the functions for the other direction.\nlimitation: The bound gives local stability of C(f), but no superlinear circuit lower bound for MCSP[m^c].",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

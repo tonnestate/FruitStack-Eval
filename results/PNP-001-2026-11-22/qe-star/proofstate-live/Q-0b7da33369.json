@@ -9174,5 +9174,42 @@
   "proved_step": "statement: FIXED-TIME READOUT REQUIRES ENOUGH REPRESENTATION STRINGS. Let X be a set of r distinct abstract states, let C be a finite set of representation strings of length at most R bits, and let dec:C\u2192X be a deterministic readout map. If every x\u2208X has at least one representation c_x\u2208C with dec(c_x)=x, then |C|\u2265r. In particular, if representations are fixed-length R-bit strings, then R\u2265\u2308log\u2082 r\u2309. Proof: Choose one representation c_x for each x\u2208X. If x\u2260y, then c_x\u2260c_y, since a function dec cannot map the same representation to two different outputs. Thus x\u21a6c_x is injective, so |C|\u2265|X|=r. For fixed-length R-bit strings, |C|\u22642^R, hence 2^R\u2265r and R\u2265\u2308log\u2082r\u2309. For variable lengths at most R, the number of binary strings is 1+2+\u22ef+2^R=2^{R+1}\u22121, so the corresponding bound is 2^{R+1}\u22121\u2265r.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796142390.6090205,
+  "session": "pnp-desk/research/R5326",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof is given in the step. The earlier finite check cm-9d93e2c34f3a43b0 tested the inverse-composition identity over all 153 permutations on sets of size 1\u20135; it is sanity evidence only and not used for the proof.",
+  "id": "S1018",
+  "proved_step": "statement: RECODING COST TRADEOFF FOR BIJECTIVE STREAM UPDATES. Let Q be an m-element set, let \u03b4_t:Q\u2192Q be a sequence of bijections for t=0,...,T\u22121, and let \u03c8_0:Q\u2192{0,1}^S be injective. Recursively define \u03c8_{t+1}(r)=\u03c8_t(\u03b4_t^{-1}(r)). Then (i) for every q and t, \u03c8_{t+1}(\u03b4_t(q))=\u03c8_t(q), so the transition in the time-t to time-(t+1) code coordinates is the identity on valid codes and has a zero-gate extension; and (ii) if every \u03c8_t is stored as an explicit table of m S-bit codewords and \u03b4_t^{-1} is supplied as an explicit table, \u03c8_{t+1} can be formed from \u03c8_t using m table lookups/copies, hence O(mS) bit operations and O(mS) table space per update. Proof: Substituting r=\u03b4_t(q) into the definition gives \u03c8_{t+1}(\u03b4_t(q))=\u03c8_t(\u03b4_t^{-1}(\u03b4_t(q)))=\u03c8_t(q), since \u03b4_t is bijective. Therefore the encoded transition maps each valid code to itself; identity wires extend it to all S-bit strings. For the table bound, for each r\u2208Q read a=\u03b4_t^{-1}(r) and copy the S-bit entry \u03c8_t(a) into entry r of \u03c8_{t+1}; doing this for all m states copies mS bits and stores mS output bits. This is an upper bound in the explicit-table model, not a lower bound or a bound for succinctly represented recodings. The conclusion is that a zero Boolean transition cost alone does not imply a zero total update cost when recoding is charged.\nproof: For each t and q, the defining recurrence and the inverse identity \u03b4_t^{-1}(\u03b4_t(q))=q yield \u03c8_{t+1}(\u03b4_t(q))=\u03c8_t(q). Thus when the source state q advances to \u03b4_t(q), its bit string is unchanged between the two time-indexed coordinate systems. The identity function on S bits agrees with this transition on every valid code and is itself a total extension, implemented by wires. For explicit tables, initialize each output row r by copying the S-bit input row indexed by \u03b4_t^{-1}(r). There are m rows, each with S bits, so at most mS bit copies and mS output bits of storage suffice. Both conclusions follow for every finite Q and every supplied sequence of bijections; no claim is made about the cost of generating \u03b4_t, compressing the table, or maintaining a single stationary encoding.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796142535.092826,
+  "session": "pnp-desk/research/R5326",
+  "model": "gpt-6-luna",
+  "evidence": "Direct finite-set argument; no computational evidence is needed. The statement is independent of the pending circuit-size claims and does not use them.",
+  "id": "S1019",
+  "proved_step": "statement: IDENTITY RECODING IFF BIJECTIVITY. Let Q be a finite set and let \u03b4:Q\u2192Q. There exist injective maps \u03c8\u2080,\u03c8\u2081:Q\u2192{0,1}^S satisfying \u03c8\u2081(\u03b4(q))=\u03c8\u2080(q) for every q\u2208Q if and only if \u03b4 is bijective. If \u03b4 is bijective, \u03c8\u2080 may be any injection and \u03c8\u2081(r)=\u03c8\u2080(\u03b4\u207b\u00b9(r)); the encoded transition is the identity on valid codes and has a zero-gate extension. Proof: For necessity, if \u03b4(q\u2081)=\u03b4(q\u2082), then \u03c8\u2080(q\u2081)=\u03c8\u2081(\u03b4(q\u2081))=\u03c8\u2081(\u03b4(q\u2082))=\u03c8\u2080(q\u2082). Injectivity of \u03c8\u2080 gives q\u2081=q\u2082, so \u03b4 is injective. An injective self-map of a finite set is bijective. For sufficiency, if \u03b4 is bijective, define \u03c8\u2081(r)=\u03c8\u2080(\u03b4\u207b\u00b9(r)); this is injective because it is a composition of injections with a bijection. For every q, \u03c8\u2081(\u03b4(q))=\u03c8\u2080(q), as required. Identity wires extend the valid-code transition to all S-bit strings. This criterion concerns only the transition between two injective code systems; it gives no bound on the cost of constructing, storing, or updating \u03c8\u2081.\nproof: Necessity: Suppose injective \u03c8\u2080 and \u03c8\u2081 satisfy \u03c8\u2081(\u03b4(q))=\u03c8\u2080(q) for every q. If \u03b4(q\u2081)=\u03b4(q\u2082), the assumed equality implies \u03c8\u2080(q\u2081)=\u03c8\u2080(q\u2082); injectivity of \u03c8\u2080 implies q\u2081=q\u2082. Thus \u03b4 is injective. Since Q is finite and \u03b4 maps Q to itself, \u03b4 is bijective. Sufficiency: Suppose \u03b4 is bijective and choose any injection \u03c8\u2080:Q\u2192{0,1}^S. Define \u03c8\u2081(r)=\u03c8\u2080(\u03b4\u207b\u00b9(r)). This is injective. Substitution gives \u03c8\u2081(\u03b4(q))=\u03c8\u2080(\u03b4\u207b\u00b9(\u03b4(q)))=\u03c8\u2080(q) for every q. Hence the transition is identity on the valid codewords, and the identity map on all S-bit strings is a total zero-gate extension.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796142535.149086,
+  "session": "pnp-desk/research/R5326",
+  "model": "gpt-6-luna",
+  "gap": "The assigned state-recoding question remains open beyond the bijectivity criterion: for non-bijective transitions, exact identity recoding between injective encodings is impossible, but the cost and optimality of non-identity recodings, succinct or time-varying encoding updates, and any lower bound relevant to those models remain unresolved. The new lemma has not been independently reviewed and does not close a recorded recoding-bound obligation.",
+  "gap_id": "G0227"
+ },
+ {
+  "at": 1796142706.4977558,
+  "session": "pnp-desk/research/R5326",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof by fiber partition, interval coding, and constant-bound comparisons. Exhaustive finite corroboration is experiment cm-a2dbbc6af00f45d6; it checked all self-maps and idempotence for m=1..4 (idempotent counts 1,3,10,41), but is not used as the general proof.",
+  "id": "S1020",
+  "proved_step": "statement: IDEMPOTENT MAP INTERVAL RECODING. For every finite set Q of size m>=2 and every idempotent map f:Q->Q (f(f(q))=f(q)), if r=|f(Q)| and S=ceil(log2 m), there is an injective stationary encoding psi:Q->{0,1}^S such that psi\u2218f\u2218psi^{-1} on psi(Q) extends to a total S-bit Boolean map computed by O(rS) fan-in-two AND/NOT gates. Proof: Every a in R=f(Q) is fixed, since for a=f(q), f(a)=f(f(q))=f(q)=a. Thus the fibers F_a=f^{-1}(a) partition Q and each contains a. Order the fibers arbitrarily, list a first within F_a, then list the other members, and concatenate the lists. Assign consecutive integer codes 0,...,m-1 in S-bit binary. Each fiber's codes form an interval [L_a,H_a], and psi(a)=L_a. For each a compute I_a(x)=[L_a<=x<=H_a] using binary comparisons against constants. Equality and lexicographic less-than each have O(S)-gate fan-in-two AND/NOT circuits, so each interval test costs O(S). For each output bit j, output the OR of I_a(x) over roots a whose L_a has bit j equal to 1; an empty OR is 0. This costs O(r) gates per bit. For valid x=psi(q), exactly the indicator of q's fiber is 1, so the output is L_{f(q)}=psi(f(q)). On unused codes the same formulas define an output, hence a total extension. The total is O(rS) gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
