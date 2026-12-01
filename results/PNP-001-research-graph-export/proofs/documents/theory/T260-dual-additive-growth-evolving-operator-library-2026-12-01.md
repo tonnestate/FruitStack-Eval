@@ -157,3 +157,18 @@ Each limitation stated earlier, the model restriction it depends on, and whether
 - Branching nodes of plain DPLL on these random near-threshold instances are only 3–8 (n = 60..180, `checks/zlib_in_branching.py`). So these instances are easy for branching, and the §7 table says nothing about asymptotic advantage.
 - Gen 2 (library at each node) reduced nodes from 3–8 to 1–6 but cost 0.1–2 s versus ≈ 0 s. No gain.
 - The asymptotic test moves to 3-SAT(4.26) reductions, where branching grows (§8b).
+
+## 8b. Gen 2 on 3-SAT(4.26) reductions (VERIFIED by execution, `checks/zlib_in_branching_hard.py`)
+
+Library as node operator, S = 4, cap 2000 per node.
+
+| n3 (nv) | plain DPLL nodes | with library | nodes closed by library | time plain / library |
+|---|---|---|---|---|
+| 20 (382) | 15 | 15 | 0 | 0.01 s / 1.3 s |
+| 40 (762) | 48.5 | 48.5 | 0 | 0.03 s / 10.2 s |
+| 60 (1146) | 95 | 95 | 0 | 0.08 s / 39.5 s |
+
+- **REFUTED (finite):** bounded-support ℤ-cancellation closes no node on reduction gadgets.
+- Cause (observed): each 3-SAT clause becomes several 1-in-3 clauses with fresh variables, so every useful cancellation chain passes through gadget variables, and its support exceeds 4. Larger S explodes (§3a).
+- What survives: the operator closes small, dense, F₃-blind cores (G10, F16, n = 9 cores). It does not scale through gadget encodings.
+- Next generation must change **what** is composed, not the support bound. Candidate rule: compose along gadgets as macro-hyperedges (one equation per original 3-SAT clause after eliminating the gadget variables). Its evaluation cost must be proved.
