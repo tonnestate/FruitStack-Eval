@@ -81,3 +81,9 @@ FruitStack missions iter24 and iter25 run in parallel as an independent check. S
 - **2b.** Affine F gives dimension N+1 only for affine observables.
 - **2c.** The step-generation cost and a known recurrence-order bound are needed.
 - **2d.** An NP-oracle computation under P = NP is simulable with polynomial overhead in its running time, not necessarily in polynomial time.
+
+## Mission results (FruitStack iter24 / iter25, read 2026-12-01)
+
+- **iter24** (joint elimination): 29 steps DONE, 1 ABANDONED. Answer: "Unverifiziert — keine neue Aussage bewiesen". Checks NOT_CHECKABLE / one INVALID:NO_JSON.
+- **iter25** (iterated maps / P=NP): 30 steps DONE, 4 ABANDONED. Answer: no new statement and no computed comparison numbers; the four claims are unchecked (0 pieces of evidence).
+- **Deviations from Q1/Q2 above:** none. The missions add nothing and refute nothing. Outputs: `/root/contracts/longrun-2026-11-15/pnp-iter24-01.out`, `pnp-iter25-01.out`.
