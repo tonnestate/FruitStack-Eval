@@ -8735,5 +8735,65 @@
   "kind": "LEMMA",
   "closes": "G0236",
   "closes_valid": false
+ },
+ {
+  "at": 1796102146.3755767,
+  "session": "pnp-desk/research/R5240",
+  "model": "gpt-6-luna",
+  "id": "S0957",
+  "proved_step": "Lemma (complement changes circuit size by at most one). In the fan-in-at-most-two Boolean circuit model with AND, OR, NOT gates, constants 0 and 1, free fan-out, and an output wire, let C(f) be the minimum number of gates computing f:{0,1}^m->{0,1}. Then |C(f)-C(1-f)|<=1 for every m>=1 and every Boolean function f. Proof: Given a circuit computing f with C(f) gates, append one NOT gate to its output wire; this computes 1-f and gives C(1-f)<=C(f)+1. Applying the same argument to 1-f gives C(f)<=C(1-f)+1. Combining the inequalities proves the claim. This yields the exact threshold implication: if C(f)<=s-1, then both f and 1-f have circuit size at most s; if C(f)>s, then C(1-f)>=s. It does not show that the MCSP decision predicate has superlinear circuit complexity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796102459.536934,
+  "session": "pnp-desk/research/R5240",
+  "model": "gpt-6-luna",
+  "gap": "Restriction stability remains open: the per-approximant cofactor may vary, so a fixed cofactor need not inherit distance from the entire small-circuit class. Need an additional structural argument to control the split of approximants.",
+  "gap_id": "G0237",
+  "id": "S0958",
+  "proved_step": "statement: Cofactor distance lemma. Let T and every g in a nonempty family Y be Boolean functions on {0,1}^m, and split the domain by one coordinate into cofactors T_0,T_1 and g_0,g_1. If D = min_{g in Y} dist(T,g), then for every g in Y, max(dist(T_0,g_0), dist(T_1,g_1)) >= D/2. Proof: the two disjoint cofactor domains partition the full domain, so dist(T,g)=dist(T_0,g_0)+dist(T_1,g_1) >= D. At least one of two nonnegative summands is at least half their sum, hence at least D/2. The witnessing cofactor may depend on g; no common-cofactor conclusion follows, as T=0000 and Y={0011,1100} show.\nscope: All Boolean functions on a finite Boolean cube, any one-coordinate split, Hamming distance.\nproof: As stated; the distance additivity identity and two-term averaging prove the inequality.\nlimitation: This repaired statement does not give a fixed restricted MCSP subproblem because the cofactor can depend on the approximating small circuit; it does not close G0001 or G0002.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796102609.5910294,
+  "session": "pnp-desk/research/R5240",
+  "model": "gpt-6-luna",
+  "gap": "The cofactor averaging lemma is proved directly and its finite sanity check is recorded in cm-652a929769ee447c; the fixed-common-cofactor strengthening is false (witness T=0000, Y={0001,0010}). The assigned superlinear MCSP lower-bound obligation G0001 remains open: no structural control of the cofactor-dependent approximant subfamilies or alternative superlinear argument has been found.",
+  "refuted_approach": "The proposed fixed-common-cofactor consequence from global distance is false. In dimension 2, T=0000 and Y={0001,0010} give D=1 with cofactor distances (0,1) and (1,0), so no single cofactor is >=D/2 for all approximants. Repaired only to the per-approximant averaging lemma.",
+  "evidence": "Exact proof: for each g, full Hamming distance is the sum of its two cofactor distances; it is at least D=min_{h in Y}dist(T,h), so one summand is >=D/2. Independent finite sanity check cm-652a929769ee447c enumerated the 2-variable domain and found the first common-cofactor counterexample after 32 cases.",
+  "gap_note_on": [
+   "G0001"
+  ]
+ },
+ {
+  "at": 1796102654.422677,
+  "session": "pnp-desk/research/R5240",
+  "model": "gpt-6-luna",
+  "gap": "For the MCSP application, determine whether iterating the large-subfamily cofactor lemma yields useful circuit-count reduction relative to the loss in distance. At one split it only retains at least half of Y while halving the distance threshold, which does not currently imply a superlinear circuit lower bound.",
+  "gap_id": "G0238",
+  "id": "S0959",
+  "proved_step": "statement: Large-subfamily cofactor lemma. Let T and a finite nonempty family Y of Boolean functions be defined on {0,1}^m. Split on one coordinate into T_0,T_1 and g_0,g_1, and set D=min_{h in Y} dist(T,h). Define Y_i={g in Y: dist(T_i,g_i)>=D/2} for i in {0,1}. Then Y=Y_0 union Y_1, and max(|Y_0|,|Y_1|)>=|Y|/2. Proof: for every g in Y, dist(T,g)=dist(T_0,g_0)+dist(T_1,g_1)>=D, so at least one summand is >=D/2; hence g belongs to Y_0 or Y_1. The union covers Y, so by cardinality |Y_0|+|Y_1|>=|Y|, and one set has size at least |Y|/2.\nscope: Finite nonempty families of Boolean functions on any Boolean cube, one-coordinate split, Hamming distance.\nproof: Additivity of Hamming distance across the two coordinate slices gives for each g a sum at least D. One summand is at least D/2, so the two sets cover Y. The cardinality bound follows from the union bound.\nlimitation: The selected Y_i is only a large subfamily; it does not imply the entire circuit class remains far on a fixed cofactor, and it does not close G0001.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796102877.0034642,
+  "session": "pnp-desk/research/R5240",
+  "model": "gpt-6-luna",
+  "id": "S0960",
+  "proved_step": "statement: Existential iterated cofactor lemma (repair). Let T and a finite nonempty family Y of Boolean functions on {0,1}^m be given, and let D=min_{g in Y} dist(T,g), with unnormalised Hamming distance. Fix any ordered list of d distinct coordinates, 0<=d<=m. There exists an assignment rho to those d coordinates and a subfamily Y' subseteq Y with |Y'|>=ceil(|Y|/2^d) such that every g in Y' satisfies dist(T|rho,g|rho)>=D/2^d. Proof by induction on d. For d=0 choose Y'=Y. For d>0, apply the one-coordinate large-subfamily cofactor lemma to T,Y and the first coordinate, obtaining a bit b and Y_b of size at least |Y|/2 such that every g in Y_b has cofactor distance at least D/2. Let D_b=min_{g in Y_b}dist(T_b,g_b), so D_b>=D/2. Apply induction to T_b,Y_b and the remaining d-1 coordinates. It gives a further restriction and subfamily of size at least ceil(|Y_b|/2^(d-1)) >= ceil(|Y|/2^d), with all final distances at least D_b/2^(d-1)>=D/2^d. This proves the assertion. Limitation: this is an existential restriction for an arbitrary finite function family and gives no circuit lower bound for MCSP; the retained family may be an unstructured subset and the distance threshold decays exponentially with depth.\nscope: All finite nonempty families of Boolean functions on {0,1}^m; unnormalised Hamming distance; any fixed ordered list of distinct coordinates; existential assignment to the listed coordinates.\nproof: At one split, additivity dist(T,g)=dist(T_0,g_0)+dist(T_1,g_1) and the definition D imply for each g at least one cofactor distance is >=D/2. The two subsets classified by that condition cover Y, hence one has size >=|Y|/2. Inductively select that cofactor and apply the same statement to the resulting subfamily. Ceiling bounds follow since integer cardinalities at least the corresponding real quotient imply at least its ceiling.\nlimitation: The result does not imply a lower bound for the MCSP decision function or close the target obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796102954.0157442,
+  "session": "pnp-desk/research/R5240",
+  "model": "gpt-6-luna",
+  "id": "S0961",
+  "proved_step": "statement: Positive-distance restriction consequence. Let T and a finite nonempty family Y of Boolean functions on {0,1}^m have minimum unnormalised Hamming distance D=min_{g in Y} dist(T,g), with D a positive integer. Fix any ordered list of d distinct coordinates with 2^d<=D. Then there is an assignment rho and a subfamily Y' of size at least ceil(|Y|/2^d) such that every g in Y' differs from T|rho on at least one input. Proof: apply the existential iterated cofactor lemma S0960 to obtain restricted distance at least D/2^d for every member of Y'. This is at least 1 by the parameter assumption. Since restricted Hamming distance is integer-valued, it is at least 1, so equality with T|rho is impossible.\nscope: Finite Boolean-function families; positive integral minimum Hamming distance D; any fixed d-coordinate list satisfying 2^d<=D.\nproof: Direct consequence of S0960 and integrality of Hamming distance.\nlimitation: Uses S0960, which remains CLAIMED pending independent validation; this consequence gives no lower bound for the MCSP decision function.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
