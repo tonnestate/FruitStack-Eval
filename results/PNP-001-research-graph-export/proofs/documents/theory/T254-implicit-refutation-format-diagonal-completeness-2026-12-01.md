@@ -166,3 +166,39 @@ COMBINATIONS (§9):
 COMBINATIONS (§10):
 - (3) × (6): require dim V_t ≤ 2^{o(n²)} and space S unbounded. A Karr invariant can be much smaller than the configuration: it fixes all but d coordinates by certified exclusions. Test this on M_k = the search machine of the universality paragraph. Its own run is the diagonal instance.
 - (1) × (6): sharing = the same V_t for many t. Periodicity of the clock counter (bit i flips every 2^i steps) gives affine counter updates with full carry gates only at the carry boundary. Measure how many full gates the counter needs per 2^i block. This is a first concrete computation of B_Definitions on the clock part of D_U.
+
+## 11. Guarded affine blocks with shared definitions (owner note 2026-12-01; checked)
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | A restriction ρ = (t,p,σ) costs O(n²) bits, so L_k = L_0 + O(k n²). Constant propagation shrinks the explicit formula, not the succinct description; the clock is unchanged. So "restriction shortens the clock" is not generally valid. | log T = n² + log n, log p ≤ log T. Correct. Confirms the withdrawal in §10.1. | PROVED |
+| 2 | Guarded block R_i: G_i u = h_i, v = A_i u + b_i. Composition: A₂₁ = A₂A₁, b₂₁ = A₂b₁ + b₂, G₂₁ = (G₁; G₂A₁), h₂₁ = (h₁; h₂ − G₂b₁). After elimination, rank ≤ d. | Substitute v into G₂v = h₂. Exact. Soundness needs guard ⊆ the set where the §9 exclusions are certified. | PROVED |
+| 3 | k shared definitions (leaf or composition of two earlier ones): storage O(k(d² + n² + log k)), composition O(k d³) field operations; the represented length may be exponential in k. | This is a straight-line program (SLP, grammar compression) over the monoid of guarded affine maps. Correct. Evaluation of matrix products given by SLPs is classical (compressed word problems, Lohrey; FROM MEMORY). | PROVED; mechanism not new as algebra |
+| 4 | **Trace barrier, quantitatively (answers the owner's caution).** If u ranges over the **full configuration** (d = configuration size), then the SLP gives the configuration at any time t by O(depth) compositions along one root-leaf path. With an SLP balanced to depth O(log T) and size O(k) (Ganardi–Jeż–Lohrey 2019; FROM MEMORY), this is a **trace decoder** of size and time poly(k, d, n). By **L4 / 183.59** under P = NP: poly(k, d, n) > B on the diagonal, so **k·d ≥ 2^{Ω(n²)}**. The functional form v = A u + b on all coordinates therefore falls exactly under the trace barrier. | Reduction is direct. The balancing step is from memory; without it, depth ≤ k and the decoder has size poly(k, d, n) anyway (one composition per level), so the conclusion holds. | PROVED (under P = NP, via L4) |
+| 5 | **Lower bound on k by factor complexity.** Let w be the run as a word over its elementary guarded blocks, with two blocks identified iff they are the same guarded affine map. An SLP with k rules has at most k·(m − 1) + O(k) distinct factors of length m, since each such factor crosses the split point of some rule. So **k ≥ F_m(w)/m** for every m, where F_m is the number of distinct length-m factors. | Standard SLP factor counting (Rytter 2003; Charikar et al. 2005; FROM MEMORY), elementary to reprove. | PROVED; bound component |
+| 6 | The only escape from (4) is **relational, not functional**: inner coordinates eliminated existentially (§10.2) and never reconstructed. Then the decoder does not output the configuration and L4 does not apply. But by §10.4, a relational leaf containing a full gate is uninformative. The open object is unchanged: a shared description of certified non-full regions (§10.6) whose boundary dimension is a strict projection of the configuration. | — | OPEN |
+
+- **Transition table of M_k (owner §4):** agreed. The number of distinct rules is constant, their applications number about T. The number of distinct composed regions is the k of (5), and (5) bounds it from below by the run's factor complexity, not by the machine size.
+- **L3 relation:** for k = 1 (one map repeated), the observation sequence is an LRS of order ≤ d + 1, so L3 gives d > 2^{n²/2 − O(log n)} unconditionally on the diagonal. For k ≥ 2, products of several maps are not LRS in general, and L3 does not transfer.
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§11):
+- (4) × (6) × universality: the search machine of §10 (universality paragraph) must output **relational** certificates. Test whether D_U's diagonal against it forces either full-configuration boundaries (then L4 applies) or a full-gate leaf (then §10.4 applies). If both are forced, the relational route is closed on the diagonal. That would be a new exclusion, so an L-row.
+- (5) × clock: the clock counter's run word is the ruler sequence. It has an SLP of size O(log T) = O(n²), via R_{i+1} = R_i · (i+1) · R_i. So the clock part is compressible, and the cost sits entirely in the simulated M_k. Compute F_m for the universal simulation loop: head movements and the alphabet of the simulated machine.
+
+## 12. Addressable affine invariant; final check of the §11 combinations (owner note 2026-12-01)
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | Small dimension ≠ small space: the basis and shift of a d-dimensional subspace of an exponential state space need an addressable description (decoders of size s). | Correct. The cost is s, not d. | PROVED (owner correction) |
+| 2 | Clock: b_i(t) = ⌊t/2^i⌋ mod 2; carries total Σ⌊T/2^i⌋ < 2T. The clock part is decoded from the address bits; no unrolling. | Correct. Independent of P = NP. | PROVED; clock closed |
+| 3 | Addressable invariant z_p(t,λ) = u(t,p) ⊕ Σ_j v(t,p,j)λ_j, λ′ = H_tλ + b_t. Check F(z_{p−1}, z_p, z_{p+1}) = z_p(t+1, λ′) as a polynomial identity in λ of degree ≤ deg F = O(1), i.e. O(d^{deg F}) coefficients, poly(s,d) per (t,p). | Correct. The identity forces all coefficients of degree ≥ 2 to vanish. So on the invariant every nonlinear rule must be affine (consistent with §10.4). Start: conf_0 ∈ Z_0. End: ∀p, the affine system "cell p is accepting" has no solution λ, solved by elimination. Soundness by induction over t. | PROVED |
+| 4 | **Combination §11(4)×(6) — closed in both cases.** (a) If the sequence H_t has a shared description (SLP) of size k, then λ_t, and hence cell(t,p), is decodable in poly(s,k,d,n). That is a trace decoder, so **L4 (183.59)**: poly(s,k,d,n) > B on the diagonal under P = NP. (b) Otherwise the certificate is an inductive invariant, not a trace. The format ∃(decoders) ∀(t,p) [local check] is uniform, sound and has a fixed number of quantifier blocks. So **L2 (183.60, §4) applies directly**: under P = NP its budget exceeds 2^{εn²} on infinitely many diagonal inputs x_{k_V,n} of its own solver. | Both are direct instances of existing bounds. **No new exclusion and no new L-row.** Scope: the diagonal inputs of this format's own solver. A barrier, not an impossibility of T254. | PROVED (under P = NP; instances of L2/L4) |
+| 5 | **Combination §11(5) × clock.** Clock closed by (2). Computing F_m for the simulation loop is superseded: by (4b), every fixed addressable-invariant format is incomplete on its own diagonal, whatever F_m is. | — | Closed (superseded) |
+
+**Final state of the T254 main line (owner decision §4).**
+- Constructed: the verification architecture (clock, local algebraic check, implicit addressing, affine composition, no space unrolling).
+- Open, and the only remaining obligation: under P = NP, the **existence** of a compact decision-preserving certificate on the diagonal machine.
+- Every fixed format tried so far (trace, doubling, Ω refutation, addressable affine invariant) meets L2 on its own diagonal. That is T254 §4 / 183.45 again, not a new measure.
+- No further missions that restate this obligation.
+- **P ≠ NP is NOT established.**
