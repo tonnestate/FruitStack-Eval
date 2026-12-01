@@ -8839,5 +8839,27 @@
   "proved_step": "statement: INVOLUTION WITH FIXED POINTS, O(S)-GATE RECODING. For every finite set Q of size m>=2 and every involution delta:Q->Q, there is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), such that the encoded transition on psi(Q) extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Let k be the number of transposition pairs and f=m-2k the number of fixed points. Enumerate the pairs {u_i,v_i}, i=0,...,k-1, and fixed points w_r, r=0,...,f-1. Set psi(u_i)=2i and psi(v_i)=2i+1, and psi(w_r)=2k+r. These are exactly distinct integers in [0,m), hence their S-bit representations define an injection. Define the total extension F on all S-bit strings by F(x)=x xor 1 when x<2k and F(x)=x otherwise. For each transposition pair, its two codes are 2i and 2i+1, so F exchanges them; each fixed point has code at least 2k, so F fixes it. Thus F agrees with psi delta psi^{-1} on every valid code. A comparison of an S-bit unsigned input with the constant 2k has an O(S)-gate fan-in-two AND/NOT circuit; toggling the low bit conditionally uses O(1) further gates and the other bits are wires. Hence F has O(S) gates. If k=0 the comparison condition is always false and F is identity. This generalizes the fixed-point-free involution construction to arbitrary involutions; it makes no lower-bound claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796087678.3275526,
+  "session": "pnp-desk/research/R5213",
+  "model": "gpt-6-luna",
+  "gap": "Improve the known changed-state trie count in the sparse-transition extension bound using a sharp parameterized bound in terms of the number t of changed states. This lemma supplies T(A) <= t(S-floor(log2 t))+2t-2, and therefore sharpens the encoding-size term in that construction.",
+  "gap_id": "G0223",
+  "id": "S0984",
+  "proved_step": "statement: PREFIX-TRIE SIZE BOUND (independent proof). Let A be a set of t distinct binary strings of length S. Let T(A) be the number of non-root nodes in their prefix trie. Then T(A) <= sum_{d=1}^S min(t,2^d); if t>=1, T(A) <= t(S-floor(log2 t))+2t-2; if t=0, T(A)=0. Proof: At depth d each node is the prefix of at least one member of A, so there are at most t nodes, and there are at most 2^d binary prefixes, so there are at most min(t,2^d). Summing gives the first bound. Put k=floor(log2 t). The sum of the level capacities for d=1,...,k is 2^(k+1)-2 <= 2t-2. At the remaining S-k levels, each contributes at most t. Hence T(A) <= 2t-2+t(S-k). For t=0 the trie has no non-root nodes.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-0b7da33369",
+  "closes_valid": true
+ },
+ {
+  "at": 1796089208.3257377,
+  "session": "pnp-desk/research/R5214",
+  "model": "gpt-6-luna",
+  "id": "S0985",
+  "proved_step": "statement: PREFIX-TRIE SIZE AND TRANSITION CIRCUIT CONSEQUENCE. Let Q have m>=2 elements, S=ceil(log2 m), let psi:Q->{0,1}^S be injective, let delta:Q->Q, D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). Let T be the number of nonroot nodes in the prefix trie of the t distinct strings psi(D). Then T=0 if t=0; if t>=1, T<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2. Consequently the encoded transition on psi(Q) has a total fan-in-two AND/NOT circuit extension of size O(S+t(S-floor(log2 t))+t+H). Proof: At depth d the trie contains precisely the distinct length-d prefixes of members of psi(D), so its node count is at most both t and 2^d. Summing gives the first inequality. For t>=1 put k=floor(log2 t). The sum at depths 1..k is at most 2^(k+1)-2 <= 2t-2, and the remaining S-k levels each contribute at most t; this yields the second inequality (when k>S, truncate the first sum at S and the stated bound remains valid). For the circuit, share tests for every trie prefix: the root is constant 1, each child conjunction is its parent conjunction AND the corresponding input literal, with input negations shared. This yields each equality indicator e_q(x)=[x=psi(q)] at a leaf using O(S+T) gates. For each bit j, form A_j as the OR of e_q over changed states whose source and destination codes differ in bit j (constant 0 if empty); define output F_j(x)=x_j XOR A_j(x), with XOR implemented by a constant number of AND/NOT gates. If x=psi(q) and q is fixed, no changed-state indicator is active and F(x)=x=psi(delta(q)). If q is changed, injectivity makes exactly e_q active among all leaves, hence precisely the differing coordinates toggle and F(x)=psi(delta(q)). Thus F is a total extension; aggregation costs at most sum_j |D_j|=H. Total size O(S+T+H), and substituting the trie bound proves the consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

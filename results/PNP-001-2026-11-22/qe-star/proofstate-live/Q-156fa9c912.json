@@ -10709,5 +10709,45 @@
   "proved_step": "CANDIDATE-SET TRANSITION COST FOR EXT. Fix n,s and a finite set F of M Boolean circuits on n inputs, each with at most s fan-in-two gates, with a fixed description convention and designated output. For each position j in a fixed ordering of the 2^n inputs, let q_D be 1 iff circuit D agrees with the already-read output prefix. On receiving output bit b at position j, update q_D to q'_D=q_D AND [D(x_j)=b] for every D in F. With free constants and wires, this map is computed using at most M two-input AND gates. The vector q is an exact sufficient state for EXT relative to F: OR_D q_D=1 iff some D in F agrees with the observed prefix. Proof: q_D=1 means D matches every earlier position. It matches the extended prefix exactly when it matched the old prefix and D(x_j)=b, giving the coordinate formula. OR over the coordinates is therefore true exactly when a circuit in F matches the extended prefix. Since F, x_j, j, and b are fixed for this transition, each [D(x_j)=b] is constant, and each output is either q_D or 0, requiring at most one AND per coordinate under the stated convention. This bounds the transition cost conditional on the explicit M-bit candidate-set representation and fixed position. It does not bound constructing F, compactly encoding q, or translating the transition into an arbitrary MCSP decision circuit H_C.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796087888.0663416,
+  "session": "pnp-desk/research/R5212",
+  "model": "gpt-6-luna",
+  "gap": "This gives an exact semantic transition rule for EXT residuals. Whether the cofactor can be computed from H_C using boundedly many operations with a useful real-gate transition bound, and whether such a bound applies to arbitrary MCSP decision circuits, remain open.",
+  "evidence": "Directly from the definition of residual functions for EXT; no circuit enumeration or oracle-cost assumption is used. This specifies the exact transition on residual-function states, but does not bound the cost of representing or computing that cofactor in real gates.",
+  "gap_id": "G0233",
+  "id": "S1191",
+  "proved_step": "statement: EXT COFACTOR TRANSITION LEMMA. Fix n,s and let L=EXT_{n,s} be the language of truth-table prefixes extendible to the truth table of a Boolean circuit of size at most s. For every prefix p and next bit b, the residual function after reading pb is exactly the b-cofactor of the residual after p: R_{pb}(z)=R_p(bz) for every suffix z of the required length. Thus an exact residual-function state has a well-defined transition determined solely by cofactoring; its acceptance bit is R_p(empty). Proof: By definition R_p(w)=1 exactly when pw is in L. Hence R_{pb}(z)=1 iff pbz is in L iff R_p(bz)=1. This holds for every z, proving equality of the functions and the transition rule.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796088096.787082,
+  "session": "pnp-desk/research/R5212",
+  "model": "gpt-6-luna",
+  "evidence": "Generic constructive derivation from lexicographic indexing; independent finite verification requested for S1191/cofactor indexing through all Boolean tables with up to 5 remaining bits. The result gives a zero-gate transition only for the full 2^k-bit residual-table encoding, and explicitly does not provide a compact-state or H_C real-gate bound.",
+  "id": "S1192",
+  "proved_step": "statement: FULL-RESIDUAL-TABLE TRANSITION BOUND. Let L be any Boolean language on fixed-length strings of length N. At a prefix p with k=N-|p| bits remaining, represent its residual R_p by the length-2^k bit table T_p[z]=L(pz), with suffixes z in lexicographic order. For k>=1, the exact next residual table after reading b is the subsequence T_{pb}[u]=T_p(bu), equivalently T_{pb}[i]=T_p[2i+b] for 0<=i<2^(k-1). Thus a fan-in-two Boolean transition circuit can output the entire next table using only wires (zero gates) if wiring/copying is free; with a gate-only output convention, at most 2^(k-1) buffer/copy gates suffice. The state width is exactly 2^k bits, so this transition bound is purchased with exponential state size. Proof: write each suffix of length k in lexicographic order as its first bit followed by its remaining k-1 bits. The index of bu is 2i+b when u has index i. Then by the definition of residuals, T_p[2i+b]=L(pbu)=T_{pb}[i], for every i. This proves every output coordinate and hence the transition circuit statement. At k=0 the state is the single acceptance bit and no input transition remains.\nderivation: For suffix u with lexicographic index i, concatenation bu has index 2i+b. Therefore T_{pb}[i]=L(pbu)=T_p[2i+b]. The next state is a fixed coordinate projection of the old table, requiring no Boolean computation (only selected wires); if output copies must be charged, copy each selected coordinate once.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0233",
+  "closes_valid": false
+ },
+ {
+  "at": 1796088156.6862676,
+  "session": "pnp-desk/research/R5212",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1192's full-residual-table transition identity used T_p[2i+b], which indexes suffixes with b in the last position rather than the first. Counterexample: k=2, T_p=[0,1,0,0], b=0 gives true cofactor [T_p[0],T_p[1]]=[0,1], while the claimed formula gives [T_p[0],T_p[2]]=[0,0].",
+  "evidence": "Exact lexicographic indexing counterexample; corrected index for prefixing b is b*2^(k-1)+i. The attempted lab code execution did not run because the tool bridge was unavailable."
+ },
+ {
+  "at": 1796088156.7384374,
+  "session": "pnp-desk/research/R5212",
+  "model": "gpt-6-luna",
+  "id": "S1193",
+  "proved_step": "statement: CORRECT FULL-RESIDUAL-TABLE COFACTOR IDENTITY. Let L be any Boolean language on fixed-length strings of length N, and let T_p[j]=L(pz_j), where z_j is the length-k suffix at lexicographic index j and k=N-|p|. For k>=1, after reading bit b, the next residual table satisfies T_{pb}[i]=T_p[b*2^(k-1)+i] for every 0<=i<2^(k-1). Proof: the suffix with prefix b and tail index i has lexicographic index b*2^(k-1)+i, so both sides equal L(pbz_i). Hence the update is a coordinate projection requiring zero Boolean gates when wiring is free, while the representation has 2^k bits. This repairs S1192's indexing error but does not bound updates for succinct representations.\nderivation: Lexicographic binary indexing puts the newly read prefix bit in the most significant suffix position, so concatenation b z_i has index b*2^(k-1)+i. By definition both table entries equal L(p b z_i).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
