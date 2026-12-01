@@ -105,3 +105,26 @@ Setting: R ⊆ X × X is a poly-time checkable transition relation with states o
 - Known types: invariants and potentials. An invariant I with Pre(I) ⊆ I and start ∉ I gives non-existence; a ranking function gives existence. These are exactly inductive certificates, and requiring them would be a certificate obligation, which the owner excluded; therefore not pursued.
 - Without certificates the answer is the §2 condition (DSPACE) or (B).
 - No contradiction; P ≠ NP not claimed. The distinction Existence ≠ Development ≠ Age ≠ Size is CONFIRMED (§1, 6.1). For D_U, existence at time B coincides with the decision (6.2).
+
+## 7. Independent review (Codex, 2026-12-01) and corrections
+
+Source: scratchpad `codex-review-T195.out`.
+
+**CONFIRMED:**
+- §1 (all four levels);
+- linear-size hardness of D_U without padding inversion;
+- fixed-k access ⟺ Σ_kTIME(2^{o(n²)}), and unbounded alternation ⟺ DSPACE(2^{o(n²)}) (CKS);
+- the Williams 2025 √(t log t) bound;
+- W1 and W2, and the arithmetic threshold c ≥ e^{1/(2e)};
+- "no fixed-level access under P = NP";
+- 6.1 (including: no semiring homomorphism F_3 → B), 6.2, 6.3 and the inversion and minimal-origin items in 6.4.
+
+**Corrections accepted:**
+- **"Necessary for every access problem of any form" (§2): GAP.** Valid for uniform access procedures whose construction, witness lengths and checking fit in alternating time 2^{o(n²)}. Read §2's "any form" in this sense.
+- **W3 "exists only in this form": GAP.** Too strong. The DSPACE condition allows unbounded alternation in any shape, not only midpoint recursion.
+- **W4: GAP.** T192 §5(b) shows that max(s_max, S) is large under P = NP, not that s_max alone is large.
+- **I1 / I2: GAP.** I1 needs explicit uniform bounds on S, the overhead and ε. I2 needs Williams' model (random access, subpolynomial space, exponent strictly below 2cos(π/7)).
+- **6.4 "constant nesting ⇒ black-box Σ_k": GAP as a universal claim.** Holds when every operation has uniformly polynomially bounded witnesses and checks, and the total nesting and alternation depth are fixed.
+- **6.5 ranking functions: REFUTED as stated.** A ranking function proves termination, not reaching the target state; an additional reachability premise is needed. Irrelevant to the conclusion, since certificates are excluded.
+
+No change to the verdict: OPEN.
