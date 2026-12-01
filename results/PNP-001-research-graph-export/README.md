@@ -1,6 +1,6 @@
 # PNP-001 research-graph export
 
-Snapshot of the PNP-001 research graph (DuckDB) and the append-only proofbook, exported verbatim. Proofbook up to seq 20975; graph ingested up to seq 20973.
+Snapshot of the PNP-001 research graph (DuckDB) and the append-only proofbook, exported verbatim. Proofbook up to seq 20980; graph ingested up to seq 20980.
 Nothing here claims P != NP. Status fields are copied as stored: CLAIMED != proved; edges are CANDIDATE unless a review in `reviews/` says otherwise.
 
 Retrieval:

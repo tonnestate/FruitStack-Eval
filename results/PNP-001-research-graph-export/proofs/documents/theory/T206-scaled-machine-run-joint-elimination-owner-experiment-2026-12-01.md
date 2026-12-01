@@ -67,3 +67,46 @@ A deviation would expose a modelling error immediately.
 - T206: owner experiment recorded; NOT REPRODUCED. Interpretations (a) and (c) PROVED; (b) computed from the reported table.
 - I5 (graph obligations): the graph DB is read-only for Claude. Obligations enter only through theory files plus pnp001-graph-sync.
 - OPEN; no contradiction; P ≠ NP not claimed.
+
+## 5. Owner extension (2026-12-01): non-affine machine, periodicity of f (NOT REPRODUCED; package not on server)
+
+**Reported (quoted from the owner).**
+- Second machine: 3 states, cyclic binary tape, non-affine transition (checked by a counterexample to the affine identity). 24/24 instances correct; 12/12 original measurements reproduced.
+- Variables at T = 4/8/16: counter 1,547 / 4,197 / 10,695; non-affine 4,402 / 12,824 / 33,726.
+- Adjacent-layer root agreement (same or shifted root):
+
+  | T | counter | non-affine |
+  |---|---|---|
+  | 4 | 72.7% | 88.5% |
+  | 8 | 88.7% | 94.9% |
+  | 16 | 94.6% | 97.6% |
+
+- Search branches: counter 0 throughout; non-affine 0–2, 20–28, 84–102.
+
+**Owner correction accepted.**
+- The T206 §3 prediction (the non-affine/universal machine shows no cheap periodic identification structure) does **not** follow from Law 205.1. That law concerns the decision-relevant action, not the recurring structure of the encoding.
+- f (structure of the identifications) and R (remaining semantic conditions) must be measured separately.
+
+**Lemma 206.1 (structural part is periodic; PROVED for bounded rounds).**
+- Let the encoding be time-uniform: the clauses of step t are the shift of those of step 0, apart from the initial and final layer.
+- Let the rules (T199, T200, T201, local T151) be local and shift-equivariant.
+- Then ρ rounds of the rules on the clause set **without input units** commute with the time shift on all layers at distance > ρ·radius from both ends.
+- So the input-independent identifications f_struct are periodic of period 1 in the interior. A circuit of size poly(k, ρ, radius) generates them.
+- The measured agreement rising towards 100% with T matches a bounded boundary zone. For unbounded rounds the boundary zone can grow; that is a measurement question.
+- **Consequence:** high periodicity of f is expected from the uniform encoding for every machine, affine or not. It carries no information about the run.
+
+**Lemma 206.2 (the cost sits in the content part; PROVED from 205.1 / 207.1).**
+- Split the identifications into f_struct (input-independent) and f_cont (requiring the initial units x_0).
+- By Lemma 206.1, f_struct is poly(k)-describable.
+- The decision is a function of f_cont (and R). So Law 205.1 and Lemmas 207.1/207.2 constrain f_cont/R entirely: a cheap uniform description of the decision-relevant part on the universal machine's runs is impossible deterministically. The structural saving lowers explicit pipeline time but not the asymptotic budget, since the succinct encoding is already poly(n).
+
+**Note on branches (PROVED, elementary).**
+- A deterministic run with fixed input is fully forced forward (T206 §2a). Branches > 0 therefore show that the encoding/pipeline is not propagation-complete for the non-affine transition gadgets (e.g. eliminations applied before forcing, or gadgets whose exact-one propagation is incomplete).
+- The branch count measures this propagation loss, not semantic complexity of the run.
+- Control: run plain forward unit propagation (exact-one forcing) on the same encoding. If it needs 0 branches, the 84–102 branches are pipeline artefacts.
+
+**Next measurement (no new obligation).**
+1. Re-run with input units removed to obtain f_struct alone, and with units to obtain f_cont = f minus f_struct. Report |f_cont| per layer and its periodicity.
+2. Add the forward-propagation control for branches.
+
+Prediction: |f_cont| per layer stays ≈ constant per step (it is the run). Its periodicity follows the run's own periodicity: periodic for the counter's low bits, aperiodic in general.

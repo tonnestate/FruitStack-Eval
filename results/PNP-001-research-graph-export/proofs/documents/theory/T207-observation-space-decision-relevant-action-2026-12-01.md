@@ -69,3 +69,10 @@ Proof:
   - run-locally r_Q ≤ 1, but only modulo an inductive invariant, excluded under P = NP by 183.65.
 - The single remaining object is again a compact invariant/domain for M_k's own run, i.e. the OBL-Ω / (R*) object in its invariant form.
 - OPEN; no contradiction; P ≠ NP not claimed.
+
+## 5. Owner refinements (2026-12-01), checked
+
+- **Exact law (PROVED).** For absorbing Q, q_t − q_{t−1} = 1_{τ=t} and q_0 = 1_{τ=0}. Every level τ = j ≤ H_max is nonempty, because successors count down. So **r_Q = H_max + 1** exactly (0 if no state accepts), over every field. Lemma 207.1 is thereby sharpened to an equality.
+- **Countdown representation (PROVED).** φ = τ, with φ∘F = max(0, φ − 1) (∞ fixed), and Q(F^T x) = [τ(x) ≤ T]. This uses log-size state per observation class. The difficulty moves entirely to computing τ(x_0), or [τ(x_0) ≤ T].
+- **Interval form (PROVED, trivial).** Q(x_e) − Q(x_s) = Σ_{t=s}^{e−1} Δ_t, with at most one nonzero term. Deciding whether it is nonzero on [s, e) is exactly the acceptance-within-interval question, i.e. D_U itself for the clock interval.
+- **T207 §1 formula** is an upper bound on cost, not a lower bound (owner, accepted).
