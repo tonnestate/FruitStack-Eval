@@ -126,4 +126,24 @@ Setting: B₂ (all binary gates), size = number of gates, s = ⌊2^n/(2n)⌋, po
 
 COMBINATIONS (§8):
 - 1′ × §7 combination 1: a single P = NP-derived saving of n + 1 gates on **one** one-flip neighbour g_i suffices, since CC(f*) ≤ CC(g_i) + n. Precise target: P = NP ⇒ ∃ i ∈ I: CC(g_i) ≤ s − n − 1. This is equivalent to the target (§3), but it is localized to one neighbour and a saving of n + 1 gates.
-- 2 × Lupanov on the restrictions: both halves f*\|_{x_j=b} (j ≥ 2) are ≤ s − 1 and share all variables except x_j. Count the gates that a common (Def) block can share between the two half-circuits. If ≥ s − n − 2 gates can be shared under P = NP, the MUX gives ≤ s.
+- ~~2 × Lupanov on the restrictions … If ≥ s − n − 2 gates can be shared under P = NP, the MUX gives ≤ s.~~ **WITHDRAWN (arithmetic error, owner 2026-12-01):** 2(s−1) + 3 − c ≤ s needs c ≥ s + 1. Shared gates satisfy c ≤ min(a, b) ≤ s − 1, so the MUX route cannot reach s by sharing alone. See §9.
+
+## 9. Owner note: OR construction and shared-gate bound, checked
+
+Setting: g = F(m, r), m = n − 1, r = s − 1. By §7 4b, g is itself lex-first on m variables with CC(g) > r. I = set of one-positions of g.
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | For every non-empty A ⊆ I: CC(g ⊕ 1_A) ≤ r. Only the top element of the subset lattice exceeds r. | Clearing ones makes the table lex-smaller (§7 claim 2), applied to g. | VERIFIED |
+| 2 | Bit balance: neighbour description plus address uses about r·log₂(r+m) + O(r) + m bits. That is a saving of Ω(2^n log n / n) bits over the explicit table. | Correct arithmetic. It is description compression only, as the owner says. K(g \| n) = O(1) holds anyway, so it is not a bound on gates. | VERIFIED; no gate consequence |
+| 3 | For i ≠ j in I: g = g_i ∨ g_j, so CC(g) ≤ a + b − c + 1. | Pointwise: position i is a one of g_j, and j is a one of g_i. One OR gate merges two circuits that share c gates. | PROVED |
+| 4 | Unconditionally c ≤ a + b − r, i.e. c ≤ r − d_i − d_j. | From CC(g) ≥ r + 1. A cleaner equivalent: the **two-output** complexity satisfies CC(g_i, g_j) ≥ CC(g) − 1 ≥ r for every pair i ≠ j. With §8 1′ (g = g_i ∨ minterm, m gates), d_i < m. So r − m < CC(g_i) ≤ r and CC(g_i, g_j) ≥ r. | PROVED (elementary; same mechanism as §8 1′) |
+| 5 | Correction of my MUX condition: c ≥ s + 1, not s − 2. | Correct. My chat reply said s − 2, and the file (§8) said s − n − 2. Both are wrong. With c ≤ min(a, b) ≤ s − 1 the MUX route is impossible through sharing alone. | ACCEPTED; §8 corrected |
+| 6 | Needed: a P = NP-derived coupling that forces c ≥ a + b − r + 1 for one pair. | By item 4 this is false unconditionally, so it is the target again (§3). Localized form: **P = NP ⇒ ∃ i ≠ j ∈ I: CC(g_i, g_j) ≤ r − 1** (two-output, B₂). Equivalent to P ≠ NP, now on a pair of neighbours and one gate. | OPEN |
+
+- Not found in the corpus (grep of theory/ for gate sharing and two-output complexity of lex-neighbours, 2026-12-01). The multi-output view is new in this form; the mechanism (one-gate merge) is elementary.
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§9):
+- 4 × M*_A's prefix search: M*_A fixes the ones of g one at a time. Each NO answer certifies that the cleared branch is easy, and A can output a witness circuit of size ≤ r (search-to-decision). Two consecutive ones i < j give witnesses C_i and C_j produced by the same A on instances that differ only in the prefix up to j. Measure how many gates of C_i and C_j coincide when A's witnesses are produced by a fixed self-reduction. The target is CC(g_i, g_j) ≤ r − 1, a saving of one gate over item 4.
+- 4 × T128 §6: T128's one-bit diagonalization gives single neighbours. Item 4 is its two-output version. Check whether T128's cost accounting (CC in (s, s+n]) has a two-output analogue that is tighter than r.
