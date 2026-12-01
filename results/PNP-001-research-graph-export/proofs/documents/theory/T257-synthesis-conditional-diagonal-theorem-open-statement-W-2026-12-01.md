@@ -141,6 +141,28 @@ Under the assumption of a polynomial-time SAT algorithm, every uniform sound cer
     - An algebrising proof of (W) would therefore give an algebrising proof of the target, which AW exclude (FROM MEMORY).
     - Status: CONDITIONAL on AW.
 
+## 8. Shared boundary relations instead of shared words (owner note 2026-12-01, checked)
+
+- **Example (T254 §14).** c = ab, y = c ⊕ ab. Composing exactly gives y = 0 for all four (a,b). The backward goal y = 1 closes in one step (0 = 1), with no case split. Correct.
+- **Reuse rule.** Two time addresses may share the conclusion "y = 0" whenever each occurrence has an addressable derivation of the common boundary equation from its own transition rules. Internal bits may vanish if all values used outside the block are kept at its boundary. Correct.
+- **Correction to T254 §11(5).** k ≥ F_m(w)/m bounds the exact-word SLP only. Relation-level identification of composites is coarser, so there is no F_m lower bound for the number of distinct boundary relations. Recorded in T254 §11.
+- **Cost that remains.** One addressable derivation per occurrence, i.e. a uniform decoder address → (boundary relation, local derivation, links). That decoder is again a uniform sound fixed-depth format, so 183.60 applies on its own diagonal under (A). The global budget is (W). OPEN.
+- **P ≠ NP is NOT established.**
+
+## 9. Quantum amplitude amplification on Exact-One (owner note 2026-12-01, checked)
+
+- **Single clause.** 3 of 8 assignments satisfy it. One Grover iteration raises the success probability from 3/8 to 27/32 = 84.375% (recomputed: marked 0.84375, unmarked 0.15625).
+- **Unsatisfiable F.** No phase flip happens, and the diffusion operator fixes the uniform state. Measuring then gives a failing assignment, not a refutation.
+- **General search.** For one solution in 2^n, about (π/4)·2^{n/2} oracle calls are needed. Black-box optimality is BBBV 1997 (FROM MEMORY).
+- **Position w.r.t. (W).** Amplification boosts existing witnesses (Yes side) and produces no short No-certificate. Its optimality is a black-box (relativising) statement, so it cannot supply the non-relativising ingredient (Cor 257.1). The algebraic identity ab ⊕ ab = 0 is the object that certifies unreachability. No change to (W).
+
+## 10. Quantum backtracking on the Exact-One DPLL tree (owner note 2026-12-01, checked)
+
+- **Claim.** Montanaro's quantum-walk backtracking decides whether a tree of size ≤ T and depth ≤ n contains a marked node, using O(√(Tn)) calls of the reversible node predicate and heuristic (Montanaro 2015/2018, FROM MEMORY). It applies directly to the propagation-pruned 1-in-3 DPLL tree; no translation is needed. Correct as stated.
+- **Scope.** T is the tree bound, not the classical node count up to the first hit. On threshold-3-SAT → 1-in-3 instances, the local measurement (n ≤ 120, one solver, not a proof) gave about 2^{0.08n} nodes, so the quantum cost is about 2^{0.04n}·poly(n). That is a quadratic speed-up, still exponential.
+- **Class position.** A bounded-error quantum polynomial algorithm for 1-in-3 would show NP ⊆ BQP, not P = NP. The Clay problem remains open.
+- **Position w.r.t. (W).** Agreed division of labour. Algebraic closing identities shrink T, and the walk searches what remains. A quantum "No" yields no addressable refutation. No change to (W).
+
 ## Appendix A. Lean source (`PNP-001/lean/Diagonal183.lean`, checked with Lean 4.35.0)
 
 ```lean
