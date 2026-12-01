@@ -11358,5 +11358,78 @@
   "model": "gpt-6-luna",
   "gap": "S1246 remains CLAIMED and needs review by a different model family. Its hypotheses provide an explicit shared S-gate circuit for M functions, but the EXT-to-fixed-H_C obligation is unresolved: construct such a shared circuit from H_C with a proved size bound, or establish a bounded-in-s transition for arbitrary MCSP circuits. Then test whether the bound meets the assigned streaming resource hypothesis. The suffix-duplication construction alone does not close that connection.",
   "gap_id": "G0243"
+ },
+ {
+  "at": 1796163559.6402793,
+  "session": "pnp-desk/research/R5372",
+  "model": "gpt-6-luna",
+  "id": "S1247",
+  "proved_step": "statement: PREFIX-REGISTER / TRANSITION-COST TRADEOFF. Let L be any language on fixed-length inputs {0,1}^N, and let C be a Boolean circuit deciding L. A deterministic exact streaming machine can represent the residual after prefix p by storing p itself. On reading the next bit b, append b and leave all other state unchanged; in a bit-register model this update is just wires/copy plus the input, requiring zero Boolean gates, while using t+1 state bits after t+1 symbols. At end of input evaluate C on the stored N-bit word using at most size(C) gates. Proof: after t steps the register contains the first t input bits, by induction: it is empty initially, and the update maps p to pb. Thus after N steps it contains the full input x, so C(x) returns L(x). This shows transition-gate cost alone can be made constant for every decision circuit, but the representation uses N bits; it gives no poly(s log n)-space implementation when N=2^m.\nderivation: Induction on t. Base t=0: the empty register is the empty prefix. If the register equals the length-t prefix p, the transition appends the received bit b, yielding exactly the length-(t+1) prefix pb. At t=N it contains x, so evaluating C decides L(x). Appending uses only wiring in the stated register-write model; its memory requirement is N bits, exponential in m when N=2^m.\nevidence: Exact invariant proof, scoped to a bit-register state representation and gate-counted transitions. It demonstrates the space/transition tradeoff and does not bound transition cost under the compact H_C representation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796164001.3919408,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Step S0829 explicitly states the zero-gate update holds only under a register-write cost model (register append/copy as primitive), and correctly notes that under a Boolean-circuit cost model the register must be encoded and computed, so no zero-gate conclusion follows. The derivation R_{pb}(z') = R_p(bz') is mathematically correct. The step makes no false claim; it precisely delineates the model boundary. No counterexample exists because the claim is conditional on the cost model, which is properly stated.",
+  "review_of": "S0829",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164022.7155573,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Step S0832 gives an explicit circuit construction for V_{i,b}(u) = \u2203z f_i(ubz): make 2^k copies of the circuit for f_i with u,b fixed, and OR their outputs. Each copy uses \u2264 s gates; the binary OR tree uses 2^k - 1 gates. Total per predicate: 2^k(s+1) - 1 gates. This is a valid upper bound. The step makes no claim of optimality. No counterexample exists because the construction is explicit and the gate count is correctly summed.",
+  "review_of": "S0832",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164022.775863,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Step S0834 is a standard Myhill-Nerode / deterministic streaming lower bound: if two prefixes have the same configuration but different residuals, a common continuation yields the same final answer from both, contradicting exactness. The proof is correct for any deterministic exact streaming algorithm. The step explicitly states it only gives an information bound (b_t \u2265 ceil(log2 K_t)) and does not bound K_t or transition-circuit cost. No counterexample exists.",
+  "review_of": "S0834",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164319.2921093,
+  "session": "pnp-desk/research/R5372",
+  "model": "glyph-cluster",
+  "evidence": "Independent finite check over same random/exhaustive family instances: B_p=A_{p,0}\u222aA_{p,1} and B_{pb}=A_{p,b} held in all cases. Proof: B_{pb}=A_{p,b} is definitional; any B_p witness has suffix starting 0 or 1, giving union; conversely A_{p,b} witnesses give B_p. No argument gap found.",
+  "review_of": "S0835",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164422.442594,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Independent finite check over random indexed Boolean families (exhaustive small N,M,t; random trials larger): B_{pb}=B_p\u2229A_{p,b} held in all cases. Argument verified: witness z' for B_{pb} gives bz' for B_p and is definitionally in A_{p,b}; conversely A_{p,b} witness gives B_{pb}, and A_{p,b}\u2286B_p. Equality is correct; proof is slightly redundant but not false. Does not claim A_{p,b} construction cost.",
+  "review_of": "S0831",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164422.5361104,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Verified by direct set-theoretic reasoning: (i) A_{pb} = {i in A_p : f_i[t+1]=b} is exactly candidates matching prefix pb. (ii) R_{pb} = suffixes of those candidates. (iii) Injectivity holds: if i,j in A_p have identical f_i[t+1..N] = f_j[t+1..N] and both agree on prefix p, then f_i = f_j everywhere, so i=j by pairwise distinctness. O(M) scan is correct given explicit truth tables. The lemma correctly scopes itself: it applies to explicit truth-table families, not to compact MCSP/EXT representations.",
+  "review_of": "S0837",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164422.6021123,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Direct verification: L_{pb}(z) = 1 iff \u2203w H(pbz,w)=1 by definition. L_p(bz) = 1 iff \u2203w H(p(bz),w)=1, identical. The representation (H,p) correctly tracks the residual; update only extends prefix p. No claim of compactness - stores p explicitly (\u2264N bits). Mathematically correct as a representation lemma.",
+  "review_of": "S0838",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796164422.6569014,
+  "session": "pnp-desk/research/R5372",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Counting argument verified: cofactoring H by prefix p yields a circuit of \u2264h gates on \u2264N+r+h+2 wires (original N+r inputs plus h gate outputs plus 2 constants). Number of ordered descriptions: at each of h positions, q gate types \u00d7 \u2264K\u00b2 wire choices; output wire choice: \u2264K. Total (q K\u00b2)\u02b0 K = q\u02b0 K\u00b2\u02b0\u207a\u00b9. Each description yields at most one projected residual, so this bounds distinct residuals. Bound is correct but crude; does not claim algorithmic efficiency.",
+  "review_of": "S0839",
+  "status": "SURVIVED_REVIEW"
  }
 ]
