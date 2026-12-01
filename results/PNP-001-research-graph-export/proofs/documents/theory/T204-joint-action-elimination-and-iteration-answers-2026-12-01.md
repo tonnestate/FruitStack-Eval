@@ -65,3 +65,19 @@ FruitStack missions iter24 and iter25 run in parallel as an independent check. S
 - **The missing quantitative transfer:** deterministically it is unconditionally false; under P = NP it is equivalent to P ≠ NP.
 - The only non-circular foothold is a **space bound for the hypothetical P = NP solver M_k** (T183.46). Nothing in the corpus or the literature supplies it.
 - OPEN; no contradiction; P ≠ NP not claimed.
+
+## Independent review (Codex, 2026-12-01) and corrections
+
+**CONFIRMED:**
+- 1b (projection composition);
+- 1c (output size; NP-hardness);
+- 2e (a universal sub-linear evaluator contradicts the hierarchy; the P = NP form is at least as strong as P ≠ NP).
+
+**GAPs accepted:**
+- **1a.** Schur composition needs invertible pivot blocks, or pivoting/rank assumptions.
+- **1d.** "Cross-characteristic certificate" is not formally defined.
+- **1e.** Citations and encodings are not supplied.
+- **2a.** "Visited part" conflicts with the all-x identity. This is fixed in T207 by the observation space V_Q, defined on all x.
+- **2b.** Affine F gives dimension N+1 only for affine observables.
+- **2c.** The step-generation cost and a known recurrence-order bound are needed.
+- **2d.** An NP-oracle computation under P = NP is simulable with polynomial overhead in its running time, not necessarily in polynomial time.

@@ -66,3 +66,10 @@
 - **Information loss:** a heuristic tendency, not a precise criterion.
 
 **Owner critique 2026-12-01, accepted.** s_f, s_g, s_ρ, s_λ, s_* and K in T199–T203 are undefined parameters, not established quantities. Every "bound" in these notes is a conditional ("if compact, then …"), not a proved bound.
+
+## 6. Owner correction (2026-12-01): accepted, now precise
+
+- With bounded occurrence (≤ 3 per variable, guaranteed in the owner's scaled encoding), (λᵀA)_j = Σ_{i ∈ I(j)} λ_i A_ij is a sum over |I(j)| ≤ 3 rows. So each column check is local, given incidence addresses at cost poly(n).
+- The global sum λᵀ1 is certified by a guessed prefix-sum circuit P with P(0) = 0, P(i+1) = P(i) + λ_i (mod p), and P(M) = k. These are local ∀-conditions.
+- The linear witness therefore stays in the Σ_3 architecture. §3 "leaves PH / adds a counting quantifier" is **withdrawn** for bounded-occurrence encodings.
+- What remains: the existence of small circuits for λ and P (sizes s_λ, s_P). This is again the existence question, not a verification question. It is consistent with Grenet–Koiran–Portier: succinct singularity is PSPACE-complete, so finding λ is hard; checking a given one is local.
