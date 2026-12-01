@@ -147,3 +147,74 @@ Setting: g = F(m, r), m = n − 1, r = s − 1. By §7 4b, g is itself lex-first
 COMBINATIONS (§9):
 - 4 × M*_A's prefix search: M*_A fixes the ones of g one at a time. Each NO answer certifies that the cleared branch is easy, and A can output a witness circuit of size ≤ r (search-to-decision). Two consecutive ones i < j give witnesses C_i and C_j produced by the same A on instances that differ only in the prefix up to j. Measure how many gates of C_i and C_j coincide when A's witnesses are produced by a fixed self-reduction. The target is CC(g_i, g_j) ≤ r − 1, a saving of one gate over item 4.
 - 4 × T128 §6: T128's one-bit diagonalization gives single neighbours. Item 4 is its two-output version. Check whether T128's cost accounting (CC in (s, s+n]) has a two-output analogue that is tighter than r.
+
+## 10. Owner note: separating construction from evaluation, the selector H, SAT synthesis, T181 locality (checked)
+
+Notation: q = s − 1, g = F(n−1, q), CC(g) > q. i ≠ j are one-positions of g, and d is a coordinate with i_d = 0, j_d = 1.
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | Construction (M → C) and evaluation (C(x) → g(x)) are separate resources. M's gates are not counted in C. Existence of a small C needs a separate proof. | Standard (uniform construction time versus non-uniform size). | VERIFIED |
+| 2 | If H(x,0) = g_j and H(x,1) = g_i, then g(x) = H(x, x_d), so CC(g) ≤ CC(H). | If x_d = 0, then x ≠ j (since j_d = 1) and g_j(x) = g(x). If x_d = 1, then x ≠ i and g_i(x) = g(x). Substituting y := x_d costs no gate. | PROVED |
+| 2′ | (added) **CC(H) > q holds unconditionally for every such H.** | Immediate from 2: CC(H) ≥ CC(g) > q. More generally: every object from which g arises by a gate-free substitution or projection has size > q. | PROVED |
+| 3 | Under P = NP, the Σ₂ synthesis ∃θ ∀x: H_θ(·,0) = C_j, H_θ(·,1) = C_i is decidable in time poly(2^n), and θ can be found by self-reduction. | Cost accounting correct: the matrix is polynomial in the explicit size. **But by 2′, no H with ≤ q gates exists, independent of P vs NP.** A correct search returns only objects that exist. So the synthesis answers "none of size ≤ q" at every n. | Accounting VERIFIED; as a source of the small circuit REFUTED (2′) |
+| 3′ | (added) **Lemma (correct search does not create existence; PROVED, elementary).** If a procedure only returns objects it has checked to satisfy a specification, it cannot output a circuit of size ≤ q for g, because none exists (CC(g) is an absolute number). | — | PROVED |
+| | Consequence for the route | P = NP provides objects that otherwise need not exist: the algorithm A itself (SAT circuits of size m^a) and the uniform collapses (Σ_kE = E). A contradiction must build a circuit for g, or for an object related to g by a cost-free map, **out of these objects**: e.g. A's circuit as a building block applied to an encoding of g's defining Δ₃ question. Search or synthesis by A only finds what exists. This is the content of the "simulation chain" the owner set aside. It is not proved necessary as a technique, but it is the only place where P = NP supplies existence. | Classification (rules 1–3: no route excluded; the search variant fails by 3′) |
+| 4 | T181's coefficient test relies on degree ≤ 2 per gate layer (T181 l.10). Q(λ) = λ₁λ₂λ₃ vanishes on all points of weight ≤ 2 but Q(1,1,1) = 1. Oracle gates of arity k have degree up to k, so the test does not carry over. | Example correct. T181 l.10: "For one gate layer, Q_t has degree ≤ 2". | VERIFIED. This is a locality property that fails for wide oracle gates; like T254 §7(i), it escapes relativization only if a step of the argument **uses** it essentially. |
+
+- Not found in the corpus: the selector composition g = H(x, x_d) (grep for selector and coordinate substitution of lex-neighbours, 2026-12-01). It is elementary.
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§10):
+- 3′ × A's own circuit: test whether A's circuit (size m^a), applied to a Σ₂ instance that encodes "g(x) = 1" (i.e. "the one at x survives the lex-first search"), yields a circuit for g after the T174 contraction. Measure the result against q in the same B₂ measure, as a function of a. This is the place where P = NP supplies existence; 3′ shows synthesis cannot.
+- 4 × T254 §7(i): use degree ≤ 2 per layer inside a step that bounds the size of A's circuit on the encoding above. Only then does the locality property matter for the relativization barrier.
+
+## 11. Owner note: algebraic merge of two neighbour circuits (checked)
+
+Setting: r = s − 1, g = F(n−1, r), CC(g) > r, i ≠ j one-positions, g_i = g ⊕ δ_i, g_j = g ⊕ δ_j.
+C_i, C_j: circuits for g_i, g_j with the same wiring, differing only in the type of one gate G (φ_i vs φ_j).
+a(x), b(x): G's input functions, computed upstream and identical in both circuits.
+R(x, z): the identical downstream part. c(x) := (a(x), b(x)) ∈ {0,1}².
+
+**Lemma 256.11 (merge; PROVED).** If c(i) ≠ c(j), let φ* equal φ_i except φ*(c(i)) := φ_j(c(i)). Then R(x, φ*(c(x))) = g(x) for all x, so CC(g) ≤ |C_i|.
+- *Proof.* Take x with c(x) = c(i). Then R(x, φ_j(c(i))) = C_j(x) = g_j(x), which equals g(x) because x ≠ j (j lies in the other fibre c(j)).
+- Take any other x. Then R(x, φ_i(c(x))) = C_i(x) = g_i(x), which equals g(x) because x ≠ i.
+- φ* is a binary gate, and B₂ contains all 16, so no gate is added. ∎
+- The owner's wording ("position-j combination from φ_i, all others from φ_j") is the symmetric variant. Both are correct.
+
+**Corollary 256.12 (PROVED, unconditional).** Let C_i, C_j have ≤ r gates, identical wiring and one differing gate type. Then c(i) = c(j): both cleared ones lie in the same fibre of that gate's input pair. In particular, no circuit of g_i with ≤ r gates turns into a circuit of g by changing one gate type at a gate that separates i from j.
+
+**Owner's precision (ACCEPTED).** A NO answer in the prefix search ("no extension of prefix·0 is hard") is not itself a circuit. A circuit for a specific neighbour table needs a separate witness search. Under P = NP that search is in FP (MCSP search via self-reduction), but it is an additional step. My §9 combination phrase "A can output a witness circuit" is to be read in that sense.
+
+- **Logical position.** "P = NP ⇒ some pair (i, j) has ≤ r-gate circuits with one differing gate and c(i) ≠ c(j)" contradicts Cor 256.12. So it is equivalent to the target (§3), now localized to a single gate fibre.
+- **New and usable.** Cor 256.12 is an **unconditional structural constraint** on all near-threshold circuits of the lex-neighbours, which are exactly the objects A's witness search returns. Not found in the corpus (grep for gate type, fibre and merge, 2026-12-01).
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§11):
+- 256.12 × several differing gates: generalize to C_i, C_j differing in k gate types at G_1..G_k. Conjecture to test: if some G_t separates i from j and no other differing gate depends on G_t's output, the merge goes through at G_t. The exact condition is OPEN. Small cases (n ≤ 5, exhaustive B₂ circuits) can be checked by computation on the lab host; nothing has been run yet.
+- 256.12 × T181 affine observations: c(x) = (a(x), b(x)) is a pair of upstream functions. For a near-threshold circuit of g_i, the fibre condition c(i) = c(j) for **all** one-positions j sharing a one-gate-difference partner forces those ones into one of four fibres of a single gate. Test whether T181's kernel criterion bounds the number of ones per fibre. If a fibre holds at most k ones and g has w ones, at most w·(k−1) neighbour pairs can be one-gate-adjacent.
+
+## 12. Owner note: g as A(Φ₃(x)) and transfer through the nonlinear core (checked)
+
+Notation (owner): m = n − 1, M = 2^m, q = ⌊M/(m+1)⌋ − 1 (= s − 1), g = F(m, q), CC_{B₂}(g) > q.
+A is the SAT algorithm assumed under P = NP, taken as a circuit family.
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | Three nested instances give g(x) = A(Φ₃(x)): Φ₁(T) "some ≤ q-gate C computes T"; Φ₂(T) "some T′ <_lex T has A(Φ₁(T′)) = 0"; Φ₃(x) "some T with T(x) = 1, A(Φ₁(T)) = 0, A(Φ₂(T)) = 0". A's circuits enter Φ₂ and Φ₃ through Tseitin encodings. | Correct. This is the standard P = NP ⇒ Δ₃ ⊆ P collapse, written circuit-wise. Φ₃ is a fixed template in which only the address bits of x vary, so the specialized circuit can be contracted (T174). This is the "A as building block" route of §10, not a search. | VERIFIED (sizes as stated are conservative upper bounds, not lower bounds) |
+| 2 | **Transfer (affine normal form, T130).** A B₂ circuit with h AND gates gives CC ≤ h + B·2^ℓ + (2h+1)(B+1), with B = ⌈(m+h)/ℓ⌉. With ℓ = ⌊log₂(h+1)⌋ this is CC ≤ (3h+2)·⌈(m+h)/⌊log₂(h+1)⌋⌉ + 3h + 1. | Checked. There are 2h+1 affine forms over m+h variables. Per block, all 2^ℓ subset sums are computed with one XOR each, each subset as soon as its last variable is available, so causality holds. Each form then costs ≤ B+1 further gates. The arithmetic of the closed form matches. | PROVED. Known type (Lupanov-style shared linear parts; relation of multiplicative complexity to size, cf. Boyar–Peralta et al., FROM MEMORY, NOT REVIEWED) |
+| 3 | h ≤ ⅓·2^{m/2} ⇒ CC(g) ≤ q for large m. | h = 2^{m/2}/3 gives B ≈ h/(m/2 − log₂3), so CC ≈ 6h²/(m − 3.17) = (2/3)·2^m/(m − 3.17) < 2^m/(m+1) for large m. | VERIFIED |
+| 3′ | (added) **Unconditional consequence.** The multiplicative complexity of g (the minimum number of AND gates over all B₂ circuits) satisfies MC(g) > ⅓·2^{m/2} for large m. In particular the specialized circuit A(Φ₃(·)) has more than ⅓·2^{m/2} AND gates after **every** contraction, **for every** A. | Contrapositive of 3 with CC(g) > q. Consistent with counting: about 2^{2h(m+h)} XOR-AND circuits, so most functions need h ≳ 2^{m/2}/√2. | PROVED |
+| 4 | Target: P = NP ⇒ h ≤ ⅓·2^{m/2}. | By 3′ this is false unconditionally, so it is equivalent to P ≠ NP (§3), now in the **multiplicative-complexity measure**. The contradiction closes in the same B₂ measure through item 2. | OPEN (target formulation) |
+
+- **What is genuinely new here.**
+  - The target moves from total size (≈ 2^m/m) to the nonlinear core (≈ 2^{m/2}).
+  - The object is concrete: A(Φ₃(x)) with only x varying.
+  - Every operator in the corpus that removes AND gates (T130 affine normal form, T174 contraction, T181 forcing/tying/cancellation) now has one measurable target: the AND count of the specialized A(Φ₃(·)).
+- **Logical position unchanged.** CC(g) and MC(g) are absolute numbers. "P = NP ⇒ few ANDs" can only hold if P ≠ NP, and the derivation carries the whole difficulty. That is not a verdict on the route; it states where the work is.
+- **Corpus.** The affine normal form is T130. The combination "A(Φ₃) plus transfer to MC" is not found (grep for multiplicative and nonlinear core, 2026-12-01).
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§12):
+- 3′ × A's structure: write A(Φ₃(x)) = A₃ ∘ Tseitin(A₂ ∘ …, A₁ ∘ …). Every AND gate of the specialized circuit descends from an AND gate of A's circuit at some instance length. Under P = NP, MC(A at length L) ≤ L^a. Test whether the AND gates fed only by constants after specialization can be counted. The surviving ANDs are bounded by the number of A-gates whose both inputs still depend on x. That is the concrete counting problem that would have to come out at ≤ ⅓·2^{m/2}. By 3′ it must fail unless P ≠ NP; the place where it fails is then a lower bound on A's x-dependent core.
+- 3′ × §11 (merge lemma): apply Lemma 256.11 at the level of AND gates in affine normal form. Two neighbour circuits that differ in one AND gate's affine inputs give an affine version of the fibre condition. Test whether it bounds MC(g_i) from below by MC(g) − O(1).
