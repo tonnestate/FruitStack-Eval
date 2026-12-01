@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 21229 entries from 6538 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 21257 entries from 6547 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For s=m^c, the elementary ordered-DAG encoding count is exponentially smaller than 2^(2^m) for all sufficiently large m, but this existential scarcity alone does not imply a circuit lower bound for the MCSP[m^c] predicate on length-2^m truth tables.
+  - For every fixed j, a deterministic 2^{O(m)}-time adaptive reduction making at most 2^{O(m)} queries of polynomial length to a Sigma_j^P oracle has its acceptance language in Sigma_kE for some fixed k. The guessed-transcript argument in S0025 is intended to est
   - A uniform G1 reduction for the designated L_* with 2^{O(m)} running time, Search-MCSP query tables of variable count n=O(m), and a uniform MMW-style fixed-level-oracle simulation would imply L_* in Sigma_k E for fixed k.
   - For involutions on m states, the minimum over stationary injective S-bit encodings of the fan-in-two circuit size of the encoded transition is O(log m), including fixed points.
   - For parameter sequences s=s(m) where s log(m+s)=o(2^m), the low-complexity density bound from the circuit-description count tends to zero; hence a uniformly random m-bit Boolean function has circuit complexity greater than s with probability 1-o(1).
   - For THR o THR residuals whose suffix weight vectors are integer multiples of one common vector w with bounded l1 norm, there may be an enumeration-free scheme selecting few prefix representatives whose aggregate disagreement is small and certifiable.
-  - For neighboring truth tables f,g at Hamming distance one, their fan-in-two AND/OR/NOT circuit complexities satisfy |C(f)-C(g)|<=2m under the specified basis and gate-count convention.
-  - For involutions, the minimum over stationary S-bit encodings of the fan-in-two circuit size of the encoded transition is O(log m), uniformly in the number of transpositions; the threshold-suffix construction proves the upper-bound half.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -38,13 +38,13 @@ REFUTED:
 APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
-  - None -> None
-  - None -> None
-  - None -> None
   - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3646 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+  - None -> None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3648 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
   - Q-ab188e6912 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c

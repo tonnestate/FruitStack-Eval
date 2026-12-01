@@ -9830,5 +9830,47 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S1060: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The previous Lean formalization did not encode a circuit or a gate count, so its proof does not establish the claim. The claim also leaves the circuit model unspecified; in particular, it doe (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796130199.4817297,
+  "session": "pnp-desk/research/R5298",
+  "model": "gpt-6-luna",
+  "id": "S1061",
+  "proved_step": "statement: Projection-reduced reachable-row extension. Let d,q>=1, I subset {1,...,d} have size k, R subset {0,1}^d, and g:R->{0,1}^q. Suppose g(x)=g(y) whenever x,y in R agree on I. Put P=proj_I(R), p=|P|. Then g extends to a total fan-in-two AND/XOR, unary-NOT circuit with free constants and fan-out using at most p(k-1)+k+q max(p-1,0) gates when k>=1; when k=0 it uses zero gates. Proof: The fiber condition defines h:P->{0,1}^q by h(proj_I(x))=g(x). For k>=1, negate the k selected input bits (k NOT gates), form each of the p projection minterms using k-1 AND gates, and for each output XOR the minterms whose h-value is 1, using at most max(p-1,0) XOR gates. On every x in R exactly its projection minterm is true, so the output is g(x). The total is at most p(k-1)+k+q max(p-1,0). If k=0, P is either empty or a singleton; on nonempty R the fiber condition makes g constant, and on empty R any constant extension works, so zero gates suffice. This is a fixed-map upper bound, not a minimum or Pareto result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796130900.2918503,
+  "session": "pnp-desk/research/R5301",
+  "model": "gpt-6-luna",
+  "evidence": "Complete minterm construction and output-by-output extension proof supplied; no finite computation is needed for this general construction.",
+  "id": "S1062",
+  "proved_step": "statement: Reachable-row transition extension bound. Let d,q>=1, let R be any subset of {0,1}^d with |R|=r, and let g:R->{0,1}^q be any partial Boolean map. In the fan-in-two AND/XOR/NOT basis, with NOT and constants free and unrestricted fan-out, g extends to a total q-output circuit of at most r(d-1)+q max(r-1,0) nonconstant gates. Proof: For each a in R, form its minterm m_a as the AND of its d literals, using d-1 AND gates (zero when d=1). For each output j, let A_j={a in R:g(a)_j=1}. If A_j is empty use constant 0; otherwise OR its k=|A_j| minterms using k-1 binary OR gates. OR(u,v)=NOT(AND(NOT u,NOT v)), so each OR gate uses one AND gate because NOT is free. This costs at most max(r-1,0) gates per output. On every a in R, exactly m_a is 1 among the minterms, so the output equals g(a)_j. Values outside R are unconstrained. Summing the minterm and output costs proves the bound. If r=0, use the all-zero map at cost zero.\nscope: Finite partial Boolean maps on specified R subset {0,1}^d, all d,q>=1; fan-in-two AND/XOR/NOT, NOT and constants free, unrestricted fan-out. For a layered streaming machine, R must contain every state/input row whose transition is constrained. This is only an upper bound for fixed reachable rows; it does not prove a minimum update cost, decoder bound, SEARCH correctness, or an asymptotic P-versus-NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1796131016.0205681,
+  "session": "pnp-desk/research/R5301",
+  "model": "gpt-6-luna",
+  "evidence": "Complete minterm construction proves the extension bound for all specified transition rows and terminal decoder labels. The saved finite checker returned PASS on 4,355 tables but reused an earlier run and is not independent verification; no general claim rests on it.",
+  "id": "S1063",
+  "proved_step": "statement: Encoded SEARCH circuit-extension bound. Let F be a nonempty subset of {0,1}^N. At each layer t, suppose live prefixes have injective codes c_t(p) in {0,1}^S and all dead prefixes, if any, share a code z_t disjoint from the live codes. For each t<N, let R_t be the set of all constrained state/input rows: (c_t(p),b) for live p and b in {0,1}, with target c_{t+1}(pb) when pb is live and z_{t+1} otherwise, and include (z_t,b) with target z_{t+1} if dead prefixes exist at t. Write r_t=|R_t|. For S>=1, the specified transition map on R_t extends to an S-output fan-in-two AND/XOR/NOT circuit with at most 2Sr_t-S nonconstant gates. At the terminal layer let L_N=|F|, assign each live terminal code a prescribed k-bit witness w(p), and require a validity output 1 there and 0 on z_N if dead prefixes exist. This partial decoder extends to a (k+1)-output circuit with at most L_N(S-1)+(k+1)(L_N-1) nonconstant gates. Proof: For any partial map g:R->{0,1}^q on r rows in {0,1}^d, create each row's minterm with d-1 AND gates. For each output, OR the minterms whose assigned bit is 1, using at most max(r-1,0) AND gates because OR is implemented by De Morgan with free NOT. Exactly the corresponding minterm is true on each specified row, so the circuit agrees with g. For a transition, d=S+1, q=S, giving r_t S+S(r_t-1)=2Sr_t-S since R_t is nonempty. For the decoder, use d=S and q=k+1 over L_N live codes and, if present, one dead code; the looser bound displayed follows since the row count is at most L_N+1 and the per-output cost at most L_N. If no dead terminal code exists the same bound holds. Values off the specified rows are unconstrained. This supplies explicit upper bounds for fixed state codes and fixed witness labels, not a minimum or a method to compute witnesses.\nscope: Finite nonempty F subset {0,1}^N, S>=1, fixed injective live-prefix codes and a common separate dead code per layer, fixed witness labels on terminal live codes, fan-in-two AND/XOR/NOT with free NOT/constants and unrestricted fan-out. Does not establish optimal G_max, small decoder cost, or P versus NP progress.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1796133596.6599681,
+  "session": "pnp-desk/research/R5306",
+  "model": "gpt-6-luna",
+  "id": "S1064",
+  "proved_step": "statement: Fixed-code update upper bound. Let F be nonempty in {0,1}^N, S>=1, and fix at each layer t<N distinct S-bit codes for its L_t live prefixes and one extra code if dead prefixes exist. If h_t=L_t+delta_t<=2^S, the transition has a fan-in-two AND/OR circuit of at most 4Sh_t-S gates, with free NOT/constants and unrestricted fan-out. Proof: There are r=2h_t constrained state/symbol rows. Extend their prescribed next-code map arbitrarily to all (S+1)-bit inputs. For each constrained row form its exact minterm using S AND gates. For each output bit OR the minterms labeled 1, using at most r-1 OR gates. Total is rS+S(r-1)=2Sr-S=4Sh_t-S. This is only an upper bound for the selected codes; it gives no minimum or fixed decoder-budget Pareto point.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
