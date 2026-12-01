@@ -183,3 +183,45 @@ All kernels are **oracle-free algorithms with costs polynomial in explicit sizes
   - the escalation history and materialisation of Ω (T191).
   
   These bounds bind only explicit methods.
+
+## 9. Independent review (Codex, 2026-12-01) and corrections
+
+Source: scratchpad `codex-review-T196.out`. §8 was not part of that review; a separate review was requested.
+
+**CONFIRMED:**
+- §1 (source mapping; multiway.rs is src/database/factorized_join/symbolic/multiway.rs);
+- §2.2, §2.3;
+- §2.8 (with uniform construction and bounds);
+- §2.10 (scope: uniform oracle-free planner; the black-box equivalence needs T190's fixed oracle and uniform bounds).
+
+**§2.1, REFUTED as worded, corrected.**
+- The term "Boolean-functional quotient" was too broad.
+- Valid statement (elementary, PROVED): let the quotient be a **congruence**, i.e. classes c with an induced *deterministic* map f on classes and an observation h that is constant on classes. Then a_t = e_{[z0]}ᵀ P_f^t h with the 0/1 matrix P_f, a linear realisation of dimension d over every field. Hence L(x) ≤ d.
+- Corrected Lemma K (T189 §6.1) bounds L(x) itself: L(x) > ℓ infinitely often, without any construction condition. Therefore d > ℓ infinitely often for **every** congruence quotient, however it is constructed.
+- Non-congruences (nondeterministic abstractions) are not covered by Lemma K; for them see §8.2(b), hierarchy plus construction cost.
+
+**Further corrections:**
+- **§2.4 REFUTED, accepted.** Open-world TGDs do not enforce a unique completion. The certain-answer statement needs a closed-world finite tableau or functionality constraints (egds).
+- **§2.5 GAP, accepted.** The bound of ≥ T events applies only to representations that record every configuration event.
+- **§2.6, §2.7, §2.9 GAP, accepted:**
+  - "only rules-level combination" is withdrawn;
+  - "every batched variant reduces to 2.1/2.6" is withdrawn;
+  - for 2.9, minimisation costs poly(explicit size), but no lower bound on that size for this query is proved.
+- **§3–§5, §7 downgraded.** The conclusion "no oracle-free subdiagonal decider" follows directly from the hierarchy; that is the valid core. The mechanism-specific reasons hold only within the scopes given above. The dichotomy "B events or Lemma K dimension" is withdrawn.
+
+## 10. Review of §8 and of the §2.1 correction (Codex, 2026-12-01)
+
+Source: scratchpad `codex-review-T196b.out`.
+
+**CONFIRMED:**
+- 8.1: verifier cost in C1; the overrun located at the coordinate supports; the hierarchy statement and the P = NP statement;
+- 8.2(a): the congruence core;
+- 8.2(b), conditional as stated;
+- 8.3: the O(n²) information accounting;
+- the §9 correction of §2.1.
+
+**Corrections accepted:**
+- **8.1 GAP.** Replace "the only known route" by "the coordinate route of T180". The overrun is specific to that method.
+- **8.2(a) GAP.** Replace "exactly these RustedDuck mechanisms" by "these mechanisms, insofar as they produce congruence quotients". "Reduce nothing on the tableau" applies only to the laws listed in T188 (6).
+- **8.2(c) GAP.** Existence of a small inductive invariant does not by itself give fixed-level Σ_k membership. Equivalence to (B) additionally needs uniform size and bounded verification cost (T189).
+- **8.3 REFUTED as a blanket statement.** The bound "congruence-quotient dimension > 2^{o(n²)} infinitely often" (§2.1/§9) is **not** representation-dependent. It holds for every congruence quotient, however it is constructed, and therefore belongs to the necessary side. Remove it from the representation-dependent list. The event bound (§2.5) holds only for representations that record every event.
