@@ -10816,5 +10816,27 @@
   "proved_step": "statement: EXPLICIT CANDIDATE-SET UPDATE BOUND. Let F=(f_1,...,f_M) be Boolean functions on {0,1}^r, each computed by an AND/OR/NOT circuit with at most s gates. Given input x\u2208{0,1}^r, a consistency vector q\u2208{0,1}^M, and a fixed observed bit b\u2208{0,1}, the next vector q'_i=q_i\u2227[f_i(x)=b] is computable by an AND/OR/NOT circuit with at most M(s+2) gates, with wires and constants free. Proof: Make a disjoint copy of each candidate's at-most-s-gate circuit, sharing the r input wires. This computes all e_i=f_i(x) using at most Ms gates. For each i, if b=1, append the gate q_i\u2227e_i; if b=0, append NOT(e_i) and then q_i\u2227NOT(e_i). This uses at most two gates per coordinate. The resulting output is 1 exactly when q_i=1 and f_i(x)=b, which is the defining consistency condition after observing b. Thus the total is at most Ms+2M. This bound concerns the explicit M-bit candidate-set representation; it does not bound M, the cost of constructing the circuits, or the state/update cost of a compact EXT representation.\nderivation: Disjointly compose the M candidate circuits over common input wires, costing at most Ms gates. For each output use one AND when b=1, or one NOT and one AND when b=0, costing at most 2M further gates. Coordinatewise, q'_i=q_i\u2227[f_i(x)=b], so the computed vector is exactly the updated consistency vector.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796100605.182936,
+  "session": "pnp-desk/research/R5236",
+  "model": "gpt-6-luna",
+  "id": "S1201",
+  "proved_step": "statement: EXT RESIDUAL CANDIDATE-SET CHARACTERIZATION. Let F=(D_1,...,D_M) be a finite indexed family of Boolean functions on an ordered finite domain x_1,...,x_N. For a prefix p of length t, let I_p={i: (D_i(x_1),...,D_i(x_t))=p}. The residual R_p(z)=1 iff pz is the output string of some D_i satisfies R_p(z)=OR_{i in I_p}[(D_i(x_{t+1}),...,D_i(x_N))=z]. Thus I_p determines R_p; there are at most 2^M distinct residuals, and its incidence vector is a sufficient M-bit representation. On reading bit a, I_{pa}={i in I_p: D_i(x_{t+1})=a}, an exact coordinatewise filter. Proof: pz is realized exactly when some D_i has first t outputs p and remaining outputs z, which is exactly the disjunction. Splitting the prefix equality at coordinate t+1 gives the update. Given the M values D_i(x_{t+1}), filtering uses at most M two-input gates (with complements for the opposite bit). This is only an information and conditional update bound: it does not bound the real-gate cost of generating these values, nor imply anything about arbitrary MCSP decision circuits H_C.\nderivation: Unpack pz\u2208E_N: some indexed description has full output vector pz. This is equivalent to its first t outputs equaling p and its remaining outputs equaling z, yielding the disjunction. Applying the definition to pa gives the update identity. There are at most 2^M incidence vectors, so this representation induces at most 2^M residuals and needs M bits. No cost for evaluating D_i(x_{t+1}) is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796100686.7000299,
+  "session": "pnp-desk/research/R5236",
+  "model": "gpt-6-luna",
+  "id": "S1202",
+  "proved_step": "statement: RESIDUAL-COUNT BOUND BY REALIZED OUTPUTS. Let E be any subset of {0,1}^N, and for each t-prefix p define R_p(z)=1 iff pz\u2208E. The number K_t of distinct residual functions is at most min(2^t, |E|)+1. Consequently an exact deterministic streaming algorithm for membership in E needs at most log_2(min(2^t,|E|)+1) bits as a necessary configuration lower bound (rounded up). Proof: There are at most 2^t prefixes. Every nonempty residual R_p has a nonempty fiber E_p={z:pz\u2208E}; fibers for different prefixes are disjoint subsets of E. Moreover, if two nonempty residuals are equal, they have the same fiber, so counting distinct nonempty residuals is bounded by the number of nonempty fibers, which is at most |E|. Thus there are at most min(2^t,|E|) distinct nonempty residuals. All empty fibers induce the same zero residual, contributing at most one additional residual. The standard continuation-separation argument then requires one distinct configuration per distinct residual, hence at least K_t configurations and ceil(log_2 K_t) bits. This applies to EXT's realized truth-table set E, but gives no gate-cost bound for transitions or connection to arbitrary H_C.\nderivation: For each prefix p, define its fiber F_p={z:pz\u2208E}. The distinct nonempty residuals are exactly the distinct nonempty fibers. There are at most 2^t prefixes and at most |E| pairwise disjoint nonempty fibers. Add the single possible empty fiber. For the configuration consequence, prefixes with distinct residual functions have a distinguishing suffix, so an exact deterministic streaming machine cannot place them in the same configuration.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
  }
 ]

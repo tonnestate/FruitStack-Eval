@@ -9512,5 +9512,54 @@
   "kind": "LEMMA",
   "closes": "G0190",
   "closes_valid": true
+ },
+ {
+  "at": 1796099968.561845,
+  "session": "pnp-desk/research/R5234",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive generalization of the pairwise distinguishability argument in S0679: proper coloring captures all incompatibilities simultaneously, so a verified clique or chromatic lower bound would give a state lower bound without first choosing a packing. No SC_{n,s}-specific graph bound or update-gate consequence is established here.",
+  "id": "S1034",
+  "proved_step": "statement: Conflict-graph lower bound for deterministic witness transducers. Let W be a witness relation on inputs of length N, with witness universe Y, and let 0<=t<=N. Form a graph H_t whose vertices are length-t prefixes. Join distinct p,q when some suffix u of length N-t satisfies W(pu) intersect W(qu)=empty. If a deterministic one-pass transducer with a common final decoder is correct on every length-N input, then its number of reachable states at layer t is at least chi(H_t), the chromatic number of H_t; hence it uses at least ceil(log2 chi(H_t)) state bits. Proof: Color each vertex p by the state reached after reading p. If p,q are adjacent, choose a suffix u witnessing the empty intersection. If their states were equal, determinism would give the same terminal state after u, so the common decoder would output the same witness y on pu and qu. Correctness requires y to belong to both witness sets, contradicting their empty intersection. Thus adjacent vertices receive different colors, so the state assignment is a proper coloring of H_t and uses at least chi(H_t) colors. The bit bound follows because S bits encode at most 2^S states. In particular, any clique of size r in H_t forces at least r reachable states. Scope: arbitrary finite witness relations, deterministic layered transitions, and one common final decoder; this is a state lower bound only, not an update-gate lower bound or an SC_{n,s}-specific packing.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796100069.387841,
+  "session": "pnp-desk/research/R5234",
+  "model": "gpt-6-luna",
+  "gap": "S1034's conflict-graph bound is valid as a state-capacity formulation, but for the circuit-search witness relation it gives no stronger bound: for distinct prefixes p,q, every common suffix u yields distinct full truth tables pu and qu, whose valid circuit-witness sets are disjoint; if either has no witness, the intersection is also empty. Thus the graph is complete on the considered prefixes and recovers only the existing distinct-prefix state bound. G0190 remains: obtain a nontrivial invariant or construction bounding per-step update gate cost G_max at fixed (S,D), or a nontrivial SC-specific packing under a different witness relation.",
+  "gap_note_on": [
+   "G0190"
+  ]
+ },
+ {
+  "at": 1796100147.9225068,
+  "session": "pnp-desk/research/R5234",
+  "model": "gpt-6-luna",
+  "evidence": "Repair of S1034: the admissible-output set explicitly includes rejection for inputs with no witness. The same-state/same-suffix argument then applies uniformly to valid and invalid inputs. The statement remains a general state bound and does not discharge G0190.",
+  "id": "S1035",
+  "proved_step": "statement: Repaired conflict-graph bound with rejection. Let W be a witness relation on length-N inputs with witness universe Y, and suppose a deterministic one-pass transducer with a common final decoder must output a valid witness on inputs x with W(x) nonempty and reject inputs with W(x) empty. Define A(x)=W(x) if W(x) is nonempty, and A(x)={\u22a5} otherwise, where \u22a5 is a rejection symbol not in Y. At layer t, form H_t on length-t prefixes, joining distinct p,q if some suffix u of length N\u2212t satisfies A(pu)\u2229A(qu)=\u2205. Then the transducer has at least \u03c7(H_t) reachable states at layer t and therefore at least ceil(log2 \u03c7(H_t)) state bits. Proof: assign each prefix its reached state. If adjacent p,q had the same state, determinism would give the same final state, and hence the same decoder output, after the common suffix u. Correctness requires that output to belong to both A(pu) and A(qu), contradicting their empty intersection. Thus the state assignment is a proper coloring of H_t. Since S bits represent at most 2^S states, 2^S\u2265\u03c7(H_t). Scope: finite witness relations with a specified reject behavior, deterministic layered transitions, and one common final decoder. This is a state lower bound only; it gives no update-gate bound or SC-specific nontrivial packing.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796100364.2573779,
+  "session": "pnp-desk/research/R5234",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof by the same-state/same-suffix determinism argument and choice from finite nonempty intersections. Motivated by the group-level gap identified after the suffixwise finite check cm-f26817c868bf4b79; that experiment checks only 256 length-2 relations with witness universe size 2 and is not used as proof. No SC-specific update-cost bound is obtained.",
+  "id": "S1036",
+  "proved_step": "statement: Layer-local decoder compatibility criterion. Let W be any witness relation on inputs {0,1}^N with finite witness universe Y, and define A(x)=W(x) when W(x) is nonempty and A(x)={\u22a5} otherwise, with \u22a5\u2209Y. Fix a layer t and a set P of length-t prefixes. For each suffix u\u2208{0,1}^{N\u2212t}, write B_p(u)=A(pu). A partition \u03a0 of P can be realized by assigning one state label to each block and a common final decoder after the remaining suffix has been processed only if, for every block C\u2208\u03a0 and every suffix u, \u22c2_{p\u2208C} B_p(u) is nonempty. Conversely, if this condition holds, then for each fixed suffix u one can choose a decoder output d(C,u) in that intersection, so the block labels suffice for the layer-t-to-final decoding constraint. Thus the minimum number of labels for this layer-local constraint is exactly the minimum number of blocks in a partition \u03a0 satisfying the displayed intersection condition. Proof: If p,q,\u2026 in one block reach the same layer-t state, determinism gives the same final state after any common suffix u, hence the common decoder output must be admissible for every completed input pu in the block; this is precisely membership in the intersection. Conversely, under the condition choose one element d(C,u) from each nonempty finite intersection. A decoder indexed by the block state reached at layer t and by the subsequently read suffix u outputs d(C,u), meeting the required witness-or-reject behavior for every p in C. This converse is only a layer-local decoding construction; it does not assert that the chosen partition is compatible with transitions from earlier layers or that its update maps have small circuits. Scope: finite deterministic one-pass witness transducers with a common final decoder; exact characterization of the isolated layer-t grouping constraint, not of minimum full-machine size or update-gate complexity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796100493.5337422,
+  "session": "pnp-desk/research/R5234",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof by explicitly storing the block label and the already-read suffix, then choosing the final output from the stipulated nonempty intersection. This repairs the missing-information issue in S1036's converse under a final decoder that sees only final state. The explicit state count shows the construction may exceed a fixed S budget; no SC-specific bound or closure of G0190 is claimed.",
+  "id": "S1037",
+  "proved_step": "statement: Suffix-retaining continuation lemma. Let W be a witness relation on inputs {0,1}^N with finite witness universe Y, let A(x)=W(x) when W(x) is nonempty and A(x)={\u22a5} otherwise, and fix 0\u2264t\u2264N. Let P\u2286{0,1}^t have a partition \u03a0 such that for every block C\u2208\u03a0 and suffix u\u2208{0,1}^{N\u2212t}, the intersection I(C,u)=\u22c2_{p\u2208C} A(pu) is nonempty. A deterministic continuation machine, conditioned on arriving at layer t with the label of block C, can satisfy the witness-or-reject requirement using states (C,v) after reading suffix prefix v, with |v|=k at layer t+k. Its state count at that layer is at most |\u03a0|\u00b72^k, so it uses at most \u2308log\u2082|\u03a0|\u2309+k bits. Its update appends the next input bit to v. At layer N its decoder outputs any selected element of I(C,v). Proof: Choose d(C,u)\u2208I(C,u) for each C,u, possible because these are nonempty finite sets. Starting from (C,\u03b5), appending the bits of u reaches (C,u); the decoder outputs d(C,u), which belongs to A(pu) for every p\u2208C. Thus it is a valid witness when W(pu) is nonempty and is \u22a5 otherwise. The count follows from the |\u03a0|\u00b72^k possible pairs. This is only a continuation construction conditioned on the layer-t label; it does not construct transitions before t, fit a fixed S-bit budget across layers, or bound decoder circuit size. In particular it does not establish a full transducer for the original problem or a Lemma M update-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
