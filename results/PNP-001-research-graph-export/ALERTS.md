@@ -1263,3 +1263,11 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 0e63756526, seq 21269)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-01T17:00:25+0100  STAGNATION  `STAGNATION:PS-FORWARD-2026120116`
+- finding: lane PS-FORWARD: no proof step, verification, refutation or connection in 15 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: PS-FORWARD
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 1cd4382767, seq 21295)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
