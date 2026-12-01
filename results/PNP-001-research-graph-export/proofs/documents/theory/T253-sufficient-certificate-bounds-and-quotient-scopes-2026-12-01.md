@@ -82,3 +82,26 @@ COMBINATIONS:
 - (Q4) × circuit measure: a decision-preserving transformation Ω → Ω′ whose description is a circuit of size 2^{o(n²)}. Verification follows T186 §4 (Π_1 check over configurations, poly under P = NP). Requirement (ii) of T186 §4, a succinct configuration encoding, is the binding premise.
 - Address re-encoding × ANF: re-measure with carry-free address codes (one-hot/unary, Gray, residue). Rule 90 suggests that the degree comes from carries. A certificate whose address code makes C low-degree would satisfy (iv) directly.
 - T181 quadratic check × (Q3): use the quadratic coefficient test to verify layer-wise partitions ~_t without listing classes.
+
+## 5. Owner's implicit-resolution certificate for D_U (checked by Claude, 2026-12-01)
+
+**Format.**
+- Φ_x is the succinct CNF "M_i accepts x within T steps". D_U(x) = 1 ⇔ Φ_x is unsatisfiable. Correct by the definition of D_U.
+- The certificate is circuits (C, R). C(i,ℓ) is clause membership; R(i) gives the rule, the premises p, q and the pivot z.
+- The format is ∃(C,R) ∀(i,ℓ) V.
+- V must check, for every i:
+  - (a) Axiom: C(i,ℓ) = A_x(R(i), ℓ), where A_x is the poly(n)-size clause circuit of Φ_x.
+  - (b) Resolution: C(i,ℓ) = (C(p,ℓ) ∧ ℓ≠z) ∨ (C(q,ℓ) ∧ ℓ≠¬z), C(p,z) = C(q,¬z) = 1, and p, q < i.
+  - (c) Final clause: C(i_f,ℓ) = 0 for all ℓ.
+- V evaluates C and R a constant number of times, so the matrix time is poly(|C|+|R|+n²).
+
+**Results.**
+- **Soundness: PROVED**, by induction on i.
+- **Completeness: PROVED** with size ≤ the explicit refutation size, 2^{O(n²)}.
+- Hence D_U ∈ Σ_2TIME(poly(S_Ω)).
+- **Under P = NP (PROVED consequence, a real intermediate statement):** S_Ω(x) ≥ 2^{n²/(c(a+δ)²)} for infinitely many x with D_U(x) = 1. A proof must derive the opposite from P = NP.
+- **Canonical refutation:** forward unit propagation derives unit clauses [cell(t,p) = v]. Its C contains the tableau, so |C| ≥ the tableau circuit size (Meyer route). A small S_Ω therefore needs refutations whose clauses are not unit trace facts, i.e. wide clauses or extension variables.
+- **Literature** (search results and abstracts read; full texts NOT REVIEWED):
+  - Krajíček, "Implicit proofs", JSL 69(2) 2004: iP from P; iEF corresponds to V^1_2.
+  - Wang, "Implicit Resolution", LMCS / arXiv 1308.5608: a resolution-based implicit system is p-equivalent to Extended Frege. This holds for explicitly given (poly-size) formulas. Φ_x is exponential and only implicitly given, so this equivalence does not directly apply.
+- **OPEN:** a construction of (C,R) of size 2^{o(n²)}, or of the constant-exponent target, from P = NP (for example from the code of the SAT algorithm).
