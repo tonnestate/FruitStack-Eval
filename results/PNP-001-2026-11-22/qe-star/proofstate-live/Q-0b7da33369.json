@@ -8943,5 +8943,27 @@
   "proved_step": "statement: INTERFACE-WIDTH LOWER BOUND FROM RESIDUAL DIVERSITY. Let f:{0,1}^n\u2192{0,1}, and fix an input order x_1,...,x_n and a cut after x_k. For each prefix a\u2208{0,1}^k, define the residual f_a:{0,1}^{n-k}\u2192{0,1} by f_a(b)=f(a,b). Consider any deterministic circuit evaluation scheme that reads the prefix before the suffix and passes from prefix evaluation to suffix evaluation only through a Boolean interface z(a)\u2208{0,1}^w; assume the suffix output is a fixed function h(z,b), independent of a. Then the number of distinct residual functions {f_a:a\u2208{0,1}^k} is at most 2^w. Consequently w\u2265log\u2082 |{f_a}|. Proof: If z(a)=z(a\u2032), then for every suffix b, f_a(b)=h(z(a),b)=h(z(a\u2032),b)=f_{a\u2032}(b), so f_a=f_{a\u2032}. Thus distinct residuals require distinct interface values, of which there are at most 2^w. Taking logarithms gives the bound.\nproof: For any two prefixes with the same interface value, the fixed suffix evaluator receives identical inputs (the interface and the chosen suffix), so it returns the same output for every suffix assignment. Their residual functions are therefore equal. Hence the map from interface values to residual functions is well-defined and surjective onto the set of residuals. Since there are only 2^w interface values, the residual set has size at most 2^w, yielding w\u2265log\u2082 of its size.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796105513.6980746,
+  "session": "pnp-desk/research/R5246",
+  "model": "gpt-6-luna",
+  "gap": "Existing per-map sparse-change extension does not quantify the benefit of sharing detection circuitry across a family of transition maps; this gives the joint upper bound in terms of union support U and summed Hamming changes H. Explicitly open: whether such shared detection can be asymptotically cheaper for structured transition families and whether any lower bound survives recoding.",
+  "gap_id": "G0225",
+  "id": "S0994",
+  "proved_step": "statement: SHARED-TRIE FAMILY EXTENSION. Let Q be finite, |Q|=m>=1, S=ceil(log2 m), and let psi:Q->{0,1}^S be injective. For r>=1 maps delta_1,...,delta_r:Q->Q, define D_i={q:delta_i(q)!=q}, U=union_i D_i, T=number of non-root nodes in the prefix trie of {psi(q):q in U}, and H=sum_i sum_{q in D_i} dist_H(psi(q),psi(delta_i(q))). There are r total Boolean maps F_i:{0,1}^S->{0,1}^S extending psi delta_i psi^{-1} on psi(Q), with combined fan-in-two AND/NOT circuit size O(S+T+rS+H). Proof: share all S input negations and compute every prefix conjunction in the single trie of U by adding one literal test per non-root trie node. This uses O(S+T) gates, yields e_q(x)=[x=psi(q)] for each q in U, and does not depend on i. For each i and output coordinate j, OR the e_q over q in D_i whose jth bit differs between psi(q) and psi(delta_i(q)); use constant zero for an empty set. Define F_i,j(x)=x_j XOR that OR. Across all i,j, binary OR aggregation costs at most sum_i sum_j |{q in D_i: output bit j changes}|=H; XOR implementations cost O(rS). On a valid encoded q, if q is outside D_i, no selected indicator for map i is active and F_i(q)=psi(q); if q is in D_i, exactly e_q is active by injectivity and the toggled coordinates are precisely those differing from psi(delta_i(q)), so F_i(q)=psi(delta_i(q)). Thus these are total extensions with the stated shared-circuit bound. The proof does not claim optimality or a lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796105559.096222,
+  "session": "pnp-desk/research/R5246",
+  "model": "gpt-6-luna",
+  "id": "S0995",
+  "proved_step": "statement: SPARSE-UNION FAMILY BOUND. Let Q have m>=2 elements, S=ceil(log2 m), and let psi:Q->{0,1}^S be injective. For r>=1 maps delta_1,...,delta_r:Q->Q, let U={q:delta_i(q)!=q for some i}, t=|U|, and H=sum_i sum_{q:delta_i(q)!=q} dist_H(psi(q),psi(delta_i(q))). There exist total fan-in-two AND/NOT circuits extending all encoded maps whose combined size is O(S+rS+H+t(S-floor(log2 t))+2t) when t>=1, and O(S+rS) when t=0. Proof: If t=0, every map is identity on psi(Q), extended by the identity circuit. Otherwise build the prefix trie of the t distinct codes psi(U). At depth d it has at most min(t,2^d) nodes, since there are t strings and only 2^d binary prefixes. Thus its non-root node count T is at most sum_{d=1}^S min(t,2^d). Put k=floor(log2 t). The levels d<=k contribute at most 2^(k+1)-2 <= 2t-2; the remaining S-k levels contribute at most t each. Hence T<=t(S-k)+2t-2. Compute shared prefix conjunctions, using at most one gate per trie node plus O(S) input negations, to obtain indicators e_q(x)=[x=psi(q)] for q in U. For each map i and bit j, OR the e_q for q in its changed states whose output code differs in bit j from psi(q), and XOR that OR with x_j. For empty lists use zero. The OR gates total at most H, since each differing output bit contributes exactly one to H; the XOR implementations cost O(rS). If q is unchanged by delta_i, no selected indicator for map i is active and the result is psi(q). If it is changed, injectivity makes only e_q active, so exactly the differing bits toggle and the result is psi(delta_i(q)). These formulas define total maps on all inputs. Combining the costs gives the stated bound. This is a joint upper bound for fixed encodings and sparse union support; it makes no lower-bound or optimality claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0225",
+  "closes_valid": false
  }
 ]

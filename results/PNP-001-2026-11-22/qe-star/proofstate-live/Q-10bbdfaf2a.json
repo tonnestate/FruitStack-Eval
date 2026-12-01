@@ -8795,5 +8795,49 @@
   "proved_step": "statement: Positive-distance restriction consequence. Let T and a finite nonempty family Y of Boolean functions on {0,1}^m have minimum unnormalised Hamming distance D=min_{g in Y} dist(T,g), with D a positive integer. Fix any ordered list of d distinct coordinates with 2^d<=D. Then there is an assignment rho and a subfamily Y' of size at least ceil(|Y|/2^d) such that every g in Y' differs from T|rho on at least one input. Proof: apply the existential iterated cofactor lemma S0960 to obtain restricted distance at least D/2^d for every member of Y'. This is at least 1 by the parameter assumption. Since restricted Hamming distance is integer-valued, it is at least 1, so equality with T|rho is impossible.\nscope: Finite Boolean-function families; positive integral minimum Hamming distance D; any fixed d-coordinate list satisfying 2^d<=D.\nproof: Direct consequence of S0960 and integrality of Hamming distance.\nlimitation: Uses S0960, which remains CLAIMED pending independent validation; this consequence gives no lower bound for the MCSP decision function.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796106156.7971776,
+  "session": "pnp-desk/research/R5248",
+  "model": "gpt-6-luna",
+  "evidence": "VERIFICATION computation requested: exhaustive selector and single-bit flip checks for every truth table through m=3. General proof is the explicit minterm correction construction. This is a bounded-precision stability lemma only; it does not lower-bound the MCSP decision function or close the target obligation.",
+  "id": "S0962",
+  "proved_step": "statement: Bounded-precision stability of circuit complexity under truth-table edits. Fix m>=1 and the fan-in-two AND/OR/NOT circuit model with constants and free fan-out. For Boolean functions f,g:{0,1}^m->{0,1} whose truth tables differ on d>=1 inputs, C(g)<=C(f)+d(m-1)+(d-1)+5; symmetrically C(f)<=C(g)+d(m-1)+(d-1)+5. Proof: Let A be the d differing inputs. For each a in A form its minterm M_a, using m-1 binary AND gates (literals use at most m NOT gates if input negation is not free; alternatively count those in the additive bound by replacing m-1 with 2m-1). OR the d minterms using d-1 gates to obtain h, the indicator of A. Compute g=(f AND NOT h) OR (NOT f AND h), using two NOT gates for f,h, two AND gates, and one OR gate. This proves the claimed bound when input literals are available without charge; under counted input negations use the stated replacement. Interchanging f and g proves the reverse inequality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796106190.6070628,
+  "session": "pnp-desk/research/R5248",
+  "model": "gpt-6-luna",
+  "evidence": "The earlier S0962 proof explicitly used minterm literals while its scope counted NOT gates, so its displayed bound was not established in that basis. This repaired construction charges m shared input negations and proves the bound directly. The finite run cm-4cb4c99e15d548de checked truth-table flip indexing only; it is not evidence for the circuit-size inequality.",
+  "id": "S0963",
+  "proved_step": "Repair of the truth-table edit bound in the stated gate-counting basis. For every m>=1 and f,g:{0,1}^m->{0,1} differing on d>=1 inputs, C(g)<=C(f)+d(m-1)+(d-1)+m+5, and symmetrically C(f)<=C(g)+d(m-1)+(d-1)+m+5. Proof: Let A be the differing inputs. Add NOT gates for each of the m primary inputs, shared across all minterms. For each a in A, its minterm is the AND of m literals and uses m-1 binary AND gates; OR the d minterms using d-1 gates to form h=1_A. Then g=f XOR h, implemented as (f AND NOT h) OR (NOT f AND h), using two NOT gates, two AND gates, and one OR gate. This adds d(m-1)+(d-1)+m+5 gates to a circuit for f. The same construction starting from g gives the reverse inequality. Scope: fan-in-two AND/OR/NOT gates, constants, free fan-out; gate count includes all NOT gates. The m shared input-negation gates are essential to this stated basis and repair the omitted cost in S0962.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796106386.2567873,
+  "session": "pnp-desk/research/R5248",
+  "model": "gpt-6-luna",
+  "id": "S0964",
+  "proved_step": "statement: Threshold-band consequence of bounded truth-table edit stability. In the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and NOT gates counted, let C_m(f) be the minimum gate count of f:{0,1}^m->{0,1}. For any f,g at Hamming distance d, C_m(g) <= C_m(f)+dm+m+4, and symmetrically C_m(f) <= C_m(g)+dm+m+4. Consequently, if dist(f,g)<=r, C_m(f)<=s-rm-m-4 implies C_m(g)<=s; and C_m(f)>s+rm+m+4 implies C_m(g)>s. Proof: Let A be the d differing inputs. For d>0, build h=1_A as the OR of the d minterms, sharing m input-negation gates; this costs d(m-1)+(d-1)+m. Since g=f XOR h, implement (f AND NOT h) OR (NOT f AND h) with five more gates. This gives C_m(g)<=C_m(f)+dm+m+4. Interchange f and g for the reverse inequality. The two threshold implications follow from dist(f,g)<=r and the two symmetric bounds; the d=0 case is immediate. This establishes only bounded-edit stability of MCSP labels and gives no circuit lower bound for MCSP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796106661.8226037,
+  "session": "pnp-desk/research/R5248",
+  "model": "gpt-6-luna",
+  "id": "S0965",
+  "proved_step": "statement: For every m>=1, flipping one truth-table entry changes minimum circuit size by at most 2m+3 in fan-in-two AND/OR/NOT circuits with constants and free fan-out.\nscope: All Boolean functions on m inputs; NOT gates count toward size.\nproof: For a point a, its indicator delta_a uses at most m NOT gates to form negative literals and m-1 AND gates to combine the m literals. Thus C(delta_a)<=2m-1. The flipped function is f XOR delta_a, computed using (f OR delta_a) AND NOT(f AND delta_a), four additional gates. Hence C(f^a)<=C(f)+2m+3. Flipping again proves the reverse inequality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796106919.7532938,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0965: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The ledger search found no usable circuit formalization. I verified a small Boolean identity, but the Lean check failed because `Bool.xor` and function equality did not typecheck as written.  (not a refutation; a model review is still needed)"
  }
 ]
