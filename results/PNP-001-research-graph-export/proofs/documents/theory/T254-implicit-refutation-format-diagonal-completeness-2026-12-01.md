@@ -227,3 +227,34 @@ COMBINATIONS (§11):
 - **What still holds.** §12(4) does not use full gates. Any symbolic-composition format with a fixed number of quantifier blocks is still subject to 183.60 on its own diagonal. That is the known half of the contradiction, not an exclusion of the route.
 - **Open.** The degree and representation size of symbolic compositions grow (degree multiplies per level). No P = NP-derived bound places them under the diagonal budget.
 - **P ≠ NP is NOT established.**
+
+## 15. Lemma K × search-version diagonal: quantifier alignment (owner note 2026-12-01; checked)
+
+Owner question: is there a proved statement that puts Lemma K's inputs and observation window on the searcher's own diagonal input and gives an upper bound there? Answer: the upper bound exists and is trivial; the lower bound provably does not live there. The §6 row and the §8 combination are closed as a contradiction source (scope below).
+
+**Convention.** a_t = h(F_U^t(z_0(x))) with h the acceptance flag of D_U's run, t ≤ τ₂. Once the simulated M_x halts on x, h is constant (the flag no longer changes, whether or not the clock keeps counting).
+
+**Lemma 254.2 (tail bound; PROVED, unconditional, any field).** If M_x halts on x after t_h steps of D_U, then L(x) ≤ t_h + 1.
+- Proof: a_{t+1} = a_t for all t ≥ t_h. So the recurrence a_{s+L} = a_{s+L−1} with L = t_h + 1 holds for every s ≥ 0.
+- This corrects the §8 wording "a constant rest does not bound the prefix". The prefix length bounds L, and the prefix length is the halting time.
+
+**Lemma 254.3 (where Lemma K's lower bound lives; PROVED, unconditional).**
+- Lemma K's i.o. bound comes from one fixed machine A_g. A_g assumes L ≤ g, simulates 2g steps, runs Berlekamp–Massey and evaluates a_τ.
+- A_g is correct on every x with L(x) ≤ g. It runs in time r(g) = O(g² + g·poly(n) + M(g) log τ). For g = 2^{o(n²)} it errs on its own diagonal inputs x*_{A_g}.
+- So Lemma K's witness set at level g is contained in {x : A_g(x) ≠ D_U(x)} ⊆ {x : L(x) > g}, realised on x*_{A_g}.
+- On those inputs Lemma 254.2 gives g < L(x*_{A_g}) ≤ r(g) + 1. That is compatible: the gap is the Berlekamp–Massey overhead. This is the time hierarchy, as T186 §3 already says.
+
+**Corollary 254.4 (disjointness on the searcher's diagonal; PROVED under P = NP).**
+- Let S_V halt within s(n) D_U-steps, s = 2^{o(n²)}. Lemma 254.2 gives L(x*_{S_V}) ≤ s + 1.
+- For every g ≥ s + 1, A_g is correct on x*_{S_V}. So x*_{S_V} is outside the Lemma K witness set at every level that could collide with this upper bound.
+- More strongly: no correct lower bound L > s + 1 holds on x*_{S_V}, since Lemma 254.2 is a theorem there.
+- Status: the row "Lemma K × search-version M_k" is REFUTED as a contradiction component. Scope: the quantity L (any finite field, also Q) on the inputs x*_{S_V}. Other quantities on the same inputs are not affected.
+
+**Pair-alignment rule (derived; applies to every bounds-ledger row).**
+- A lower bound obtained from the hierarchy argument through a machine A lives on x*_A.
+- An upper bound on the searcher's diagonal lives on x*_{S_V}. A collision needs the two sets to meet at the same level.
+- L1 and L3 live on x*_A for the machines in their own proofs: no collision with S_V at matching levels.
+- L2 and L4 are stated on x*_{S_V} itself. They are the only ledger rows whose lower bounds share the searcher's inputs, and their missing upper bound is (W) (T257 §3).
+- Filter for any further search of the graph: keep only lower bounds proved on x*_{S_V} (or on inputs reducible to it for the same V, ε and k), and record for each which machine's diagonal it lives on.
+
+**P ≠ NP is NOT established.** (W) is unchanged.
