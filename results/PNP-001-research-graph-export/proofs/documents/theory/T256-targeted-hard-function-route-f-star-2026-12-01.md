@@ -289,7 +289,7 @@ COMBINATIONS (§14), restricted to the owner's rule (only properties of A that n
 | 3′ | (added) **Corollary 256.15 (unconditional).** Call a gate **full** if its input pair takes all four values over x. Then μ(f) ≤ number of full AND/non-affine gates of any circuit for f. With §14 1′: **every** B₂ circuit for g, in particular every specialized A(Φ₃(·)) for every A, has ≥ (1/√2 − o(1))·2^{m/2} full non-affine gates. | Replace non-full gates one at a time by affine gates. Wire values are unchanged, so later full/non-full status is unchanged. | PROVED |
 | 4 | Uniformity and local rules alone do not suffice: a fixed TM can compute very complex functions. The semantic relations between the three SAT levels must be used. | Agreed. Besides uniformity, the P = NP-specific property is **correctness of A on all instances of Φ₁, Φ₂, Φ₃**. A(Φ₂(T)) = 1 ⇔ ∃T′ <_lex T with A(Φ₁(T′)) = 0. That is a constraint linking A's outputs across instance lengths, and it holds only because A is a correct SAT solver. | ACCEPTED |
 
-- **Link to §11/§13.** "Full" is the fibre notion of Lemma 256.11 applied to x ∈ {0,1}^m. Lemma 256.11 needs c(i) ≠ c(j), i.e. a gate whose fibres separate i and j. A non-full gate separates fewer pairs. So 256.11/256.14 and 256.15 constrain the same object: the fibre structure of the gates over the address space.
+- **Link to §11/§13.** "Full" is the fibre notion of Lemma 256.11 applied to x ∈ {0,1}^m. Lemma 256.11 needs c(i) ≠ c(j), i.e. a gate whose fibres separate i and j. ~~A non-full gate separates fewer pairs.~~ **WITHDRAWN (owner, §17):** pair separation depends on fibre sizes, not on the number of non-empty fibres. So 256.11/256.14 and 256.15 constrain the same object: the fibre structure of the gates over the address space.
 - **Corpus.** Taylor decomposition and "AND on ≤ 3 points is affine" are elementary. The generalisation of T181's forcing/tying/cancellation from affine subspaces to arbitrary reachable sets is not found in this form (T181 §3 re-read l.30–42).
 - **P ≠ NP is NOT established.**
 
@@ -301,3 +301,41 @@ COMBINATIONS (§15), within the owner's rule:
   - Question: does A's correctness on the whole family {Φ₃(x)}, all satisfiable or unsatisfiable according to g(x), constrain how many gates in that cone can be full? 256.15 says ≥ (1/√2 − o(1))·2^{m/2}.
   - A P = NP-specific upper bound would have to come from A's correctness on the family, not from the cone's geometry (item 1).
 - **256.15 × 256.11.** A pair (i, j) is separable at a gate only if the gate is full or separates them by a 2- or 3-point fibre. Count, for g's ones, how many pairs a non-full gate can separate. This gives a lower bound on the number of full gates needed to separate all one-pairs that 256.14 forces onto conflict paths.
+
+## 16. Owner note: size accounting of the nested construction; where the route stands (checked)
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | Level 1: N₁ = Õ(M·q·(m+q)) = Θ̃(2^{3m}/m²). Levels 2/3 multiply exponents by a. The direct bound lies far above the MC budget (1/√2)·2^{m/2}. | Order of magnitude checked: q gates with selector width (m+q), evaluated on M points. | VERIFIED |
+| 2 | Fixed mux encoding: K₁ = 2 + M(8·Σ_j 2^{b_j} + 4q + 1) = Θ(2^{3m}/m²). | Σ_j 2^{b_j} = Θ(q²), so K₁ = Θ(M·q²). Consistent. The constant 8 depends on the stated clause scheme, which I have not rederived. | VERIFIED (order); constant as stated |
+| 3 | N(m) = 2^{o(m)} is sufficient, not necessary; N(m) ≤ 2^{(1/(2c) − ε)m} would do. | Correct as a sufficient condition for the generic bound μ ≤ N^c. | VERIFIED |
+| 3′ | (added) **What such an encoding is.** A map x ↦ Φ(x) with g(x) = SAT(Φ(x)), computed by a circuit of size N′, with \|Φ(x)\| = N. Then CC(g) ≤ N′ + size(A_N). So the generic route needs **g ∈ Σ₃SIZE(2^{δm})** (or NSIZE) with δ < 1/(2c), *unconditionally*. P = NP then turns it into a small deterministic circuit. | The nested Φ₃ is such an encoding with N ≈ 2^{3m}: it must hold the table T of 2^m bits explicitly. A smaller one would have to avoid writing T. | — |
+| 3″ | (added) **Logical position.** An unconditional g ∈ Σ₃SIZE(2^{o(m)}) together with CC(g) > q gives Σ₃SIZE(s) ⊄ SIZE(s^{ω(1)}). That implies NP ⊄ P/poly (with NP ⊆ SIZE(n^c), Σ₃ circuits collapse polynomially). So this sufficient condition is **strictly stronger than the target** as far as known, not weaker. It is not excluded. It is recorded so that no one treats it as a reduction. | — | PROVED (the implication); the condition itself OPEN |
+| 4 | Return to D_U / T254 with budget B(n) = 2^{o(n²)}. Advantage: the diagonal clock n·2^{n²} absorbs every fixed exponent, since (2^{o(n²)})^c = 2^{o(n²)}. Here the MC budget fixes the exponent at 1/2. | Correct, and the structural difference is exact. In T254 any c(a) is absorbed by o(·); in T256 the threshold 2^{m/2} is rigid. Status there unchanged: diagonal completeness is OPEN (T254 §5–§8). 183.59 excludes explicit traces under P = NP, so only implicit certificates remain. | VERIFIED |
+
+- **Status of T256 as a whole.**
+  - Proved and kept: §6 factorization, §7 4a/4b, §8 1′/2, 256.11–256.15, §14 1′ (μ(g) ≥ (1/√2 − o(1))·2^{m/2}).
+  - The targeted route through f*/g is not excluded.
+  - Its generic-size variant needs 3′, which is stronger than the target (3″).
+  - The owner moves the remaining work to T254 / Q4.
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§16):
+- 256.15 × T254 §5(c): the full-gate notion transfers to (Def) blocks of an implicit refutation. A (Def) block whose input pair misses a combination on the reachable configurations is affine. Count the full (Def) blocks an implicit refutation of M_k's run needs, and compare with the budget 2^{o(n²)}. Here the o(·) slack absorbs all constants, which T256 could not.
+- 3″ × T254: the D_U route needs only uniform membership D_U ∈ Σ_kTIME(2^{εn²}) (F1), not a circuit statement. That is why it escapes the 3″ strengthening. Keep it as the main line.
+
+## 17. Owner note: pair separation by fibre sizes; control family Ψ_h (checked)
+
+| # | Claim | Check | Status |
+|---|---|---|---|
+| 1 | Let a gate have w_u ones of g in fibre u (Σw_u = w). It separates exactly D_v = ½(w² − Σ_u w_u²) one-pairs. A full gate need not separate more: with w = 8, (5,1,1,1) gives 18 and (3,3,2,0) gives 21. | Pairs in different fibres. Arithmetic checked. My §15 phrase "a non-full gate separates fewer pairs" is wrong and withdrawn. | PROVED; §15 corrected |
+| 2 | **Control family.** For every h: {0,1}^m → {0,1}, let Ψ_h(y) = ⋀_{u: h(u)=0} (y ≠ u). Then SAT(Ψ_h ∧ y = x) = h(x). The family is decided by direct evaluation in time polynomial in its explicit length, **without P = NP**. Fixed template, varying address bits, correctness on the whole family, poly time and a unique satisfying assignment all hold, also for h = g. | Correct. With y fixed, the instance is satisfiable iff no clause excludes x, i.e. h(x) = 1. | PROVED |
+| 2′ | **Lemma 256.16 (control test; PROVED).** Any argument that uses only properties which the evaluator for {Ψ_g ∧ y = x} also has cannot yield CC(g) ≤ q. It would apply to an algorithm that exists unconditionally, and CC(g) > q is a theorem. | Generalizes §10 3′. Consequence: the §15 combination "A's correctness on {Φ₃(x)} bounds the full gates" is **refuted as stated**. Correctness on one template family is not P = NP-specific. Every candidate property must fail on the evaluator. | PROVED; §15 combination refuted |
+| 3 | What remains P = NP-specific: **universality**. One algorithm, polynomial on **all** instances, including instances that encode its own computation (self-reference). Owner: universal SAT × self-reference × Q4 on D_U (T254), where the n²-clock absorbs exponents (§16 item 4). | Agreed as the remaining candidate. It passes the control test: the evaluator is not universal. Constraint from the record: T254 §5(b) used A's correctness self-referentially and got back the identical obligation (G ⇔ ¬Prov_B(G)). The combination must use universality at a point where §5(b)'s decomposition does not apply, e.g. on instances that are **not** the format's own diagonal. | OPEN |
+
+- **Corpus.** The pair-count formula is elementary. The control family Ψ_h and Lemma 256.16 are not found in this form; they are related in spirit to the "natural property" and relativization filters (T254 §7).
+- **P ≠ NP is NOT established.**
+
+COMBINATIONS (§17):
+- 256.16 as a standing filter: before any new mission on T254/Q4, test the proposed P = NP property against the evaluator for Ψ_{D_U-slice}, i.e. the truth table of D_U at one length, written as a Ψ_h family. If the evaluator also has the property, the property is discarded **as a source of the contradiction**, not as mathematics.
+- Universality × T254 §5(b): §5(b) applied A to the format's own predicate ∃(C,R)∀V. Use A instead on instances outside that predicate: Φ asks whether a different format V′ has a short certificate on x_{k,n}. Universality guarantees A answers those too. Test whether a chain V → V′ → V″ of formats, each decided by A on the next, avoids the fixed point G ⇔ ¬Prov_B(G) while staying within B = 2^{o(n²)}.
