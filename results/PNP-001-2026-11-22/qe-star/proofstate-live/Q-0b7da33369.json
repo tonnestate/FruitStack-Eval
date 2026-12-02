@@ -9421,5 +9421,46 @@
   "kind": "LEMMA",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1796181870.8329942,
+  "session": "pnp-desk/research/R5406",
+  "model": "gpt-6-luna",
+  "id": "S1041",
+  "proved_step": "statement: Involution recoding with fixed points (explicit upper bound). Let Q have m>=2 elements and let \u03b4:Q\u2192Q be an involution with p two-element orbits and f fixed points, so m=2p+f. Put S=ceil(log2 m). There is an injective stationary encoding \u03c8:Q\u2192{0,1}^S whose transition has a total extension using O((p+1)S) fan-in-two gates. Proof: enumerate the two-element orbits as (a_i,b_i), 0<=i<p, and fixed points as z_j, 0<=j<f. Assign the 2p pair states distinct codes 0,...,2p-1, with a_i encoded by 2i and b_i by 2i+1; assign the fixed points any distinct remaining codes among 0,...,m-1. Let E_i(x) test equality to code 2i using S literals and O(S) fan-in-two gates. For every output bit k define F_k(x)=x_k XOR OR_{i<p}(E_i(x) AND 1), where this literal expression is replaced by the appropriate constant correction: specifically define F(x)=x XOR (OR_{i<p} E_i(x))\u00b7(1,0,...,0), toggling the least significant bit exactly on pair codes. Equality indicators are mutually exclusive, so their OR costs O(pS) with a straightforward construction (or O(pS) including each equality test); the remaining XOR costs O(S). On code 2i, toggling the least significant bit maps 2i to 2i+1; on code 2i+1, the same test as written is false, so this does not map back. Correct the test set to all pair codes {0,...,2p-1}, recognized by the single comparison x<2p, and toggle the least significant bit. The condition x<2p can be implemented by an S-bit comparator using O(S) fan-in-two gates. For valid pair codes, parity toggling exchanges 2i and 2i+1; for fixed-point codes x>=2p, the predicate is false and F(x)=x. Hence F agrees with \u03b4 on all encoded states, is total on all S-bit strings, and has O(S) gates. For p=0, F is identity. This establishes the sharper O(S) bound for this specific contiguous pairing encoding.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796182001.3694744,
+  "session": "pnp-desk/research/R5406",
+  "model": "gpt-6-luna",
+  "evidence": "The proof is analytic. Related finite sanity check cm-7f309e004fe54a4f exhaustively tested all 65 integer partitions (cycle types) through m=8 for the cycle-concatenation transition formula; all passed. That check is not used to infer the general bound.",
+  "id": "S1042",
+  "proved_step": "statement: INVOLUTION PAIRING UPPER BOUND. Let Q have m\u22652 elements and let \u03b4:Q\u2192Q be an involution with p two-element orbits and f fixed points, where m=2p+f. Put S=ceil(log2 m). There is an injective stationary encoding \u03c8:Q\u2192{0,1}^S such that the encoded transition on \u03c8(Q) extends to a total S-bit Boolean map computed by O(S) fan-in-two gates over any fixed complete basis. Proof: Enumerate the two-element orbits as (a_i,b_i), 0\u2264i<p, and assign \u03c8(a_i)=2i and \u03c8(b_i)=2i+1 in binary. Assign the fixed points distinct codes from 2p,...,m\u22121. These m codes fit in S bits. Define F(x)=x XOR 1 when x<2p, and F(x)=x otherwise. The predicate x<2p is an S-bit constant comparison: scan bits from most significant to least significant, maintaining prefix-equality and less-than flags, using O(1) fan-in-two gates per bit, hence O(S) gates. The conditional low-bit toggle takes O(1) gates. On pair codes, XOR 1 exchanges each pair; on fixed-point codes, the comparison is false and F fixes the code. Thus F agrees with the encoded involution on every valid code and is total on all 2^S strings. If p=0, use identity. This proves an O(S) upper bound for involutions, not a lower bound for arbitrary recodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796182416.2346277,
+  "session": "pnp-desk/research/R5407",
+  "model": "gpt-6-luna",
+  "id": "S1043",
+  "proved_step": "statement: PAIR-TAG INVOLUTION ENCODING (exact-width scope). For every integer p>=1, let Q={(i,b):0<=i<p, b in {0,1}} and let delta(i,b)=(i,1-b). Put S=ceil(log2(2p)). There is an injective encoding psi:Q->{0,1}^S whose transition extends to a total S-bit Boolean map computed using one NOT gate: encode (i,b) as the k-bit binary representation of i followed by b, where k=ceil(log2 p) and k=0 for p=1. Proof: Since 2^k>=p, the representations of i are distinct; appending b makes all 2p codewords distinct. Also ceil(log2(2p))=k+1=S. Under delta only b changes, so the encoded successor preserves the first k bits and complements the last. This formula defines the transition on every S-bit string and uses one NOT gate, with wires for the other coordinates.\nevidence: The proof establishes the general exact-width statement. A finite discovery check over p=1..16 is requested independently as sanity evidence; it is not used as proof. This handles paired fixed-point-free involutions only and does not resolve arbitrary redundant padding R>=2S.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796182475.4966338,
+  "session": "pnp-desk/research/R5407",
+  "model": "gpt-6-luna",
+  "id": "S1044",
+  "proved_step": "statement: For every p>=1, the involution on Q={(i,b):0<=i<p, b in {0,1}} given by delta(i,b)=(i,1-b) has an injective encoding in S=ceil(log2(2p)) bits whose total transition extension uses one NOT gate. Let k=ceil(log2 p), with k=0 when p=1, and encode (i,b) by the k-bit binary encoding of i followed by b. Since 2^k>=p, the encodings of i are distinct, so appending b gives 2p distinct codes. Also S=k+1. The transition preserves the first k bits and complements the last bit. This rule defines the extension on every S-bit string and uses one NOT gate; the other output bits are wires.\nderivation: The encoding is injective because equality of appended strings implies equality of both the index encoding and tag. Its width is exact since ceil(log2(2p))=ceil(log2 p)+1 for integer p>=1, including p=1. By definition delta changes only the tag, so the coordinatewise transition is identity on the index bits and negation on the tag bit. These coordinate functions define a total Boolean map on the whole cube, not merely on the encoded states.\nevidence: General proof above; finite sanity check cm-30a9862389874c92 checked p=1..16 and matched the construction. This lemma concerns only paired fixed-point-free involutions and does not settle redundant padding for arbitrary permutations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]

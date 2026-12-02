@@ -9221,5 +9221,66 @@
   "proved_step": "statement: Robust hard-function counting lemma. Fix m>=1, N=2^m, and the fan-in-at-most-two AND/OR/NOT/constants circuit model with free fan-out and output convention from S0870. Let Y_s be the set of length-N truth tables of functions computable with at most s gates, and let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. For each integer 0<=r<=N, the number of strings in {0,1}^N at Hamming distance at most r from Y_s is at most B(m,s) sum_{i=0}^r binom(N,i). Consequently, if this quantity is less than 2^N, some truth table has distance greater than r from every member of Y_s.\nproof: By the S0870 encoding count, |Y_s|<=B(m,s). For each y in Y_s, a length-N binary string at Hamming distance exactly i is obtained by choosing the i coordinates to flip, so the radius-r ball around y has size sum_{i=0}^r binom(N,i). The radius-r neighborhood of Y_s is the union of these balls, hence has size at most the sum of their sizes, at most |Y_s| sum_{i=0}^r binom(N,i) <= B(m,s) sum_{i=0}^r binom(N,i). If this is less than |{0,1}^N|=2^N, the neighborhood cannot cover the full cube, so a string outside it has distance greater than r from every y in Y_s.\nscope: All m>=1, s>=0 and integer radii 0<=r<=2^m in exactly the stated circuit model. This is a hard-function existence/counting result, not a lower bound for the MCSP decision predicate.\nlimitation: Does not close the assigned direct MCSP circuit lower-bound obligation; a bridge from robust hard functions to circuits deciding MCSP is still missing.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796182873.6840498,
+  "session": "pnp-desk/research/R5408",
+  "model": "gpt-6-luna",
+  "id": "S1004",
+  "proved_step": "statement: For integers m>=1 and s>=0 in the fan-in-at-most-two Boolean circuit model of S0870, the number of m-input functions computed with at most s gates is at most (s+1)(m+s+2)[3(m+s+2)^2]^s. Therefore, whenever this latter quantity is strictly less than 2^(2^m), at least one m-input Boolean function has circuit complexity greater than s.\nscope: All m>=1 and s>=0, in the basis and circuit convention specified in S0870.\nproof: For each integer g with 0<=g<=s, S0870 bounds the number of functions with at most g gates by the sum B(m,s)=sum_{j=0}^s (m+j+2)[3(m+j+2)^2]^j. Each summand is at most (m+s+2)[3(m+s+2)^2]^s, since m+j+2<=m+s+2 and 3(m+j+2)^2>=1. There are s+1 summands, so B(m,s) is at most the displayed product. If that product is less than the total number 2^(2^m) of Boolean functions, not all such functions can be computed by size-s circuits; hence one has complexity greater than s.\nlimitation: This counts hard truth-table functions and does not provide a small circuit deciding MCSP; it does not close the target obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796182943.4342701,
+  "session": "pnp-desk/research/R5408",
+  "model": "gpt-6-luna",
+  "id": "S1005",
+  "proved_step": "statement: Quantitative hard-function count. Fix m>=1 and s>=0 in the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out and the output convention of S0870. Let N=2^m, and let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. The number of m-bit Boolean functions whose circuit complexity exceeds s is at least max(0, 2^N-B(m,s)). In particular, if B(m,s)<2^N, at least 2^N-B(m,s) functions require more than s gates. Proof: There are exactly 2^N Boolean functions on m input bits. By S0870 at most B(m,s) distinct functions have circuits with at most s gates. The complement of that set therefore has cardinality at least 2^N-B(m,s); cardinality is nonnegative, giving the max form. This is a counting statement about individual Boolean functions and does not imply a circuit lower bound for the MCSP decision predicate.\nscope: All integers m>=1 and s>=0 in the exact circuit model stated; quantitative counting consequence only.\nproof: Count all 2^(2^m) functions and subtract the upper bound B(m,s) on those with circuits of size at most s, using nonnegativity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796183026.004093,
+  "session": "pnp-desk/research/R5408",
+  "model": "gpt-6-luna",
+  "id": "S1006",
+  "proved_step": "statement: Single-bit Lipschitz bound and MCSP boundary condition. Fix m>=1 and let C(f) be minimum gate size of a Boolean function f:{0,1}^m->{0,1} in the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out and input wires, as in S0870. If f and g differ on exactly one input a, then |C(f)-C(g)|<=m. Consequently for MCSP_{m,s}(f)=1 iff C(f)<=s, if a one-bit neighbor g has MCSP_{m,s}(g) != MCSP_{m,s}(f), then the two complexities straddle s and both lie in [s-m+1,s+m] (intersected with nonnegative integers). Proof: Let delta_a be the minterm that is 1 exactly at a, built as an AND of the m literals specifying a, using m-1 binary AND gates (for m=1, it is the input literal with zero gates under the input-wire convention). If f(a)=0 and g(a)=1, g=f OR delta_a, adding one OR gate, so C(g)<=C(f)+m. If f(a)=1 and g(a)=0, let q_a be the clause false exactly at a, the OR of the m literals opposite to a, using m-1 OR gates; g=f AND q_a adds one AND gate, so C(g)<=C(f)+m. Interchange f and g to obtain the reverse inequality, hence the absolute difference bound. For the consequence, write c_low<=s<c_high for the two complexities. The Lipschitz bound gives c_high<=c_low+m<=s+m and c_low>=c_high-m>=s-m+1. Thus only truth tables whose complexity is within this explicit boundary band can have a sensitive coordinate for the threshold predicate. This is a structural property of MCSP's decision function, not a circuit lower bound for MCSP itself.\nscope: All m>=1, s>=0, truth tables in the exact S0870 gate basis; one-coordinate neighbors only. The boundary interval is intersected with [0,infinity).\nproof: Add or remove one exceptional truth-table point with a minterm/clause costing m gates, then apply the bound in both directions. The threshold boundary follows from integer strictness c_low<=s<c_high.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796183026.10449,
+  "session": "pnp-desk/research/R5408",
+  "model": "gpt-6-luna",
+  "id": "S1007",
+  "proved_step": "statement: Single-bit Lipschitz bound and MCSP boundary condition. Fix m>=1 and let C(f) be minimum gate size of a Boolean function f:{0,1}^m->{0,1} in the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out and input wires, as in S0870. If f and g differ on exactly one input a, then |C(f)-C(g)|<=m. Consequently for MCSP_{m,s}(f)=1 iff C(f)<=s, if a one-bit neighbor g has MCSP_{m,s}(g) != MCSP_{m,s}(f), then the two complexities straddle s and both lie in [s-m+1,s+m] (intersected with nonnegative integers). Proof: Let delta_a be the minterm that is 1 exactly at a, built as an AND of the m literals specifying a, using m-1 binary AND gates (for m=1, it is the input literal with zero gates under the input-wire convention). If f(a)=0 and g(a)=1, g=f OR delta_a, adding one OR gate, so C(g)<=C(f)+m. If f(a)=1 and g(a)=0, let q_a be the clause false exactly at a, the OR of the m literals opposite to a, using m-1 OR gates; g=f AND q_a adds one AND gate, so C(g)<=C(f)+m. Interchange f and g to obtain the reverse inequality, hence the absolute difference bound. For the consequence, write c_low<=s<c_high for the two complexities. The Lipschitz bound gives c_high<=c_low+m<=s+m and c_low>=c_high-m>=s-m+1. Thus only truth tables whose complexity is within this explicit boundary band can have a sensitive coordinate for the threshold predicate. This is a structural property of MCSP's decision function, not a circuit lower bound for MCSP itself.\nscope: All m>=1, s>=0, truth tables in the exact S0870 gate basis; one-coordinate neighbors only. The boundary interval is intersected with [0,infinity).\nproof: Add or remove one exceptional truth-table point with a minterm/clause costing m gates, then apply the bound in both directions. The threshold boundary follows from integer strictness c_low<=s<c_high.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796183248.875304,
+  "session": "pnp-desk/research/R5408",
+  "model": "gpt-6-luna",
+  "id": "S1008",
+  "proved_step": "statement: Let m>=1, N=2^m, and let C(f) be the minimum number of gates in the fan-in-at-most-two AND/OR/NOT/constant circuit basis with free fan-out and input wires. For any integer s>=0, set A={f:{0,1}^m->{0,1}: C(f)<=s}. Regard A as a subset of the N-dimensional Boolean hypercube whose coordinates are truth-table entries. Its undirected edge boundary \u2202A satisfies |\u2202A| >= |A|(N-log_2 |A|), with the right side interpreted as 0 when A is empty. Every edge in \u2202A is a sensitive input edge of the decision function MCSP_{m,s}. Proof: For any subset A of the N-cube, let e(A) be its number of internal edges. We prove e(A)<=|A|log_2|A|/2 by induction on N. Split A by its last coordinate into A_0,A_1 of sizes a>=b. By induction, e(A)<=a log_2(a)/2+b log_2(b)/2+b, since at most b cross edges join the two slices. It remains to show b <= ((a+b)log_2(a+b)-a log_2(a)-b log_2(b))/2. For p=b/(a+b) in [0,1/2], this is 2p<=H_2(p), which follows from concavity of binary entropy H_2 and its endpoint values H_2(0)=0,H_2(1/2)=1 (the graph of a concave function lies above this chord). This proves the induction, including empty slices by 0 log 0=0. Since the N-cube has N|A|/2 incident-edge count from A, its boundary is N|A|-2e(A)>=|A|(N-log_2|A|). By definition of A, exactly the boundary edges have one endpoint with MCSP_{m,s}=1 and one with value 0, so they are sensitive edges.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2b1139e698",
+  "closes_valid": true
+ },
+ {
+  "at": 1796183622.3459482,
+  "session": "pnp-desk/research/R5408",
+  "model": "gpt-6-luna",
+  "gap": "No recorded superlinear MCSP decision-circuit lower-bound obligation is closed by this local sensitivity lemma; continue seeking a constructive statement that directly shrinks G0001/G0002.",
+  "gap_note_on": [
+   "G0001",
+   "G0002"
+  ],
+  "id": "S1009",
+  "proved_step": "statement: Lemma (single truth-table bit sensitivity). Let m>=1 and let C(f) be the minimum number of gates computing f:{0,1}^m->{0,1} in the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and an output that may be an input, constant, or gate. If f^a differs from f only at a\u2208{0,1}^m, then |C(f^a)-C(f)|<=2m+2.\nscope: All m>=1, all Boolean functions f on m bits and all a, in the stated circuit model.\nproof: Let M_a be the conjunction of the m literals specifying a; it costs m-1 binary AND gates. Let N_a be the disjunction of the m opposite literals; it costs m-1 binary OR gates and is 1 exactly off a. Given a circuit output g=f, form h=(g AND N_a) OR ((NOT g) AND M_a). This uses the existing g, two AND gates, one OR gate, one NOT gate, and the two indicator circuits, for at most 2(m-1)+4=2m+2 additional gates. For x\u2260a, M_a(x)=0 and N_a(x)=1, so h(x)=g(x); at x=a, M_a(x)=1 and N_a(x)=0, so h(a)=NOT g(a). Hence h=f^a and C(f^a)\u2264C(f)+2m+2. Since (f^a)^a=f, the same argument gives C(f)\u2264C(f^a)+2m+2, proving the absolute bound.\nlimitation: This local sensitivity bound does not establish a lower bound for the MCSP decision predicate and does not close the recorded superlinear circuit lower-bound obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
