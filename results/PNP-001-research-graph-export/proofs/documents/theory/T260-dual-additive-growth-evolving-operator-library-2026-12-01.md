@@ -172,3 +172,23 @@ Library as node operator, S = 4, cap 2000 per node.
 - Cause (observed): each 3-SAT clause becomes several 1-in-3 clauses with fresh variables, so every useful cancellation chain passes through gadget variables, and its support exceeds 4. Larger S explodes (§3a).
 - What survives: the operator closes small, dense, F₃-blind cores (G10, F16, n = 9 cores). It does not scale through gadget encodings.
 - Next generation must change **what** is composed, not the support bound. Candidate rule: compose along gadgets as macro-hyperedges (one equation per original 3-SAT clause after eliminating the gadget variables). Its evaluation cost must be proved.
+
+## 9. Evolutionary pipeline run (VERIFIED by execution, `checks/evolve_pipelines.py`, 2026-12-02)
+
+- Genome space: preprocessing {twin, cycle, zlib}, node operators {F2, F3, NS2} with gate period, branching rule, value order.
+- Hard per-genome budget: 30 s. 6 generations, 33 genomes evaluated, 0 incorrect genomes.
+- Best genome: F3 certificate every 2nd node, max-degree branching. The `zlib` gene never entered the top 5: its cost exceeded its gain on the training set.
+
+**Generalisation (unseen seeds and sizes; CPU seconds, best / classic):**
+
+| n3 | blind cores n=9 | random | red3 | red3 + K4 |
+|---|---|---|---|---|
+| 20 | 0 / 0 | 0 / 0 | 0.05 / 0.02 | 0.00 / 0.13 |
+| 40 | 0 / 0 | 0.01 / 0 | 0.32 / 0.14 | **0.01 / 237.8** |
+| 50 | 0 / 0 | 0.01 / 0 | 0.80 / 0.32 | **0.01 / 1057.1** |
+
+**Reading:**
+- On red3 + K4 the evolved pipeline is flat while classic DPLL grows exponentially. The hidden K4 block is closed at the root by F₃.
+- This separation is family-specific. It was already known for the adaptive F₃ operator (T258 context).
+- On plain red3 the evolved pipeline is about 2.5× slower than classic: certificate overhead without hits.
+- No genome changed the observed growth on red3.
