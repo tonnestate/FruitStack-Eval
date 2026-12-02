@@ -11566,5 +11566,43 @@
   "proved_step": "EXPLICIT-DESCRIPTION EXTENSION TRANSITION LEMMA. Fix a finite family F=(f_1,...,f_M) of Boolean functions on {0,1}^N, an ordering a_0,...,a_{2^N-1} of the inputs, and a prefix p of length t. Let I_p={i: f_i(a_j)=p_j for every j<t}. On the representation consisting of the M membership bits (1[i in I_p]), the transition for the next truth-table bit b is computed by a Boolean circuit of at most M+2M gates, given the constants v_i=f_i(a_t): output q_i AND v_i if b=1, and q_i AND NOT(v_i) if b=0. Thus the transition cost is at most 3M gates (with AND and NOT), and the state is exact: I_p is nonempty exactly when p is an extendible prefix in the image family. Proof: For each index i, membership in I_{pb} is equivalent to membership in I_p and f_i(a_t)=b. The displayed coordinatewise Boolean formulas implement these equivalences, so the resulting vector is exactly the membership vector for I_{pb}. By induction from I_empty= {1,...,M}, the maintained vector after t bits is exactly I_p. Its OR is 1 iff some family member has prefix p, which is the defining EXT predicate. If the f_i are represented by circuits of size at most s, the constants v_i can be computed from their descriptions and a_t with at most Ms gates by copying each circuit and substituting the input constants; hence a uniform transition circuit including selector generation has size at most Ms+3M. This is an upper bound for the explicit indexed-description representation only; it does not yield a bound for arbitrary MCSP decision circuits or show that their H_C trace relation implements this representation.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796192844.2335424,
+  "session": "pnp-desk/research/R5428",
+  "model": "gpt-6-luna",
+  "gap": "The explicit witness-set representation has 2^r bits and a transition circuit of 2^r(h+c_B) gates for a fixed basis-dependent equality cost. Still open: obtain a compact EXT state and exact real-gate transitions, and show that the construction applies to arbitrary MCSP decision circuits.",
+  "gap_id": "G0245",
+  "id": "S1262",
+  "proved_step": "statement: EXPLICIT WITNESS-SET TRANSITION BOUND. Let H:{0,1}^N x {0,1}^r -> {0,1} be computed by a Boolean fan-in-two circuit with h gates, and let a_0,...,a_{2^N-1} be a fixed ordering of {0,1}^N. At depth t, encode the state by the 2^r membership bits q_w=1 iff H(a_i,w)=u_i for every i<t, where u_0,...,u_{t-1} are the truth-table bits read so far. The transition circuit, given q, the next input a_t, and next bit u_t, computes q'_w=q_w AND [H(a_t,w)=u_t] for all w. It has at most 2^r(h+2) gates, assuming the circuit for H uses fan-in-two Boolean gates and constants/wiring are free. Proof: For each of the 2^r assignments w, substitute its bits into H and use a copy of the resulting circuit to compute v_w=H(a_t,w), costing at most h gates per w. Compute e_w=[v_w=u_t] with at most two Boolean gates (for example XOR followed by NOT, or an equivalent constant-size equality circuit), then output q_w AND e_w with one gate. Thus the total is at most 2^r(h+3), not 2^r(h+2), if equality is counted this way; with a basis containing a two-input XNOR gate it is at most 2^r(h+2). In either case the basis-independent statement is at most 2^r(h+c_B) for a fixed equality-gate cost c_B. The updated state is exact because a witness remains precisely when it matched all earlier bits and matches the new bit. This is only an explicit witness-set representation bound; it does not bound transition cost polynomially in s when r is large, nor apply to arbitrary encodings or arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796193104.0348344,
+  "session": "pnp-desk/research/R5428",
+  "model": "gpt-6-luna",
+  "id": "S1263",
+  "proved_step": "statement: GATE-ASSIGNMENT WITNESS RELATION FOR FAN-IN-TWO DECISION CIRCUITS. Fix a Boolean basis with fan-in at most two and fixed constant-size local truth tables. Let C be a circuit with m gates on input x, with designated output. There is a Boolean circuit H_C(x,y), with r=m witness bits and O(m) gates, such that C(x)=1 iff there exists y in {0,1}^m with H_C(x,y)=1. Proof: index the gates in topological order and let y_i represent gate i's output. For each gate i, form a local constraint e_i asserting that y_i equals its truth table applied to its predecessor values; each predecessor is an input coordinate, a constant, or an earlier y_j. Since fan-in is at most two and the basis is fixed, each e_i has at most a constant c_B number of gates. Let H_C be the conjunction of all e_i and the assertion y_out=1, with a constant-size output check if the designated output is an input or constant. This uses O(m) gates. If C(x)=1, its actual gate evaluations satisfy H_C. Conversely, the constraints force y_i inductively to equal each gate's actual evaluation, so H_C(x,y)=1 implies C(x)=1. This gives an exact existential witness relation for arbitrary fan-in-two decision circuits. It does not give compact EXT states: the explicit witness-set representation still has 2^m bits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796193213.868364,
+  "session": "pnp-desk/research/R5428",
+  "model": "gpt-6-luna",
+  "id": "S1264",
+  "proved_step": "statement: SEPARABLE WITNESS PROJECTION LEMMA. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} have the form H(x,w)=A(x)\u2227B(w). Then L(x)=\u2203w H(x,w) equals A(x) if B is satisfiable, and equals constant zero otherwise. For every prefix p, L_p(z)=L(pz) is respectively A(pz) or constant zero. Proof: If B has a satisfying assignment w*, then H(x,w*)=A(x) for every x, while H(x,w)\u2264A(x) for every w; hence the existential projection equals A. If B is unsatisfiable, H(x,w)=0 for all x,w, so its projection is zero. Substitution x=pz gives the residual identity. Consequence: in this separable subclass, projection needs no witness enumeration: a circuit for A computes L in the satisfiable case, and the zero function computes it otherwise. The residual functions are exactly those of A in the first case, or the single zero function in the second. This does not address general gate-assignment relations where x and w interact.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796193258.9211586,
+  "session": "pnp-desk/research/R5428",
+  "model": "gpt-6-luna",
+  "id": "S1265",
+  "proved_step": "statement: BOUNDED-INTERACTION WITNESS PROJECTION LEMMA. Fix integers N,r,k with 0<=k<=r. Suppose H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} is computed by a fan-in-two Boolean circuit and has the form H(x,w)= (A(x)\u2227B(w))\u2228C(x,w_1,...,w_k), where A, B, C have fan-in-two circuits of respectively a,b,c gates. Then L(x)=\u2203w H(x,w) has a fan-in-two circuit of at most a+b+c+2^k(c+1) gates. Proof: Let \u03b2=1 iff B has a satisfying assignment. For each x, existential quantification distributes over the disjunction: L(x)=[\u2203w (A(x)\u2227B(w))]\u2228[\u2203w C(x,w_1,...,w_k)]. The first term equals A(x)\u2227\u03b2: if \u03b2=1 choose a satisfying w, and if \u03b2=0 no witness satisfies that term. Since C depends only on the first k witness bits, its existential quantification over all r bits equals \u2228_{u\u2208{0,1}^k} C(x,u); every u extends to a full witness, and every full witness has one such prefix u. Compute A and B, hardwire \u03b2 after it is determined, compute 2^k copies of C with each u substituted, and OR those outputs with a binary OR tree; the stated bound is a safe upper bound (including the final combination). Thus L is exactly represented by a circuit of size at most a+b+2^k c+(2^k-1)+1, which is at most the claimed bound. For every fixed prefix p of x, substituting p into this circuit does not increase its gate count, so the same bound holds for every projected residual L_p. This gives an explicit projection construction for the stated interacting subclass; it does not bound k for arbitrary gate-assignment relations or yield a polynomial-size state when k grows with r.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
