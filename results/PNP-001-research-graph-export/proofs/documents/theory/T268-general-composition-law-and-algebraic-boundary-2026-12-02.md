@@ -61,6 +61,10 @@ Statement (c) is (a) restated. **The composition law is a reformulation of the t
 
 ## 3. Exponential compensation identities, applied jointly (owner item 5)
 
+> **CORRECTED by T270 (owner corrective contract, 2026-12-02).**
+> - 268.4 conflated the clique blow-up G[K_{2^t}] with variable twins. It is withdrawn; see T270 §1.
+> - 268.5 preserves the value and the formal term count only. The effective support can collapse (2^t → 1), so the work must be charged to the transform; see T270 §2–4.
+
 **Proposition 268.4 (blow-up is compensated by occupancy; PROVED).** The universal blow-up G_t = G₀[K_{2^t}] replaces each variable by 2^t twins: they have identical clause sets (T134). The occupancy quotient Q (Thm 3.1 / Prop 9.16) maps the instance of G_t back to that of G₀ in time poly(|G_t|), preserving satisfiability, with witness lifting.
 
 So exponential growth by blow-up is compensated **exactly**. It returns G₀ unchanged and does not reduce the difficulty of G₀. ∎

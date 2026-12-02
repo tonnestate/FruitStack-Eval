@@ -6,7 +6,7 @@ Check (one-off, bounded): `checks/xor_defect_identity.py` (60 s, 512 MB, n ≤ 1
 
 ## 1. The representation
 
-Apply the occupancy quotient Q first. The universal blow-up G₀[K_{2^t}] only creates twins, and Q removes them exactly (Prop 9.42.1). Write:
+Apply the occupancy quotient Q first: it removes variable twins exactly (Thm 3.1). (Corrected by T270 §1: the clique blow-up G[K_{2^t}] does not create variable twins.) Write:
 - A := {x : Ax ≡ 1 (mod 2)} (V12 Thm 9.18; dim A = d);
 - B_j := {x ∈ A : x_a = x_b = x_c = 1} for each 3-clause j = {a, b, c}.
 
