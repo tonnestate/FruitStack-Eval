@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 21530 entries from 6627 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 21545 entries from 6632 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For a fixed family P of prefixes, the zero-gate minimum state width for an injective encoding equals the minimum cardinality of a truth-table coordinate set whose projection is injective on P.
   - For explicit candidate-list states, selector acquisition is the only part of the one-bit prefix update that can exceed M AND gates: with the M values f_i(a) supplied, the exact update uses at most M gates for either observed bit.
   - For a permutation whose cycles have a small set of lengths, a phase/index encoding that groups cycles by length may yield a total transition circuit whose size depends primarily on the number of distinct lengths and the largest phase width, rather than on the 
   - For fixed state encodings, diversity of required layer transition maps may force an update-gate lower bound through the circuit-map counting lemma; the unresolved obstacle is proving a sufficiently large number of required maps uniformly over admissible encodi
   - The exact EXT prefix automaton state bound O(log N + s log(n+s)) bits is tight: for infinitely many (n,s) there is a family of circuits of size <= s whose truth-table prefixes realize Theta(log N + s log(n+s)) distinct residuals, so any S0841-style residual ar
   - For the MCSP threshold predicate M_T on m-bit truth tables, all sensitivity is supported on vertices whose minimum circuit complexity lies within m of the threshold boundary; specifically, if C_m(f)<T-m+1 or C_m(f)>T+m, then every one-entry neighbor has the sa
-  - For thresholds s>=m*2^(m-1)-1, the decision predicate MCSP[s] on m-bit truth tables is identically yes in the stated fan-in-two AND/OR basis with free input negations.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -44,7 +44,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3676 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3677 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
   - Q-ab188e6912 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c
