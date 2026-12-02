@@ -172,3 +172,34 @@ The procedure is correct, and its running time is 2^d · poly(N).
 
 - (U) is sufficient, not necessary. It is equivalent to P = NP (⇐: map to a fixed instance), and it generalises (★) of §6 from one bag to a tree of bags.
 - **P = NP is not established. P ≠ NP is not established.**
+
+## 8. UB-4 by structural induction, and resource protection (V10)
+
+Full proofs: `theory/T262-ub4-derived-by-structural-induction-2026-12-02.md`. Check: `checks/ub4_identities.py` (bounded: 120 s, 1 GB).
+
+**Theorem 8.1 (correctness by structural induction).**
+- Generators:
+  - base clause B;
+  - join J (RC-1, internal variables private);
+  - projection P;
+  - occupancy quotient Q (including universal blow-up);
+  - parity filter X;
+  - matching contraction M.
+- Every derivation keeps the invariant R_H = Sol(H), and its internal variables are private.
+- F is satisfiable iff R_root = {()}.
+
+**Theorem 8.2 (UB-4, derived).**
+- For explicit relations: T(F) ≤ T_construct + poly(N)·Σ_H q̂_H, with q̂_H ≤ 2^{min(|S_H|, d_H)}.
+- Conversely, T(F) ≥ max_H q_H.
+- So this method class is polynomial iff a uniform derivation keeps every realised interface-context count polynomial.
+- Explicit relations do not simulate M: the degree-2 cycle family attains 2^{n/2} contexts while M decides it in polynomial time.
+- For a symbolic representation class the same induction applies, with cost governed by closure, size and emptiness.
+- The existence of such a class is equivalent to Positive 1-in-3 ∈ P. It is not established.
+
+**8.3 Resource protection.**
+- The mathematical system is unbounded; every computation is bounded.
+- Worst-case resources are computed before a run (e.g. 2^{min(|S|, d)} tuples per relation).
+- Each run carries hard time, RAM, disk and output limits and stops when they are exhausted.
+- Brute force serves only local identity checks and counterexample detection.
+- Instance sizes never grow without a stated hypothesis.
+- Verified results and Proofbook entries are kept and reused, not enumeration histories.
