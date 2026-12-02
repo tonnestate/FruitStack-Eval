@@ -10228,5 +10228,33 @@
   "kind": "LEMMA",
   "closes": "G0015",
   "closes_valid": true
+ },
+ {
+  "at": 1796184297.3972313,
+  "session": "pnp-desk/research/R5410",
+  "model": "gpt-6-luna",
+  "id": "S1096",
+  "proved_step": "statement: Layered residual characterization with a matching construction. Let N\u22651 and F\u2286{0,1}^N. At layer t, define p\u2248_t q iff for every suffix u\u2208{0,1}^{N\u2212t}, pu\u2208F exactly when qu\u2208F. The minimum number of reachable states at layer t among deterministic layered transducers recognizing F is exactly the number K_t of \u2248_t classes. Proof: Any such transducer must assign different states to prefixes in different \u2248_t classes, since identical states imply identical acceptance on every common continuation. Conversely, make one state for each \u2248_t class of prefixes reachable at layer t. On input b, send [p]_t to [pb]_{t+1}. This is well-defined: if p\u2248_t q, then for every suffix v of length N\u2212t\u22121, pbv\u2208F iff p(bv)\u2208F iff q(bv)\u2208F iff qbv\u2208F, so pb\u2248_{t+1}qb. At layer N, accept a class exactly when its length-N string lies in F; the condition is class-invariant because the only suffix is \u03b5. This layered machine recognizes F and has exactly K_t reachable states at every layer. Scope: deterministic layered membership transducers with arbitrary transition maps and an arbitrary final decoder; this counts states, not transition gates or witness-output cost.\nderivation: The lower bound follows from continuation indistinguishability. For the upper bound, quotient prefixes independently at each layer by equality of their residual languages; the transition is well-defined by substituting the next input bit into the suffix quantifier. The final layer's residual is either {\u03b5} or empty, so final acceptance is well-defined.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796184604.358749,
+  "session": "pnp-desk/research/R5410",
+  "model": "gpt-6-luna",
+  "id": "S1097",
+  "proved_step": "statement: Shared-minterm transition synthesis lemma. For every deterministic transition map F:{0,1}^S x {0,1}->{0,1}^S with S>=1, there is a multi-output circuit over fan-in-two AND, XOR, NOT, and constants (NOT/constants free, fan-out unrestricted) computing F on every input, using at most (S-1)2^(S+1)+S(2^(S+1)-1) counted gates. Proof: Let k=S+1. For each z in {0,1}^k, form the minterm m_z as the conjunction of the k literals specifying z, using k-1 fan-in-two AND gates. This costs (k-1)2^k gates. For output coordinate i, let A_i={z:F(z)_i=1}; OR the minterms indexed by A_i using at most |A_i|-1 gates if nonempty, and use constant 0 if empty. Across the S outputs this costs at most S(2^k-1) gates. The minterms are shared. On input z exactly m_z is true, so output i is 1 iff z in A_i, exactly F(z)_i. Substituting k=S+1 gives the bound. The construction is correct on all states and both input bits, so it also works on any reachable subset and for layered maps individually. Scope: a universal update-circuit upper bound at fixed S; no decoder bound, Pareto optimality, or SC-specific lower bound follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796184649.050145,
+  "session": "pnp-desk/research/R5410",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1097 has an arithmetic error: a minterm on k=S+1 literals needs k-1=S AND gates, not S-1. Thus its stated total undercounts by 2^(S+1). The construction itself is repaired with the corrected count below.",
+  "id": "S1098",
+  "proved_step": "statement: Shared-minterm transition synthesis lemma (corrected). For every integer S>=1 and every map F:{0,1}^S\u00d7{0,1}->{0,1}^S, there is a multi-output circuit over fan-in-two AND/OR, with NOT and constants free and unrestricted fan-out, computing F on all 2^(S+1) inputs using at most S\u00b72^(S+1)+S\u00b7(2^(S+1)-1)=2S\u00b72^(S+1)-S counted gates. Proof: Put k=S+1. For each z\u2208{0,1}^k, form its minterm as the conjunction of its k literals using k-1=S binary AND gates. Sharing these minterms costs S\u00b72^k. For output i, OR the minterms z for which F(z)_i=1; this takes max(|A_i|-1,0) gates, hence at most 2^k-1. If A_i is empty use constant 0. Across S outputs the OR cost is at most S(2^k-1). On input z exactly its own minterm evaluates to 1, so output i is 1 exactly when z\u2208A_i, which is exactly F(z)_i. Adding the two costs and substituting k=S+1 proves the bound. Applying this independently at each layer also computes any time-dependent sequence of transition maps. Barrier diagnostic: relativizing\u2014no oracle reasoning; natural\u2014no lower-bound measure or learner; algebrizing\u2014no algebraic oracle reasoning; localizing\u2014no proof-complexity localization argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

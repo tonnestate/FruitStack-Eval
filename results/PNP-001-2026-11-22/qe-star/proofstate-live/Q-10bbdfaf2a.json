@@ -9282,5 +9282,57 @@
   "proved_step": "statement: Lemma (single truth-table bit sensitivity). Let m>=1 and let C(f) be the minimum number of gates computing f:{0,1}^m->{0,1} in the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and an output that may be an input, constant, or gate. If f^a differs from f only at a\u2208{0,1}^m, then |C(f^a)-C(f)|<=2m+2.\nscope: All m>=1, all Boolean functions f on m bits and all a, in the stated circuit model.\nproof: Let M_a be the conjunction of the m literals specifying a; it costs m-1 binary AND gates. Let N_a be the disjunction of the m opposite literals; it costs m-1 binary OR gates and is 1 exactly off a. Given a circuit output g=f, form h=(g AND N_a) OR ((NOT g) AND M_a). This uses the existing g, two AND gates, one OR gate, one NOT gate, and the two indicator circuits, for at most 2(m-1)+4=2m+2 additional gates. For x\u2260a, M_a(x)=0 and N_a(x)=1, so h(x)=g(x); at x=a, M_a(x)=1 and N_a(x)=0, so h(a)=NOT g(a). Hence h=f^a and C(f^a)\u2264C(f)+2m+2. Since (f^a)^a=f, the same argument gives C(f)\u2264C(f^a)+2m+2, proving the absolute bound.\nlimitation: This local sensitivity bound does not establish a lower bound for the MCSP decision predicate and does not close the recorded superlinear circuit lower-bound obligation.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796186835.601813,
+  "session": "pnp-desk/research/R5416",
+  "model": "gpt-6-luna",
+  "id": "S1010",
+  "proved_step": "statement: Lemma (single-entry stability of Boolean circuit complexity). Let m>=1, and let f,g:{0,1}^m->{0,1} differ at exactly one input a. In fan-in-at-most-two AND/OR/NOT circuits with constants, free fan-out, and all gates counted, |C(f)-C(g)|<=m+4.\nscope: All m>=1 in the stated circuit model.\nproof: Let delta_a be the indicator of input a. It is a conjunction of m literals, formed with m-1 binary AND gates; for m=1 it is a literal wire. From a circuit for f, construct (f AND NOT delta_a) OR ((NOT f) AND delta_a). This agrees with f away from a and flips its value at a, so it computes g. The construction adds at most m-1 gates for delta_a, one NOT gate for delta_a, one NOT gate for f, two AND gates, and one OR gate, totaling m+4. Thus C(g)<=C(f)+m+4. Interchanging f and g gives C(f)<=C(g)+m+4, proving the bound.\nlimitation: This bounds the complexity change between neighboring truth tables; it does not lower-bound the circuit complexity of the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796186989.9255202,
+  "session": "pnp-desk/research/R5416",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1010 claims an m+4 bound while counting only the m-1 AND gates used to combine minterm literals. In the stated basis, each negative input literal may require a counted NOT gate; the proof omitted up to m such gates. The selector identity is valid, but that gate bound is unsupported.",
+  "evidence": "Direct gate accounting in the stated AND/OR/NOT basis: constructing an arbitrary minterm uses at most m NOT gates plus m-1 AND gates. The prior m+4 total omitted the NOT gates on complemented input variables."
+ },
+ {
+  "at": 1796186989.9805658,
+  "session": "pnp-desk/research/R5416",
+  "model": "gpt-6-luna",
+  "id": "S1011",
+  "proved_step": "statement: Corrected single-entry stability bound. Let m>=1 and let f,g:{0,1}^m->{0,1} differ at one input. In fan-in-at-most-two AND/OR/NOT circuits with constants, free fan-out, and all gates counted, |C(f)-C(g)| <= 2m+4.\nscope: All Boolean functions on m>=1 input bits in the specified basis; each NOT, AND, and OR gate counts one; input wires and constants are free.\nproof: Let a be the unique input where f and g differ. Construct its indicator delta_a as the conjunction of the m literals specifying a. Each negative literal can be produced with one NOT gate, so at most m NOT gates and m-1 binary AND gates suffice; when m=1 the literal itself is the output and the same upper bound remains valid. Given a circuit for f, compute g(x)=(f(x) AND NOT delta_a(x)) OR ((NOT f(x)) AND delta_a(x)). This adds at most (2m-1) gates for delta_a, one NOT for NOT delta_a, one NOT for NOT f, two AND gates, and one OR gate, totaling 2m+4. It agrees with f for x\u2260a and flips f(a), hence computes g. Therefore C(g)\u2264C(f)+2m+4. Swapping f,g proves C(f)\u2264C(g)+2m+4, yielding the absolute-value bound.\nlimitation: This is only stability of minimum function circuit size under one truth-table bit change; it gives no lower bound for the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796187029.2361486,
+  "session": "pnp-desk/research/R5416",
+  "model": "gpt-6-luna",
+  "id": "S1012",
+  "proved_step": "statement: Hamming-distance stability of circuit complexity. For every m>=1 and Boolean functions f,g:{0,1}^m->{0,1}, in the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and all gates counted, |C(f)-C(g)| <= (2m+4) d_H(f,g), where d_H is the number of inputs on which f and g differ.\nscope: All Boolean functions on m>=1 input bits in the specified circuit model.\nproof: List the d=d_H(f,g) inputs where f and g differ as a_1,...,a_d. Define f_0=f and, for each j, let f_j agree with g on a_1,...,a_j and with f elsewhere. Then f_d=g and each consecutive pair f_{j-1},f_j differs at exactly one input. By the corrected single-entry stability construction, |C(f_{j-1})-C(f_j)|<=2m+4. The triangle inequality gives |C(f)-C(g)|<=sum_{j=1}^d |C(f_{j-1})-C(f_j)|<=d(2m+4). For d=0 the functions are equal and the bound is immediate.\nlimitation: This bounds the change in minimum function circuit size between truth tables; it does not lower-bound the circuit size of the MCSP decision predicate or close the assigned target.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796187078.2498648,
+  "session": "pnp-desk/research/R5416",
+  "model": "gpt-6-luna",
+  "id": "S1013",
+  "proved_step": "statement: Threshold boundary band for MCSP. Fix m>=1 and s>=0. Let C(f) be the minimum gate count of an m-input Boolean function in the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and all gates counted. Define MCSP_s(f)=1 iff C(f)<=s. If f and g differ at exactly one truth-table input and MCSP_s(f) != MCSP_s(g), then the function with MCSP_s value 1 has circuit complexity in [max(0,s-(2m+4)+1),s], and the function with value 0 has complexity in [s+1,s+(2m+4)].\nscope: All m>=1, s>=0, and adjacent m-input Boolean functions in the stated circuit model.\nproof: Let L=2m+4. By the corrected single-entry stability construction, |C(f)-C(g)|<=L. If MCSP_s(f)=1 and MCSP_s(g)=0, then C(f)<=s and C(g)>=s+1. The stability inequality gives C(f)>=C(g)-L>=s+1-L and C(g)<=C(f)+L<=s+L. Also C(f)>=0, yielding the stated lower endpoint max(0,s-L+1). The opposite orientation is identical after exchanging f and g.\nlimitation: This confines the edge boundary of the MCSP_s truth-table predicate to a complexity band; it gives no lower bound on the circuit size of that predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796187173.4563944,
+  "session": "pnp-desk/research/R5416",
+  "model": "gpt-6-luna",
+  "id": "S1014",
+  "proved_step": "statement: Boundary-edge count for MCSP. Fix m>=1, N=2^m, s>=0, and let C(f) be minimum circuit size in the fan-in-at-most-two AND/OR/NOT/constant basis with free fan-out. Let A_s={f:{0,1}^m->{0,1}: C(f)<=s}. In the N-dimensional hypercube whose vertices are truth tables, the number of undirected edges with exactly one endpoint in A_s is at most N |A_s|, and hence at most N B(m,s), where B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g.\nscope: All m>=1 and s>=0, using the stated circuit model and the circuit-description upper bound B(m,s).\nproof: Every boundary edge has exactly one endpoint f in A_s. Each vertex of the N-dimensional hypercube has exactly N incident edges, one for each truth-table coordinate. Count pairs (f,e) where f is the endpoint in A_s and e is a boundary edge incident to f. Every boundary edge contributes exactly one such pair, while each f contributes at most N pairs. Thus the boundary-edge count is at most N|A_s|. By the circuit-description count, |A_s|<=B(m,s), giving the second inequality.\nlimitation: This bounds boundary edges by counting yes-side endpoints. It is an upper bound and yields no lower bound on the general Boolean circuit size of the MCSP predicate; it does not close the assigned P2 target.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

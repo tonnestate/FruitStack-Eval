@@ -11524,5 +11524,38 @@
   "proved_step": "statement: EXPLICIT-TRUTH-TABLE COFACTOR UPDATE LEMMA. Fix integers k>=1, h>=0, M>=1 and a finite indexed list C_1,...,C_M of Boolean circuits on k input bits, each with at most h gates. In the representation that stores each circuit together with its complete truth table, there is an exact deterministic procedure that returns one representative for every distinct cofactor function z -> C_i(b,z), for either fixed b in {0,1}, using at most M*2^k circuit-gate evaluations to form the original truth tables and at most M*log2(M)*2^(k-1) bit comparisons up to a constant factor to group the cofactor tables by lexicographic sorting. Every returned representative has at most h gates. Proof: Evaluate each C_i on all 2^k inputs to obtain its truth table T_i. For the selected b, form the length-2^(k-1) table T_i^b by retaining exactly the entries T_i(b,z), in the fixed lexicographic order of z. Lexicographically sort the M restricted tables and retain one index from each equal-table block. Two Boolean functions on {0,1}^{k-1} are equal exactly when their complete truth tables agree, so the retained circuits represent precisely the distinct cofactor functions. Each retained circuit is obtained from its original circuit by substituting the constant b for its first input; this does not add gates. The evaluation and comparison bounds follow from evaluating M circuits on 2^k assignments and sorting M strings of length 2^(k-1). This is an exact update for the explicit truth-table representation; its exponential dependence on k gives no polynomial transition bound for succinct arbitrary MCSP circuits.",
   "status": "CLAIMED",
   "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796185317.162931,
+  "session": "pnp-desk/research/R5412",
+  "model": "gpt-6-luna",
+  "gap": "The explicit residual-table representation has exponential state length; how to obtain a polynomial-space representation with bounded real-gate update cost for arbitrary MCSP decision circuits remains open.",
+  "gap_id": "G0244",
+  "id": "S1258",
+  "proved_step": "statement: EXPLICIT RESIDUAL TABLE TRANSITION LEMMA. Fix N\u22651, a Boolean function L:{0,1}^N\u2192{0,1}, and a prefix p of length t<N. Represent its residual L_p by the vector V_p indexed lexicographically by suffixes z\u2208{0,1}^{N\u2212t}, with V_p[z]=L(pz). For b\u2208{0,1}, the residual vector V_{pb} is exactly the subvector of V_p whose indices begin with b, with that first index bit removed. Thus a transition can produce V_{pb} using only wires and output selection, at zero Boolean-gate cost, if routing, state length changes, and the time-dependent index map are free. Proof: for every z\u2208{0,1}^{N\u2212t\u22121}, the selected entry is V_p[bz]=L(pbz)=V_{pb}[z]. This proves equality entry by entry. The representation has 2^{N\u2212t} bits before the transition and 2^{N\u2212t\u22121} after it. Consequently this construction gives no polynomial-space bound and no bounded-real-gate transition representation for arbitrary MCSP decision circuits; it only isolates the cost under this explicit, exponentially long representation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796185438.8864648,
+  "session": "pnp-desk/research/R5412",
+  "model": "gpt-6-luna",
+  "evidence": "For each i, i is in I_{pb} exactly when i is in I_p and f_i(a_t)=b. This is precisely q_i AND m_i^{(b,t)}. The lemma separates representation update from mask construction; it does not bound constructing the mask or encode the EXT residual class from H_C.",
+  "id": "S1259",
+  "proved_step": "statement: Hardwired selector-mask transition lemma. Let F=(f_1,...,f_M) be any explicitly indexed finite family of Boolean functions on {0,1}^N, and fix any input sequence a_0,...,a_{2^N-1}. For a prefix p of length t define I_p={i: f_i(a_0)...f_i(a_{t-1})=p}. If the mask m^{(b,t)} in {0,1}^M, with m_i^{(b,t)}=1 iff f_i(a_t)=b, is supplied as hardwired constants, the map q -> (q_i AND m_i^{(b,t)})_{i=1}^M computes I_{pb} from q=1_{I_p} using at most M fan-in-two AND gates (and no gates for constants/wiring). This transition is correct for every t, b, family, and ordering. The mask can be prepared from the family by M evaluations of the f_i at a_t; that preparation cost is not included in the transition bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-b44848f4fd",
+  "closes_valid": true
+ },
+ {
+  "at": 1796185508.0442216,
+  "session": "pnp-desk/research/R5412",
+  "model": "gpt-6-luna",
+  "evidence": "Induction over the ordered gates: each gate equation uniquely fixes its output from already fixed predecessors. The unique resulting vector is precisely the circuit evaluation; the final output constraint keeps it iff the output is 1. This is a symbolic proof, not a computation.",
+  "id": "S1260",
+  "proved_step": "statement: Unique-trace projection lemma for H_C. Fix a deterministic Boolean circuit C with input x in {0,1}^n, g ordered gates of fan-in at most two, and output gate g. Let y=(y_1,...,y_g) and define H_C(x,y)= [y_g=1] AND AND_{i=1}^g [y_i=T_i(x,y_1,...,y_{i-1})], where T_i is gate i's Boolean function applied to its predecessor wires (input wires are coordinates of x or earlier y_j). For every fixed x, there is exactly one y satisfying all gate equations, namely the actual gate-evaluation trace y^C(x); consequently |{y:H_C(x,y)=1}|=C(x), and exists y H_C(x,y)=C(x). Proof: Induct on i. Once x is fixed, each predecessor of gate i is fixed by x or by earlier trace bits. Its equation uniquely forces y_i to the deterministic gate output. This yields existence and uniqueness of the full trace. The additional output constraint accepts that unique trace iff C(x)=1. This lemma concerns one fixed C; it supplies no information about which circuits of size at most s agree with an EXT prefix, and no EXT transition-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

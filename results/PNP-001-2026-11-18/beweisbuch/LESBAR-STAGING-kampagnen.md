@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 21599 entries from 6649 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 21630 entries from 6657 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For fixed m and threshold s, the sensitivity of the MCSP_s predicate is supported entirely on truth tables f with C(f) in the boundary band [max(0,s-L), s+L] for a one-bit stability constant L=2m+4; furthermore total boundary edges are at most 2^m B(m,s). The 
   - For fixed c>=2 and s=m^c, the MCSP threshold set A has size at least L= sum_{i=0}^r binom(2^m,i), where r=floor((s-m+1)/m), for all sufficiently large m with r>=1; consequently |∂A| >= L(2^m-log_2 L) once the circuit-count upper bound ensures |A|<=2^(2^m-1).
   - The elementary upper envelope (s+1)(m+s+2)[3(m+s+2)^2]^s is already below 2^(2^m) at some small tested (m,s) boundaries, so the circuit-counting argument yields a finite hard-function existence witness there.
   - For a fixed family P of prefixes, the zero-gate minimum state width for an injective encoding equals the minimum cardinality of a truth-table coordinate set whose projection is injective on P.
   - For explicit candidate-list states, selector acquisition is the only part of the one-bit prefix update that can exceed M AND gates: with the M values f_i(a) supplied, the exact update uses at most M gates for either observed bit.
   - For a permutation whose cycles have a small set of lengths, a phase/index encoding that groups cycles by length may yield a total transition circuit whose size depends primarily on the number of distinct lengths and the largest phase width, rather than on the 
-  - For fixed state encodings, diversity of required layer transition maps may force an update-gate lower bound through the circuit-map counting lemma; the unresolved obstacle is proving a sufficiently large number of required maps uniformly over admissible encodi
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -41,10 +41,10 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3681 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3685 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
   - Q-ab188e6912 [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT FORWARD): Forward proof from all surviving own results: systematically combine 2-3 surviving graph results (different documents/mechanisms) and derive new statements; prefer c
