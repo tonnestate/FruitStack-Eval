@@ -149,3 +149,5 @@ As the owner noted, d_P + d_D = k alone is insufficient. In addition, Thm 271.4 
 By Thm 9.48, such operations exist pointwise; their construction cost is the unbounded quantity. (PD) is the form that (CANCEL) and (EVAL) take for this representation.
 
 **P = NP is NOT established. P ≠ NP is NOT established.**
+
+> **Erratum (from owner V22 §5.1, 2026-12-02).** On A, the clause row gives x_a + x_b + x_c = 1. So the three pin equations of a defect have at most two independent restrictions, and every nonempty defect has codimension ≤ 2. Codimension 3 never occurs. The codimension-3 remarks here and in V17 §9.38 (the 7^{ρ/3} branch) are vacuous, and k = 2m always holds.
