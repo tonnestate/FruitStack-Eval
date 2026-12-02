@@ -78,6 +78,8 @@ and F is SAT iff every factor is positive. The finest such partition comes from 
 
 *Proof.* Rank additivity is equivalent to im L = ⊕_i im L_{J_i}, so the sum over im L factorises. ∎
 
+> **Owner correction (2026-12-02).** Matroid components alone are not computational components. Example: L = I₂ with the single defect g = 1 − xy. The valid blocks are the components of the hypergraph on matroid components whose hyperedges are the defects. Literature: the residual problem is 2-Sub-Sat [Arvind–Guruswami 2021/22], and the dual sum is MacWilliams/Forney duality. See V17 §9.38.
+
 ## 4. Overlapping hyperedges: primal and dual separators coincide
 
 **Theorem 271.4 (separator identity; PROVED, VERIFIED on random splits).** Split the residual defects into X ⊔ Y, and let V_X, V_Y ⊆ (𝔽₂^d)* be the row spans. Put I = V_X ∩ V_Y and s = dim I = r_X + r_Y − ρ. This is the matroid connectivity λ_L(X). Then
