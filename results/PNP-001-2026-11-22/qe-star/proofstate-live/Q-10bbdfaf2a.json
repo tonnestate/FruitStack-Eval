@@ -9149,5 +9149,23 @@
   "proved_step": "statement: Dimension monotonicity for exact MCSP decision predicates. Fix m>=1, s>=0, and a Boolean circuit basis in which primary input wires may be identified freely and constants are allowed. Let MCSP_m[s] be the Boolean function on 2^m truth-table bits that is 1 exactly when the represented m-input Boolean function has circuit size at most s. Define D:{0,1}^{2^m}->{0,1}^{2^{m+1}} by D(T)_{(a,b)}=T_a for a in {0,1}^m and b in {0,1}, using lexicographic truth-table indexing. Then MCSP_{m+1}[s](D(T))=MCSP_m[s](T) for every T. Consequently, the minimum decision-circuit size satisfies C(MCSP_m[s])<=C(MCSP_{m+1}[s]).\nscope: All m>=1 and s>=0, with the same represented-function circuit-size convention at dimensions m and m+1, and decision circuits allowing free input-wire identification.\nproof: Let f_T:{0,1}^m->{0,1} be the function represented by T. The table D(T) represents g(a,b)=f_T(a), which ignores its last input. A circuit for f_T computes g with the same gates, so C(g)<=C(f_T). Conversely, any circuit for g computes f_T after its last primary input wire is replaced by constant 0; this substitution cannot increase gate count, so C(f_T)<=C(g). Hence C(g)=C(f_T), and membership in the two threshold predicates agrees for every T. Now let A be any decision circuit for MCSP_{m+1}[s]. Form A' by substituting the two input wires indexed (a,0),(a,1) of A with the single input wire indexed a, for every a. This is free input-wire identification, adds no gates, and A'(T)=A(D(T))=MCSP_m[s](T). Therefore C(MCSP_m[s])<=C(A')<=C(A); minimizing over A proves the inequality.\nlimitation: This monotonicity neither gives a superlinear lower bound at any dimension nor implies the requested bound C(MCSP_m[m^c])>2^m(m log 2)^k. It is an exact restriction relation only. Barrier diagnostic: relativizing\u2014unknown/neutral for this encoding lemma; natural proofs\u2014not a largeness/usefulness lower-bound argument; algebrizing\u2014not an algebraic-oracle argument; localizing\u2014not a proof-locality lower bound. No circumvention test is claimed.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796170285.0495765,
+  "session": "pnp-desk/research/R5384",
+  "model": "gpt-6-luna",
+  "id": "S0997",
+  "proved_step": "statement: Hamming-correction upper bound. Let f,g:{0,1}^m->{0,1}, m>=1, and let q=|{x:f(x) != g(x)}|. In the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and gate-counted NOT, if C(g)=t then C(f)<=t when q=0, and C(f)<=t+mq+m+3 when q>=1.\nproof: Let D={x:f(x) != g(x)}. For each a in D, form the minterm M_a that is 1 exactly at a, using m-1 binary AND gates once literals are available. Share the at most m input-negation gates across all minterms. OR the q minterms using q-1 OR gates to obtain h=1_D, at total cost at most m+q(m-1)+(q-1)=mq+m-1. Let f=g XOR h, since h is 1 exactly where f and g differ. XOR is realizable from AND/OR/NOT with four gates: (g OR h) AND NOT(g AND h). Thus the correction costs at most mq+m+3 gates beyond the circuit for g. If q=0, f=g.\nscope: All Boolean functions f,g on m input bits, with the stated circuit basis and gate-count convention. This is a constructive proximity upper bound; it supplies no lower bound for MCSP itself.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796170321.7039783,
+  "session": "pnp-desk/research/R5384",
+  "model": "gpt-6-luna",
+  "id": "S0998",
+  "proved_step": "statement: Hamming-ball containment for MCSP. Fix m>=1, a Boolean function g:{0,1}^m->{0,1} with C(g)=t in the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and gate-counted NOT, and an integer r>=0. Every function f at Hamming distance at most r from g has C(f)<=t when r=0, and C(f)<=t+mr+m+3 when r>=1. Consequently, if s>=t+mr+m+3, the entire Hamming ball of radius r around g is contained in MCSP[m,s] acceptance.\nproof: Let D={x:f(x)!=g(x)} and q=|D|<=r. If q=0, f=g. Otherwise form for each a in D its minterm M_a, which is 1 exactly at a. The m literals can be made with at most m shared NOT gates, and each minterm uses m-1 AND gates. OR the q minterms using q-1 OR gates to obtain h=1_D. Thus the correction circuit for h uses at most m+q(m-1)+(q-1)=mq+m-1 gates. Since f=g XOR h, compute XOR as (g OR h) AND NOT(g AND h), using four gates. Therefore C(f)<=t+mq+m+3<=t+mr+m+3. This holds for every f in the ball, proving the containment when s meets the stated bound.\nscope: All m-bit Boolean functions and all integer radii r>=0, in the explicitly stated circuit model. The containment is a local structural property of MCSP acceptance; it gives no general lower bound on the MCSP decision function.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
