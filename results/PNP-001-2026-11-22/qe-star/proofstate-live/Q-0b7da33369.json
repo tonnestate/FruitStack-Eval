@@ -9471,5 +9471,34 @@
   "proved_step": "statement: INVOLUTION WITH FIXED POINTS, LINEAR-SIZE RECODING. For every m>=2 and involution delta on Q, there is an injective encoding into S=ceil(log2 m) bits whose transition has a total extension using O(S) fan-in-two AND/NOT gates. Let p be the number of transpositions and f the fixed points. Enumerate transpositions (a_i,b_i) and encode them as 2i,2i+1; encode fixed points as 2p+j. These distinct integers lie in [0,m-1], so fit in S bits. Define F(x)=x XOR 1 when x<2p, and F(x)=x otherwise. A constant comparison x<2p has an S-bit lexicographic implementation with O(S) gates; the conditional low-bit toggle takes O(1) more gates and all other output bits are wires. On each transposition code, F swaps the pair; on each fixed-point code, F leaves it unchanged. Thus F is a total extension agreeing with the encoded involution. If p=0, F is identity. This proves the claim, including the all-fixed boundary case.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796190450.1899714,
+  "session": "pnp-desk/research/R5422",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct proof above; finite sanity check cm-b734fd6b2b7f4b49 passed for all permutations on m=2..7, checking increment agreement away from cycle ends and the per-endpoint S-bit bound. This standalone lemma does not claim to close any recorded lower-bound obligation.",
+  "id": "S1046",
+  "proved_step": "ENDPOINT HAMMING CORRECTION BOUND. Let \u03b4 be a permutation of an m-element set Q, with c cycles, m\u22652, and S=ceil(log\u2082m). There is an injective encoding \u03c8:Q\u2192{0,1}^S and a cyclic increment map I(x)=x+1 mod 2^S such that \u03a3_{q\u2208Q} dist_H(I(\u03c8(q)),\u03c8(\u03b4(q))) \u2264 cS. Proof: List each cycle in successor order and concatenate these lists. Encode the state at list position i by the S-bit representation of i. If q is not the final state of its cycle, its successor occupies position i+1, hence I(\u03c8(q))=\u03c8(\u03b4(q)). There are exactly c final states. For each of these, both I(\u03c8(q)) and \u03c8(\u03b4(q)) are S-bit strings, so their Hamming distance is at most S. Summing gives at most cS. The inequality also implies that the number of differing output-coordinate incidences across all encoded states is at most cS. The finite exhaustive sanity check cm-b734fd6b2b7f4b49 examined all permutations for m=2,\u2026,7 and passed; it is not used in the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796190569.0077088,
+  "session": "pnp-desk/research/R5422",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct construction and gate count stated in the proved_step. It uses no claimed proof-state step as a premise; the finite endpoint-accounting check cm-b734fd6b2b7f4b49 is supporting sanity evidence only.",
+  "id": "S1047",
+  "proved_step": "statement: CYCLE-ENDPOINT CORRECTION CIRCUIT BOUND. Let \u03b4 be a permutation of an m-element set, m\u22652, with c cycles, and let S=\u2308log\u2082m\u2309. Concatenate the cycles in successor order and encode the resulting positions 0,\u2026,m\u22121 in S bits. Let I(x)=x+1 mod 2^S. Let E be the c cycle-end codes, let y_e be the code of \u03b4 at endpoint e, and set H=\u03a3_{e\u2208E} dist_H(I(e),y_e). If T is the number of non-root nodes in the prefix trie of E, then the encoded transition has a total extension on {0,1}^S using O(S+T+H) fan-in-two AND/NOT gates. Proof: Compute I with O(S) gates. Build each endpoint indicator [x=e] by extending shared prefix conjunctions along the trie, using O(T+S) gates including input negations. For output bit j, let A_j={e\u2208E:I(e)_j\u2260(y_e)_j}; form the OR of its endpoint indicators (constant 0 when A_j is empty), and XOR this with I_j(x). This changes exactly the output bits that differ at each endpoint. At non-endpoint codes \u03b4 agrees with I, so no correction is needed. The formula defines a total map on all S-bit strings. The aggregation uses at most \u03a3_j|A_j|=H binary OR gates, and each XOR costs O(1), proving the bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796190911.6255107,
+  "session": "pnp-desk/research/R5422",
+  "model": "gpt-6-luna",
+  "id": "S1048",
+  "proved_step": "RESET-SENSITIVE CYCLE-CONCATENATION BOUND. Let \u03b4 be a permutation of an m-element set, m\u22652, with c cycles and S=ceil(log\u2082m). Concatenate its cycles in successor order, encode the resulting positions 0,\u2026,m\u22121 in S-bit binary, and let E be the c cycle-end positions. For e\u2208E let a_e be the start position of e\u2019s cycle. There is a total fan-in-two Boolean extension of the encoded transition using O(S + T(E) + H) gates, where T(E) is the number of non-root nodes in the prefix trie of the S-bit encodings of E and H=\u03a3_{e\u2208E} dist_H(e+1 mod 2^S,a_e). In particular, T(E)\u2264\u03a3_{d=1}^S min(c,2^d), so the cost is O(S+c(S\u2212\u230alog\u2082c\u230b)+c+H) for c\u22651. Proof: Let B(x)=x+1 mod 2^S, computed with O(S) fan-in-two gates. For each endpoint e, the trie computes its equality indicator I_e(x) using one gate per trie edge, with input negations shared. For output coordinate j, let A_j(x) be the OR of I_e(x) over endpoints for which bit j differs between e+1 and a_e; use constant zero for an empty set. Output F_j(x)=B_j(x) XOR A_j(x). At a non-endpoint code no indicator is active and F=B, which is the required successor on every non-endpoint in a concatenated cycle interval. At endpoint e, exactly I_e is active by distinctness, so F(e)=a_e. This defines a total map on all S-bit strings. Trie construction costs O(T(E)+S); aggregating indicators and implementing XOR costs O(\u03a3_e dist_H(e+1,a_e)+S)=O(H+S). Finally, at depth d the trie has at most c nodes and at most 2^d possible prefixes, proving T(E)\u2264\u03a3_d min(c,2^d).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

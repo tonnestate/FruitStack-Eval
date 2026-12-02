@@ -10256,5 +10256,92 @@
   "proved_step": "statement: Shared-minterm transition synthesis lemma (corrected). For every integer S>=1 and every map F:{0,1}^S\u00d7{0,1}->{0,1}^S, there is a multi-output circuit over fan-in-two AND/OR, with NOT and constants free and unrestricted fan-out, computing F on all 2^(S+1) inputs using at most S\u00b72^(S+1)+S\u00b7(2^(S+1)-1)=2S\u00b72^(S+1)-S counted gates. Proof: Put k=S+1. For each z\u2208{0,1}^k, form its minterm as the conjunction of its k literals using k-1=S binary AND gates. Sharing these minterms costs S\u00b72^k. For output i, OR the minterms z for which F(z)_i=1; this takes max(|A_i|-1,0) gates, hence at most 2^k-1. If A_i is empty use constant 0. Across S outputs the OR cost is at most S(2^k-1). On input z exactly its own minterm evaluates to 1, so output i is 1 exactly when z\u2208A_i, which is exactly F(z)_i. Adding the two costs and substituting k=S+1 proves the bound. Applying this independently at each layer also computes any time-dependent sequence of transition maps. Barrier diagnostic: relativizing\u2014no oracle reasoning; natural\u2014no lower-bound measure or learner; algebrizing\u2014no algebraic oracle reasoning; localizing\u2014no proof-complexity localization argument.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796188152.2509573,
+  "session": "pnp-desk/research/R5418",
+  "model": "gpt-6-luna",
+  "evidence": "Exact residual transition identity follows directly from set definitions; a finite diagnostic is also being run independently.",
+  "id": "S1099",
+  "proved_step": "statement: Residual-class upper bound for layered membership recognition. Let N\u22651, F\u2286{0,1}^N, and for each t\u2208{0,\u2026,N} let R_t(p)={u\u2208{0,1}^{N\u2212t}: pu\u2208F} for p\u2208{0,1}^t; let K_t be the number of distinct such residual sets. There is a deterministic layered membership transducer with exactly K_t states at layer t, and no deterministic layered membership transducer can use fewer than K_t reachable states at that layer. Proof: At layer t use the distinct sets R_t(p) as states. From state R and next bit b, transition to R_b={v\u2208{0,1}^{N\u2212t\u22121}: bv\u2208R}; this is well-defined from R alone. For any prefix p with state R_t(p), R_b=R_{t+1}(pb) by the definitions, so induction gives the correct residual after every prefix. At t=N each residual is either {\u03b5} or \u2205; accept exactly in state {\u03b5}, which recognizes F. Thus K_t states suffice at each layer. Conversely, if p and q reach the same state, deterministic continuation on every suffix is identical, so pu\u2208F iff qu\u2208F for all u, hence R_t(p)=R_t(q); distinct residuals require distinct reachable states. Therefore K_t is the exact minimum layer width. Scope: fixed-length binary membership recognition, with arbitrary transition functions and final decoder; this does not bound update-gate cost, decoder size, or witness-output complexity.\nderivation: The construction and the lower bound are both given in the statement proof; no asymptotic or circuit-complexity claim is made.\nbarrier_diagnostic: {'relativizing': 'No oracle argument is used.', 'natural': 'No circuit lower-bound measure is claimed.', 'algebrizing': 'No algebraic oracle argument is used.', 'localizing': 'No proof-complexity localization argument is used.'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796188395.557348,
+  "session": "pnp-desk/research/R5418",
+  "model": "gpt-6-luna",
+  "id": "S1100",
+  "proved_step": "statement: Refined one-hot update bound. Let Q be a set of r>=1 states and let delta: Q x {0,1}->Q be any deterministic transition map. Let k be the number of distinct states in the image of delta. In the basis AND, OR, NOT, constants, with fan-in two for AND/OR and free NOT, constants, and fan-out, the next-state map on valid one-hot encodings has a circuit with at most 4r-k counted gates. Proof: For each q in Q and b in {0,1}, form u_(q,b)=x_q AND (a if b=1 else NOT a), using 2r AND gates. For each destination j in Im(delta), OR together exactly the u_(q,b) whose transitions lead to j. If that group has c_j>=1 terms, its binary OR tree uses c_j-1 gates. The groups partition all 2r transition terms, so their total OR cost is sum_j(c_j-1)=2r-k. Destinations outside Im(delta) get the constant-zero output. Hence total cost is 2r+(2r-k)=4r-k. On a valid one-hot state and input bit, exactly one transition term is true, namely the term indexed by the current state and input; it occurs in the group for delta(q,b), so the output is precisely the one-hot encoding of the next state. For k>=1 this implies the coarser 4r-1 bound; if delta is surjective, it gives 3r. Scope: one update of a deterministic binary transition system, evaluated only on valid one-hot state encodings; it is an upper bound and does not establish optimal G_max for SC_{n,s}.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796188433.0749555,
+  "session": "pnp-desk/research/R5417",
+  "model": "gpt-6-luna",
+  "id": "S1101",
+  "proved_step": "statement: Candidate-mask SEARCH upper bound. Let C be a finite set of k distinct binary strings of length N, and fix a witness w(c) for each c in C. There is a deterministic layered transducer that, on every x in {0,1}^N, outputs w(c) when c=x for some c in C, and otherwise rejects, using k state bits and at most k counted AND gates per update in the basis AND, XOR, NOT, constants (NOT, constants, and fan-out are free). Proof: Index state bits z_c by c in C and initialize them to 1. At step t+1, on input bit x, set z'_c=z_c AND x if c_{t+1}=1, and z'_c=z_c AND NOT x if c_{t+1}=0. This costs at most one counted AND per c. Inductively, after t steps z_c=1 exactly when c agrees with the first t input bits. After N steps the live indices are exactly {c:c=x}, which is empty or a singleton because C is a set. The decoder rejects for the empty set and outputs w(c) for the singleton. Thus it is correct on valid and invalid inputs.\nscope: Finite witness families only. For a circuit class, choose one fixed circuit witness per distinct truth table. This gives k state bits and at most k update gates, with decoder cost potentially large; it does not establish a useful S<N Pareto point or Pareto optimality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796188487.3877473,
+  "session": "pnp-desk/research/R5417",
+  "model": "gpt-6-luna",
+  "id": "S1102",
+  "proved_step": "statement: Residual-class SEARCH transducer bound. Let C be a finite set of k distinct strings in {0,1}^N, with a fixed witness w(c) for each c. For each prefix length t, let P_t={c[1..t]:c in C}, and let K_t=|P_t|; put K=max_{0<=t<=N} K_t. There is an exact deterministic layered SEARCH transducer using at most K+1 one-hot state bits and at most 4(K+1)-1 fan-in-two AND/OR gates per update (NOT, constants, and fan-out free), which outputs w(c) on input c in C and rejects every x not in C. Proof: At layer t make one state for each distinct prefix p in P_t and one dead state \u22a5; encode these K_t+1 states one-hot, so the state uses at most K+1 bits. Initialize at the empty prefix. On bit b, the transition from p goes to pb if pb\u2208P_{t+1}, and otherwise to \u22a5; \u22a5 loops to itself. For the one-hot state vector and input b, form the 2r conjunction terms q_i AND b and q_i AND NOT b, where r=K_t+1. Route each term to its unique destination and OR terms by destination. This computes the next one-hot vector with at most 2r AND gates and at most 2r-1 OR gates, hence at most 4r-1\u22644(K+1)-1 gates. Induction shows the state is the consumed prefix if it belongs to P_t, and \u22a5 otherwise. At t=N, each live state identifies a unique c because C contains distinct length-N strings; the final decoder outputs w(c), while \u22a5 decodes to reject. Thus the transducer is correct on every input, including invalid ones.\nscope: Finite witness families and layered one-hot transitions in the stated fan-in-two basis. This improves the candidate-mask state count from k to max_t K_t+1 when prefixes merge; it is not a Pareto lower bound, and decoder cost is unrestricted. It does not by itself establish the specific measured Pareto points demanded by Lemma M.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796188808.8353684,
+  "session": "pnp-desk/research/R5418",
+  "model": "gpt-6-luna",
+  "gap": "Prior finite coordinate-essentiality computation used iterative closure, which may count arbitrary depth rather than at most s gates; exact SC_{3,s} family and a constructive lemma tied to the corrected family remain unresolved pending the binding basis and bounded synthesis result.",
+  "evidence": "Earlier exploratory run cm-78981beb99274a22 produced |SC_{3,2}|=232, contradicting the binding spec's expected 152. Do not rely on its essential-coordinate conclusion until the family is corrected.",
+  "gap_id": "G0216"
+ },
+ {
+  "at": 1796188846.7139695,
+  "session": "pnp-desk/research/R5418",
+  "model": "gpt-6-luna",
+  "gap": "Resolve the mismatch between the binding SC_{3,s} cardinalities and the current gate enumeration before using any finite structural observation. In particular, determine whether the spec's 38 and 152 use a restricted B2 gate basis, a different gate-count convention, or another circuit restriction; then construct and prove a new exact-scope lemma tied to that corrected family.",
+  "evidence": "The earlier computation cm-2ebfcaf8bacb429a used only AND/OR/XOR and returned 38 at one gate and 232 at two gates. This turn requests an independent enumeration using all 16 binary Boolean operations; its output must be compared with the binding values 38 and 152.",
+  "gap_id": "G0217"
+ },
+ {
+  "at": 1796188995.2659278,
+  "session": "pnp-desk/research/R5418",
+  "model": "gpt-6-luna",
+  "gap": "Constructive one-gate coordinate-essentiality check is pending its exact result. If it succeeds, record the finite SC_{3,1} witness lemma with all eight explicit pairs and its zero-gate transducer consequence; if it fails, record the missing coordinate and repair the claim to the exact maximal subset.",
+  "evidence": "Exact search request cm pending: enumeration of all functions formed from literals/constants by at most one arbitrary binary Boolean gate, searching pairs f,g with f XOR g equal to the single-coordinate mask 1<<i. Earlier full-basis two-gate count mismatch remains unresolved and is not used.",
+  "gap_id": "G0218"
+ },
+ {
+  "at": 1796189064.5863101,
+  "session": "pnp-desk/research/R5418",
+  "model": "gpt-6-luna",
+  "id": "S1103",
+  "proved_step": "statement: Let SC_{3,1} be the Boolean functions on {0,1}^3 computed by at most one binary Boolean gate whose inputs are literals of the three variables or constants; constants and NOT are free. Every f in SC_{3,1} is independent of at least one input variable. Proof: With no binary gate, f is a constant or literal, so it depends on at most one variable. Otherwise f=g(a,b), where g is the gate truth table and a,b are each constants or literals. At most two distinct input variables occur in a,b. Any third variable is absent from both, so changing it cannot change f. This says nothing about truth-table-coordinate essentiality or streaming update cost.\nderivation: The exact search cm-a2e7dfc8a693451b found no pair of family members differing at exactly one of the eight truth-table positions. That defeats the proposed witness route. The repaired lemma concerns the three circuit input variables instead: one binary gate can receive literals of at most two distinct variables, so at least one variable is omitted.\nscope: SC_{3,1}: three Boolean inputs, at most one arbitrary binary gate over literal/constant inputs, with constants and negations free.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0218",
+  "closes_valid": false
+ },
+ {
+  "at": 1796189969.9469185,
+  "session": "pnp-desk/research/R5421",
+  "model": "gpt-6-luna",
+  "id": "S1104",
+  "proved_step": "statement: Zero-gate transition composition lemma. Fix a deterministic layered transducer with a fixed initial state, S state coordinates, input bits x_1,...,x_N, and transition maps whose coordinates are computed using only wires, NOT, and constants, with fan-out unrestricted and AND/XOR counted as gates. After any t input bits, every state coordinate is a constant or a literal x_i or \u00acx_i for some i\u2264t. Consequently the final state depends on at most S distinct input coordinates, and any exactly decided language F\u2286{0,1}^N must be independent of every coordinate absent from those S supports; in particular, if F depends on all N coordinates then S\u2265N.\nderivation: Proof by induction on t. At t=0 every state coordinate is constant because the initial state is fixed. Suppose the claim holds after t bits. Each next-state coordinate is, by the zero-gate restriction, a constant, a current state/input wire, or the negation of such a wire. Substituting the induction expressions, a state wire is constant or a literal among x_1,...,x_t; the new input wire is x_{t+1}. Negation preserves the property. Thus the claim holds at t+1. At t=N each of the S state coordinates has support contained in at most one input index, so their union has size at most S. If coordinate i is absent from the union, changing only x_i preserves every final state bit and therefore preserves the output of any fixed final decoder. Exact decision then implies F is independent of i. If F depends on all N coordinates, no index can be absent, hence N\u2264S.\nscope: Deterministic layered membership transducers with fixed initial state, arbitrary time-dependent transitions, free NOT/constants and fan-out, and zero counted AND/XOR gates in every transition. Does not imply a positive-gate lower bound or cover witness-output semantics. The finite code check is a sanity check only; the proof is the induction above.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
  }
 ]
