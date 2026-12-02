@@ -11485,5 +11485,35 @@
   "proved_step": "statement: FINITE-RELATION TRANSITION CIRCUIT LEMMA. Let F=(f_1,...,f_M) be an explicitly listed family of Boolean functions on {0,1}^N, each with a circuit of at most s gates, and fix an input order a_0,...,a_{2^N-1}. Let I_p be the M-bit indicator of indices whose truth-table prefixes equal p. For fixed next input a_t and bit b, the map I_p to I_{pb} has a fan-in-two circuit of at most Ms+2M gates. Proof: Evaluate each f_i(a_t) by substituting the constants a_t into its circuit, using at most Ms gates total. For b=1 output q_i AND f_i(a_t); for b=0 output q_i AND NOT f_i(a_t), using at most 2M further gates. Output i is 1 exactly when i matched p and f_i(a_t)=b, which is the definition of membership in I_{pb}. Hence the bound. For the full family of size-s circuits, M can be exponential, so this explicit-list update gives no polynomial transition bound for compact MCSP states.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796176878.1610231,
+  "session": "pnp-desk/research/R5396",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof by exact truth-table restriction; no computation is used or needed for this finite combinatorial representation lemma. It is an enrichment of the claimed S0846 representation that spells out the canonicalization cost.",
+  "id": "S1254",
+  "proved_step": "statement: EXACT TABLE-ENCODED COFACTOR TRANSITION. Fix N,r,h, a Boolean circuit H:{0,1}^N\u00d7{0,1}^r\u2192{0,1}, and prefix p of length t. Let F_p be the distinct functions z\u21a6H(pz,w), w\u2208{0,1}^r, and d_p=|F_p|. Encode F_p by the lexicographically sorted list of their truth tables in a fixed order on {0,1}^{N-t}. Given this encoding and b\u2208{0,1}, one can construct the canonical encoding of F_{pb} by taking, from each table, the half corresponding to inputs beginning with b, sorting the resulting tables, and deleting duplicates. The cost is O(d_p^2\u00b72^{N-t-1} + d_p\u00b72^{N-t}) bit comparisons/copies (with the exponent interpreted as zero when t=N); the resulting list has d_{pb}\u2264d_p. Proof: For each witness w, the function z\u21a6H(pbz,w) is exactly the restriction of z'\u21a6H(pz',w) to z'=bz, hence its truth table is the indicated half-table. Every function in F_{pb} arises this way, so the set of restricted tables is exactly F_{pb}. Sorting and deleting equal strings yields its unique lexicographically sorted encoding. There are d_p strings of length L=2^{N-t}; restricting/copying uses O(d_p L) bit operations. Comparison sorting uses O(d_p log d_p) comparisons, each costing O(L), and deduplication is included in this bound, which is at most O(d_p^2 L) for d_p\u22652; d_p=1 is immediate. Since each restricted table has length L/2 when t<N, the stated bound is valid, and at t=N there is only one possible empty-input truth-table bit per function and the same O(d_p^2+d_p) bound suffices. This representation makes equality testing explicit but retains exponential dependence on the remaining suffix length and up to d_p=2^r candidates; it gives no polynomial transition algorithm for arbitrary MCSP circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796176987.5249083,
+  "session": "pnp-desk/research/R5396",
+  "model": "gpt-6-luna",
+  "evidence": "Direct pointwise proof; finite verification requested separately in this session as DISCOVERY. This is a representation-level consequence, not a transfer result.",
+  "id": "S1255",
+  "proved_step": "statement: INDEXED WITNESS COFACTOR UPDATE (with duplicates retained). Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} and let W={0,1}^r in a fixed order. For each prefix p of length t, store the indexed list T_p=(f_{p,w})_{w\u2208W}, where f_{p,w}(z)=H(pz,w), without identifying equal functions. For b\u2208{0,1} and t<N, T_{pb} is obtained by restricting each table in T_p to suffixes beginning with b, preserving witness indices and multiplicities. This takes O(2^r\u00b72^{N\u2212t}) bit reads/copies using explicit truth tables. The OR of the entries of T_p is exactly the projected residual L_p(z)=\u2203w H(pz,w); hence the indexed representation is exact for membership and its transition needs no equality testing or deduplication. Proof: for every fixed w and suffix z, the corresponding next entry is H(pbz,w), which is precisely the restriction of f_{p,w} to inputs with first bit b; existential quantification is finite disjunction over the same fixed witness set, so pointwise OR equals L_p. The update bound follows by processing at most 2^r tables, each of length 2^{N\u2212t}, and copying at most half its entries. This removes canonicalization but retains exponential dependence on r and on the remaining suffix length; it supplies no polynomial-space or polynomial-time streaming algorithm for the general MCSP transfer target.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796177126.9553726,
+  "session": "pnp-desk/research/R5396",
+  "model": "gpt-6-luna",
+  "evidence": "Complete pointwise proof in the recorded statement. This generalizes the indexed cofactor identity beyond binary witnesses; the finite check cm-a0b5ad08647d478b supports only its stated finite scope and is not used as proof.",
+  "id": "S1256",
+  "proved_step": "statement: COFACTOR COMMUTES WITH FINITE WITNESS PROJECTION. Let H:{0,1}^N\u00d7W\u2192{0,1}, where W is any finite nonempty set. For a prefix p of length t<N, define f_{p,w}(z)=H(pz,w), L_p(z)=\u2228_{w\u2208W} f_{p,w}(z), and for b\u2208{0,1} define the cofactor operator C_b g(z)=g(bz). Then L_{pb}=C_b L_p=\u2228_{w\u2208W} C_b f_{p,w}. Consequently, the indexed witness-residual representation updates exactly by applying C_b to each coordinate and then taking pointwise OR; duplicate coordinates may be retained. Proof: For every suffix z, L_{pb}(z)=\u2228_{w\u2208W}H(pbz,w)=\u2228_{w\u2208W}f_{p,w}(bz)=\u2228_{w\u2208W}(C_b f_{p,w})(z)=(C_b L_p)(z), since evaluation at bz commutes with the finite disjunction. This proves correctness for every finite H and every prefix, including repeated residuals. With explicit truth tables the update still requires processing up to |W|\u00b72^(N\u2212t) bits; the identity gives no polynomial update-time bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
