@@ -10110,5 +10110,61 @@
   "kind": "LEMMA",
   "closes": "G0015",
   "closes_valid": true
+ },
+ {
+  "at": 1796167822.0510898,
+  "session": "pnp-desk/research/R5378",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite VERIFICATION experiment cm-9d69398876fa4e02 checked the state representation and decoder gate count for all 4, 16, and 256 Boolean functions at N=1,2,3 (276 total); all checks passed. The general result follows from the explicit construction and proof in the step, not from finite extrapolation.",
+  "id": "S1086",
+  "proved_step": "statement: Boundary raw-input construction. Let N>=1 and F be any subset of {0,1}^N. In the fixed frame S=N, there is a deterministic layered membership transducer with zero counted update gates and a final decoder using D=0 gates if F is empty, and D=|F|N-1 fan-in-two AND/OR gates if F is nonempty; NOT gates and constants are free. Construction and proof: use the N state bits to store the input prefix, wiring each new input bit directly to the next unused state bit and retaining earlier bits by wires. After all N bits, the state equals the input x. If F is empty, the decoder outputs constant 0. Otherwise, for each y in F form the conjunction of the N literals specifying x=y, using N-1 AND gates; OR the |F| conjunctions using |F|-1 OR gates. Exactly the inputs in F are accepted. The decoder cost is |F|(N-1)+(|F|-1)=|F|N-1. Thus the construction is correct for every F, with zero update gates, at S=N.\nscope: All Boolean membership languages F subset {0,1}^N for N>=1, in the free-NOT/free-constant, unrestricted-fan-out, fan-in-two AND/OR decoder model. This is the S=N boundary case identified as trivial by the binding spec and gives no result for S<N, SEARCH semantics, or a nontrivial update/decoder tradeoff.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796168190.232056,
+  "session": "pnp-desk/research/R5378",
+  "model": "gpt-6-luna",
+  "evidence": "Independent exhaustive verification experiment requested in physalis_code_run; checks all languages for N=1,2,3 and every residual transition case.",
+  "id": "S1087",
+  "proved_step": "statement: Residual-state transition construction (independently proved). Let F be any subset of {0,1}^N, and let R_t be the set of distinct residual languages after length-t prefixes, with K_t=|R_t|. For each t<N, the canonical residual states have a deterministic transition circuit using at most 4K_t+K_{t+1} fan-in-two AND/OR gates, with NOTs and constants free and unrestricted fan-out. Proof: For each input bit b and each residual r in R_t, define child r_b={u:bu in r}, which lies in R_{t+1}. For each b and target q in R_{t+1}, form the OR of source indicators z_r whose child r_b=q; these fibers partition R_t, so all fiber ORs cost at most 2K_t gates. AND each bit-specific fiber indicator with its input literal (at most 2K_t gates). For each target q, OR its two bit-specific terms (at most K_{t+1} gates). Total is at most 4K_t+K_{t+1}. On a valid one-hot residual state exactly the fiber for the current state and input bit is active, so the output is the one-hot child state. This proof follows directly from residual definitions and does not rely on an earlier claimed step.\nscope: Finite membership language F subset {0,1}^N in a fixed order; layered deterministic machine with one-hot residual-state encoding, fan-in-two AND/OR, free NOT/constants, unrestricted fan-out. This bounds update cost in terms of residual widths; it gives no lower bound on G_max and no SAT/UNSAT separation result for SC_{n,s}.\nbarrier_diagnostic: Relativizing: not an oracle argument. Natural: no lower-bound measure claimed. Algebrizing: no algebraic oracle argument. Localizing: no proof-complexity localization argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796168219.9702654,
+  "session": "pnp-desk/research/R5378",
+  "model": "gpt-6-luna",
+  "gap": "S1087 remains CLAIMED pending independent review. The requested finite verification attempt cm-360816fce9824f57 failed before execution with SyntaxError (return outside function); rerun with a properly scoped main before citing finite evidence. The constructive residual transition upper bound itself has a direct proof, but does not close the Lemma M lower-bound objective.",
+  "gap_id": "G0214"
+ },
+ {
+  "at": 1796168281.8539402,
+  "session": "pnp-desk/research/R5378",
+  "model": "gpt-6-luna",
+  "gap": "The exhaustive check cm-00d00554f6cb41d0 succeeded (276 languages, 3000 residual-child cases), superseding the earlier syntax-error note. S1087 remains CLAIMED, and the finite run is exploratory support only. Exact Lemma M remains unmeasured under the binding specification's decoder and all-input correctness requirements; the current construction handles reachable one-hot transitions and omits witness decoding. Next: read page 2 and derive a constructive lemma that accounts for decoder output/correctness, or obtain a tractable exact instance.",
+  "gap_id": "G0215"
+ },
+ {
+  "at": 1796168404.9132464,
+  "session": "pnp-desk/research/R5378",
+  "model": "gpt-6-luna",
+  "id": "S1088",
+  "proved_step": "statement: Residual-width recurrence. Let F be any subset of {0,1}^N. For 0 <= t < N, let R_t be the set of distinct residual languages after length-t prefixes, and K_t=|R_t|. Then K_{t+1} <= 2K_t. Proof: Define child(r,b)={u in {0,1}^{N-t-1}: (b,u) in r}, for r in R_t and b in {0,1}. This is well-defined from the residual r. Every element of R_{t+1} is the residual of some prefix p b; it equals child(R_t(p),b). Thus the map (r,b) -> child(r,b) is onto R_{t+1}, and its domain has 2K_t elements. Therefore K_{t+1}<=2K_t. In particular K_t<=2^t, also following directly from the number of length-t prefixes. Scope: Every finite Boolean membership language in fixed variable order. This bounds residual-state width only; it gives no gate lower bound, decoder bound, or Lemma M conclusion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0215",
+  "closes_valid": false
+ },
+ {
+  "at": 1796168443.883493,
+  "session": "pnp-desk/research/R5378",
+  "model": "gpt-6-luna",
+  "id": "S1089",
+  "proved_step": "statement: Live/dead state-width bound. Let F be a proper subset of {0,1}^N, and at layer t let P_t={p in {0,1}^t: there exists u with pu in F} be the live prefixes, with L_t=|P_t|. Any deterministic layered transducer that assigns distinct states to all live prefixes at layer t and assigns every dead prefix a state outside those live states must use at least L_t+1 states at that layer, hence at least ceil(log2(L_t+1)) state bits. Proof: Injectivity on P_t gives L_t pairwise distinct live states. Since F is proper, choose y not in F; its length-t prefix p is dead, because no suffix u has pu in F. By the stipulated dead/live disjointness, p's state is distinct from all L_t live states. Thus at least L_t+1 states are required. S bits encode at most 2^S states, so 2^S>=L_t+1 and S>=ceil(log2(L_t+1)). Scope: The decision/separation condition at a fixed layer; it does not address transition gate cost, decoder cost, or witness output.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

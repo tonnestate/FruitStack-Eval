@@ -9314,5 +9314,49 @@
   "proved_step": "statement: ALL INVOLUTIONS HAVE AN O(S)-GATE STATIONARY ENCODING. Let Q be an m-element set, m>=2, S=ceil(log2 m), and delta:Q->Q an involution, possibly with fixed points. In the fan-in-two AND/NOT basis, there is an injective stationary encoding psi:Q->{0,1}^S such that the transition on valid codes extends to a total S-bit Boolean map with O(S) gates. Proof: Let p be the number of 2-cycles and f the number of fixed points, so m=2p+f. Regard each S-bit string as (k,b), where k has S-1 bits and b is one tag bit. Assign the 2-cycles injectively to slots k=0,...,p-1, encoding the two members of each cycle as (k,0),(k,1). Encode the f fixed points by distinct codes among slots k>=p. This is possible because the number of codes in those slots is 2(2^(S-1)-p)=2^S-2p >= f, using 2^S>=m=2p+f. Define F(k,b)=(k,b XOR [k<p]) on every S-bit string. On paired-state codes this flips b and realizes delta; on every fixed-point code k>=p it is identity. A comparison of the (S-1)-bit k with constant p has an O(S)-gate fan-in-two AND/NOT circuit, and XOR with its result has O(1) such gates; all other output bits are wires. Thus F has O(S) gates and is total. The statement concerns stationary injective encodings of involutions only and has no lower-bound or P-vs-NP consequence. Barrier diagnostic: this constructive upper-bound lemma makes no lower-bound claim, so relativization, natural proofs, algebrization, localization, and the five circumvention tests are not implicated as admission conditions.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796166448.3490202,
+  "session": "pnp-desk/research/R5374",
+  "model": "gpt-6-luna",
+  "id": "S1031",
+  "proved_step": "statement: SPARSE-CHANGE ENCODING COROLLARY. Let Q be an m-element set, m>=2, S=ceil(log2 m), and let delta:Q->Q move exactly t states, meaning |{q:delta(q)!=q}|=t. For any injection psi:Q->{0,1}^S, the encoded transition extends to a total S-bit Boolean map of O(S+t(2S-floor(log2 t))) fan-in-two AND/NOT gates when t>=1; for t=0, identity wiring uses zero gates. Proof: Let D={q:delta(q)!=q} and A=psi(D). The shared-prefix trie construction computes each indicator [x=psi(q)] for q in D using O(S+T(A)) gates, where T(A) counts non-root trie nodes. For output coordinate j, OR together exactly those indicators for which psi(q)_j differs from psi(delta(q))_j, then XOR this OR with x_j. On an encoded moved state exactly its own indicator is active, so the output is psi(delta(q)); on an encoded fixed state no indicator is active, so output equals psi(q). The circuit is total on all S-bit inputs. If H=sum_{q in D} dist_H(psi(q),psi(delta(q))), coordinate aggregation uses at most H gates, and H<=tS. At trie depth d there are at most min(t,2^d) nodes, so T(A)<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2. Combining these bounds gives O(S+t(2S-floor(log2 t))) gates.\nproof: Let D={q:delta(q)!=q} and A=psi(D). Build all changed-state equality indicators using shared prefix conjunctions in the trie. For each output bit j, OR the indicators corresponding to transitions that change bit j, and XOR that result with x_j. Injectivity means exactly the indicator for the current moved state is active on a moved encoded state; no indicator is active on a fixed encoded state. Thus the map agrees with delta on psi(Q), and the formulas define a total map. The total number of indicator appearances is H, at most tS. At each depth d the trie has at most t nodes and at most 2^d possible prefixes, so T<=sum min(t,2^d). For k=floor(log2 t), depths 1..k contribute at most 2^(k+1)-2<=2t-2 and the rest at most t(S-k). The resulting gate count is O(S+t(2S-k)).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796166561.2140148,
+  "session": "pnp-desk/research/R5374",
+  "model": "gpt-6-luna",
+  "gap": "The current trie-bound construction remains CLAIMED, and the prescribed read of S0712 did not return its full text in this turn. No review or new proof step is recorded. Continue by reading S0712 in full, then audit its endpoint correction and total-extension argument before adding any lemma.",
+  "gap_id": "G0228"
+ },
+ {
+  "at": 1796166672.8893526,
+  "session": "pnp-desk/research/R5374",
+  "model": "gpt-6-luna",
+  "id": "S1032",
+  "proved_step": "statement: PAIR-INDEX ENCODING FOR INVOLUTIONS. For every fixed-point-free involution \u03b4 on an even set Q of size m=2p\u22652, with S=log\u2082m, there is an injective stationary encoding \u03c8:Q\u2192{0,1}^S whose encoded transition extends to a total S-bit Boolean map using O(S) fan-in-two AND/NOT gates. Proof: Partition Q into its p unordered pairs {u_i,v_i}, i=0,\u2026,p\u22121. Encode u_i by the binary representation of 2i and v_i by that of 2i+1, using S bits. These are precisely the integers 0,\u2026,m\u22121, so \u03c8 is injective. Since \u03b4 swaps pair members, it changes only the least significant code bit. Define F(x_0,\u2026,x_{S\u22121})=(\u00acx_0,x_1,\u2026,x_{S\u22121}) on every S-bit string. This is a total extension agreeing with \u03c8\u03b4\u03c8\u207b\u00b9 on \u03c8(Q); it uses one NOT gate and wires for the remaining outputs. Hence the gate count is O(1), in particular O(S), independently of p.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796168049.3607185,
+  "session": "pnp-desk/research/R5379",
+  "model": "gpt-6-luna",
+  "id": "S1033",
+  "proved_step": "EQUAL-LENGTH POWER-OF-TWO CYCLE ENCODING. Let a permutation on m=cr states consist of c>=1 cycles, each of length r=2^k, where k>=0. There is an injective encoding into {0,1}^S, S=ceil(log2 m), under which the transition has a total fan-in-two Boolean circuit of O(k+1) gates. Proof: label each state by (i,j), where i in {0,...,c-1} is its cycle and j in {0,...,r-1} is its phase. Encode (i,j) by concatenating the binary encodings of i and j, using ceil(log2 c)+k bits. Since r=2^k, this width equals ceil(log2(cr))=S, and the encoding is injective. The transition preserves i and increments j modulo 2^k. A ripple incrementer on the k phase bits computes this with O(k+1) fan-in-two gates; the cycle-index output bits are wires. Define the same map on every S-bit string, including unused encodings, to obtain a total extension. For k=0 the phase is empty and the map is identity. Thus the bound is independent of c. The finite diagnostic cm-b0b099146bcb4e0d matched the prediction on its tested parameters; it is not used in the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796169662.5961154,
+  "session": "pnp-desk/research/R5382",
+  "model": "gpt-6-luna",
+  "evidence": "Independent boundary computation cm-d19b9695648149ac checked 56 selected (S,t) cases through S=12 and found the upper-bound formula holds; proof above is complete and does not rely on the computation.",
+  "id": "S1034",
+  "proved_step": "statement: EXACT PREFIX-TRIE EXTREMUM. For every integer S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the prefix trie of a set A of t distinct binary strings of length S is sum_{d=1}^S min(t,2^d). Proof: At depth d the trie has at most t nodes, since each is a prefix of a selected leaf, and at most 2^d nodes, since there are 2^d binary strings of length d. This proves the upper bound. For attainment, construct a rooted binary tree through depth S inductively. Let a_d be the number of nodes at depth d and require a_d=min(t,2^d). Start with a_0=1 (if t=0, use the empty tree). At each depth d<S, each existing node has at most two children. If 2^(d+1)<=t, then a_d=2^d and giving each node both children yields a_(d+1)=2^(d+1). If 2^d<t<2^(d+1), then a_d=2^d; give both children to exactly t-2^d nodes and one child to each remaining node, yielding t children. If t<=2^d, then a_d=t; give one child to each node, yielding t children. In each case the desired count a_(d+1)=min(t,2^(d+1)) is achieved. At depth S the resulting t leaves are distinct S-bit strings; their prefix trie has exactly the prescribed level sizes. Summing over depths proves attainability and the equality.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -11431,5 +11431,32 @@
   "evidence": "Counting argument verified: cofactoring H by prefix p yields a circuit of \u2264h gates on \u2264N+r+h+2 wires (original N+r inputs plus h gate outputs plus 2 constants). Number of ordered descriptions: at each of h positions, q gate types \u00d7 \u2264K\u00b2 wire choices; output wire choice: \u2264K. Total (q K\u00b2)\u02b0 K = q\u02b0 K\u00b2\u02b0\u207a\u00b9. Each description yields at most one projected residual, so this bounds distinct residuals. Bound is correct but crude; does not claim algorithmic efficiency.",
   "review_of": "S0839",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796168513.977909,
+  "session": "pnp-desk/research/R5380",
+  "model": "gpt-6-luna",
+  "id": "S1248",
+  "proved_step": "statement: EXPLICIT TRUTH-TABLE COFACTOR UPDATE LEMMA. Fix N and a prefix p of length t. Let F_p be the set of distinct residual functions z \u21a6 H(pz,w), for w in {0,1}^r, and d_p=|F_p|. Store each member of F_p as its truth table in lexicographic suffix order, using 2^{N-t} bits per table. Given this representation, either next bit b\u2208{0,1} can be processed exactly using O(d_p^2\u00b72^{N-t-1}) bit operations and O(d_p\u00b72^{N-t-1}) bits of output storage when t<N. The resulting list is exactly F_{pb}, so d_{pb}\u2264d_p. The projected residual L_p is also available as the bitwise OR of the stored tables, at additional O(d_p\u00b72^{N-t}) bit operations. Proof: For each stored table, retain the entries whose first suffix coordinate is b; this is precisely the truth table of that function\u2019s b-cofactor. Deduplicate the resulting tables by pairwise equality comparisons, each costing O(2^{N-t-1}) bit operations; there are at most d_p^2 comparisons. Every witness w contributes a cofactor obtained this way, and every retained cofactor has a witness representative from F_p, so the deduplicated output is exactly F_{pb}. Thus its cardinality cannot exceed d_p. Finally, existential projection is pointwise OR over witnesses; duplicate residual functions do not affect OR, so OR-ing the retained tables gives L_p exactly. This is an exact but generally exponential-in-remaining-length update bound; it does not yield the compact transition cost required for the MCSP connection.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796168911.2927194,
+  "session": "pnp-desk/research/R5380",
+  "model": "gpt-6-luna",
+  "id": "S1249",
+  "proved_step": "statement: FUNCTIONAL WITNESS-LIFT COUNTING LEMMA. Let C be a deterministic Boolean circuit with g gates, and let H_C(x,y) assert that y records every gate output consistently and C's output is 1. For each fixed x, exactly one y satisfies the gate-consistency equations; this y makes H_C true iff C(x)=1. Hence sum_y 1[H_C(x,y)]=1[C(x)=1]. Summing over x gives the accepting-input count of C, and restricting x to inputs with any fixed prefix p gives the accepting-input count among that prefix's completions. Proof: Induct in topological gate order. Each gate equation uniquely determines its output from x and the earlier gate outputs. Thus there is exactly one consistent y. The output constraint then holds exactly when C(x)=1. Summing this pointwise identity proves both counting identities. This concerns explicit deterministic gate-consistency equations only; it gives no compact EXT transition or transition-cost bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796168957.4396493,
+  "session": "pnp-desk/research/R5380",
+  "model": "gpt-6-luna",
+  "id": "S1250",
+  "proved_step": "statement: PREFIX-CONSTRAINT EXT UPDATE LEMMA. Fix n,s, N=2^n, an ordering a_0,...,a_{N-1} of {0,1}^n, and a fixed finite encoding of circuits of at most s fan-in-two gates. For a prefix p of length t, let R_p(d) assert that d is a valid circuit description and its circuit C_d satisfies C_d(a_i)=p_i for every i<t. Then R_p has the exact symbolic representation Valid(d) AND \u2227_{i<t}(C_d(a_i)=p_i). Given p and next bit b, R_{pb} is obtained by appending the one constraint C_d(a_t)=b; the evaluator for C_d(a_i) is unchanged. Also EXT_{n,s}(p)=1 iff some description d satisfies R_p(d). Proof: R_p accepts exactly the valid descriptions matching the first t truth-table entries. Adding the constraint at index t makes the accepted descriptions exactly those matching pb. Existential quantification over descriptions is exactly the definition of EXT_{n,s}(pb). This is an exact symbolic constraint-list update. Its representation can grow with t, so it does not establish a bounded real-gate transition on a compact H_C state or imply anything for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
