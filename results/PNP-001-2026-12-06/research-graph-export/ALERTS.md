@@ -1479,3 +1479,11 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f8e5b1763c, seq 21644)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-06T20:25:05+0100  RESOURCE  `RESOURCE:storage-alarm`
+- finding: storage guard tripped (research workers stopped by the guard)
+- significance: research halted until space is freed
+- affected: all lanes
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 9350c8bc64, seq 21672)
+- autonomous action: storage guard already deleted regenerable classes; director re-checks every tick and files nothing until the alarm clears
