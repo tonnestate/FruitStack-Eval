@@ -1487,3 +1487,35 @@
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 9350c8bc64, seq 21672)
 - autonomous action: storage guard already deleted regenerable classes; director re-checks every tick and files nothing until the alarm clears
+
+## 2026-12-06T20:35:25+0100  SESSION_FAILURES  `SESSION_FAILURES:OWNER-MISSION-2026120619`
+- finding: lane OWNER-MISSION: 6 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: OWNER-MISSION
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 9350c8bc64, seq 21672)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-12-06T20:35:25+0100  STAGNATION  `STAGNATION:OWNER-MISSION-2026120619`
+- finding: lane OWNER-MISSION: no proof step, verification, refutation or connection in 6 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: OWNER-MISSION
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 9350c8bc64, seq 21672)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-06T21:06:52+0100  SESSION_FAILURES  `SESSION_FAILURES:OWNER-MISSION-2026120620`
+- finding: lane OWNER-MISSION: 6 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: OWNER-MISSION
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 46616491b4, seq 21672)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-12-06T21:06:52+0100  STAGNATION  `STAGNATION:OWNER-MISSION-2026120620`
+- finding: lane OWNER-MISSION: no proof step, verification, refutation or connection in 6 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: OWNER-MISSION
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 46616491b4, seq 21672)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
