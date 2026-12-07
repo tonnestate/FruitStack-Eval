@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 21804 entries from 6720 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 21833 entries from 6728 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For every n>=3, every coordinate is essential for membership in the class of n-input functions computed by constants, literals, and at most one binary Boolean gate.
   - For a SAT decision encoding with k designated variables x and residual input y, repeated distinct cofactors may help only when the partition map x↦j selecting the cofactor has a circuit family of polynomial total size T. The resulting decision circuit size is 
   - For a specified circuit family and variable order, repeated cofactor reconstruction yields a useful circuit bound only if the total size of all cofactors at each recursion depth, including selector overhead, is controlled.
   - Along every input-prefix path for a Boolean witness relation with r witness bits, the distinct witness-cofactor count d_p has at most 2^r−1 strict decreases; the number may be smaller when witnesses induce repeated functions or cofactoring merges functions.
   - For transcript-based arguments to obtain Sigma_kE membership, it is sufficient that the total deterministic simulation, transcript length, and query-check work all be bounded by 2^{O(m)}, with fixed PH oracle level and polynomial query lengths. Replacing the 2
   - For the full indexed family of fan-in-two circuits of size at most s on n inputs, an EXT prefix transition can be implemented in real Boolean gate cost at most M(s+3), where M is the number of syntactic circuit descriptions; quotienting duplicate truth tables 
-  - For fixed m and threshold s, the sensitivity of the MCSP_s predicate is supported entirely on truth tables f with C(f) in the boundary band [max(0,s-L), s+L] for a one-bit stability constant L=2m+4; furthermore total boundary edges are at most 2^m B(m,s). The 
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -44,7 +44,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3700 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3706 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-5aeb170a6e [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-12-06, SINGLE MISSION): Prove P = NP from the existing PNP-001 research data. Step 1 RECONSTRUCTION: trace through the research graph (pnp-research-graph tools) and the theory corpus which establishe
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP

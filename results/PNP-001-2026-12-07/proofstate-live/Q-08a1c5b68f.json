@@ -10509,5 +10509,49 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S1119: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: THEOREM: and_requires_counted_gate  \nRELATION: SAME \u2014 the verified Lean statement proves that every circuit in the modeled AND/XOR/NOT/constants basis computing Boolean AND has at least one counted ga (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796674394.8739932,
+  "session": "pnp-desk/research/R5554",
+  "model": "gpt-6-luna",
+  "id": "S1120",
+  "proved_step": "statement: For SC_{3,1}, the zero-gate membership-transducer lower bound from S0684 applies: every one of the 8 truth-table coordinates is essential, so any such transducer with a fixed initial state and a fixed final membership decoder needs at least 8 state bits. Here SC_{3,1} is the set of 3-input truth tables computable by constants, literals, or one binary Boolean gate on an ordered pair of input variables; transitions have zero counted AND/XOR gates, with NOT, constants, and fan-out free.\nderivation: Let 0 denote the all-zero truth table. It belongs to SC_{3,1}. For each truth-table position i in {0,...,7}, let e_i be the table that is 1 only at position i. This table depends on all three input variables: changing any one variable while fixing the other two can change whether the assignment equals the unique satisfying assignment. Every function in SC_{3,1} depends on at most two input variables, since constants and literals depend on at most one, and a single binary gate is applied to at most two variables. Thus e_i is not in SC_{3,1}. The pair 0,e_i differs only at coordinate i and has opposite membership, proving every coordinate is essential. Apply the zero-gate membership lemma: after all 8 bits, each state bit is constant or a literal of one input position, so S state bits depend on at most S positions. If S<8, some position is absent from the final state and the fixed decoder cannot distinguish 0 from the corresponding e_i, contradicting their different membership. Therefore S>=8.\nscope: Finite membership recognition only for SC_{3,1} as defined above, with zero counted AND/XOR gates per transition. Does not apply to witness-output transducers, positive update-gate cost, or establish Lemma M or P != NP.\nevidence: Independent finite enumeration cm-bd64720e637a44fb found |SC_{3,1}|=38 and witnesses (0,e_i) for all 8 positions. The proof above establishes the claim directly; the computation is corroborative, not its basis.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796674542.7100163,
+  "session": "pnp-desk/research/R5554",
+  "model": "gpt-6-luna",
+  "id": "S1121",
+  "proved_step": "statement: Let F be any subset of {0,1}^N, and at layer t let r_t be the number of distinct nonempty residual languages R_t(p)={u:pu in F}. The canonical residual transducer, with one state per nonempty residual and one rejecting sink encoded by the all-zero vector, has an exact transition circuit at layer t using at most 4r_t-1 fan-in-two AND/OR gates. NOT gates, constants and fan-out are free. The bound also applies when a transition from a live residual goes to the empty residual (the sink).\nderivation: Encode the r_t live residual states by one-hot bits x_q. For each q and input bit b, form u_{q,b}=x_q AND [a=b], using 2r_t AND gates; the literals [a=b] are a and NOT a. For each live destination j, set its output bit to the OR of all u_{q,b} for which the canonical residual update from q on b equals j. The sets of terms assigned to distinct live destinations are disjoint, because each state/input pair has exactly one successor, so the total number of OR gates over nonempty destination groups is at most 2r_t-1. Terms whose successor is the empty residual are omitted; then every live output is zero, exactly the designated sink encoding. On a valid one-hot input, exactly one u_{q,b} is true, so the output is precisely the one-hot successor or all-zero sink. Total gates are at most 2r_t+(2r_t-1)=4r_t-1. If there are no live states, the transition is constant and uses zero gates.\nscope: Exact membership recognition by the canonical residual machine for arbitrary finite F subset {0,1}^N; per-layer update circuit in fan-in-two AND/OR with free NOT, constants, and fan-out. This is an upper bound only; it does not determine the minimum G_max at fixed (S,D), nor witness-output cost or asymptotic P vs NP progress.\nevidence: General proof by explicit construction. Request independent finite arithmetic corroboration via workflow verify_residual_update_bound_small_tables; its result is not a premise of the proof.\nbarrier_diagnostic: {'relativizing': 'No oracle argument.', 'natural': 'No circuit lower-bound measure claimed.', 'algebrizing': 'No algebraic oracle argument.', 'localizing': 'No proof-complexity localization argument.'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796674980.1487212,
+  "session": "pnp-desk/research/R5554",
+  "model": "gpt-6-luna",
+  "gap": "Open: exact Pareto minimum (S,G_max,D) for SC_{3,1} under the binding full SEARCH semantics and general recoding/time-dependent transducers. The essential-coordinate lemma does not imply a lower bound for arbitrary update circuits or decoder cost.",
+  "evidence": "Independent direct proof; the finite n=3 exhaustive discovery run cm-3c5a4b4549b94cb9 found all eight coordinate witnesses, matching the general argument. This is a structural fact about membership sensitivity only; it does not establish a state-width or gate-cost lower bound for arbitrary recoded transducers.",
+  "gap_id": "G0219",
+  "id": "S1122",
+  "proved_step": "For every n>=3 and every truth-table coordinate z in {0,1}^n, the singleton truth table \u03b4_z (equal to 1 only at z) is not computed by any circuit consisting of constants, input literals, and at most one binary Boolean gate, while the zero function is in that class. Proof: \u03b4_z depends essentially on every input variable: for each i, choose an assignment x agreeing with z outside coordinate i and differing at i; exactly one of x,x^i equals z, so \u03b4_z(x) != \u03b4_z(x^i). A constant or literal depends on at most one variable, and the output of one binary gate applied to two available wires depends on at most the variables on those two wires, hence at most two variables. Since n>=3, \u03b4_z is outside the class. The zero function is an allowed constant. Therefore the membership language of this circuit class has every truth-table coordinate essential, witnessed by the pair of tables 0 and \u03b4_z.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-46cebdbccc",
+  "closes_valid": true
+ },
+ {
+  "at": 1796675153.3702776,
+  "session": "pnp-desk/research/R5554",
+  "model": "gpt-6-luna",
+  "gap": "Exact minimum (S,G_max,D) for SC_{3,1} under the binding full SEARCH semantics and general recoding/time-dependent transducers remains open; this lemma only rules out G_max=0 at S=4 for membership.",
+  "evidence": "Complete direct induction and sensitivity argument. The finite SC_{3,1} sensitivity witnesses match exhaustive run cm-3c5a4b4549b94cb9. No closure of the exact Pareto-minimum gap is claimed.",
+  "gap_id": "G0220",
+  "id": "S1123",
+  "proved_step": "statement: For SC_{3,1}, every deterministic streaming membership transducer with fixed initial state, S=4 state bits, and zero counted AND/XOR gates in every transition in the basis AND, XOR, NOT, constants (NOT/constants free, fan-out unrestricted), is incorrect. More generally, if a finite language F subset {0,1}^N depends on every coordinate, every such zero-gate transducer deciding F requires S >= N.\nproof: At time 0 each state bit is constant. In a zero-counted-gate transition, each output bit can only be constant or a wire or its free negation, since an AND or XOR output would require a counted gate. By induction on t, after t input bits each state bit is constant or a literal of one of those t input bits: substitute the induction hypothesis into the copied or negated current-state/input wire. Therefore after N bits the final state depends on at most S distinct input coordinates. If F depends on every coordinate and S<N, choose an omitted coordinate i; two inputs differing only at i produce the same final state and hence the same decoder output, contradicting dependence of membership on i. For SC_{3,1}, the zero function is in the class and, for every truth-table coordinate z, the singleton table delta_z is not: delta_z depends essentially on all three input variables, whereas a constant, literal, or one binary gate applied to available wires depends on at most two. Thus SC_{3,1} membership depends on all eight truth-table coordinates, and S=4 cannot decide it with zero counted transition gates.\nscope: Finite membership transducers for F subset {0,1}^N under the stated zero-gate transition basis; specialization to SC_{3,1} at S=4. Does not determine exact G_max or decoder cost.\nbarrier_diagnostic: {'relativizing': 'No oracle argument.', 'natural': 'No circuit lower-bound measure claimed.', 'algebrizing': 'No algebraic oracle argument.', 'localizing': 'No proof-complexity localization argument.'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
