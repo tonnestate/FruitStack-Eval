@@ -18,5 +18,50 @@
   "proved_step": "statement: LEMMA (reconstruction from two Boolean cofactors). Let C be a Boolean circuit with input x and any other inputs y, and let C_0(y)=C(0,y), C_1(y)=C(1,y). If circuits for C_0 and C_1 have sizes s_0 and s_1, then C has a circuit of size at most s_0+s_1+3 using fan-in-two AND/OR and NOT gates. The circuit computes C(x,y)=((\u00acx)\u2227C_0(y))\u2228(x\u2227C_1(y)). Proof: For each fixed x\u2208{0,1}, the right-hand expression equals C_0(y) when x=0 and C_1(y) when x=1, which are the defining values of C. Implement the expression with one NOT gate for \u00acx, two AND gates, and one OR gate, for four gates total; if NOT is free or complemented inputs are allowed, the bound is s_0+s_1+3. Under the stated convention that NOT is counted, the unconditional bound is s_0+s_1+4. Thus the exact counted-gate conclusion is size(C)\u2264s_0+s_1+4; the +3 bound requires free NOT/complemented inputs.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796670400.920141,
+  "session": "pnp-desk/research/R5545",
+  "model": "gpt-6-luna",
+  "gap": "No pre-existing open obligation in Q-5aeb170a6e is closed by this lemma. The P=NP proof chain remains unreconstructed and open.",
+  "evidence": "Complete direct proof by cases x=0 and x=1 with exact gate count under the stated basis. Independent finite VERIFICATION experiment cm-d931f348a1ba4c1c enumerated all 16 Boolean functions on two inputs and checked the identity on all 64 function-input pairs; matched the prediction. The finite check is sanity evidence; the proof establishes the general lemma.",
+  "gap_id": "G0001",
+  "id": "S0003",
+  "proved_step": "statement: LEMMA (Boolean cofactor reconstruction with counted NOT gates). Let C be any Boolean function on inputs (x,y), and let C_0(y)=C(0,y), C_1(y)=C(1,y). If circuits computing C_0 and C_1 have sizes s_0 and s_1 in the basis {AND_2, OR_2, NOT}, with every gate counted and fan-out and input wires free, then C has a circuit of size at most s_0+s_1+4 in the same basis. Proof: Add a NOT gate computing \u00acx, two AND gates computing (\u00acx)\u2227C_0(y) and x\u2227C_1(y), and one OR gate combining them. For x=0 the result is C_0(y); for x=1 the result is C_1(y). These are precisely the two values defining C for each y. The two cofactor circuits are copied and their output wires feed the selector gates, so the total gate count is s_0+s_1+4. This holds for all Boolean functions and makes no claim that the bound is asymptotically smaller than a given circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796670680.0918787,
+  "session": "pnp-desk/research/R5545",
+  "model": "gpt-6-luna",
+  "gap": "GAP-COFACTOR-EXPANSION: quantify the counted-gate cost of reconstructing a function from all its k-bit cofactors, making explicit the exponential overhead and why this construction alone gives no polynomial-size SAT circuit.",
+  "gap_id": "G0002",
+  "id": "S0004",
+  "proved_step": "statement: LEMMA (multi-variable cofactor reconstruction with counted NOT gates). Let f:{0,1}^k\u00d7Y\u2192{0,1}. For each a\u2208{0,1}^k, let f_a(y)=f(a,y), and suppose f_a has a circuit of size s_a over {AND_2, OR_2, NOT}, with all gates counted and wires/fan-out free. Then f has a circuit in the same basis of size at most \u03a3_a s_a + 4(2^k\u22121). Proof: Build the complete binary decision tree on the k selector bits, in a fixed order. At each leaf a, place a copy of the circuit for f_a. At each internal node, combine its child outputs u_0,u_1 using (\u00acx_i \u2227 u_0) \u2228 (x_i \u2227 u_1), where x_i is that node\u2019s selector bit. This uses one NOT, two AND, and one OR gate, hence four counted gates. Inductively from the leaves, each subtree outputs the cofactor selected by the remaining selector bits: the leaf case is the definition of f_a, and each internal mux selects the child matching x_i. Thus the root outputs f(x,y). The complete binary tree has 2^k leaves and 2^k\u22121 internal nodes, so the gate count is at most \u03a3_a s_a + 4(2^k\u22121). For k=0 the tree is a single leaf and the bound is s_\u2205.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796672156.130725,
+  "session": "pnp-desk/research/R5549",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "statement: LEMMA (uniform cofactor expansion bound). Let k\u22650, let Y be any finite set, and let f:{0,1}^k\u00d7Y\u2192{0,1}. For each a\u2208{0,1}^k, define f_a(y)=f(a,y). Suppose every f_a has a Boolean circuit of at most s gates over {AND_2, OR_2, NOT}, with all gates counted and wires and fan-out free. Then f has a circuit in the same basis of at most 2^k(s+4)-4 gates. In particular, if k\u2264c log_2 n and s\u2264n^d for constants c,d\u22650, then f has size at most n^{c+d}+4n^c, hence polynomial in n.\nderivation: For every a\u2208{0,1}^k, take a separate copy of the assumed circuit for f_a; this uses at most 2^k s gates. Combine these outputs by the complete binary decision tree on the k selector bits, in a fixed order. At each internal node at level i, whose children compute the two cofactors for selector bit x_i, compute (\u00acx_i\u2227u_0)\u2228(x_i\u2227u_1). This takes four counted gates: one NOT, two AND_2, and one OR_2. When x_i=0 the node outputs u_0, and when x_i=1 it outputs u_1. Induction from the leaves to the root therefore shows that the root computes f(x,y) on every input. The tree has 2^k leaves and 2^k\u22121 internal nodes, so the total is at most 2^k s+4(2^k\u22121)=2^k(s+4)\u22124. For k=0 there is one leaf, no internal nodes, and the bound is s, as required. Under k\u2264c log_2 n, 2^k\u2264n^c; with s\u2264n^d this gives 2^k s+4(2^k\u22121)\u2264n^{c+d}+4n^c. This proves the claimed conditional polynomial bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796673652.4126303,
+  "session": "pnp-desk/research/R5553",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "LEMMA (layered residual cofactor circuit bound). Let k\u22650, let Y be finite, and let f:{0,1}^k\u00d7Y\u2192{0,1}. Fix the selector order x_1,...,x_k. For each i\u2208{0,...,k}, let R_i be the set of distinct residual functions on {0,1}^{k-i}\u00d7Y obtained by fixing the first i selector bits, and put w_i=|R_i|. Suppose every terminal residual r\u2208R_k has a circuit of at most s gates over {AND_2, OR_2, NOT}, with all gates counted and wires/fan-out free. Then f has a circuit in this basis of size at most s w_k + 4\u2211_{i=0}^{k-1} w_i. Proof: At depth k, place one circuit for each distinct terminal residual, using at most s w_k gates. Proceed upward. For every distinct residual r at depth i<k, its two restrictions r_0,r_1 obtained by fixing x_{i+1}=0,1 are residuals at depth i+1. Make one node for r computing (\u00acx_{i+1}\u2227r_0)\u2228(x_{i+1}\u2227r_1), costing four counted gates. If multiple prefixes give the same r, they use this same node; its children are well-defined because equal functions have equal restrictions. Induction from depth k upward proves each node computes its named residual for every remaining selector assignment and y. There are w_i nodes at depth i, so summing the terminal circuit cost and four gates per nonterminal residual gives the bound. For k=0 the sum is empty and the bound is s w_0. This sharpens the full-tree bound by merging equal residual functions. It does not bound w_i or terminal circuit sizes for SAT, so it alone gives no P=NP conclusion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
  }
 ]
