@@ -11691,5 +11691,75 @@
   "proved_step": "statement: BOUNDED PRESENTATION COUNT FOR RESIDUALS. Fix integers N,r,h>=0 and a basis with q gate types, each of fan-in at most two, with constants and input wiring free. Let L(x)=exists w in {0,1}^r H(x,w), where H has a circuit with at most h gates. For any fixed input order and prefix length t, the number of distinct residual functions L_p(z)=L(pz), over p in {0,1}^t, is at most sum_{j=0}^h q^j (N+r+h+2)^(2j+1).\nproof: For each prefix p, substitute its t fixed bits into the circuit for H. This produces a circuit for H_p(z,w) with at most h gates, and L_p(z)=exists w H_p(z,w). Thus each residual has at least one presentation by an existential projection of a circuit with at most h gates on at most N remaining input wires and r witness wires. Count such presentations instead of counting residual functions directly. For exactly j gates in topological order, describe each gate by its type (at most q choices) and its at most two predecessor wires. At each gate, the number of available predecessor wires is at most N+r+j+2, including constants, so the gate descriptions have at most q^j (N+r+h+2)^(2j) possibilities. Specify the output wire with at most N+r+h+2 choices. Therefore there are at most q^j (N+r+h+2)^(2j+1) descriptions with j gates. Summing from j=0 through h bounds all presentations. Different descriptions may compute the same residual, so the number of distinct residual functions cannot exceed the number of descriptions.\nscope: Finite Boolean circuits over the stated fixed basis; existential projection over exactly r Boolean witness bits; residuals under fixed prefixes. This counts representable residual functions only. It gives no efficient transition algorithm and no lower bound for arbitrary MCSP decision circuits.\nbarrier_diagnostics: {'relativizing': 'Relativizing counting argument: oracle answers can be treated as additional fixed gate inputs; it yields no oracle separation.', 'natural': 'Not a circuit lower bound for the target class, so the natural-proofs barrier test is not triggered as progress.', 'algebrizing': 'No algebraic extension or arithmetization is used.', 'localizing': 'The argument describes local gate wiring, but proves no hardness against local methods.'}",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796666877.6001701,
+  "session": "pnp-desk/research/R5540",
+  "model": "gpt-6-luna",
+  "id": "S1274",
+  "proved_step": "statement: STRICT-COFACTOR-DROP BOUND. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be any Boolean relation. For each prefix p define F_p={z\u21a6H(pz,w):w\u2208{0,1}^r}, with duplicate functions removed, and d_p=|F_p|. Along any fixed sequence of prefix extensions p_0=\u03b5,p_1,...,p_T where p_{i+1}=p_i b_i, the number of indices i<T for which d_{p_{i+1}}<d_{p_i} is at most 2^r\u22121. Proof: Each function at p_{i+1} is the b_i-cofactor of a function at p_i, so d_{p_{i+1}}\u2264d_{p_i}. The initial set F_\u03b5 has at most 2^r members. Every strict drop decreases the nonnegative integer d by at least one, and d never increases. Also F_p is nonempty for every prefix p because the witness set {0,1}^r is nonempty, so d_p\u22651. Therefore the number of strict drops is at most d_\u03b5\u2212d_{p_T}\u22642^r\u22121. This bounds only changes in the count of distinct witness cofactors, not the cost of detecting equality or updating a canonical representation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796667062.1462824,
+  "session": "pnp-desk/research/R5540",
+  "model": "gpt-6-luna",
+  "gap": "This shrinks the residual-update gap by identifying an exact state object and a correct transition map for existential projections. Still open: efficient canonical representation/equality and transition cost in the restricted streaming MCSP model; this does not establish a lower bound or polynomial-time algorithm.",
+  "evidence": "Complete direct proof by witness-wise cofactoring; finite independent verification of the related monotonicity/strict-drop claim S1274 checked every Boolean relation H:{0,1}^2\u00d7{0,1}^2\u2192{0,1} and every prefix path (experiment cm-1492336670b74c44), observing at most 2 drops versus bound 3. That experiment is sanity evidence only and not used as proof of this lemma.",
+  "gap_id": "G0246",
+  "id": "S1275",
+  "proved_step": "statement: SET-VALUED COFACTOR UPDATE LEMMA. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be any Boolean relation. For a prefix p of length t\u2264N, define F_p as the set of distinct functions z\u21a6H(pz,w), over all w\u2208{0,1}^r, with z\u2208{0,1}^{N\u2212t}, and define L_p(z)=\u2228_{f\u2208F_p} f(z). If b\u2208{0,1} and |p|<N, write f_b(z)=f(bz) for the first-bit cofactor of f\u2208F_p. Then F_{pb}={f_b:f\u2208F_p} after duplicate functions are removed, and L_{pb}(z)=\u2228_{g\u2208F_{pb}}g(z). Consequently the exact projected residual L_p is determined by F_p, and the next residual can be computed from an explicitly represented F_p by applying the cofactor map and deduplicating. Proof: For each witness w, the function in F_{pb} induced by w is z\u21a6H(pbz,w), which is precisely the first-bit cofactor of z'\u21a6H(pz',w) in F_p. Thus the set of all such functions, after quotienting equal functions, is exactly the image of F_p under f\u21a6f_b with duplicates removed. Existential projection commutes with fixing the next input bit: L_{pb}(z)=\u2228_w H(pbz,w)=\u2228_{f\u2208F_p}f(bz)=\u2228_{g\u2208F_{pb}}g(z). This proves both identities. For a concrete exact encoding, represent each Boolean function on {0,1}^{N\u2212t} by its full truth table and F_p by the set of those tables; equality and deduplication are then exact. This representation has at most 2^r tables, each of length 2^{N\u2212t}; the lemma gives no polynomial bound on encoding size or deduplication time and is not a transition-cost bound for the MCSP decision problem.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796667133.714365,
+  "session": "pnp-desk/research/R5540",
+  "model": "gpt-6-luna",
+  "gap": "The explicit full-table state has an exact update procedure with the stated exponential cost. Open: whether a substantially more succinct canonical state representation admits low-cost transitions for the assigned EXT/H_C connection.",
+  "evidence": "Direct deterministic algorithm and pairwise-comparison count, proved from the definition of F_{pb}; no empirical evidence is needed. This is an explicit exponential resource bound and does not imply a lower bound for arbitrary streaming algorithms.",
+  "gap_id": "G0247",
+  "id": "S1276",
+  "proved_step": "statement: EXPLICIT TRUTH-TABLE COFACTOR UPDATE COST. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1}, let p be a prefix of length t<N, and let F_p be the set of distinct witness residuals z\u21a6H(pz,w), represented by their full truth tables. Put k=N\u2212t and d=|F_p|\u22642^r. Given this representation, the set F_{pb} for either next bit b can be computed exactly using O(d\u00b2\u00b72^k) bit operations and O(d\u00b72^k) working bits, up to polynomial overhead for table indices. Proof: For each of the d tables, extract its b-cofactor, a table of length 2^(k\u22121); this takes O(d\u00b72^k) bit reads/writes. There are at most d resulting tables. Deduplicate them by comparing each new table against the previously retained tables; at most d\u00b2 comparisons are made, each comparing at most 2^(k\u22121) bits, for O(d\u00b2\u00b72^k) bit operations. The retained tables are exactly {f_b:f\u2208F_p} with duplicates removed, which equals F_{pb} by the set-valued cofactor update lemma. At most d tables of length 2^(k\u22121) are retained, so working storage is O(d\u00b72^k) bits. Since d\u22642^r, these bounds are at most O(4^r\u00b72^(N\u2212t)) operations and O(2^r\u00b72^(N\u2212t)) bits. This is an explicit representation bound, not a polynomial-resource bound in the MCSP parameters.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796667406.727831,
+  "session": "pnp-desk/research/R5540",
+  "model": "gpt-6-luna",
+  "gap": "For the deterministic transcript special case, establish whether uniqueness yields any useful bound on residual/cofactor representation size beyond the generic witness count; the recorded lemma gives |F_p|\u2264min(2^r,2^{N\u2212t}), but finding a polynomial real-gate transition representation remains open.",
+  "evidence": "Direct proof by support disjointness; no computational or P\u2260NP conclusion.",
+  "gap_id": "G0248",
+  "id": "S1277",
+  "proved_step": "statement: DISJOINT TRANSCRIPT COFACTOR COUNT. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be a partial deterministic-transcript relation in the following precise sense: for every x\u2208{0,1}^N there is at most one w\u2208{0,1}^r with H(x,w)=1. For a prefix p of length t, define f_{p,w}(z)=H(pz,w), where z ranges over {0,1}^{N\u2212t}, and let F_p be the set of distinct nonzero functions among the f_{p,w}. Then the members of F_p have pairwise disjoint supports, and consequently |F_p|\u2264min(2^r,2^{N\u2212t}). Proof: If distinct witnesses w,w\u2032 gave functions with a common support point z, then H(pz,w)=H(pz,w\u2032)=1, contradicting uniqueness for x=pz. Thus the supports are pairwise disjoint nonempty subsets of the 2^{N\u2212t} suffixes, so there are at most 2^{N\u2212t} such functions. There are also at most 2^r witness strings, giving the other bound. This applies to H_C when its transcript y is uniquely determined by the input x; it only bounds the number of nonzero cofactor functions and does not provide an efficient method for finding or updating them.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796667494.3862853,
+  "session": "pnp-desk/research/R5540",
+  "model": "gpt-6-luna",
+  "gap": "The transcript uniqueness count bound is sharp and therefore cannot by itself yield a smaller cofactor count. The assigned EXT/H_C question still requires a succinct real-gate transition representation or an argument separating the EXT representation from arbitrary MCSP decision circuits.",
+  "gap_id": "G0249",
+  "id": "S1278",
+  "proved_step": "statement: TIGHTNESS OF THE DISJOINT TRANSCRIPT COFACTOR BOUND. For every pair of nonnegative integers r,k, there is a partial deterministic relation H:{0,1}^k\u00d7{0,1}^r\u2192{0,1} such that each z has at most one accepting witness w and the set of distinct nonzero functions z\u21a6H(z,w), as w ranges over {0,1}^r, has cardinality exactly min(2^r,2^k). Construction and proof: If r\u2264k, set H(z,w)=1 iff the first r bits of z equal w. Each z has exactly one accepting witness. For each of the 2^r witnesses, the cofactor is the indicator of the nonempty cylinder z[1..r]=w, so these functions are nonzero and pairwise distinct. If r>k, set H(z,w)=1 iff the first k bits of w equal z and all remaining r\u2212k bits of w are zero. Each z has exactly one accepting witness, namely z followed by zeros. The 2^k such witnesses give distinct singleton indicator functions on z, while every other witness gives the zero function. Hence the number is 2^min(r,k)=min(2^r,2^k), so the disjoint-support count bound is sharp under uniqueness alone.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796667798.3447711,
+  "session": "pnp-desk/research/R5540",
+  "model": "gpt-6-luna",
+  "gap": "This establishes that uniqueness alone cannot improve the cofactor-count bound. A succinct real-gate transition representation for EXT, or a result connecting that representation to arbitrary MCSP decision circuits, remains open.",
+  "evidence": "General proof by explicit construction. Finite corroboration: experiment cm-5b29aba404d6417d agrees for 0\u2264r,k\u22643, including zero-width cases; it is not evidence for the general claim.",
+  "gap_id": "G0250",
+  "id": "S1279",
+  "proved_step": "statement: SHARPNESS OF THE UNIQUE-WITNESS COFACTOR COUNT. For every pair r,k\u22650, there is a relation H:{0,1}^k\u00d7{0,1}^r\u2192{0,1} with at most one accepting witness per z and exactly min(2^r,2^k) distinct nonzero functions z\u21a6H(z,w). Proof: If r\u2264k, define H(z,w)=1 iff the first r bits of z equal w. Each z has exactly one accepting witness, its r-bit prefix. Each w gives a nonzero indicator of the cylinder whose first r bits equal w; these 2^r indicators are distinct. If r>k, define H(z,w)=1 iff the first k bits of w equal z and every remaining bit of w is zero. Each z has exactly one accepting witness, namely z followed by r\u2212k zeros. Those 2^k witnesses give distinct singleton indicators on z; other witnesses give the zero function. Thus the count is 2^min(r,k) in both cases. Empty bit strings make the same definitions valid when r=0 or k=0.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0249",
+  "closes_valid": false
  }
 ]
