@@ -179,7 +179,194 @@ PHP(m+1, m) as Exact-One: pigeon "exactly one hole", hole "exactly one of (pigeo
 - **Not yet run against PHP** (rule "portfolio before obstruction"): higher degrees (products with variables, degree 3+), T363 operators, T325–T330.
 - **Important for the classification.** An LP step (s ≥ 0 rationally) refutes PHP immediately: summing the equations gives Σs = −1. PHP is therefore hard only for algebraic systems, not for counting/cutting-planes systems. Genuine adversaries must be hard for both. Candidates are random k-CNF reduced to Exact-One. No polynomial method is known for these; this is the P-vs-NP question itself.
 
+## 10. Compensated elimination (owner proposal, 2026-12-07 night): checked and tested
+
+**Elimination law: BEWIESEN** (owner derivation, cross-checked by enumeration with 0 deviations over 3000 random systems). Write q_j = p·A_j + B_j. Then ∃p ⇔ (1+A_j)B_j = 0 for all j and A_iB_j + A_jB_i = 0 for all i, j. Reconstruction: p = OR_j B_j. The §4 example (a+ab = 0, ac = 0, p = bc) is correct.
+
+**Lemma 364.10 (subsumption): BEWIESEN.** Every condition the procedure derives is a degree-3 F₂ PC consequence:
+- (1+A_j)·q_j = (1+A_j)B_j, because p·A_j(1+A_j) = 0 multilinearly;
+- A_i q_j + A_j q_i = A_iB_j + A_jB_i.
+
+When the q_j are quadratic, the A_j are linear, so these are products of a span element of degree ≤ 2 with variables, and therefore have degree ≤ 3. Saturation y_i·q is the same rule. Repeating rounds in which "every residual returns to quadratic space" stays inside the closure W₃ = the closure of the axioms under (multiply a degree-≤2 span element by a variable). Consequence: if 1 ∉ W₃, no sequence of compensated eliminations with quadratic residuals reaches a contradiction.
+
+**Test (prediction from the plan: degree 3 fails for larger m, because of the PC degree lower bound for PHP, EXTERN Razborov 1998):**
+
+| Instance | sat3 (Rust, parity-eliminated) | Python cross-check (independent, without parity elimination) |
+|---|---|---|
+| PHP(4,3) | refuted | refuted |
+| PHP(5,4) | refuted (d = 15, dim 499) | refuted |
+| PHP(6,5) | **not refuted** (d = 24, dim 1855) | **not refuted** |
+| PHP(7,6) | not refuted (d = 35) | — |
+
+All SAT controls PHP(m,m) are not refuted (sound).
+
+**Verdict (corrected 2026-12-07, owner; scope error by Claude):** ~~Universal Compensated Elimination Hypothesis as a complete decision procedure at degree 3 — WIDERLEGT on PHP(6,5)~~ — **withdrawn: quantifier error.** The hypothesis quantifies over *satisfiable, nonterminal* residuals R (∀R ∈ SAT: R nonterminal ⇒ ∃p: CompElim(R,p) succeeds). PHP(6,5) is UNSAT, so it does not satisfy the premise and cannot be a counterexample. Incompleteness of degree-3 PC does not imply incompleteness of a decider that certifies progress on every SAT residual and rejects stalled nonterminal residuals by contraposition of the SAT-progress theorem.
+
+Classification:
+- **Degree-3 refutation completeness (UNSAT proof system):** incomplete (PHP(6,5) not refuted). Empirical evidence from two independent implementations, subject to verification of the closure computation.
+- **Universal SAT-progress hypothesis:** **OFFEN, not refuted.** A counterexample must be satisfiable and nonterminal, with every admissible compensated-elimination candidate failing. None has been presented.
+- **Elimination law, reconstruction p = OR B_j, compensation, polynomial candidate check, costs of successful sequences:** retain their established scope (BEWIESEN, see above).
+- Open definitional point: the precise predicate "CompElim(R,p) succeeds" (e.g. residual stays quadratic and of polynomial size) must be fixed before the hypothesis can be tested or proved.
+
+No further UNSAT experiments on this question (owner order).
+
+Reproduce: `checks/t364adv`, `cargo build --release && ./target/release/pnp_t364adv sat3 6` (→ `sat3-2026-12-07.out`); `python3 checks/t364adv/crosscheck_sat3.py 5`.
+
+## 11. Formal definition of universal SAT progress (owner order 2026-12-07)
+
+**Definitions.**
+- R = {q_1..q_m} is quadratic over F₂ in the free coordinates y_1..y_d (parity parametrisation from §1; pivots are Gauss pivots of A in ascending variable order).
+- W\* = degree-3 saturation of R (§10). For a coordinate p, Q\*_p := W\* ∩ B_{≤2} ∩ F₂[y∖p] (**p-free**).
+- With q_j = p·A_j + B_j, let C_p = {(1+A_j)B_j} ∪ {A_iB_j + A_jB_i}.
+- SUCCESS(R,p) :⇔ C_p ⊆ span(Q\*_p ∪ ⋃_{i≠p} y_i Q\*_p). The new residual is R' := basis of Q\*_p (≤ 1+d'+C(d',2) equations).
+- Terminal(R) :⇔ d = 0 or R ≡ 0 (every q_j is the zero polynomial). Both are polynomially decidable.
+
+**Note on the reading (Claude):** the restriction "p-free" is mandatory. Without it the criterion is trivial: (1+A_j)B_j = q_j + A_j q_j ∈ span(Q ∪ yQ) always (Lemma 364.10), so every p would "succeed" and no projection would take place.
+
+**Lemma 364.11 (exactness; necessary condition): BEWIESEN.** SUCCESS(R,p) ⇒ V(Q\*_p) = π_p(V(R)).
+- ⊇: every element of Q\*_p is a PC consequence of R, so it vanishes on V(R). Being p-free, it vanishes on π_p(V(R)).
+- ⊆: let z be a zero of Q\*_p. Then z is a zero of every y_i q (q ∈ Q\*_p), hence of the whole span, hence of C_p. By the elimination law (§10), p exists.
+
+**Corollary.** SUCCESS(R,p) ⇒ π_p(V(R)) is the zero set of a quadratic system ("Q2-definable"). If π_p(V(R)) is not Q2-definable for every p, every p fails, independently of how the closure is computed.
+
+**Hypothesis H364 (owner):** ∀R reachable (step 0 = parity residual of a Positive Exact-One instance, then successful steps), R ∈ SAT, ¬Terminal(R): ∃p SUCCESS(R,p).
+
+**Prediction before measurement** (written down before the code existed):
+
+| Outcome | Prior | Conclusion | Next action |
+|---|---|---|---|
+| A: SAT, nonterminal residual with every p failing, already at n ≤ 14 | 0.7 | H364 falsified as specified | minimise; check whether the semantic obstruction (corollary) holds |
+| B: none in ≥ 20 000 SAT instances | 0.3 | evidence only, no proof | attempt a proof via the corollary |
+
+Basis for the prior: the owner's own §7 example (abc = 0 is not Q2-definable) shows that projections of quadratic varieties are not Q2-definable in general. n = random positive 1-in-3 instances with n ∈ [6, 14], filtered SAT by brute force, each with all reachable residuals (DFS, cap 300 nodes).
+
+**Result (outcome A, but rarer than predicted).** 20 000 SAT instances; controls OK (negative control abc = 0 is rejected, positive control ab = 0 is accepted, Lemma 364.11 asserted at every success with d ≤ 13); 2.2 M coordinate attempts, of which 11 869 failed. **1 counterexample to H364:**
+- Instance: n = 13, clauses [5,2,11],[2,12,8],[2,0,9],[7,3,6],[6,5,11],[11,10,0],[1,8,3]; SAT, 20 solutions; free coordinates x4,x7,x9,x10,x11,x12 (d = 6).
+- Reachable residual after two successful steps (local indices 0, 3): R = {1+y0+y2+y3+y1y2+y0y3 = 0}, d = 4, |V(R)| = 10. SAT, nonterminal.
+- **Proposition 364.12 (BEWIESEN):** for every p, π_p(V(R)) = F₂³ minus one point (missing points (0,1,1), (0,0,0), (0,1,0), (1,0,1); checked independently in Python). F₂³ minus a point is not Q2-definable: for deg g ≤ 2, Σ_{z∈F₂³} g(z) = 0, so g vanishes on the eighth point as well. By the corollary to Lemma 364.11, **every p fails, independently of the closure**.
+- **H364 (∀ reachable residuals) is therefore WIDERLEGT.** The counterexample satisfies every premise: SAT, nonterminal, reachable, and every coordinate p fails.
+
+**Scope:** the same instance has 120 successful branches that reach Terminal and 2 that stall. The weaker variant **H364′ "there exists a successful path to Terminal" is not refuted (OFFEN)**. A decider must then choose the order of p, and stalling only implies UNSAT if H364′ holds and the choice is complete; branching over p is excluded by condition 5. Coverage: the DFS cap of 300 was hit in 5 231 instances, so further stalls are possible.
+
+Reproduce: `checks/t364adv`, `cargo build --release && ./target/release/t364prog 20000 300` (→ `prog-2026-12-07.out`), `./target/release/t364prog show` (→ `prog-cex-2026-12-07.out`).
+
+### 11.1 Quadratic terminal operator (owner, 2026-12-07)
+
+**Previous terminal definition (unchanged, scope of H364 in §11):** Terminal₀(R) :⇔ d = 0 or R ≡ 0. Under Terminal₀ the counterexample in §11 remains valid. **H364 with Terminal₀: WIDERLEGT, scope unchanged.**
+
+**Owner observation (checked):**
+- The stall residual factors as q = (1+y1)y2 + (1+y0)(1+y3), affinely ≅ ab + cd. Equality was checked on all 16 points.
+- Witness y = (1,0,0,0): q = 0 ✓.
+- Prop. 364.12 stays valid as a **projection obstruction**. It is not an obstruction to constructive witness generation.
+
+**Satz 364.13 (quadratic terminal theorem): BEWIESEN.** Let q = c + Σa_i y_i + Σb_ij y_i y_j ≠ 1. Then q has a zero of Hamming weight ≤ 2:
+- c = 0 → 0;
+- c = 1 and a_i = 1 → e_i (q = 1+a_i = 0);
+- c = 1, a = 0, b_ij = 1 → e_i + e_j (q = 1+b_ij = 0).
+
+q = 1 is UNSAT. Cost O(d²). No branching.
+**Scope:** a *single* equation only (dim span(R) = 1). It says nothing about systems with ≥ 2 independent equations.
+
+**Terminal₁(R) :⇔ Terminal₀(R) ∨ dim span(R) = 1.** The witness is constructed by Satz 364.13 and checked against the exact projected solution set (by exactness, Lemma 364.11, it lifts to a full solution).
+
+**H364₁ :** H364 with Terminal₁ in place of Terminal₀ (a new hypothesis, not a reinterpretation of H364).
+
+**Prediction before measurement (same 20 000 instances, same seed, DFS cap 300):**
+
+| Outcome | Prior | Conclusion | Next action |
+|---|---|---|---|
+| A: stall remains with dim span(R) ≥ 2 | 0.5 | H364₁ falsified | analyse the system |
+| B: none | 0.5 | evidence for H364₁ | coverage caveat: DFS cap |
+
+**Result (outcome B):**
+- With Terminal₀ the run reproduces §11 exactly (1 stall).
+- With Terminal₁: **0 stalls** in 20 000 SAT instances.
+- 615 679 terminations by Satz 364.13; every witness lies in the exact solution set (assert).
+- Satz 364.13 yields y = (1,0,0,0) on the §11 residual.
+
+Status: **H364₁ OFFEN.** This is empirical evidence, no proof.
+- n ≤ 14, d ≤ 11.
+- The DFS cap was hit in 3 339 instances, so not all reachable residuals were checked.
+- The open core is systems with dim span(R) ≥ 2 in which every p fails semantically (Lemma 364.11). None was found up to d ≤ 11.
+
+Reproduce: `./target/release/t364prog 20000 300 t1` (→ `prog-t1-2026-12-07.out`); `t0` = Terminal₀.
+
+### 11.2 Terminal₂: rank-bounded counting and witness (owner, 2026-12-07)
+
+**Derivation checked (Claude), step by step:**
+1. **Weight bound.** For a nonzero multilinear f of degree ≤ k, take an inclusion-minimal monomial S of f. Then f(1_S) = 1, because no other monomial of f is a subset of S. So a zero of R exists with weight ≤ deg I_R ≤ 2r. ✓ (V(R) = V(span R), so reduction to a basis is allowed.)
+2. **Character sum.** Z = 2^{-r} Σ_λ Σ_x (-1)^{Q_λ}. ✓
+3. **Contraction.** For Q = uv + uL + vM + P:
+   Σ_{u,v} (-1)^Q = (-1)^P Σ_u (-1)^{uL} · 2[u = M] = 2(-1)^{P+LM}. ✓
+   Without a quadratic term, the sum is 0 if a linear term remains, and otherwise ±2^{#free}. ✓
+4. **Witness.** Self-reduction via Z(R | x_i = 0) > 0. Restriction preserves degree ≤ 2 and rank ≤ r. ✓
+
+**Satz 364.14 (Terminal₂): BEWIESEN** (pending implementation check): count and witness in O(2^r · poly(d)).
+- Provenance: the single-equation case (counting zeros of an F₂ quadratic form) is classical (Dickson; Ehrenfeucht–Karpinski 1990; EXTERN, not re-read). The 2^r extension via character sums is presumably folklore. No search log, so the status is **ungesucht**.
+
+**Note on scope (Claude):** Terminal₂ helps only if r ≪ d. For r ≥ d, 2^r ≥ 2^d is no better than enumeration.
+- About the owner's remark "the criterion is only sufficient": correct in general. Prop. 364.12, however, is semantic (the projection is not Q2-definable at all), so for that residual every quadratic coordinate projection is impossible, not merely missed by the criterion.
+
+**Prediction before measurement (rank r = dim span(R) vs d):**
+
+| Outcome | Prior | Conclusion |
+|---|---|---|
+| A: at step 0, r ≥ d for most instances | 0.8 | Terminal₂ brings no gain at the start; it helps only on low-rank residuals |
+| B: r ≪ d at step 0 | 0.2 | Terminal₂ is directly relevant |
+
+Within the DFS, I expect r to grow after projections (Q\*_p contains up to 1+d'+C(d',2) equations), prior 0.6.
+
+**Result §11.2:**
+- **Implementation check:** 20 000 random systems (d ≤ 12, m ≤ 6) agree exactly with brute force. 15 963 witnesses are valid, and UNSAT is reported exactly when count = 0. → **Satz 364.14 confirmed by implementation.**
+- **Rank of real step-0 residuals** (5 000 SAT 1-in-3 instances, n ≤ 22): r ≥ d in only 33 %, so **prediction A is wrong** (dated correction, the prior was 0.8). B ("r ≪ d") is not supported either:
+  - mean r grows **linearly** with n, from 1.4 (n = 6) to 7.7 (n = 22), roughly 0.35n;
+  - r/d ≈ 0.75 stays roughly constant.
+  - No asymptotic conclusion from measurement (owner rule). In this sample r does not behave like O(log N).
+- Consequence: Terminal₂ is proved polynomial on the class r = O(log N). It is **no evidence** that reachable residuals of Positive Exact-One lie in that class. Whether residuals fall into the class in the course of compensated elimination is open (not measured; Q\*_p can raise r).
+
+Reproduce: `./target/release/t364count` (→ `count-2026-12-07.out`).
+
+### 11.3 Effective rank via factorisation (owner, 2026-12-07)
+
+**Checked:**
+- (a) For disjoint components, Z(R) = Π Z(R_i), and the witness is assembled component by component. ✓
+- (b) For shared variables s: Z = Σ_s Π_i Z(R_i | s), cost 2^b Σ 2^{r_i} poly. ✓ ρ_eff = b + max r_i.
+- (c) Sample n ≤ 22: does not decide linear vs logarithmic. ✓ (Correction to §11.2: the wording "not O(log N)" refers only to the sample.)
+- (d) Saturation can inflate the span rank without changing V. ✓ This is correct in general. The §11.2 measurement used the unsaturated step-0 residual (defect products), where it does not apply directly. A semantic measurement removes the objection anyway (below).
+
+**Scope against the corpus:**
+- Part (b) is exactly the T215 contraction law with interface width b.
+- **T221** proves for the Ω blow-up instance: every width-based contraction costs ≥ 2^{Ω(tw)} for every basis; T215 has width Θ(N) on expander families.
+- The 2^b term therefore falls under T221. Only the 2^{max r_i} part (Terminal₂, character cancellation) is non-width-based in the T221 sense.
+- **Whether a decomposition with b + max r_i = O(log N) exists for all reachable residuals is OFFEN.** T221 constrains this only where b would have to be a contraction width.
+
+**Measurement (semantic, independent of the basis):** if R splits into components with disjoint variables, V(R) is a product set over that partition. The finest product decomposition of V (after removing affinely determined coordinates) is a refinement of every such disjoint decomposition. If the largest factor spans all k coordinates, there is no decomposition with b = 0 and r_eff = r.
+
+**Prediction before measurement (step-0 residuals, SAT, n ≤ 22):**
+
+| Outcome | Prior | Conclusion |
+|---|---|---|
+| A: largest factor = all k coordinates in most instances | 0.7 | b = 0 decomposition does not help; the gain would have to come from b > 0 (T215/T221 scope) |
+| B: factors substantially smaller than k | 0.3 | the effective rank is materially below r; measure max r_i |
+
+**Result §11.3 (outcome B; prediction A wrong, dated correction):**
+- Control passed.
+- 3 000 SAT step-0 residuals: the largest product factor spans all coordinates in only 19 % of cases. Mean largest factor is 2.9 out of 5.5 core coordinates.
+- With growing n the whole-share falls (45 % → 7 %), and the largest factor stays at about half of the core dimension (3.8 of 8.0 at n = 22).
+- **Caveat:** the generator draws m ∈ [n/3, n] uniformly and so contains many sparse instances whose clause graph is disconnected. Decomposition there is the trivial component splitting.
+- Not measured: dense / expander instances (the T215/T221-relevant class), and the residuals along elimination paths. Statements about growth are evidence on the sample only, not asymptotics.
+
 ## Ledger
+
+- 2026-12-07 T364 §11.3: factorised effective rank (owner). Formulas BEWIESEN; the 2^b part is a T215 contraction width (T221 scope). Semantic product factors of step-0 residuals are about half the core dimension in the sample (whole-share 45 % → 7 %). Dense/expander class not yet measured.
+
+- 2026-12-07 T364 §11.2: Satz 364.14 (Terminal₂: count and witness in O(2^r poly d) via character sums + uv-contraction) BEWIESEN and implementation-checked (20 000 systems vs brute force). Provenance probably classical/folklore (Dickson, Ehrenfeucht–Karpinski; ungesucht). Step-0 rank r ~ 0.35n in the sample (n ≤ 22), not O(log N). Polynomial only on low-rank residuals.
+
+- 2026-12-07 T364 §11.1: Satz 364.13 (single quadratic equation → witness of weight ≤ 2, O(d²)) BEWIESEN. Terminal₁ closes the §11 stall. H364₁: 0 stalls / 20 000 (DFS cap 300, 3 339 instances capped) → OFFEN, evidence only. H364 with Terminal₀ stays WIDERLEGT.
+
+- 2026-12-07 T364 §11: H364 (every reachable SAT nonterminal residual has a successful coordinate) WIDERLEGT by the n = 13 instance, stall residual 1+y0+y2+y3+y1y2+y0y3 (Prop. 364.12: every projection = F₂³ minus a point, not Q2-definable). H364′ (some successful path exists): OFFEN.
+
+- 2026-12-07 T364 §10: compensated elimination (quadratic residuals) ⊆ degree-3 PC (Lemma 364.10). Degree-3 refutes PHP up to (5,4) and not PHP(6,5): degree-3 PC is incomplete **as an UNSAT proof system** (that is the only scope). ~~DO-NOT-RE-ATTACK: "constant-degree compensated elimination decides Exact-One"~~ withdrawn (owner correction, quantifier error: the hypothesis concerns SAT residuals). **Universal SAT-progress hypothesis: OPEN.**
 
 - 2026-12-07 T364 §9: Ψ_Q (degree 2) fails on PHP(m+1,m) from m = 3 (n = 15); prediction confirmed. Do not claim completeness of Ψ_Q.
 
