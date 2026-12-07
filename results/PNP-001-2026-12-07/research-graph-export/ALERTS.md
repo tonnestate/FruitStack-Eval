@@ -1,69 +1,5 @@
 # Research director alerts (newest last; generated, append-only source: desk/alerts.jsonl)
 
-## 2026-11-29T04:41:05+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19762`
-- finding: RETRACTION recorded: b0d0162c02fd9dc5
-- significance: a claim is withdrawn; dependents must be reconsidered
-- affected: b0d0162c02fd9dc5
-- proofbook ids: [19762]
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 41c1cdff54, seq 19754)
-- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
-
-## 2026-11-29T04:41:05+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19763`
-- finding: RETRACTION recorded: 02aab407f15a2deb
-- significance: a claim is withdrawn; dependents must be reconsidered
-- affected: 02aab407f15a2deb
-- proofbook ids: [19763]
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 41c1cdff54, seq 19754)
-- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
-
-## 2026-11-29T04:41:05+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19764`
-- finding: RETRACTION recorded: f95a3a4a89fb0faf
-- significance: a claim is withdrawn; dependents must be reconsidered
-- affected: f95a3a4a89fb0faf
-- proofbook ids: [19764]
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 41c1cdff54, seq 19754)
-- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
-
-## 2026-11-29T04:41:05+0100  CONFIRMED_ERROR  `CONFIRMED_ERROR:19765`
-- finding: RETRACTION recorded: 504770375b06c385
-- significance: a claim is withdrawn; dependents must be reconsidered
-- affected: 504770375b06c385
-- proofbook ids: [19765]
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 41c1cdff54, seq 19754)
-- autonomous action: graph sync computes revalidation_impact; an AUDIT question for the largest dependent set is filed by this director
-
-## 2026-11-29T05:01:53+0100  SESSION_FAILURES  `SESSION_FAILURES:REVIEW-2026112904`
-- finding: lane REVIEW: 5 sessions in 6 h, 0 with FINAL
-- significance: workers cannot close their work inside the turn limit
-- affected: REVIEW
-- proofbook ids: []
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 41c1cdff54, seq 19754)
-- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
-
-## 2026-11-29T05:01:53+0100  STAGNATION  `STAGNATION:REVIEW-2026112904`
-- finding: lane REVIEW: no proof step, verification, refutation or connection in 5 sessions (6 h)
-- significance: lane output is approach descriptions / numerical records only
-- affected: REVIEW
-- proofbook ids: []
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 41c1cdff54, seq 19754)
-- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
-
-## 2026-11-29T06:03:51+0100  SESSION_FAILURES  `SESSION_FAILURES:REVIEW-2026112905`
-- finding: lane REVIEW: 5 sessions in 6 h, 0 with FINAL
-- significance: workers cannot close their work inside the turn limit
-- affected: REVIEW
-- proofbook ids: []
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 73c16a8ac6, seq 19861)
-- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
-
-## 2026-11-29T06:03:51+0100  STAGNATION  `STAGNATION:REVIEW-2026112905`
-- finding: lane REVIEW: no proof step, verification, refutation or connection in 5 sessions (6 h)
-- significance: lane output is approach descriptions / numerical records only
-- affected: REVIEW
-- proofbook ids: []
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 73c16a8ac6, seq 19861)
-- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
-
 ## 2026-11-29T06:55:22+0100  STAGNATION  `STAGNATION:COMPOSE-2026112905`
 - finding: lane COMPOSE: no proof step, verification, refutation or connection in 17 sessions (6 h)
 - significance: lane output is approach descriptions / numerical records only
@@ -1598,4 +1534,68 @@
 - affected: PS-BRIDGE
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit ef01be2a5a, seq 21672)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-07T04:04:41+0100  SESSION_FAILURES  `SESSION_FAILURES:OWNER-MISSION-2026120703`
+- finding: lane OWNER-MISSION: 11 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: OWNER-MISSION
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-12-07T04:04:42+0100  STAGNATION  `STAGNATION:OWNER-MISSION-2026120703`
+- finding: lane OWNER-MISSION: no proof step, verification, refutation or connection in 11 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: OWNER-MISSION
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-07T04:04:42+0100  SESSION_FAILURES  `SESSION_FAILURES:PS-BRIDGE-2026120703`
+- finding: lane PS-BRIDGE: 4 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: PS-BRIDGE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-12-07T04:04:42+0100  STAGNATION  `STAGNATION:PS-BRIDGE-2026120703`
+- finding: lane PS-BRIDGE: no proof step, verification, refutation or connection in 4 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: PS-BRIDGE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-07T04:04:42+0100  SESSION_FAILURES  `SESSION_FAILURES:PS-FORWARD-2026120703`
+- finding: lane PS-FORWARD: 4 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: PS-FORWARD
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-12-07T04:04:42+0100  STAGNATION  `STAGNATION:PS-FORWARD-2026120703`
+- finding: lane PS-FORWARD: no proof step, verification, refutation or connection in 4 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: PS-FORWARD
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-07T04:25:25+0100  SESSION_FAILURES  `SESSION_FAILURES:PS-BACKWARD-2026120703`
+- finding: lane PS-BACKWARD: 4 sessions in 6 h, 0 with FINAL
+- significance: workers cannot close their work inside the turn limit
+- affected: PS-BACKWARD
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
+- autonomous action: countdown nudge + continuation rule active; repeated heads are demoted by the lane sorter
+
+## 2026-12-07T04:25:25+0100  STAGNATION  `STAGNATION:PS-BACKWARD-2026120703`
+- finding: lane PS-BACKWARD: no proof step, verification, refutation or connection in 4 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: PS-BACKWARD
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit f74d06790f, seq 21672)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
