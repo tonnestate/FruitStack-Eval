@@ -10417,5 +10417,41 @@
   "proved_step": "statement: Constructive residual-transition circuit bound. Let F be a subset of {0,1}^N. For each t, let R_t(p) be the set of suffixes completing prefix p to a member of F, let K_t be the number of distinct residual sets at level t, and let S=max_t ceil(log2 K_t). Encode each residual by a distinct S-bit string. Every transition from level t to t+1, on valid encoded residuals and one input bit, is implementable by a fan-in-2 Boolean circuit with at most S(2^(S+1)(S+1)-1) gates, with arbitrary behavior on invalid state codes. Proof: extend the transition to all (S+1)-bit inputs arbitrarily. For each of its S output bits, take the OR of minterms for assignments where the bit is 1. There are at most 2^(S+1) minterms, each formed with at most S fan-in-2 AND gates, and the OR uses at most 2^(S+1)-1 gates. Summing gives the bound. Scope: deterministic layered membership decision only; no search outputs or minimum G_max claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796661426.2569473,
+  "session": "pnp-desk/research/R5530",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive truth-table synthesis proof is included. Equal residuals have equal b-restrictions, so transitions are well-defined. Gate bound follows from minterm DNF on r_t+1 inputs; OR gates use one counted AND each by De Morgan with free NOT. Decision semantics only; no witness output.",
+  "id": "S1112",
+  "proved_step": "statement: Binary residual-transition synthesis bound. Let F be any subset of {0,1}^N, and for each t let K_t be the number of distinct residual sets R_t(p)={u in {0,1}^{N-t}:pu in F} among prefixes p of length t. Put r_t=ceil(log2(K_t+1)). There is a deterministic layered membership transducer with r_t state bits at level t, one code for each distinct residual and one additional dead code, whose per-step transition from level t to t+1 uses at most r_{t+1} * 2^(r_t+1) * (r_t+1) counted AND gates, with NOT and constants free and unrestricted fan-out. Proof: Assign distinct r_t-bit codes to the K_t residuals and to a distinguished dead symbol; possible since 2^r_t>=K_t+1. For a live residual R and next input b, define successor R_b={u:bu in R}; equal residuals have the same successor, and R_b is the residual after extending the prefix. Map each such successor to its assigned code, and make the distinguished dead code transition to itself. For each output coordinate j, define a Boolean function of the r_t state bits and the input bit: on used residual codes and the distinguished dead code it gives the assigned successor coordinate, and on unused codes choose zero. This defines every output bit on every reachable state. A Boolean function on q=r_t+1 inputs has a DNF with at most 2^q minterms, one for each satisfying assignment. Each minterm uses at most q-1 binary AND gates; OR of M minterms uses at most M-1 binary OR gates, each implemented using one AND and free NOT by De Morgan. Hence each output coordinate costs at most q*2^q counted gates, including constant-function cases, and all r_{t+1} output bits cost at most r_{t+1}q*2^q. Induction shows the state code tracks the prefix residual, while the distinguished dead code remains rejecting; at t=N decode the empty residual as accept and all other states as reject. Thus the machine decides F. This is a finite exact upper bound only; it does not optimize the encoding or give a lower bound on G_max.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796661530.2045276,
+  "session": "pnp-desk/research/R5530",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive shared-minterm synthesis proof. It improves the prior generic DNF count by reusing the 2^q minterms across all r_{t+1} output bits. Decision semantics only; it neither measures exact G_max for SC/control families nor handles witness output.",
+  "id": "S1113",
+  "proved_step": "statement: Shared-minterm residual transition bound. Let F be any subset of {0,1}^N, let K_t be the number of distinct residuals R_t(p)={u in {0,1}^{N-t}:pu in F} over prefixes p of length t, and put r_t=ceil(log2(K_t+1)). There is a deterministic layered membership transducer using r_t state bits at level t and at most r_t*2^(r_t+1)+r_{t+1}*(2^(r_t+1)-1) counted AND gates in transition t, with NOT/constants free and unrestricted fan-out. Proof: At level t assign distinct codes to every residual and one additional rejecting dead symbol; this fits because 2^r_t>=K_t+1. For each residual R and input b its successor R_b={u:bu in R} is determined by R and equals the residual after extending the prefix, so assign it the corresponding level-(t+1) code. Send the additional dead symbol to itself. Let q=r_t+1 be the number of transition inputs (state bits plus the next input bit). For every assignment z in {0,1}^q form its minterm M_z, the conjunction of its q literals, using at most q-1 binary AND gates; doing this for all 2^q assignments costs at most (q-1)2^q gates. For each of the r_{t+1} output coordinates, take the OR of precisely those M_z on which that coordinate function is 1. An OR of h terms costs at most h-1 AND gates by De Morgan when h>=1, and costs zero when h=0; hence each output costs at most 2^q-1 gates. The total is at most (q-1)2^q+r_{t+1}(2^q-1), which equals the stated bound because q-1=r_t. Induction on t shows that a live prefix is represented by its residual code after every input; the extra code remains rejecting. At the final level accept exactly code of residual {epsilon}; reject the other residuals and the extra code. Therefore the machine decides F exactly.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796661677.1111515,
+  "session": "pnp-desk/research/R5530",
+  "model": "gpt-6-luna",
+  "evidence": "Complete residual-transition proof is given in the statement. Finite diagnostic requested separately in this session: exhaustive check over every F subset {0,1}^N for N=1,2,3 and every level, testing the exact successor identity; the run is pending host evaluation. The proof does not depend on that finite check.",
+  "id": "S1114",
+  "proved_step": "statement: Residual tracking needs no extra dead state. Let N>=0 and F be any subset of {0,1}^N. At level t, define R_t(p)={u in {0,1}^{N-t}: pu in F} for each p in {0,1}^t, and let K_t be the number of distinct such residuals. There is an exact deterministic layered membership transducer with K_t abstract states at level t (hence ceil(log2 K_t) state bits), because every prefix, including every dead prefix, has a residual, and all dead prefixes share the empty residual. For t<N, the transition from state R on input b is R_b={u:bu in R}; this is a residual at level t+1 and is independent of which prefix represented R. Induction on t shows the machine\u2019s state after prefix p is R_t(p). At level N, accept exactly when the residual is {epsilon}. Thus no additional dead code is required. With q_t=ceil(log2 K_t), encode these states injectively in q_t bits and define unused codes arbitrarily; a shared-minterm truth-table construction gives at most q_t*2^(q_t+1)+q_(t+1)*(2^(q_t+1)-1) AND gates for transition t, with NOT/constants free and unrestricted fan-out. This corrects the unnecessary +1 in S1113\u2019s state-bit count; it is an upper bound, not an optimal G_max result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
  }
 ]
