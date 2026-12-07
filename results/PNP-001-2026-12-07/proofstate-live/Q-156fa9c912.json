@@ -11604,5 +11604,54 @@
   "proved_step": "statement: BOUNDED-INTERACTION WITNESS PROJECTION LEMMA. Fix integers N,r,k with 0<=k<=r. Suppose H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} is computed by a fan-in-two Boolean circuit and has the form H(x,w)= (A(x)\u2227B(w))\u2228C(x,w_1,...,w_k), where A, B, C have fan-in-two circuits of respectively a,b,c gates. Then L(x)=\u2203w H(x,w) has a fan-in-two circuit of at most a+b+c+2^k(c+1) gates. Proof: Let \u03b2=1 iff B has a satisfying assignment. For each x, existential quantification distributes over the disjunction: L(x)=[\u2203w (A(x)\u2227B(w))]\u2228[\u2203w C(x,w_1,...,w_k)]. The first term equals A(x)\u2227\u03b2: if \u03b2=1 choose a satisfying w, and if \u03b2=0 no witness satisfies that term. Since C depends only on the first k witness bits, its existential quantification over all r bits equals \u2228_{u\u2208{0,1}^k} C(x,u); every u extends to a full witness, and every full witness has one such prefix u. Compute A and B, hardwire \u03b2 after it is determined, compute 2^k copies of C with each u substituted, and OR those outputs with a binary OR tree; the stated bound is a safe upper bound (including the final combination). Thus L is exactly represented by a circuit of size at most a+b+2^k c+(2^k-1)+1, which is at most the claimed bound. For every fixed prefix p of x, substituting p into this circuit does not increase its gate count, so the same bound holds for every projected residual L_p. This gives an explicit projection construction for the stated interacting subclass; it does not bound k for arbitrary gate-assignment relations or yield a polynomial-size state when k grows with r.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796654863.8064249,
+  "session": "pnp-desk/research/R5516",
+  "model": "gpt-6-luna",
+  "gap": "G0245 narrowed: for verifier relations H with r=O(log s) witness bits and h=poly(s) gates, explicit witness enumeration yields polynomial-size projected residual circuits and an exact transition; the arbitrary-MCSP case remains open because the gate-assignment verifier has r=s, and no compact state/update for arbitrary decision circuits follows.",
+  "evidence": "Exact proof by finite disjunction and cofactoring; claimed finite discovery check enumerates all 256 relations on two input bits and one witness bit, testing every prefix/suffix assignment for projection/cofactor commutation. The subclass shrinks G0245 only for r<=c log s; it does not solve the arbitrary-MCSP case r=s.",
+  "gap_note_on": [
+   "G0245"
+  ],
+  "id": "S1266",
+  "proved_step": "statement: LOGARITHMIC-WITNESS EXACT PROJECTION AND PREFIX TRANSITION. Fix constants c,d>0 and a fan-in-two Boolean basis with fixed gate truth tables. Let s>=2, let H:{0,1}^N x {0,1}^r->{0,1} be computed by a circuit of h<=s^d gates, with r<=c log_2(s) witness bits. Define L(x)=exists w H(x,w)=1. Then L has a circuit with at most 2^r(h+1)-1 gates; for every prefix p, the residual L_p(z)=L(pz) has a circuit of no more than this size. Given a circuit for H and prefix p, an explicit construction computes a circuit for L_p: for each w enumerate H(pz,w), then OR the outputs. After the next input bit b, cofactor each enumerated circuit at b and OR them; this is exactly L_{pb}. Hence the represented residual and transition have size at most 2^r(h+1)-1 <= s^c(s^d+1), polynomial in s. Proof: existential quantification over the finite witness cube is the disjunction over its 2^r assignments. Substituting p in each copy of H cannot increase gate count, and a binary OR tree combines the copies using 2^r-1 gates. Cofactoring at b substitutes a constant and cannot increase gate count; pointwise, OR_w H(pb z,w)=L(pb z), proving the transition identity. The construction is uniform by enumerating the witness strings and copying the circuit wiring. This is only a logarithmic-witness subclass: for the standard gate-assignment verifier r=s, so it leaves the arbitrary-MCSP compact-state/update question open.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0245",
+  "closes_valid": true
+ },
+ {
+  "at": 1796654941.2925727,
+  "session": "pnp-desk/research/R5516",
+  "model": "gpt-6-luna",
+  "evidence": "Complete finite-disjunction and cofactoring proof; OR basis explicitly assumed. A corrected exhaustive truth-table check is requested in this session to test all 256 relations H:{0,1}^2 x {0,1}->{0,1} using direct projected truth tables and residual cofactoring; finite evidence is a sanity check only.",
+  "id": "S1267",
+  "proved_step": "statement: OR-BASIS LOGARITHMIC-WITNESS PROJECTION TRANSITION. Let s>=2 and let H:{0,1}^N x {0,1}^r->{0,1} be computed by a fan-in-two Boolean circuit with h gates, where the basis includes constants and OR (or can implement OR with at most a fixed number q of gates). If r<=c log_2(s), then L(x)=exists w in {0,1}^r H(x,w) has a circuit with at most 2^r h + q(2^r-1) gates. For every fixed prefix p, L_p(z)=L(pz) has a circuit no larger than this, and given H and p the circuit is constructible by enumerating the 2^r witnesses, substituting p, and ORing the resulting outputs. For each next bit b, cofactoring that constructed circuit gives L_{pb}; thus its represented transition is exact and polynomial-size in s when h is polynomial in s. Proof: for each witness w, substitute the constants of p into a copy of H, obtaining H(pz,w) without increasing gate count. Disjoin these 2^r outputs with a binary OR tree, using at most q(2^r-1) gates. For every z, this circuit outputs 1 iff some w satisfies H(pz,w), which is precisely L_p(z). Substitution of b into the first remaining input yields a circuit for L_{pb}, and pointwise its output is exists w H(pb z,w). The number of gates is at most 2^r h+q(2^r-1), which is polynomial in s for fixed c and polynomial h. This proves an explicit small-witness subclass only; it does not bound the r=s witness encoding for general MCSP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0245",
+  "closes_valid": true
+ },
+ {
+  "at": 1796655151.1714315,
+  "session": "pnp-desk/research/R5516",
+  "model": "gpt-6-luna",
+  "evidence": "Complete witness-enumeration construction; cm-ed8f79a1fd4145b4 independently checked projection/cofactoring on all 256 relations H:{0,1}^2 x {0,1}->{0,1} (1,792 comparisons, no mismatches). The finite check is sanity evidence only. No polynomial bound follows for r=s.",
+  "id": "S1268",
+  "proved_step": "Small-witness projection lemma: For H(x,w) with h fan-in-two gates and r witness bits over a basis containing OR, the existential projection has a circuit of at most 2^r h + 2^r - 1 gates, by substituting each witness and ORing the outputs. Prefix cofactors preserve this bound. Hence this is polynomial in s for h=poly(s), r=O(log s).",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0245",
+  "closes_valid": true
+ },
+ {
+  "at": 1796655534.222029,
+  "session": "pnp-desk/research/R5516",
+  "model": "gpt-6-luna",
+  "id": "S1269",
+  "proved_step": "statement: Gate-transcript projection lemma. Let C be a deterministic Boolean circuit with gates g_1,...,g_k in topological order, fan-in at most two, and output gate g_k (or a designated input/constant if k=0). Let T_i(x,y_{<i}) be the Boolean value prescribed at gate i by its type and predecessor wires, and define H_C(x,y)= [y_1=T_1(x)] AND ... AND [y_k=T_k(x,y_{<k})] AND y_out, where y_out is the output wire's value (using the corresponding input or constant when designated). Then for every input x there is exactly one y satisfying all gate-consistency equations, and for that y, y_out=C(x). Consequently, exists y H_C(x,y)=C(x).\nproof: Proceed by induction over i=1,...,k. Given x and the previously fixed values y_1,...,y_{i-1}, the circuit's gate rule T_i specifies exactly one bit, so the consistency equation forces y_i uniquely. This constructs a unique full vector y. The same induction shows y_i is the value of gate g_i in the ordinary evaluation of C on x. Hence the designated output wire equals C(x). The conjunction of consistency equations is true for exactly this y; adding the output-wire condition makes H_C(x,y)=1 exactly when C(x)=1. Existentially quantifying y therefore gives C(x). For k=0 the designated input/constant is fixed directly, and the same identity holds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

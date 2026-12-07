@@ -9352,5 +9352,32 @@
   "proved_step": "statement: Entropy-form robust-hard-function corollary. Fix m>=1, N=2^m, and the fan-in-at-most-two AND/OR/NOT/constants circuit model with free fan-out. Let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g as in S1015. For any 0<=delta<=1/2, if log2 B(m,s) + N H_2(delta) < N, then some Boolean function on m bits has Hamming distance greater than floor(delta N) from every function computed by at most s gates, where H_2(delta)=-delta log2 delta-(1-delta)log2(1-delta), with endpoint conventions. Proof: Let r=floor(delta N). If r=0, each radius-r ball has size 1 <= 2^{N H_2(delta)}. If r>=1, put p=r/N. Since p<=1/2, the binomial-tail bound gives sum_{j=0}^r binom(N,j)<=2^{N H_2(p)}<=2^{N H_2(delta)}. By S1015, the union of radius-r balls about all size-s circuit functions has cardinality at most B(m,s) 2^{N H_2(delta)}<2^N, so a truth table outside this union exists and has distance >r from every such circuit function.\nscope: Finite counting theorem for Boolean functions under the exact circuit model and description-count bound B from S1015; no consequence for MCSP predicate circuit lower bounds.\nlimitation: Does not close G0001 or G0002 and cannot be used to infer P != NP.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796652925.7064326,
+  "session": "pnp-desk/research/R5512",
+  "model": "gpt-6-luna",
+  "id": "S1017",
+  "proved_step": "statement: Counting consequence of circuit descriptions. In the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out and m input bits, let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. For every integer m>=1 and s>=0, at most B(m,s) distinct Boolean functions on m bits have circuit size at most s. Consequently, if B(m,s)<2^(2^m), at least one m-bit Boolean function has circuit complexity greater than s.\nscope: All m>=1 and s>=0 in the explicitly stated circuit model.\nproof: For each g from 0 to s, topologically order the gates. Each gate has at most three type choices. Each of its two ordered source slots has at most m+g+2 choices (primary inputs, two constants, or one of at most g earlier gates); allowing two slots also overcounts NOT. The output has at most m+g+2 choices. Therefore the number of encodings with exactly g gates is at most (m+g+2)[3(m+g+2)^2]^g. Every circuit of at most s gates has at least one such encoding for its gate count, and multiple encodings may compute the same function, so summing bounds the number of distinct functions. There are exactly 2^(2^m) Boolean functions on m bits; strict inequality therefore leaves one uncomputed.\nlimitation: This consequence concerns existence of hard functions and does not lower-bound the circuit complexity of the MCSP decision predicate. It does not close the assigned obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796653180.920416,
+  "session": "pnp-desk/research/R5512",
+  "model": "gpt-6-luna",
+  "id": "S1018",
+  "proved_step": "statement: Single-bit sensitivity bound for circuit complexity and MCSP. In the fan-in-two AND/OR/NOT/constant circuit model with free fan-out and input wires available as outputs, let C(f) be the minimum gate count for a Boolean function f on m>=1 inputs. If f and g differ at exactly one input a, then |C(f)-C(g)| <= 2m+1. Consequently, for the threshold predicate MCSP_s(f)=[C(f)<=s], any pair of neighboring truth tables on which MCSP_s differs has the lower-complexity member f satisfying C(f)>=s-2m.\nscope: All m>=1, all Boolean functions f,g differing on one input, and all integer s>=0; basis and gate-count convention as stated.\nproof: Let delta_a be the point function that is 1 exactly at a. Build it as the conjunction of the m literals specifying a. At most m NOT gates produce negative literals and m-1 AND gates combine them, so C(delta_a)<=2m-1. If f(a)=0 and g(a)=1, then g=f OR delta_a, using one additional OR gate, so C(g)<=C(f)+2m. If f(a)=1 and g(a)=0, then g=f AND NOT(delta_a), using one NOT and one AND in addition to delta_a, so C(g)<=C(f)+2m+1. Interchanging f and g gives the absolute-difference bound. For the consequence, if C(f)<=s<C(g) and they differ at one input, integrality gives C(g)>=s+1. The bound C(g)<=C(f)+2m+1 then implies C(f)>=s-2m. This is a structural localization of the MCSP_s sensitivity boundary; it is not a lower bound on the circuit size of MCSP_s.\nlimitation: Does not establish the assigned general circuit lower bound for MCSP[m^c].",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796653316.5909572,
+  "session": "pnp-desk/research/R5512",
+  "model": "gpt-6-luna",
+  "id": "S1019",
+  "proved_step": "statement: Hamming-distance Lipschitz bound for Boolean circuit complexity. In the fan-in-two AND/OR/NOT/constant circuit model with free fan-out and input wires allowed as outputs, for all m>=1 and Boolean functions f,g:{0,1}^m->{0,1}, |C(f)-C(g)| <= d(2m+1), where d is the number of inputs on which f and g differ. If the threshold predicate MCSP_s differs on f and g, the lower-complexity member h satisfies C(h)>=s-d(2m+1).\nscope: All m>=1, all Boolean f,g on m bits, and integer s>=0; NOT gates count toward circuit size. This is a local sensitivity bound, not a lower bound for MCSP decision circuits.\nproof: Let A={a:f(a)!=g(a)} and enumerate A as a_1,...,a_d. Set f_0=f and obtain f_i from f_{i-1} by changing its value only at a_i to match g(a_i), so f_d=g. The point indicator delta_a is computed by the conjunction of m literals specifying a, using at most m NOT gates and m-1 binary AND gates, hence C(delta_a)<=2m-1. For a 0-to-1 change, f_i=f_{i-1} OR delta_{a_i}, costing at most one additional OR gate. For a 1-to-0 change, f_i=f_{i-1} AND NOT(delta_{a_i}), costing at most one NOT and one AND beyond the indicator. Thus C(f_i)<=C(f_{i-1})+2m+1 in either case. Applying the same construction from f_i back to f_{i-1} gives the reverse inequality, so |C(f_i)-C(f_{i-1})|<=2m+1. Summing along the d-step path proves |C(f)-C(g)|<=d(2m+1). If MCSP_s differs, one function h has C(h)<=s and the other k has C(k)>s. The bound implies C(k)<=C(h)+d(2m+1), so C(h)>=s+1-d(2m+1), hence the stated weaker bound.\nlimitation: Does not close the assigned general MCSP circuit-size lower-bound obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
