@@ -363,5 +363,62 @@
   "evidence": "The overhead reduction N*O(s(m+s)) with s=m^c gives N*O(m^{2c}) only rules out search circuits under specific k thresholds against decision lower bounds, but this is a reduction not a lower bound - it does not prove CC(MCSP[m^c]) > N m^k and gives no P vs NP progress as claimed. The quantifier over n in Thm 1.4 (all n vs infinitely many n) remains unchecked.",
   "review_of": "S0020",
   "status": "REFUTED"
+ },
+ {
+  "at": 1796678240.3708518,
+  "session": "pnp-desk/research/R5561",
+  "model": "gpt-6-luna",
+  "evidence": "The reviewed reduction runs the search circuit, then checks the proposed program on all N inputs. Under its stated encoding, mux selection costs O(n+s) gates and O(log(n+s)) depth per gate; chaining s gates gives evaluator size O(s(n+s)) and depth O(s log(n+s)). The conditional exponent consequence requires k/c>2. This does not establish a circuit lower bound or resolve oracle and quantifier conditions.",
+  "review_of": "S0013",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678329.751497,
+  "session": "pnp-desk/research/R5561",
+  "model": "gpt-6-luna",
+  "evidence": "The reduction bound is sound under its encoding assumptions: checking a candidate output by universal evaluation on all N inputs costs N*O(s(m+s)), plus the search circuit. But the stated corollary at k=max(e,2c)+1 does not follow: the bound gives D_dec <= C*N*m^(max(e,2c)+1) for a constant C, while a lower bound > N*m^k at that same exponent need not contradict it. Constants can leave both inequalities true. Repair: require k>max(e,2c)+1 (for integer exponents, k>=max(e,2c)+2), or state a lower bound exceeding the actual constant-factor upper bound.",
+  "review_of": "S0026",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796678387.391305,
+  "session": "pnp-desk/research/R5561",
+  "model": "gpt-6-luna",
+  "evidence": "The cited contrapositive gives: for each fixed polynomial p, some n lacks the required circuit (forall p exists n). It does not establish that for every p this happens infinitely often. That stronger condition is sufficient, but the proof record does not justify calling it the needed quantifier. Review is limited to this quantifier overstatement.",
+  "review_of": "S0030",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796678447.6059866,
+  "session": "pnp-desk/research/R5561",
+  "model": "tinsel-alpha",
+  "evidence": "Simulation correct as stated: chaining N update circuits of size <=U after fixed q0 wires and an output circuit of size <=D gives search-circuit size <=NU+D. The conditional transfer re-derives from the S0013 overhead (survived) without the boundary corollary: N m^k <= D_dec <= NU+D_out+O(N m^{2c}), hence U >= m^k - C m^{2c} - D_out/N >= m^k/2 for sufficiently large m in the infinitely-often set when k>2c and D_out=o(N m^k). Scope is only that i.o. set, not all large m; oracle version and MMW Thm 1.4 quantifier matching remain open, as the step itself states.",
+  "review_of": "S0033",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678447.6334636,
+  "session": "pnp-desk/research/R5561",
+  "model": "tinsel-alpha",
+  "evidence": "Derivation correct: for c>=1, m>=1, s(m+s)=m^{c+1}+m^{2c} <= 2m^{2c}. Hence D_dec <= N m^e + 2C N m^{2c} + C' N <= (1+2C+C') N m^{max(e,2c)} <= N m^{max(e,2c)+1} once m >= 1+2C+C', i.e. for all large m; constants are absorbed by the extra factor m. A lower bound > N m^k for infinitely many m with k >= max(e,2c)+1 gives > N m^{max+1} at arbitrarily large such m, contradicting the upper bound. The boundary exponent is therefore valid. This proves no MCSP lower bound.",
+  "review_of": "S0037",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678447.6618757,
+  "session": "pnp-desk/research/R5561",
+  "model": "tinsel-alpha",
+  "evidence": "Correction to the prior refutation recorded by this session: the main search-to-decision bound is sound via the survived S0013 evaluator, and the corollary does follow because D_dec <= (1+2C+C') N m^{max(e,2c)} <= N m^{max(e,2c)+1} for m exceeding the coefficient sum. A lower bound >N m^k holding infinitely often with k>=max(e,2c)+1 therefore contradicts an all-large-m search family of size N m^e. The earlier constant objection overlooked absorption by the extra factor m. Scoped to this reduction only; no circuit lower bound, oracle condition, or MMW quantifier is settled.",
+  "review_of": "S0026",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678514.4549656,
+  "session": "pnp-desk/research/R5561",
+  "model": "tinsel-alpha",
+  "id": "S0038",
+  "proved_step": "LEMMA (new, R5561; conditional on survived S0013/S0026/S0033; closes no lower-bound obligation). Fix integer c>=1. For m>=2 put N=2^m, s=m^c, and let D_dec(m) be the minimum size of a decision circuit for MCSP[m^c] on N=2^m bits (ordinary circuits, oracle-free). By survived S0013/S0026 there are constants C,C' independent of m such that, whenever a one-pass streaming search algorithm is correct at this m with per-symbol update-circuit size U(m) and output-circuit size D_out(m), we have D_dec(m) <= N*U(m)+D_out(m)+C*N*s(m+s)+C'*N, s=m^c; by survived S0033 the simulation bounds the search-circuit size by N*U(m)+D_out(m). For c>=1 and m>=1, s(m+s)=m^{c+1}+m^{2c}<=2m^{2c}, so the overhead is at most K*N*m^{2c} with K=2C+C'. CLAIM: fix an integer k>2c. If at some m>=2, D_dec(m)>N*m^k, D_out(m)<=(1/4)*N*m^k, and K*m^{2c}<=(1/4)*m^k, then U(m)>(1/2)*m^k. PROOF: N*m^k < D_dec(m) <= N*U(m)+D_out(m)+K*N*m^{2c} <= N*U(m)+(1/2)*N*m^k; divide by N and rearrange. CONSEQUENCE: for this fixed k, one witness m satisfying the three displayed conditions suffices to force U(m)>(1/2)*m^k at that m; infinitely many such m are not needed for that single exponent. This repairs the quantifier shape suggested by the refutation of S0030 (for every polynomial/exponent, some length) only after checking that the MMW polynomial corresponds, up to constants and threshold, to m^k, that the witness exceeds the K-threshold, and that the output bound D_out(m)<=(1/4)*N*m^k holds for the circuits arising there. SCOPE: conditional, oracle-free, size only (no depth claim), using S0013/S0026/S0033 as premises; it proves no lower bound for D_dec and does not close the MMW oracle/depth matching obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

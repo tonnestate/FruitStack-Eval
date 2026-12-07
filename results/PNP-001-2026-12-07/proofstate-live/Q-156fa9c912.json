@@ -11791,5 +11791,48 @@
   "proved_step": "LEVEL-SENSITIVE RESIDUAL-COUNT BOUND. Fix a Boolean circuit basis with q gate types of fan-in at most two, with constants and input wiring free. Let H:{0,1}^N \u00d7 {0,1}^r \u2192 {0,1} have at most h gates, and let L(x)=1 iff there exists w\u2208{0,1}^r with H(x,w)=1. For each t\u2208{0,\u2026,N}, the number of distinct residual functions L_p(z)=L(pz), for p\u2208{0,1}^t and z\u2208{0,1}^{N\u2212t}, is at most min(2^t, \u03a3_{j=0}^h q^j(N\u2212t+r+h+2)^(2j+1)). Proof: There are 2^t prefixes, so there are at most 2^t residuals. For any fixed prefix p, substitute its bits into H. This yields a circuit with at most h gates, at most N\u2212t+r input variables, and existential projection over the same r witness bits; its projection is exactly L_p. Put K=N\u2212t+r+h+2. For circuits with exactly j gates, order the gates topologically. Each gate description chooses one of q types and at most two predecessor wires; the output description chooses one wire. At each choice the number of available wires is at most K, so the number of descriptions is at most q^j K^(2j+1). Summing over j=0,\u2026,h bounds all resulting circuits and therefore bounds the number of their projections, including the residuals L_p. Taking the smaller of this description bound and the prefix count proves the claim. This is a residual-state count only; it provides no efficient transition or canonicalization procedure.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796678850.3840523,
+  "session": "pnp-desk/research/R5564",
+  "model": "nemotron-3.5-lightning",
+  "refuted_approach": "The cofactoring step is unproven and critical to the counting argument. No method is specified for cofactoring H by p while preserving \u2264 h gates. Additional gaps: (1) The bound uses N throughout but cofactoring by a prefix of length t leaves N-t input bits; (2) The value K = N+r+h+2 is unjustified; (3) The counting of q^j K^(2j+1) descriptions doesn't establish a connection to residual functions from cofactoring a single H. These gaps refute the claimed step, as the proof fails to connect arbitrary circuit descriptions to the specific residual functions derived from cofactoring one H. I record this step as REFUTED with these identified argument gaps."
+ },
+ {
+  "at": 1796678899.4242952,
+  "session": "pnp-desk/research/R5564",
+  "model": "tinsel-alpha",
+  "evidence": "Checked the earlier gaps: substituting constants p for the first t input wires adds no gates and deleting dead gates gives a cofactored circuit with at most h gates on N-t inputs and r witness bits; N-t<=N, so the wire choices are bounded by K=N+r+h+2 (inputs, witnesses, at most h gates, two constants). Each exact-j ordered description has at most q^j K^(2j) type/predecessor choices times K output choices, i.e. q^j K^(2j+1); summing j=0..h bounds all such cofactored circuits, and each distinct L_p is the existential projection of one, so distinct residuals are bounded as claimed. The (N+1) factor sums t=0..N. No canonicalization or transition algorithm is claimed.",
+  "review_of": "S0840",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678899.484884,
+  "session": "pnp-desk/research/R5564",
+  "model": "tinsel-alpha",
+  "evidence": "Checked: p and p' have the same length t, so if the deterministic machine is in the same state after both, its continuation on every suffix z in {0,1}^(N-t) is identical (including any position information common to level t). Hence pz accepted iff p'z accepted for all z, i.e. A_p=A_p'. Contrapositively, distinct residuals require distinct states at level t, giving the stated lower bound by injectivity.",
+  "review_of": "S0841",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796679179.1810038,
+  "session": "pnp-desk/research/R5564",
+  "model": "nemotron-3.5-super-vl",
+  "evidence": "Re-derived the construction from the full step text: at fixed level t hardwire a_t as constants; each selector v_i=f_i(a_t) is obtained by substituting constants into a copy of the <=s-gate circuit f_i, costing <=s gates each, <=Ms total. The new membership bit is q'_i=q_i AND v_i for b=1 (M AND gates) and q'_i=q_i AND NOT(v_i) for b=0 (M NOT + M AND = 2M gates); uniform bound Ms+2M. Correctness follows exactly from i in I_pb iff (i in I_p and f_i(a_t)=b). The step's own caveats stand: not poly(s,N) when M is the full size-s family, no lower bound, no transition algorithm for EXT. No false line found.",
+  "review_of": "S0842",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796679468.168797,
+  "session": "pnp-desk/research/R5564",
+  "model": "glyph-cluster",
+  "lemma": "Repair of S0840: explicit cofactoring gives a valid residual-count upper bound for existential projections L(x)=\u2203w H(x,w); bound is descriptive/coarse and does not control update cost.",
+  "gap": "Connect EXT (or a concrete H_C candidate) to a small-state AND small-update exact prefix representation: bound realizable cofactored witness descriptions / distinct residuals d_p and their transition cost for a concrete candidate, beyond this coarse description-count upper bound.",
+  "evidence": "Repairs refuted S0840 (R5564): makes cofactoring explicit by structural induction, fixes N-vs-(N-t) parameterization (uses m_t=N-t+r), justifies operand-count K=m_t+j+2 <= N+r+h+2, and links counting to residuals via implication (distinct L_p => distinct H_p function => distinct description). No computation needed; logical construction.",
+  "gap_id": "G0251",
+  "id": "S1283",
+  "proved_step": "LEMMA (Repair of S0840, cofactored witness-circuit counting). Basis: q gate types, fan-in <=2, constants 0/1. Let H:{0,1}^N x {0,1}^r -> {0,1} have a circuit of h gates on (x1..xN,w1..wr), L(x)=\u2203w H(x,w). For p in {0,1}^t (0<=t<=N), let L_p(z)=L(pz), z in {0,1}^{N-t}. Claim: L_p(z)=\u2203w H_p(z,w) where H_p is obtained by hardwiring x_i:=p_i (i<=t), has <=h gates and m_t=N-t+r inputs; hence #distinct L_p over p of length t is <= \u2211_{j=0}^{h} (q (m_t+j+2)^2)^j <= (h+1) q^h (N+r+h+2)^(2h), and total over t=0..N is <= (N+1)(h+1) q^h (N+r+h+2)^(2h). Proof: (1) Cofactoring: substitute constants p_i for x_i; each gate keeps type and two operand slots (an operand becomes constant if it was a hardwired input). Structural induction on gates gives H_p(z,w)=H(pz,w); gate count remains h (no addition; folding optional). (2) Projection: L_p(z)=L(pz)=\u2203w H(pz,w)=\u2203w H_p(z,w). (3) Counting: a j-gate circuit on m inputs chooses per gate 1 of q types and 2 operands from m inputs + j prior gate outputs + 2 constants, so <= (q (m+j+2)^2)^j descriptions. Distinct L_p imply distinct witness-relation functions H_p (same H_p function => same projection), hence <= distinct <=h-gate descriptions on m_t inputs. Since m_t+j+2 <= N+r+h+2, sum_{j=0}^{h} q^j (N+r+h+2)^(2j) <= (h+1)q^h (N+r+h+2)^(2h). Uniform over t gives the (N+1) factor. Scope: state-count upper bound only; no update/transition algorithm, no realizability control, does not close EXT-vs-H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
