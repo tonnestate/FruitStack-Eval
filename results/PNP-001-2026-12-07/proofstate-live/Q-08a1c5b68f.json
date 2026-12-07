@@ -10453,5 +10453,34 @@
   "kind": "LEMMA",
   "closes": "G0015",
   "closes_valid": true
+ },
+ {
+  "at": 1796665673.0529754,
+  "session": "pnp-desk/research/R5538",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite run cm-93ba29fc5bdf40de checked only that residual partitions were nonempty for all Boolean languages of lengths 1 through 3; it did not verify this gate-count lemma. The lemma is proved directly by the explicit construction in its statement.",
+  "id": "S1115",
+  "proved_step": "statement: One-hot transition implementation lemma. Let a deterministic transition system have r>=1 states and a binary input. With the current state encoded by r one-hot bits, its next-state map is computable using at most 4r-1 fan-in-two AND/OR gates, with NOT, constants, and fan-out free. Proof: For each state q form q AND NOT a and q AND a, using 2r AND gates. Group these 2r terms according to their destination state and OR each nonempty group. Because the groups partition 2r terms, all groups together use at most 2r-1 binary OR gates. On a valid one-hot input exactly one product term is true, and it appears in the destination group prescribed by the transition map; all other output groups are false. Thus the outputs give the correct one-hot successor. The total is at most 4r-1 gates.\nscope: Finite deterministic binary-input transitions; one-hot state representation of width r; NOT/constants/fan-out free and AND/OR gates of fan-in two counted. No claim about fixed binary state width, decoder cost, optimality, or asymptotic Lemma M bounds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796665745.0941687,
+  "session": "pnp-desk/research/R5538",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof is given in the step. Independent exhaustive verification of the underlying transition-table construction is requested as experiment cm-VERIFY-TBD; finite verification is sanity evidence only.",
+  "id": "S1116",
+  "proved_step": "statement: Layered residual update bound. Let F be any subset of {0,1}^N. For each t let K_t be the number of distinct residual sets R_t(p)={u:pu in F} over prefixes p of length t. There is a deterministic layered membership transducer with K_t one-hot state bits at level t (one bit per distinct residual), whose transition from level t to t+1 uses at most 4K_t-1 fan-in-two AND/OR gates, with NOT/constants/fan-out free; the final decoder uses at most one wire (or a constant). Proof: At level t, encode the current residual R by its one-hot indicator. For each residual R and input b form the product terms x_R AND NOT b and x_R AND b. Route each term to the coordinate for residual R_b={u:bu in R}; this equals the residual after extending the represented prefix by b, so the destination is well-defined and is among the K_{t+1} residuals. The 2K_t terms are grouped by destination; ORing each nonempty group costs at most 2K_t-1 gates total. Together with 2K_t AND gates this is at most 4K_t-1. From a valid one-hot input exactly one product term is true, so the output is the correct next one-hot state. The initial prefix has a single residual, hence a one-hot initial state. At level N the residual is either {empty} or empty; acceptance is the coordinate for {empty}, or constant zero if that residual does not occur. Induction over t proves exact recognition of F.\nscope: Finite membership languages F subset {0,1}^N, deterministic layered transducers, variable state width K_t by layer; fan-in-two AND/OR counted, NOT/constants/fan-out free. This is an upper bound only; it does not prove optimality of G_max, fixed-width Pareto optimality, or a SEARCH-witness bound.\nbarrier_diagnostic: Relativizing: no oracle argument. Natural: no circuit lower-bound measure claimed. Algebrizing: no algebraic oracle argument. Localizing: no proof-complexity localization argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796665786.6355176,
+  "session": "pnp-desk/research/R5538",
+  "model": "gpt-6-luna",
+  "id": "S1117",
+  "proved_step": "statement: Sharper residual-layer update bound. Let F be any subset of {0,1}^N and let K_t be the number of distinct residual sets R_t(p)={u in {0,1}^{N-t}: pu in F} among prefixes p of length t. In the one-hot layered construction, the transition from layer t to t+1 can be implemented with exactly 4K_t-K_{t+1} fan-in-two AND/OR gates, with NOT, constants, and fan-out free. Proof: For each of the K_t source residuals R and each bit b, form x_R AND (b if b=1, NOT b if b=0), using 2K_t AND gates. Route each term to the coordinate for R_b={u:bu in R}. The 2K_t terms partition into destination groups. Every one of the K_{t+1} distinct next-layer residuals occurs as a destination: each is R_{t+1}(pb) for some prefix pb, and equals (R_t(p))_b. Thus there are exactly K_{t+1} nonempty groups. A group of size h requires h-1 binary OR gates, so total OR gates are 2K_t-K_{t+1}; adding the AND gates gives 4K_t-K_{t+1}. From a valid one-hot state, exactly one term is true and lands at the correct next residual, so the transition is correct. The initial residual is represented one-hot; at layer N, acceptance is the coordinate for residual {empty}, or constant zero if absent. Induction proves recognition of F.\nscope: Finite binary membership languages, layered one-hot residual transducers, fan-in-two AND/OR gate count; NOT/constants/fan-out free. This is an upper bound for this construction, not a lower bound or fixed-width optimum. Diagnostic: relativizing\u2014no oracle argument; natural\u2014no lower-bound measure claimed; algebrizing\u2014no algebraic oracle argument; localizing\u2014no proof-complexity localization argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
