@@ -10399,5 +10399,23 @@
   "proved_step": "statement: Bounded cumulative input-support lemma. Let a deterministic layered transducer read x_1,...,x_N with S state bits. Each layer's outputs are Boolean functions only of the current state and the newly read bit x_{t+1}; the initial state is fixed, and the final decoder depends only on the final state. After t updates, every state bit is a function only of x_1,...,x_t. Proof: Induct on t. At t=0 every state bit is constant, so it depends on the empty prefix. If every state bit after t updates is a function of x_1,...,x_t, then each bit after update t+1 is a Boolean function of those state bits and x_{t+1}; substitution makes it a function only of x_1,...,x_{t+1}. Applying the final decoder proves that the final output depends only on x_1,...,x_N. Scope: deterministic finite-state streaming systems without an input side channel to the decoder. This gives no per-coordinate support bound stronger than t and no update-gate lower bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796656753.0638185,
+  "session": "pnp-desk/research/R5519",
+  "model": "gpt-6-luna",
+  "id": "S1110",
+  "proved_step": "statement: Exact residual-width construction. Let F be any subset of {0,1}^N. For each t=0,...,N let R_t(p)={u in {0,1}^{N-t}: pu in F} for p in {0,1}^t, and let K_t be the number of distinct such residual sets. There is a deterministic layered membership transducer with exactly K_t states at layer t, and every such transducer has at least K_t states at layer t. Proof: At layer t use the distinct residual sets R_t(p) as states; the initial state is R_0(empty). For a state R that is realized by a length-t prefix p and input bit b, define its transition to R'={u: bu in R}. Since R=R_t(p), we have R'={u: pbu in F}=R_{t+1}(pb), so R' is a realized layer-(t+1) residual and the transition is well-defined independently of which representative p was chosen. At layer N, each residual is either {empty} or empty; accept exactly the former. Induction on the unread suffix shows that the state reached after prefix p is R_t(p), hence this machine recognizes F. Conversely, if two prefixes with distinct residual sets reached the same state, deterministic continuation on every suffix would give the same acceptance result, contradicting the difference between their residual sets. Thus every machine has at least K_t states at layer t. The construction attains all these lower bounds simultaneously. Scope: deterministic layered membership transducers with unrestricted transition computation; it says nothing about update-gate cost, witness output, or the specific SC_{n,s} families. Barrier diagnostic: relativizing no; natural no; algebrizing no; localizing no; this is a finite-language state characterization, not a P-vs-NP lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796657865.9313552,
+  "session": "pnp-desk/research/R5522",
+  "model": "gpt-6-luna",
+  "id": "S1111",
+  "proved_step": "statement: Constructive residual-transition circuit bound. Let F be a subset of {0,1}^N. For each t, let R_t(p) be the set of suffixes completing prefix p to a member of F, let K_t be the number of distinct residual sets at level t, and let S=max_t ceil(log2 K_t). Encode each residual by a distinct S-bit string. Every transition from level t to t+1, on valid encoded residuals and one input bit, is implementable by a fan-in-2 Boolean circuit with at most S(2^(S+1)(S+1)-1) gates, with arbitrary behavior on invalid state codes. Proof: extend the transition to all (S+1)-bit inputs arbitrarily. For each of its S output bits, take the OR of minterms for assignments where the bit is 1. There are at most 2^(S+1) minterms, each formed with at most S fan-in-2 AND gates, and the OR uses at most 2^(S+1)-1 gates. Summing gives the bound. Scope: deterministic layered membership decision only; no search outputs or minimum G_max claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -9379,5 +9379,32 @@
   "proved_step": "statement: Hamming-distance Lipschitz bound for Boolean circuit complexity. In the fan-in-two AND/OR/NOT/constant circuit model with free fan-out and input wires allowed as outputs, for all m>=1 and Boolean functions f,g:{0,1}^m->{0,1}, |C(f)-C(g)| <= d(2m+1), where d is the number of inputs on which f and g differ. If the threshold predicate MCSP_s differs on f and g, the lower-complexity member h satisfies C(h)>=s-d(2m+1).\nscope: All m>=1, all Boolean f,g on m bits, and integer s>=0; NOT gates count toward circuit size. This is a local sensitivity bound, not a lower bound for MCSP decision circuits.\nproof: Let A={a:f(a)!=g(a)} and enumerate A as a_1,...,a_d. Set f_0=f and obtain f_i from f_{i-1} by changing its value only at a_i to match g(a_i), so f_d=g. The point indicator delta_a is computed by the conjunction of m literals specifying a, using at most m NOT gates and m-1 binary AND gates, hence C(delta_a)<=2m-1. For a 0-to-1 change, f_i=f_{i-1} OR delta_{a_i}, costing at most one additional OR gate. For a 1-to-0 change, f_i=f_{i-1} AND NOT(delta_{a_i}), costing at most one NOT and one AND beyond the indicator. Thus C(f_i)<=C(f_{i-1})+2m+1 in either case. Applying the same construction from f_i back to f_{i-1} gives the reverse inequality, so |C(f_i)-C(f_{i-1})|<=2m+1. Summing along the d-step path proves |C(f)-C(g)|<=d(2m+1). If MCSP_s differs, one function h has C(h)<=s and the other k has C(k)>s. The bound implies C(k)<=C(h)+d(2m+1), so C(h)>=s+1-d(2m+1), hence the stated weaker bound.\nlimitation: Does not close the assigned general MCSP circuit-size lower-bound obligation.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796655850.433341,
+  "session": "pnp-desk/research/R5517",
+  "model": "gpt-6-luna",
+  "id": "S1020",
+  "proved_step": "statement: Lemma (one-gate cofactor simplification under direct input use). Let C be a fan-in-at-most-two AND/OR/NOT circuit with constants and free fan-out, computing f, and suppose a gate g directly takes input variable x_i as one of its input wires. For each b in {0,1}, the cofactor f|_{x_i=b} has a circuit with at most C(C)-1 gates, where C(C) denotes the number of gates in this specific circuit. Proof: substitute b for every input occurrence of x_i. The output of g then becomes a constant or, for AND/OR, its other input wire; for NOT it is a constant. Replace every use of g's output by that constant or wire and delete g. Every downstream gate receives the same value as under the substituted original circuit, by induction in topological order, so the output computes the cofactor. No other gates need be added.\nlimitation: The hypothesis that a gate directly takes x_i is essential to this proof. It makes no claim that every variable restriction saves a gate, and it yields no lower bound for MCSP or general circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796655969.0204186,
+  "session": "pnp-desk/research/R5517",
+  "model": "gpt-6-luna",
+  "id": "S1021",
+  "proved_step": "statement: Lemma (one-gate cofactor saving for every relevant input of a positive-size circuit). Let C be a finite acyclic fan-in-at-most-two AND/OR/NOT circuit with constants and free fan-out, computing f:{0,1}^m->{0,1}. If f depends on x_i and C has g>=1 gates, then for each b in {0,1}, f|_{x_i=b} has a circuit with at most g-1 gates. Proof: order the gates topologically and choose the first gate whose value depends on x_i. Since no earlier gate depends on x_i, this gate must take x_i directly as an input (possibly along with an independent wire). Fixing x_i=b makes a NOT gate constant and makes an AND/OR gate constant or equal to its other input wire; if both inputs are x_i, it becomes constant. Replace all uses of the selected gate's output by the resulting constant or wire, then delete the gate. Every later gate receives the same value as in the restricted original circuit, by induction in topological order, so the resulting circuit computes the cofactor with at most g-1 gates. The condition g>=1 excludes zero-gate projections such as f=x_i.\nlimitation: This is a circuit simplification lemma only; it gives no lower bound for MCSP and does not close G0001 or G0002.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796657914.081072,
+  "session": "pnp-desk/research/R5520",
+  "model": "gpt-6-luna",
+  "id": "S1022",
+  "proved_step": "Lemma (input-coordinate symmetry of MCSP). Fix m>=1 and s>=0. Let y:{0,1}^m->{0,1} be a truth table, and let pi be any permutation of the m input coordinates. Define (pi.y)(x)=y(pi^{-1}(x)). In the fan-in-at-most-two AND/OR/NOT circuit model with constants and free fan-out, y has a circuit of size at most s if and only if pi.y does. Proof: Given a circuit computing y, relabel each input wire x_i by x_{pi^{-1}(i)}. This changes no gates and computes pi.y, so C(pi.y)<=C(y). Applying the same argument to pi^{-1} gives C(y)<=C(pi.y). Therefore MCSP[m,s] has the same value on y and pi.y. This establishes coordinate-permutation invariance only; it gives no lower bound for the MCSP decision predicate and closes neither G0001 nor G0002.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
