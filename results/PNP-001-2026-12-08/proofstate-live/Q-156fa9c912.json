@@ -11962,5 +11962,66 @@
   "kind": "LEMMA",
   "closes": "Q-156fa9c912",
   "closes_valid": true
+ },
+ {
+  "at": 1796704983.4608967,
+  "session": "pnp-desk/research/R5604",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive quantified-set identity, with all quantifiers and prefix lengths explicit. The exact proof is included in the statement. No algorithmic cost or P\u2260NP consequence is claimed.",
+  "id": "S1294",
+  "proved_step": "Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be any Boolean verifier, and define L={x:\u2203w H(x,w)=1}. For each prefix p, define L_p={z\u2208{0,1}^{N\u2212|p|}:pz\u2208L}. Then L_p={z:\u2203w H(pz,w)=1}, and for b\u2208{0,1}, L_{pb}={z:bz\u2208L_p}. Proof: Expand membership in L_p: z\u2208L_p iff pz\u2208L iff \u2203w H(pz,w)=1, which proves the first equality. For the second, z\u2208L_{pb} iff pbz\u2208L iff bz\u2208L_p. This holds for every prefix including the empty prefix and full-length prefixes. It is an exact prefix-cofactor identity for a fixed verifier; it does not bound how to compute the existential projection or its transition cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796705110.0621815,
+  "session": "pnp-desk/research/R5604",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof by representative witnesses and output OR, followed by literal input substitution. It is a scoped repair of the representation claim: transition existence and circuit size are proved, while duplicate detection and actual transition computation remain open.",
+  "id": "S1295",
+  "proved_step": "Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be computed by a fan-in-two circuit of h gates. For each prefix p, define d_p as the number of distinct functions z\u21a6H(pz,w), w\u2208{0,1}^r. Then the residual L_p(z)=\u2203w H(pz,w) has a fan-in-two circuit of at most d_p(h+1)-1 gates. Its next residual L_{pb}(z)=L_p(bz) is obtained from a circuit for L_p by substituting b for its first suffix input, with no increase in gate count. Proof: Choose one representative witness for each distinct function in the definition of d_p, substitute its witness bits into H, and OR the resulting d_p outputs with a binary tree. The OR is true exactly when some witness makes H true, so it computes L_p and uses at most d_p h+(d_p-1) gates. For the transition identity, L_{pb}(z)=\u2203w H(pb z,w)=\u2203w H(p(bz),w)=L_p(bz); substitution into a circuit for L_p preserves its gates. This is a representation and cofactor construction only; it does not assert an efficient method for finding representatives or computing d_p.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0004",
+  "closes_valid": true
+ },
+ {
+  "at": 1796705163.8984923,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1294: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The submitted Lean file was rejected. Lean reported that `simp` made no progress and `omega` could not prove several length goals, so the claim has not been kernel-verified. (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796705304.031853,
+  "session": "pnp-desk/research/R5604",
+  "model": "gpt-6-luna",
+  "lemma": "Finite exhaustive diagnostic: for every Boolean verifier H:{0,1}^2\u00d7{0,1}\u2192{0,1}, each one-bit next residual set is exactly the set of cofactors of the current witness-residual set. This checks only the set identity, not the cost of deduplication for succinct circuits.",
+  "gap": "The transition-cost obligation remains: explicit truth-table deduplication is potentially exponential in remaining suffix length, and no polynomial update for the EXT decision circuit has been established.",
+  "refuted_approach": "Inferring efficient duplicate detection for succinct circuit descriptions from the finite exhaustive set-identity check; that check does not address the cost of testing functional equality of circuit cofactors.",
+  "gap_id": "G0253"
+ },
+ {
+  "at": 1796705354.7527862,
+  "session": "pnp-desk/research/R5604",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction and proof from enumerating all 2^r witnesses. The procedure maintains witness-indexed cofactors and preserves duplicates, so it avoids the unresolved functional-equivalence/deduplication problem. Bound is explicit and exponential; no MCSP lower bound or polynomial update follows.",
+  "id": "S1296",
+  "proved_step": "statement: EXPLICIT WITNESS-LIST COFACTOR UPDATE. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be computed by a fan-in-two circuit of h gates. For each prefix p of length t\u2264N, define L_p(z)=\u2203w H(pz,w), where z has length N\u2212t. There is a representation of L_p as an OR of at most 2^r fan-in-two circuits, each of size at most h, and a transition from the representation at p to one at pb can be performed by cofactoring every listed circuit at its first suffix input, with no equivalence testing or deduplication. The explicit OR representation has at most 2^r(h+1)\u22121 gates. Proof: List all witnesses w\u2208{0,1}^r. For each w, substitute its bits into H and the fixed prefix p, obtaining a circuit for z\u21a6H(pz,w), with at most h gates. Their OR is exactly L_p by the definition of existential quantification, and an OR tree on at most 2^r outputs adds at most 2^r\u22121 gates. For b\u2208{0,1}, cofactoring each listed circuit at its first remaining input yields z\u21a6H(pb z,w); the list therefore represents L_pb. Cofactoring changes no gate count, and the algorithm can preserve duplicate entries, so it performs no circuit equivalence tests. Explicitly materializing the list costs O(2^r(h+1)) size/work per rebuilt representation; this is exponential in witness length and does not establish a polynomial-time EXT transition.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE",
+  "closes": "G0253",
+  "closes_valid": false
+ },
+ {
+  "at": 1796705532.4653854,
+  "session": "pnp-desk/research/R5604",
+  "model": "gpt-6-luna",
+  "evidence": "Complete induction on the topological gate order; this structural identity requires no computational evidence.",
+  "id": "S1297",
+  "proved_step": "statement: UNIQUE TRANSCRIPT PROJECTION FOR TOPOLOGICAL CIRCUITS. Let C:{0,1}^N\u2192{0,1} be a fan-in-two Boolean circuit with h gates in a fixed topological order, and let y=(y_1,\u2026,y_h) encode one output bit per gate. Define H_C(x,y)=C_out(x,y) \u2227 \u2227_{i=1}^h (y_i \u2194 g_i(x,y_1,\u2026,y_{i\u22121})), where each g_i is gate i's operation on its predecessors and C_out is the designated output wire (or input bit for a zero-gate circuit). For every x there is exactly one y satisfying all gate-consistency equations: the recursively evaluated gate-value vector y_C(x). Thus H_C(x,y_C(x))=C(x), H_C(x,y)=0 for y\u2260y_C(x), and \u2203y H_C(x,y)=C(x). Given C and x, y_C(x) and H_C(x,y_C(x)) are computable in O(h) gate evaluations. Proof: Induct on i. Once x and y_1,\u2026,y_{i\u22121} are fixed, the equation for y_i forces the unique value g_i(x,y_1,\u2026,y_{i\u22121}); induction determines exactly one full vector y. Substituting it satisfies every consistency conjunct and leaves the designated output equal to C(x). Every other vector has a first index where it differs from the forced vector, so its corresponding consistency equation fails. Therefore existentially quantifying y yields C(x). This applies only to transcripts of a fixed deterministic circuit; it does not eliminate the existential quantification over circuit descriptions in EXT or give a transition-cost bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

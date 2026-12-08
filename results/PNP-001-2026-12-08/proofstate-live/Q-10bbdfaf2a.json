@@ -9639,5 +9639,50 @@
   "proved_step": "statement: Lemma (MCSP single-bit sensitivity boundary). Fix m>=1 and s>=0. Let F_s:{0,1}^{2^m}->{0,1} be the predicate that the represented m-bit Boolean function has a fan-in-at-most-two circuit over AND, OR, NOT, constants 0,1, with free fan-out, of size at most s. If F_s(z) differs from F_s(z xor e_i) for any truth-table coordinate i, then the function represented by z has circuit size at most s+2m+4. Consequently, with B(m,t)=sum_{g=0}^t (m+g+2)[3(m+g+2)^2]^g, the number of such sensitive z is at most B(m,s+2m+4). Proof: The two neighboring truth tables have opposite F_s values, so one endpoint, call it h, has a circuit of size at most s. The other endpoint z differs from h only at input a_i. Its singleton indicator is the width-m minterm for a_i, built with at most m NOT gates and m-1 AND gates. XOR this indicator with h using (h OR q) AND NOT(h AND q), which uses four additional gates (OR, AND, NOT, AND). Thus the changed endpoint has size at most s+(2m-1)+4=s+2m+3, hence at most s+2m+4. By the circuit description-count bound, at most B(m,s+2m+4) distinct functions satisfy that size bound, proving the consequence. Scope is exactly the stated model; this is a local sensitivity bound, not a lower bound for F_s.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796702939.2918646,
+  "session": "pnp-desk/research/R5600",
+  "model": "gpt-6-luna",
+  "id": "S1039",
+  "proved_step": "Let f:{0,1}^n\u2192{0,1}, let I be a set of k distinct input coordinates, and for each assignment a\u2208{0,1}^I let f_a be the residual function on the other coordinates. If each f_a has a fan-in-two AND/OR/NOT circuit with constants and free fan-out of size s_a, then C(f) \u2264 \u03a3_a s_a + 4(2^k\u22121). Proof: Build a full binary decision tree on the coordinates in I. At leaf a, use a circuit for f_a. At each internal node, combine its two child outputs with the mux construction of S0876, costing at most four gates. A full binary tree with 2^k leaves has 2^k\u22121 internal nodes, so the total is at most the sum of leaf circuit sizes plus 4(2^k\u22121). Pointwise, the tree follows the input\u2019s assignment on I and outputs the corresponding residual value, hence computes f. Consequently, if C(f)=S, some residual satisfies C(f_a) \u2265 (S\u22124(2^k\u22121))/2^k. This is an exact heterogeneous cofactor bound; it supplies no MCSP lower bound by itself.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796703071.731246,
+  "session": "pnp-desk/research/R5600",
+  "model": "gpt-6-luna",
+  "id": "S1040",
+  "proved_step": "Let m\u22651 and let y be a Boolean function on {0,1}^m\\{u} for some u\u2208{0,1}^m. Let g_b be the total function agreeing with y off u and taking value b at u. In fan-in-two AND/OR/NOT circuits with constants and free fan-out, C(g_b)\u2264C(g_{1-b})+2m+3. Proof: Take a minimum circuit for g_{1-b}. Let P_u be the minterm that is 1 exactly at u, formed using at most m\u22121 binary AND gates and at most m NOT gates. The function g_b is g_{1-b} XOR P_u. Compute this as (g_{1-b} OR P_u) AND NOT(g_{1-b} AND P_u), using four additional gates: one OR, one AND, one NOT, and one AND. The total additional cost is at most (m\u22121)+m+4=2m+3. This holds for either b and every partial table y; it relates the two completion complexities but gives no lower bound on either one or on MCSP\u2019s decision circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796703106.2783277,
+  "session": "pnp-desk/research/R5600",
+  "model": "gpt-6-luna",
+  "id": "S1041",
+  "proved_step": "Let m\u22651, let C be minimum circuit size over fan-in-two AND/OR/NOT circuits with constants and free fan-out, and let F_s(g)=1 iff C(g)\u2264s. For any partial truth table y on {0,1}^m\\{u}, let g_0,g_1 be its two completions. If F_s(g_0)\u2260F_s(g_1), then s\u2212(2m+3)<min(C(g_0),C(g_1))\u2264s. Proof: Relabel if needed so C(g_0)\u2264s<C(g_1). The accepted completion gives min\u2264s. By the explicit one-entry correction construction, C(g_1)\u2264C(g_0)+2m+3\u2264s+2m+3. Since C(g_1)>s, C(g_0)\u2265C(g_1)\u2212(2m+3)>s\u2212(2m+3); hence the minimum, which is C(g_0), lies in the claimed band. This identifies the complexity band supporting essential coordinates of F_s, but does not lower-bound the circuit size of F_s.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796703307.9557688,
+  "session": "pnp-desk/research/R5600",
+  "model": "gpt-6-luna",
+  "id": "S1042",
+  "proved_step": "Completion-count lemma. Fix m\u22651, N=2^m, the fan-in-at-most-two {AND, OR, NOT, 0, 1} circuit model with free fan-out, and s\u22650. Let B(m,s)=\u03a3_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. For any partial truth table p fixing q distinct coordinates, at most min(2^{N\u2212q}, B(m,s)) of its completions have circuit complexity at most s. Therefore at least max(0, 2^{N\u2212q}\u2212B(m,s)) completions have complexity greater than s; in particular, a high-complexity completion exists if B(m,s)<2^{N\u2212q}. Proof: S0870 bounds the number of total truth tables computed by circuits of at most s gates by B(m,s). Each such total truth table determines at most one completion compatible with p. There are exactly 2^{N\u2212q} completions, so the claimed upper and lower bounds follow. This is a density/existence consequence, not a lower bound on the circuit complexity of the MCSP predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796703382.5062568,
+  "session": "pnp-desk/research/R5600",
+  "model": "gpt-6-luna",
+  "id": "S1043",
+  "proved_step": "Self-contained completion-count lemma. Fix m\u22651, N=2^m, and the fan-in-at-most-two basis {AND, OR, NOT, 0, 1}, with free fan-out. Put B(m,s)=\u03a3_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. For any partial truth table fixing q distinct positions, at most min(2^(N\u2212q), B(m,s)) of its completions are computed by circuits of at most s gates. Proof: For a circuit with exactly g gates, order its gates topologically. Each gate has at most three operation choices (AND, OR, NOT), and each has at most (m+g+2)^2 choices of incoming wires, counting primary inputs, constants, and earlier gates; this overcounts NOT gates and permits invalid descriptions, which is safe for an upper bound. The output has at most m+g+2 choices. Thus there are at most (m+g+2)[3(m+g+2)^2]^g descriptions. Summing over g\u2264s bounds the number of computed total truth tables by B(m,s). Each total truth table contributes at most one completion compatible with the fixed positions, while there are 2^(N\u2212q) completions altogether. This yields the claim. It is an existence/counting fact about low-complexity truth tables, not a lower bound on the circuit complexity of MCSP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
