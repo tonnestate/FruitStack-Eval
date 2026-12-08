@@ -161,6 +161,50 @@ Let B be a common basis of the core (r = |K| − δ), A_B invertible, x_B its po
   Provenance: related to T363 `retract_identity` (one direction) and the exchange algorithm of FINAL 10.6b; novelty of the
   multi-direction form not checked. OFFEN, nicht WIDERLEGT.
 
+## 6b. Owner extension (2026-12-08): cycle theorem for basis-preserving compensations (checked by Claude)
+
+𝒵(P) = {z ∈ F₂^r : z ⊙ Pz = 0}. G_P is the directed graph with arcs i → j ⇔ p_ij = 1 (i ≠ j), and L = {i : p_ii = 0}.
+
+**Theorem 365.9 (BEWIESEN, owner; checked).** 𝒵(P) ≠ {0} ⇔ L ≠ ∅ ∨ G_P has a directed cycle. A witness is constructed
+deterministically:
+- if L ≠ ∅, take e_i with i ∈ L;
+- otherwise take 1_C for a shortest directed cycle C (BFS from every vertex, O(r(r + e)) ⊆ O(r³)).
+
+The compensation is x' = x_B ⊕ A_B^{-1}1_C.
+- (⇒) If all p_ii = 1 on T, every i ∈ T has odd, hence positive, out-degree in G_P[T], so G_P[T] has a cycle.
+- (⇐) A shortest cycle has no chord, since a chord u → w with w ≠ succ(u) closes a shorter cycle; a reverse arc gives a
+  2-cycle. So each vertex has induced out-degree exactly 1, and P_CC1_C = 1_C + 1_C = 0.
+
+**Corollary 365.10 (minimal supports, BEWIESEN).** The inclusion-minimal nonempty admissible supports are exactly:
+- singletons {i} with p_ii = 0;
+- chordless directed cycles all of whose vertices have p_ii = 1. Any proper subset of such a cycle leaves a vertex with
+  out-degree 0 and diagonal 1, so the cycles are minimal.
+
+**Proposition 365.11 (coordinate elimination, BEWIESEN).** Let C* be the set of vertices on directed cycles and R the set of
+vertices that can reach L ∪ C*. Then i ∉ R ⇒ z_i = 0 for all z ∈ 𝒵(P). Proof: an active vertex with diagonal 1 has an active
+out-neighbour; following these ends in L or closes a cycle. Cost O(r + e) by SCCs and reverse reachability. R is already a fixed
+point, since cycle vertices reach themselves.
+
+**Corollary 365.12 (unique basis point, BEWIESEN).** If L = ∅ and G_P is acyclic, then 𝒵(P) = {0}. x_B is then the only core
+point satisfying the r basis clauses, and the core (hence F, by FINAL 10.6b) is satisfiable ⇔ x_B satisfies all core clauses.
+This holds independently of δ. It is a sufficient criterion that depends on the chosen basis B.
+
+**Proposition 365.13 (continuation rule, BEWIESEN; generalised by Claude).** For any fixed partial support, write z = 1_S + w
+with supp w ⊆ S̄; S need not be admissible. Then z ∈ 𝒵(P) ⇔
+- (P_SS1_S) ⊕ P_{S,S̄}w = 0 (affine in w), and
+- w ⊙ P′w = 0 with P′ = P_{S̄S̄} + diag(P_{S̄,S}1_S).
+
+Proof: for i ∈ S the condition is (Pz)_i = 0; for i ∈ S̄ use w_i c_i = w_i·c_i·w_i (w_i² = w_i). For admissible S = C the
+affine part is P_{C,C̄}w = 0 (owner's form). Fixing variables keeps the class "w ⊙ P′w = 0 plus affine conditions"; only the
+diagonal and the affine conditions change; off-diagonal entries stay unchanged.
+
+**Exact residual (Claude).** 365.9–365.12 decide and construct within 𝒵(P) alone. The core is 𝒵(P) ∩ (δ OR-conditions
+uᵀz = 1 ∨ vᵀz = 1 for violated clauses, (uᵀz)(vᵀz) = 0 for satisfied uncertified clauses). After 365.13 the affine
+conditions also enter. The cycle theorem does not extend directly to 𝒵(P) ∩ {affine conditions}: an admissible cycle need not
+satisfy them, and the shortest-cycle argument has no affine analogue. The open interaction is therefore the even-support
+condition intersected with affine and OR-conditions. Novelty of 365.9–365.13 against the corpus not checked. OFFEN, nicht
+WIDERLEGT.
+
 ## 7. Status
 
 - 365.1, 365.2, 365.3: BEWIESEN (Claude derivation; owner checked 365.1/365.2/365.3). 365.4 = FINAL Thm 10.6b (corpus). 365.5–365.8: owner, checked by Claude.
@@ -180,3 +224,11 @@ Let B be a common basis of the core (r = |K| − δ), A_B invertible, x_B its po
 - 2026-12-08 T365 §6a: basis exchange via D = A_B^{-1}; joint compensation z ⊙ (Pz) = 0 plus δ uncertified conditions is an exact
   (equisatisfiable) normal form of the core; support form P_TT 1_T = 0 (even condition). Residual = even-support condition × δ
   OR-conditions. OFFEN.
+- 2026-12-08 T365 §6a transfer (owner, checked by Claude): q(z ⊕ h) = q(z) ⊕ (z ⊙ Ph) ⊕ (h ⊙ Pz) ⊕ (h ⊙ Ph) over F₂, any P
+  (no symmetry). With s = Pz and q stored and P column-sparse, a single exchange h = e_j touches only i = j and i ∈ supp(P_{:,j}):
+  O(1 + nnz(P_{:,j})); a k-sparse h costs O(k + Σ_{j∈supp h} nnz(P_{:,j})). The δ uncertified linear forms update the same way.
+  Engineering transfer to RustedDuck (incremental GF(2) validation), not implemented; provenance = classical incremental syndrome
+  maintenance (bit-flipping decoders / local search break counts), no novelty claimed. No complexity consequence.
+- 2026-12-08 T365 §6b: cycle theorem 𝒵(P) ≠ {0} ⇔ L ≠ ∅ ∨ cycle in G_P (constructive, O(r³)); minimal supports = diag-0
+  singletons or chordless all-diag-1 cycles; elimination outside R; unique-point criterion (L = ∅, acyclic) decides the core via x_B;
+  continuation rule for any fixed partial support (BEWIESEN, owner + Claude). Residual: 𝒵(P) ∩ affine ∩ OR-conditions. OFFEN.
