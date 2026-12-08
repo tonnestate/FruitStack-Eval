@@ -410,7 +410,66 @@ Setting as §11.4; linear homotopy F_t = (1−t)F₀ + tF₁.
   Logic: MI-21′ ⇒ P = NP; the converse is not proved for Φ (under P = NP, Φ could still be exponential). The missing proof of MI-21′ therefore says nothing about other routes. Withdrawn (Claude, 2026-12-08): every earlier statement in this file, the consolidation notes or memory that MI-21′ is the single/last obligation of the programme.
   MI-21′ must not be called the last open obligation of the whole programme, only the open obligation of this constructive route. Existence routes already investigated stay documented (memory pnp001_existence_routes_covered_2026-12-08); no new reconstruction loop.
 
+### 11.6 Joint composition: saturation + factorisation + compensation + rounding (owner order, 2026-12-08)
+
+- **C1 (BEWIESEN, cited).** Factorisation: SAT(F) ⇔ ∧_i SAT(B_i), witnesses compose (T271.3; UNIFIED §10). Work per block.
+- **C2 (BEWIESEN, cited).** Additive saturation over ℤ: {y ∈ ℤⁿ : Ay = 1} = y₀ + Λ via HNF/SNF in poly time; empty ⇒ UNSAT, sound (T230, T232 SNF).
+- **C3 (BEWIESEN, new, elementary).** On the saturated affine space V = y₀ + ker_ℝ A the clause residuals vanish exactly. With E_V(y) = ½Σ_i (y_i² − y_i)²: E_V(y) < 1/72 ⇒ max_i |y_i² − y_i| < 1/6 ⇒ |y_i − x_i| ≤ 2·max|r| (rounding lemma §11.4) ⇒ |Σ_{i∈c} x_i − 1| < 1 ⇒ x ⊨ F. General clause size s: threshold ε < 1/(2s), i.e. E_V < 1/(8s²). Improves 1/98 → 1/72 for s = 3.
+- **C4 (BEWIESEN, cited).** Free coordinates: dim V = d = n − rank A ≤ ⌊n/2⌋ (T261.1, twin-free hypothesis). Polar contraction (T363 §23.19) reduces d bijectively where its criterion holds.
+- **Composition (BEWIESEN).** C1–C4 give in poly time, per block: SAT ⇔ ∃z ∈ ℝ^d: max_i |Q_i(z)| < 1/6, Q_i(z) = y_i(z)² − y_i(z) quadratic in d ≤ n/2 unknowns (n equations). Rounding gives the witness in O(n).
+- **Scope (exact).** The composition is a polynomial-time **equivalence** between Positive Exact-One and constant-accuracy feasibility of n real quadratic equations in ≤ n/2 unknowns. It is not a decision procedure. **Not established:** polynomial-time decidability of that feasibility question. This is the unproved inference of this composition only; it is not claimed necessary for Positive Exact-One ∈ P, and nothing is refuted. No nonconstructive existence argument arises from C1–C4.
+
+- **Componentwise tolerance (owner, 2026-12-08; checked).** F ∈ SAT ⇔ ∃y ∈ ℝⁿ: |y_i² − y_i| ≤ 1/6 ∀i and |y_a + y_b + y_c − 1| ≤ 1/6 ∀ clauses. Proof of ⇐: |y² − y| ≤ ε < 1/4 gives |y − x| ≤ δ(ε) = (1 − √(1 − 4ε))/2 (exact root bound); δ(1/6) = (1 − 1/√3)/2 ≈ 0.2113. Then |Σ_c x − 1| ≤ 3δ + 1/6 ≈ 0.801 < 1, so Σ_c x = 1. BEWIESEN. (The cruder bound |y − x| ≤ 2ε of §11.4 would give 7/6 and does not suffice here.) Discrete–continuous equivalence and rounding: closed, not to be reinvestigated (owner).
+
+### 11.7 Joint potential for continuous and algebraic evolution (owner, 2026-12-08; checked by Claude)
+
+Gate residuals on the reduced T363 system: r_Bool = x² − x, r_AND = z − xy, r_XOR = z − x − y + 2xy, r_OR = z − x − y + xy, plus Exact-One clauses; E_H = ½ Σ_j r_j². S = variables + gates = poly(N).
+- **Bit complexity (BEWIESEN).** Dyadic grid G_D ⊂ [0,1]^S, D = 2^{⌈log₂(16LS)⌉}; state length O(S log S). L = 1 + 5g: owner's bound, order O(S) plausible, constant not re-derived by Claude.
+- **Grid descent (BEWIESEN).** y_{t+1} = Proj_{G_D}(y_t − ∇E/(2L)). Since y_t ∈ G_D: ⟨∇E, d⟩ + L‖d‖² ≤ 0, hence E(y_{t+1}) ≤ E(y_t) − (L/2)‖d‖² ≤ E(y_t) − L/(2D²) whenever y_{t+1} ≠ y_t (L-smoothness on the convex cube). Number of moves ≤ 4SD²/L = O(S⁴).
+- **Joint potential (BEWIESEN).** 𝒫_t = (n − r_t)(B + 1) + E_{H_t}(y_t), B = 2S_max: a grid move lowers 𝒫 by ≥ L/(2D²); a productive T363 round lowers 𝒫 by ≥ 1 even if E rises by ≤ B. Total moves + rounds O(n·S_max⁴). E need not be monotone.
+- **Rounding for gate residuals (BEWIESEN).** E_H < 1/98 ⇒ |r_j| < 1/7; |x_i − y_i| ≤ 2|y_i² − y_i| < 2/7; every r_j has support ≤ 3 and |∂_i r_j| ≤ 1 on [0,1]^S; so |r_j(x)| < 1/7 + 3·2/7 = 1, r_j(x) ∈ ℤ ⇒ r_j(x) = 0. Then the T363 back-reconstruction applies.
+- **Not established.** The process stops at a stationary grid state (Proj returns y_t) or below threshold. A stationary grid state with E ≥ 1/98 at which no certified reduction operator applies is not excluded by this calculation. OFFEN, not WIDERLEGT; it is the open point of this route only (§11.5 ranking).
+- **Closed within the parametrised route (owner, 2026-12-08).** Hybrid rule: E < 1/98 → round; numerical progress → continue; certified reduction → compensate/change representation; stationary and blocked → M21 factor evaluation (Satz 364.16) on the stored T363-reduced system R(F). T_total ≤ poly(N)(1 + 3^{ν₀(R(F))}); 𝓘(F) ≤ N^k ⇒ polynomial termination. Stationary grid states need not be excluded. BEWIESEN. No unconditional bound for all inputs follows.
+
+### 11.8 Satz 364.16 — Parametrised polynomial time of the adaptive evolution (owner, 2026-12-08; checked by Claude)
+
+For every Positive Exact-One instance F of length N, let R(F) be the T363-reduced system (At = b, ℓ_j k_j = 0) and ν₀ the size of a greedy maximal independent factor packing; 𝓘(F) := 3^{ν₀(R(F))}, computable in poly time (Gauss).
+- **Linearisation.** Greedy maximality ⇒ every remaining pair has (λ,μ) ≠ (0,0) with λa_j + μb_j ∈ U; on each of ≤ 3^{ν₀} combinations ℓ_j, k_j or ℓ_j ⊕ k_j is constant, so ℓ_j k_j ∈ {c k_j, c ℓ_j, (1⊕c) ℓ_j} is affine.
+- **Cost.** T_𝓔(F) ≤ O(N^{c+3}) + 3^{ν₀}·O(N³) + O(N²); 𝓘(F) ≤ N^k ⇒ T_𝓔(F) = O(N^{max(c,k)+3}).
+- **Termination.** Φ_j = 3^{ν₀} − j decreases by 1 per evaluated combination. SAT: some combination is consistent and yields x*; UNSAT: all inconsistent.
+- **Status.** BEWIESEN (content = T363 §21.9 P1, `T363_Pack.lean`; composed here as one parametrised theorem). This is Google's route 1 (conditional/parametrised proof), completed. Not claimed: 𝓘(F) ≤ poly on all inputs (§E/§F: ν₀ can be linear); convergence of a pure gradient method.
+- **Binding status (owner, 2026-12-08).** Route 1 (parametrised) ABGESCHLOSSEN, not to be reopened. Universal bound ν₀(R(F)) = O(log N): OPTIONAL approach to extend 364.16, neither required for route 1 nor necessary for P = NP. Route 2 (general proof for all SAT inputs): open, independent of route 1.
+
+### 11.9 Joint algebraic factor selection with SCC group consequences (owner, 2026-12-08; checked by Claude)
+
+- **Construction.** Selection s_j ∈ {0,1} per factor pair (ℓ_j, k_j); consistency ⇔ ε ∉ span{r_{j,s_j}} (Rouché–Capelli over F₂). Unary exclusions and certified pair conflicts give a 2-SAT with O(m²) clauses; Tarjan SCC; for every SCC C the two orientation systems (including the current global rows At = b) give W_C^0, W_C^1; rows in W_C^0 ∩ W_C^1 are committed. Potential dim S + m, ≤ n + m productive rounds.
+- **Soundness (BEWIESEN, Claude derivation, independent check pending).** Every witness t induces a total selection s(t) (any factor zero on t) that satisfies all conflict clauses; hence each SCC has a well-defined orientation on t and every row of W_C^0 ∩ W_C^1 holds on all witnesses, also when both factors vanish.
+- **Limit.** 2-SAT certifies only pairwise consistency; higher conflicts (x = 0, y = 0, x⊕y = 1) remain. Then the hybrid M21 fallback (§11.7/364.16) keeps poly·(1 + 3^{ν₀}).
+- **Provenance (corrected 2026-12-08).** 2-SAT over indicators with certified pair incompatibility (span test), Tarjan SCC, backbone and polynomial round bound already exist: T321–T324 step 4, T325–T330 steps 2–4 (`rank_chain`, `clause_chain`). Two-branch intersection for one literal: T363 §20.2 `split_commit`. ~~Not in corpus, probably new~~ (Claude, searched T363 only). Only the group form (row-space intersection W_C^0 ∩ W_C^1 per SCC instead of backbone forcing / depth-1 probing) was not found.
+- **Status.** Sound polynomial closure operation; completeness not proved. OFFEN, nicht WIDERLEGT.
+
+### 11.10 Affine interface absorption (owner, 2026-12-08; checked by Claude)
+
+Blocks V_i interacting **only** through interface variables; B_i = P_i(V_i) = ∪_j (c_{i,j} + U_{i,j}) from the stratification ℓk = 0 ⇔ (ℓ = 0) ∨̇ (ℓ = 1 ∧ k = 0); hull H_i = c_{i,1} + Σ_j U_{i,j} + span{c_{i,j} ⊕ c_{i,1}}.
+- **Certificate (BEWIESEN).** Distinct projected strata pairwise disjoint (c+U ∩ c′+U′ = ∅ ⇔ c⊕c′ ∉ U+U′, linear test) and Σ_j 2^{dim U_{i,j}} = 2^{dim U_i} ⇒ B_i = H_i (B_i ⊆ H_i, equal cardinality; poly-bit arithmetic). Sufficient only: partial overlaps are not covered.
+- **Exact decision and reconstruction (BEWIESEN).** If every block absorbs: F ∈ SAT ⇔ the glued system P_ik z_i = P_ki z_k, z_i ∈ H_i (one system Mt = s, Gauss) is solvable. ⇒: P_i(witness) ∈ B_i ⊆ H_i. ⇐: z_i ∈ H_i = B_i lifts locally; blocks independent outside interfaces. Unsolvable ⇒ exactly UNSAT. Cost poly(N)·(1 + Σ_i S_i²) for explicit strata; S_i = 2^{q_i} for q_i product factors in block i (cost of this operator, not a necessary condition).
+- **Controls.** Positive: interface dimension ≤ 1 always absorbs (every nonempty subset of F₂¹ is affine) → acyclic case recovered. Negative: two variables of one clause on an interface give {00, 10, 01}, 3 ≠ 4, certificate correctly rejects; the missing point is the abc term of E (0x16 vs 0x96). Non-linearity sits only in the gluing.
+- **Provenance.** Global hull-exactness T363 §16.4 (here localised to interfaces, with certificate); bag-wise affine hulls as sound relaxation T306 F2 (`bagz`, no exactness, no reconstruction); interface cost 2^b Σ 2^{r_i} §11.3 l. 345 (factor 2^b removed under absorption); interface cancellation T52 (excess composition law, different notion); affine barrier T363 §23.2 (consequence operators only, no conflict). Counting certificate not found in `theory/` (grep for counting/disjoint-affine) → probably new as composition.
+- **Width (owner, binding).** Width parameters (treewidth, hypertree width, V26 Prop. 7.2, T282, 2^{O(w)} poly(N) of 2026-12-03) are OPTIONAL properties, never a premise of witness construction. Structural width ≠ computational cost: F_G = ∧_{uv∈E} E(z_u, z_v, s_uv) is satisfied by z ≡ 0, s ≡ 1 in O(|V|+|E|) for every G (FINAL Thm 11.11). No new hypertree-width hierarchy, no re-examination of bounded-consistency completeness (DO-NOT-RE-ATTACK, closed parametrised route).
+- **DeepSeek correction (checked).** {x}, {y}, {x,y} is α-acyclic (GYO: both singletons are ears of {x,y}). BFMY needs relational pairwise consistency (equal projections on shared attributes); here π_x(R_xy) = {0,1} ≠ R_x = {0}, so BFMY does not apply — pairwise solvability ≠ relational consistency. Bounded hypertree width gives a poly algorithm under its representation conditions, not completeness of the 2-SAT closure of §11.9.
+- **Status.** Exact under absorption; existence of an absorbing decomposition with poly many strata for every SAT instance (or its production by representation change) is one option, not an obligation. OFFEN, nicht WIDERLEGT.
+
 ## Ledger
+
+- 2026-12-08 T364 §11.10: affine interface absorption (owner) — disjoint-strata counting certificate ⇒ B_i = aff(B_i); all blocks absorb ⇒ exact SAT/UNSAT by one Gauss system + local lift, poly(N)(1+ΣS_i²) (BEWIESEN). Width only optional (owner, binding); DeepSeek α-acyclicity/BFMY claim corrected. Universal absorbing decomposition: OFFEN.
+
+- 2026-12-08 T364 §11.9: SCC group consequences W_C^0 ∩ W_C^1 for joint factor selection (owner) — sound, polynomial (BEWIESEN); 2-SAT/SCC/pair incompatibility itself already T321–T330 (Claude provenance claim corrected). Completeness OFFEN.
+
+- 2026-12-08 T364 §11.8: Satz 364.16, parametrised polynomial time 𝓘(F) = 3^{ν₀} ≤ N^k ⇒ T = O(N^{max(c,k)+3}) for T363 + M21 packing + Gauss; BEWIESEN. Universal bound on 𝓘 not claimed.
+
+- 2026-12-08 T364 §11.7: joint potential 𝒫 = (n − r)(B+1) + E for grid descent + T363 rounds, O(n·S⁴) moves; rounding 1/98 extends to AND/OR/XOR gate residuals (BEWIESEN). Stationary grid states above threshold without applicable reduction not excluded: OFFEN.
+
+- 2026-12-08 T364 §11.6: joint composition C1–C4 = poly-time equivalence Positive Exact-One ⇔ constant-accuracy (1/6) real quadratic feasibility in ≤ n/2 unknowns; threshold on saturated space 1/72 (BEWIESEN). Decidability of the target not established; OFFEN, not refuted.
 
 - 2026-12-08 T364 §11.5: binding goal ranking (Clay P = NP > existence of poly decider > MI-21′ as one constructive route > polynomiality of Φ). MI-21′ is the open obligation of the constructive route only.
 
