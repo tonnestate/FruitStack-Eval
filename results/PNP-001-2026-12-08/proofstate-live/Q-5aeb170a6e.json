@@ -147,5 +147,47 @@
   "evidence": "Checked: every clause mentions only V\\U, so restriction maps satisfying assignments to F' and each F' assignment lifts to exactly 2^|U| assignments. Includes empty clause list (2^n) and empty clause (0=2^n*0). Cost O(n+L) to mark occurrence; no residual-SAT claim. No gap under stated conventions.",
   "review_of": "S0008",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796689656.1653254,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: LEMMA (polynomial cofactor reconstruction with logarithmically many selectors). Let F be a CNF with L>=1 literal occurrences and no empty clause. Fix k distinct variables as selectors, where 0<=k<=c log_2(L+1) for a fixed constant c>=0. There is a fan-in-two AND/OR circuit with counted NOT gates computing F, of size at most 2^k(2L+4)-4, and therefore at most 2^c(L+1)^c(2L+4)-4 = O_c(L^{c+1}). Proof: For each of the 2^k assignments alpha to the selector variables, simplify F under alpha. The resulting CNF has at most L literal occurrences and at most L nonempty clauses, so it has a circuit with at most 2L AND2/OR2 gates; constant cases need zero gates. Reconstruct F by a full selector mux tree. At each internal node, the Shannon identity H=(NOT x AND H_0) OR (x AND H_1) uses one counted NOT, two AND2 and one OR2 gate, hence four gates. A full binary tree with 2^k leaves has 2^k-1 internal nodes, so the total is at most 2^k(2L)+4(2^k-1)=2^k(2L+4)-4. Since k<=c log_2(L+1), 2^k<=(L+1)^c, yielding the polynomial bound. This is a circuit-existence construction; enumerating all leaves takes O(2^k poly(L)) time, which is polynomial for fixed c. It does not bound circuit size polynomially when k is unrestricted and does not decide general SAT in polynomial time.\nderivation: The complete construction and gate count are in the statement. This narrows the cofactor expansion gap to the unrestricted-selector regime but does not close G0002's general case.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689868.7013304,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0010",
+  "proved_step": "statement: Residual-DAG bound. Let F have ordered selector variables x1,...,xk and remaining variables y. Let R_i be the set of distinct residual functions after fixing x1,...,xi. If each g in R_k has a fan-in-two AND/OR/NOT circuit of size s_g, then F has such a circuit of size at most 4 sum_{i<k}|R_i| + sum_{g in R_k}s_g. Proof: For each g in R_i with i<k, its restrictions g0,g1 lie in R_{i+1}. Represent g by (\u00acx_{i+1} AND g0) OR (x_{i+1} AND g1), using four gates. Share each distinct residual node at each level, and use the supplied circuits at level k. Downward induction proves every node computes its residual; summing the node and leaf costs gives the bound. For k=0 the bound is just the leaf cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689909.3242238,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0011",
+  "proved_step": "statement: CNF circuit construction. Let F be a CNF with L>=1 literal occurrences and q nonempty clauses. F has a fan-in-two AND/OR/NOT circuit of size at most 2L-1. Proof: For each clause of length r, OR its literals using at most r-1 OR gates. Negate each negative literal with at most one NOT gate, for at most L NOT gates total. AND the q clause outputs using q-1 gates. The total is at most (L-q)+L+(q-1)=2L-1. Thus the bound holds for every such CNF, including clauses of length one.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689980.6480832,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "statement: CNF residual bound by clause count. Let F be a CNF with q clauses and L literal occurrences, and choose an ordered list of k selector variables. Let R_i be the distinct residual functions after fixing the first i selectors. Then |R_i| <= min(2^i,2^q) for every i. Consequently F has a fan-in-two AND/OR/NOT circuit of size at most 4 sum_{i=0}^{k-1} min(2^i,2^q) + (2L+1) min(2^k,2^q). Proof: The first bound 2^i follows because there are 2^i assignments to the first i selectors. For the second, each original clause is either satisfied by the selector assignment and deleted, or has all its selector literals false and reduces to its selector-free part. Thus the residual is determined by the subset of original clauses satisfied, of which there are at most 2^q possibilities; empty residual clauses yield the constant false function and the empty conjunction yields true. At depth k each distinct residual is a CNF with at most L literal occurrences and at most q clauses. If it has an empty clause its circuit is constant false; otherwise the clause-by-clause construction uses at most 2L gates (OR each clause, negate negative literals, AND the clauses), with constants handled directly. Apply residual-DAG reconstruction: each distinct non-leaf residual costs four Shannon gates, and each distinct leaf costs at most 2L+1 gates. Substituting |R_i| <= min(2^i,2^q) gives the claimed bound. This is useful when q is small relative to k; for unrestricted q it does not remove exponential growth.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796690076.1651921,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0011: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The repaired Lean file has been submitted for verification, but no kernel result has been returned yet, so I cannot claim the proof was accepted. (not a refutation; a model review is still needed)"
  }
 ]

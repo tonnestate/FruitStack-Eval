@@ -9681,5 +9681,80 @@
   "proved_step": "CONSTRUCTIVE DISTINCT-CYCLE-LENGTH UPPER BOUND. Let m>=2, let delta be any permutation of an m-element set Q, and let S=ceil(log2 m). If delta has d distinct cycle lengths, there is an injective stationary encoding psi:Q->{0,1}^S such that the induced transition on psi(Q) extends to a total S-bit Boolean map with O(d*S^2) fan-in-two AND/NOT gates. Consequently every permutation has such an encoding with O(sqrt(m)*log^2(m)) gates. Proof: Let the distinct cycle lengths be l_1,...,l_d, and let c_i be the number of cycles of length l_i. For each i, place all c_i cycles consecutively in a block of c_i*l_i integer codes; concatenate these blocks in any order starting at 0. For a state q on the a-th cycle of length l_i, at position j (0<=j<l_i), assign code x=A_i+a*l_i+j, where A_i=sum_{h<i}c_h*l_h. These codes are exactly 0,...,m-1, so their S-bit representations define an injection. On valid codes in block i, the successor code is x+1 except at a cycle endpoint, where it is x+1-l_i. Define a Boolean circuit as follows on every S-bit input x: for each i compute I_i=[A_i<=x<A_i+c_i*l_i]; compute E_i=[(x-A_i+1) mod l_i=0]; set H_i=I_i AND E_i. Let y=x+1 modulo 2^S, and for each i let z_i=x+1-l_i modulo 2^S. Output y when no H_i holds, and z_i when H_i holds. Correctness: valid codes lie in exactly one block i. Writing x=A_i+a*l_i+j, the remainder condition E_i holds exactly when j=l_i-1. If j<l_i-1, no H flag holds and y=x+1 is the next code in the same cycle. If j=l_i-1, H_i holds and z_i=A_i+a*l_i is the first code of that cycle, hence the successor. Thus the output agrees with delta on every encoded state; outside psi(Q) the same Boolean formulas give a total map. Gate count: comparisons with constants, constant addition/subtraction, and S-bit muxing each use O(S) fan-in-two AND/NOT gates per block/output; y is computed once. To compute E_i, subtract A_i modulo 2^S, then scan its S bits maintaining the remainder r modulo l_i. For each input bit b, compute t=2r+b, then conditionally subtract l_i if t>=l_i. As 0<=r<l_i, we have 0<=t<2l_i, so at most one subtraction is needed. The comparison and conditional subtraction on O(log(l_i+1)) bits use O(log(l_i+1)) fan-in-two AND/NOT gates. Thus E_i costs O(S log(l_i+1))<=O(S^2), and all blocks together cost O(d*S^2). Finally, distinct positive cycle lengths consume at least 1+2+...+d=d(d+1)/2 states, so d<=sqrt(2m); also S=O(log m). Hence the size is O(sqrt(m)*log^2(m)).",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796689605.853375,
+  "session": "pnp-desk/research/R5574",
+  "model": "gpt-6-luna",
+  "id": "S1061",
+  "proved_step": "CIRCUIT REALIZATION OF GROUPED CYCLE-LENGTH INTERVALS. Let delta be a permutation of an m-element set, m>=2, with d distinct cycle lengths. Write S=ceil(log2 m). There is an injective stationary encoding into S-bit strings for which the induced transition on valid codes extends to a total S-bit Boolean map of fan-in-two AND/NOT circuit size O(d*S*log m + S), hence O(d log^2 m). Proof: For each cycle length ell, place all cycles of that length consecutively in one block beginning at a_ell; within the block, encode each cycle as ell consecutive integers, as in S0716. Let I_ell(x) test that x is in this block. For x in the block, the cycle endpoint condition is E_ell(x) iff (x-a_ell+1) mod ell=0. Implement I_ell by two comparisons to constants, using O(S) gates. Implement E_ell by subtracting a_ell and scanning the S-bit result while retaining its remainder modulo ell; each bit updates a remainder in {0,...,ell-1} with O(log(ell+1)) gates, so this costs O(S log(ell+1)+S) gates. Use the disjoint flags F_ell=I_ell AND E_ell. The output is x+1 except that on F_ell it is x+1-ell. A shared incrementer costs O(S); for each ell, form the corrected candidate x+1-ell using constant subtraction in O(S), and select its bits under F_ell, costing O(S) more per length. Thus the total is O(S + d*S*log(m+1)), since ell<=m. On every valid code the transition agrees with S0716; the formulas define outputs on all 2^S inputs, so they give a total extension. This is a constructive upper bound for permutations with d distinct cycle lengths; it does not establish a uniform O(sqrt(m) log^2 m) bound unless d is separately bounded. IMPORTANT CORRECTION: this construction as written does not by itself yield O(sqrt(m) log^2 m) for all permutations because d can be as large as floor(sqrt(2m)). With the standard distinct-parts bound d<=sqrt(2m), it does yield O(sqrt(m) log^3 m), a weaker bound than the dossier's claimed O(sqrt(m) log^2 m).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689716.0977502,
+  "session": "pnp-desk/research/R5574",
+  "model": "gpt-6-luna",
+  "id": "S1062",
+  "proved_step": "REPAIRED REMAINDER-CIRCUIT COST FOR GROUPED CYCLE LENGTHS. For any ell>=1 and S-bit unsigned input z, the predicate z mod ell=0 has a fan-in-two AND/NOT circuit of size O(S log(ell+1)). Scan z from most to least significant bit, maintaining r in [0,ell), initially 0. For next bit b, put u=2r+b, so 0<=u<2ell, and set r'=u when u<ell and r'=u-ell otherwise. This preserves range and congruence with the prefix. Each stage's comparison, constant subtraction, and conditional selection use O(log(ell+1)) gates by ripple arithmetic; AND/NOT implements the fixed Boolean basis operations with constant overhead. After S stages r=z mod ell. For grouped cycle blocks, apply this after computing x-a+1 with an S-bit constant subtractor and gate it by block membership. This yields endpoint testing cost O(S log(ell+1)+S) per distinct length and validates S1061's stated O(S+d*S*log(m+1)) bound. No uniformity or construction-time claim is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689753.8525302,
+  "session": "pnp-desk/research/R5574",
+  "model": "gpt-6-luna",
+  "evidence": "S1062's recurrence is correct for an S-bit input but its application to x-a+1 can require S+1 bits when x=2^S-1 and a=0. The equivalent remainder test on x-a avoids that boundary. The equivalence follows directly from modular arithmetic; the block condition guarantees x-a fits in S bits.",
+  "id": "S1063",
+  "proved_step": "OVERFLOW-SAFE ENDPOINT TEST FOR GROUPED CYCLE BLOCKS. Let S=ceil(log2 m), let a be the start of a block of cycles of common length ell, and suppose x is an S-bit code in that block. The endpoint predicate (x-a+1) mod ell=0 is computed without forming x-a+1: first test x>=a, then compute r=(x-a) mod ell by the running-remainder circuit and test r=ell-1. On the block x>=a and x<2^S, so x-a is a nonnegative S-bit integer; no overflow occurs. For any integer y>=0, (y+1) mod ell=0 iff y mod ell=ell-1, proving equivalence. The remainder scan uses O(S log(ell+1)) AND/NOT gates, the comparison x>=a uses O(S), and the final remainder comparison uses O(log(ell+1)); thus the endpoint test costs O(S log(ell+1)+S). Outside the block its value is immaterial because it is gated by block membership. Applying this independently to each distinct cycle-length block preserves the grouped-cycle transition construction and its stated total asymptotic bound. This repairs the overflow gap in S1062's application; it makes no lower-bound or P-versus-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689877.1611876,
+  "session": "pnp-desk/research/R5574",
+  "model": "gpt-6-luna",
+  "evidence": "For x=2^S-1 to be a valid code, m=2^S; it is then the final code in the final cycle and therefore an endpoint. Every valid nonendpoint has x<2^S-1, so the shared increment does not wrap. At an endpoint, x-(ell-1) is exactly the cycle start.",
+  "id": "S1064",
+  "proved_step": "OVERFLOW-SAFE SUCCESSOR SELECTION FOR GROUPED CYCLE BLOCKS. Let S=ceil(log2 m). In a block of cycles of common length ell starting at a, each cycle occupies ell consecutive integer codes. For a valid code x in the block, let F(x) indicate that x is a cycle endpoint, using the overflow-safe test (x-a) mod ell = ell-1. Define the successor as x+1 when F(x)=0 and x-(ell-1) when F(x)=1. At a nonendpoint, x is not the largest code 2^S-1: if it were, then m=2^S and this last valid code would be an endpoint. Thus x+1 fits in S bits. At an endpoint x=a+k*ell+ell-1, subtracting ell-1 gives a+k*ell, exactly that cycle's start; this subtraction is nonnegative and fits in S bits. Implement the ordinary incrementer once in O(S) gates; for each distinct length, compute the endpoint flag, the constant-subtraction candidate x-(ell-1), and select its S output bits under the flag, all in O(S log(ell+1)+S) gates per length using the running-remainder endpoint test and ripple constant arithmetic. The disjoint block flags make these corrections compatible across lengths. This directly avoids correcting a wrapped increment and establishes the grouped-cycle successor construction on every valid code, including x=2^S-1. It is an upper-bound construction only; no lower-bound or P-versus-NP consequence follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796690130.6217773,
+  "session": "pnp-desk/research/R5574",
+  "model": "gpt-6-luna",
+  "evidence": "Self-contained construction and gate-count argument in the submitted statement; no finite computation is cited. The argument gives a total circuit extension and an explicit injective stationary encoding.",
+  "id": "S1065",
+  "proved_step": "statement: GENERAL CYCLE-LENGTH ENCODING BOUND. For every m>=2 and every permutation \u03b4 of an m-element set Q, with S=ceil(log2 m), there is an injective encoding \u03c8:Q\u2192{0,1}^S whose transition map extends to a total fan-in-two AND/NOT circuit of size O(\u221am log\u00b2m). Proof: Let the distinct cycle lengths be \u2113\u2081,...,\u2113_d, and let c_i be the number of cycles of length \u2113_i. Set A_i=\u03a3_{h<i}c_h\u2113_h. Give the states of the a-th cycle of length \u2113_i codes A_i+a\u2113_i+j, for 0\u2264a<c_i and 0\u2264j<\u2113_i. These codes partition [0,m\u22121], so their S-bit representations are injective. For each i, construct the interval flag I_i(x)=[A_i\u2264x<A_i+c_i\u2113_i] using O(S) gates. Construct E_i(x)=[(x\u2212A_i+1) mod \u2113_i=0] by subtracting the constant A_i and scanning the resulting S+1-bit value from most significant bit to least significant bit, maintaining r\u2208{0,...,\u2113_i\u22121}; each bit updates r to (2r+b) mod \u2113_i using O(log(\u2113_i+1)) gates. Thus E_i costs O(S log(\u2113_i+1)). On valid codes, I_i\u2227E_i marks exactly the last state in a cycle of length \u2113_i. Define the output to be x+1 ordinarily, and x\u2212\u2113_i+1 when I_i\u2227E_i holds. Increment, the d conditional corrections, and the interval flags together cost O(dS+S\u03a3_i log(\u2113_i+1)); this circuit is total on all S-bit inputs and agrees with \u03b4 on every valid code. Since the cycle lengths are distinct positive integers, \u03a3_i\u2113_i\u2264m implies d(d+1)/2\u2264m, hence d\u2264\u221a(2m); also \u03a3_i log(\u2113_i+1)\u2264d log(m+1). The circuit size is therefore O(\u221am log\u00b2m). This establishes only the recoding upper bound, not a lower bound or a P-versus-NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796690361.9958515,
+  "session": "pnp-desk/research/R5574",
+  "model": "gpt-6-luna",
+  "evidence": "Direct induction on scanned prefixes proves correctness; each update uses fixed-constant ripple comparison, subtraction, and selection, each with O(\u2308log\u2082\u2113\u2309) fan-in-two gates.",
+  "id": "S1066",
+  "proved_step": "FIXED-MODULUS BINARY SCAN CIRCUIT. For every integer \u2113\u22651 and bit width w\u22650, there is a fan-in-two AND/NOT circuit with O(w\u00b7log(\u2113+1)+log(\u2113+1)) gates that, on each w-bit input y, outputs y mod \u2113 in \u2308log\u2082\u2113\u2309 bits (using the empty output when \u2113=1). Proof: For \u2113=1 the output is constantly zero. Otherwise set k=\u2308log\u2082\u2113\u2309 and read y\u2019s bits from most significant to least significant. Initialize r=0. For each next bit b, let z=2r+b and set r\u2032=z if z<\u2113, and r\u2032=z\u2212\u2113 otherwise. Inductively, after each prefix u, r=u mod \u2113: the next prefix is 2u+b, so the recurrence computes (2r+b) mod \u2113. Since 0\u2264r<\u2113, z<2\u2113 and fits in k+1 bits. The comparison z\u2265\u2113 against a fixed constant and conditional subtraction of that constant each have O(k) fan-in-two AND/NOT gates by ripple comparison and subtraction; multiplexing the k result bits costs O(k). Thus each scan step costs O(k), and the w steps cost O(wk). The output wiring and constants are covered by the stated bound. This proves an exact circuit lemma for fixed-modulus remainder computation; it makes no lower-bound or P-versus-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796691145.4866767,
+  "session": "pnp-desk/research/R5577",
+  "model": "gpt-6-luna",
+  "id": "S1067",
+  "proved_step": "GROUPED-LENGTH CIRCUIT REALIZATION. Let m>=2, let delta be a permutation of an m-element set with distinct cycle lengths l_1,...,l_d, and let c_i be the number of cycles of length l_i. Put S=ceil(log_2 m), A_i=sum_{h<i}c_h l_h, and encode each cycle of length l_i by one consecutive interval in the block [A_i,A_i+c_i l_i), with cycles assigned consecutive subintervals of length l_i. Then its successor extends to a total S-bit Boolean map computed by O((d+1)S + S*sum_i log_2(l_i+1)) fan-in-two AND/NOT gates. Proof: On a valid code x in block i write x=A_i+u l_i+r, 0<=u<c_i, 0<=r<l_i. Its successor is x+1 if r<l_i-1 and x+1-l_i otherwise. The endpoint predicate is (x-A_i+1) mod l_i=0. Test block membership by two comparisons against constants, O(S) gates per i. Compute the endpoint predicate by subtracting constant A_i and scanning the S-bit result, maintaining a residue in {0,...,l_i-1}; each bit updates it to (2r+b) mod l_i using O(log(l_i+1)) gates, so O(S log(l_i+1)) gates per i. Form disjoint flags F_i=I_i AND E_i. Start with a shared S-bit increment x+1 and for each i select x+1-l_i when F_i is true. Constant subtraction uses O(S) gates per i and a bitwise mux costs O(S) per i. The blocks are disjoint, so at most one flag is active on valid inputs; the same cascade defines a total map on all inputs. Summing gives the stated bound. Since distinct positive cycle lengths sum to at most m, d(d+1)/2<=m, so d<=sqrt(2m); and log(l_i+1)<=S+1. Therefore size is O(sqrt(m) log^2(m+1)). This is only an upper bound for one permutation under a stationary injective encoding.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796691338.2165873,
+  "session": "pnp-desk/research/R5577",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The independent verification script submitted in this session failed with AssertionError before producing an experiment id. Its assertions were not diagnosed, so it cannot be cited as evidence against or for S1067. Repair attempt: separate endpoint-predicate identity, successor arithmetic, and range checks and emit the first violating partition/state; do not treat the failed run as a mathematical counterexample."
  }
 ]
