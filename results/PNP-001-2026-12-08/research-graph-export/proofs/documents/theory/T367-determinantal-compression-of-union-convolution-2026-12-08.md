@@ -64,6 +64,39 @@ the choices are independent, span a hyperplane H with a ∉ H, and contain m_i �
 - If the single query is in P, it is a usable building block for δ ≤ 1 without SCC symmetry.
 Status: not derived. Next step: try the reduction explicitly; it is pure derivation.
 
+## 5a. External check (other chat, relayed by the owner, 2026-12-08; checked by Claude by derivation)
+
+**Claimed counterexample to §5: no counterexample.** P = [[1,1,0,0],[0,1,1,0],[0,1,1,1],[1,0,0,1]], a = e₁. The pinned
+witness z = (1,1,1,0) is unique and Pz = (0,0,0,1); both facts verified. The check took i = 1, the pinned coordinate. Then
+R = {P₂, P₃, e₄} has rank 2, because P₃ = P₂ + e₄. But in Thm 10.6x(3), i is existentially quantified, and the proof picks
+i **redundant** in M(supp z), not pinned. Here M(1110) = (P₁, P₂, P₃, e₄) has rank 3 and nullity 1. Rows 2, 3 and 4 are
+redundant; row 1 is not.
+- With i = 3: R = {P₁, P₂, e₄} is independent and e₁ ∉ span R. m₃ = P₃ = P₂ + e₄ ∈ span R, so H₃(1110) = 1.
+- Directly: det M₃(d, e₁) = 1 and det M₃(d, P₃ + e₁) = 1.
+- Wording fix for §5: "for each row j ≠ i" means some redundant row i, which in general is **not** the pinned coordinate.
+  The equivalence stands.
+
+**Single-pinning boundary obstruction: BEWIESEN (checked).** For u ⊙ (Au + Bb) = 0 with u₁ = 1, take
+ℬ = {b : ∃u}. Then ℬ = ⋃_S H_S, where
+- S ranges over sets with 1 ∈ S and C_S = A[S, S∖1] of full column rank;
+- H_S = {b : λ_Sᵀ B[S,:] b = λ_Sᵀ A[S,1]}, with λ_S spanning the left kernel of C_S.
+
+Each H_S is an affine hyperplane, the whole space, or empty, and C_S does not depend on b.
+- (⊆) A minimal-support witness forces C_S to have full column rank. Otherwise, adding a kernel vector of C_S keeps u₁ = 1
+  and shrinks the support, because the complementarity conditions are only required on the smaller support.
+- (⊇) Any solution v of C_S v = A[S,1] + B[S,:]b gives u = e₁ + v with (Au + Bb)_S = 0 and supp u ⊆ S. Hence
+  u ⊙ (Au + Bb) = 0.
+
+Over F₂ the complement of an affine hyperplane is the parallel hyperplane, so the complement of ℬ is affine or empty.
+Consequence: ℬ = {b₁ = b₂ = 1} (complement of size 3) cannot be realised.
+- **Scope.** This applies only to gadgets whose interface variables enter linearly and are not themselves under
+  complementarity. In the full query every coordinate is under complementarity, so the lemma does not decide the complexity
+  of the single query. It excludes one family of local reductions; the kill test of §5 stays open.
+- **Provenance.** This is the parametric form of Thm 10.6v(1): minimal pinned repairs have corank 1. Novelty not checked.
+
+The other chat's references: T141 exists (`T141-exact-projection-self-completion-limits-2026-11-29.md`, elimination
+identity). T279 has no theory file of its own; it is only cited, e.g. in T364 and `consolidation/`.
+
 ## 6. Status
 - §1–§3 BEWIESEN (owner; precisions by Claude). §4 BEWIESEN (owner; checked).
 - §5 OFFEN; complexity of the single repair query open.
@@ -74,3 +107,6 @@ Status: not derived. Next step: try the reduction explicitly; it is pure derivat
   Cauchy–Binet rank-one compression; three-matroid characterisation with polynomial exclusion tests; joint nonvanishing of two
   general row-wise rank-one determinants NP-complete via 3-SAT (BEWIESEN). Shared-row case = single repair query; its complexity
   OFFEN (kill test: 3-SAT → ∃z: z ⊙ Pz = 0, z₁ = 1).
+- 2026-12-08 §5a: external "counterexample" to §5 rejected. It fixed i = pinned coordinate; with i redundant (i = 3),
+  H₃(1110) = 1, so the equivalence stands. Single-pinning boundary obstruction BEWIESEN (ℬ = union of affine hyperplanes,
+  complement affine). It excludes local linear-interface gadgets only; the complexity of the single query stays OFFEN.
