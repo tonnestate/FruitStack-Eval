@@ -9601,5 +9601,43 @@
   "proved_step": "statement: Depth-d restriction recombination lemma. Fix integers n>=d>=0 and s>=0. Let f:{0,1}^n->{0,1}, and for each a in {0,1}^d let f_a be the restriction obtained by fixing the first d input bits to a. If every f_a has a fan-in-two AND/OR/NOT circuit with constants and free fan-out of at most s gates, then f has such a circuit with at most 2^d s + 3(2^d-1) + d gates. Proof: Take disjoint copies of the 2^d cofactor circuits. Build a complete binary decision tree on the first d variables, with a cofactor circuit at each leaf. At each internal node at depth j use the literal x_{j+1}: form the AND of its complement with the 0-child output, form the AND of x_{j+1} with the 1-child output, then OR the two results. Share one NOT gate per each of the d tested variables, so each internal node costs three gates and all complemented literals cost d gates total. Induction from the leaves shows each node outputs the cofactor selected by the tested bits; hence the root computes f. There are 2^d leaves and 2^d-1 internal nodes, giving the stated bound. When d=0 the tree is a single cofactor circuit and the bound is s. Therefore if C(f)>T then some depth-d cofactor has complexity greater than (T-3(2^d-1)-d)/2^d. This restriction propagation lemma does not establish a superlinear lower bound for MCSP; it quantifies the cost of recombining all depth-d restrictions.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796699281.0764139,
+  "session": "pnp-desk/research/R5592",
+  "model": "gpt-6-luna",
+  "gap": "This proves a quantitative restriction-tree recombination bound, but does not close G0001 (general N(log N)^k lower bound) or G0002 (K3); the missing MCSP-specific ingredient is a lower bound for at least one cofactor at a threshold that makes the recombination inequality superlinear.",
+  "gap_note_on": [
+   "G0001",
+   "G0002"
+  ],
+  "id": "S1036",
+  "proved_step": "statement: Restriction-tree recombination lemma. Fix integers n>=k>=0 and a Boolean function f:{0,1}^n->{0,1}. Suppose every cofactor obtained by fixing any specified k coordinates to any assignment has an AND/OR/NOT circuit of size at most s, with fan-in at most two, constants and free fan-out; NOT gates are charged. Then f has such a circuit of size at most 2^k s + 4(2^k-1). Proof: Build the complete binary restriction tree on the k chosen coordinates, in any fixed order. At each leaf place a circuit of size at most s for that cofactor. At each internal node, its two children compute the two cofactors for the next variable x_i. Combine them by (NOT x_i AND f_0) OR (x_i AND f_1), using one NOT, two AND, and one OR gate, hence four gates. Inductively, at depth j above the leaves, the circuit size is at most 2^{k-j}s + 4(2^{k-j}-1): it holds at j=0, and a parent has at most twice its child's bound plus 4, which equals the stated expression at j+1. At the root this is 2^k s+4(2^k-1). The case k=0 is the hypothesis itself and the formula gives s. Consequence: if C(f)>2^k s+4(2^k-1), at least one depth-k cofactor has complexity greater than s. The statement does not assert such a cofactor exists for MCSP or yield a superlinear lower bound there.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796699710.4417448,
+  "session": "pnp-desk/research/R5592",
+  "model": "gpt-6-luna",
+  "gap": "This weighted form removes the equal-size cofactor assumption from S1036, but neither it nor its averaging consequence closes G0001 or G0002. For MCSP the missing ingredient remains a superlinear lower bound on the sum (or maximum) of complexities of its restricted cofactors.",
+  "gap_note_on": [
+   "G0001",
+   "G0002"
+  ],
+  "id": "S1037",
+  "proved_step": "statement: Weighted restriction-tree bound. Fix n>=k>=0, a Boolean function f:{0,1}^n->{0,1}, and a specified ordered set of k distinct coordinates. For each assignment a in {0,1}^k, let f_a be the corresponding cofactor, and suppose f_a has a fan-in-two AND/OR/NOT circuit of size s_a, with constants, free fan-out, and charged NOT gates. Then f has such a circuit of size at most sum_a s_a + 4(2^k-1). Proof: use the complete binary tree that queries the specified coordinates in order. At leaf a place a circuit for f_a. At every internal node, combine the two child outputs for the queried coordinate x_i by (NOT x_i AND f_0) OR (x_i AND f_1); this adds one NOT, two AND, and one OR gate. Induction over the tree shows its output equals f on every input, since exactly one child is selected by x_i. The leaves contribute sum_a s_a, and a full binary tree with 2^k leaves has 2^k-1 internal nodes, so the total is at most sum_a s_a+4(2^k-1). For k=0 this is simply the sole cofactor circuit. Consequently C(f) <= sum_a C(f_a)+4(2^k-1), and hence max_a C(f_a) >= (C(f)-4(2^k-1))/2^k. This is a general circuit upper bound/averaging consequence; it gives no MCSP-specific lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796700155.2750711,
+  "session": "pnp-desk/research/R5592",
+  "model": "gpt-6-luna",
+  "evidence": "General claim follows by the explicit minterm-plus-XOR construction and the previously recorded circuit description-count lemma S0870. Finite sanity check cm-637f33a7b0934c30 passed for m=1,2,3 and s=0,1,2,3; it is not proof evidence for the general claim.",
+  "id": "S1038",
+  "proved_step": "statement: Lemma (MCSP single-bit sensitivity boundary). Fix m>=1 and s>=0. Let F_s:{0,1}^{2^m}->{0,1} be the predicate that the represented m-bit Boolean function has a fan-in-at-most-two circuit over AND, OR, NOT, constants 0,1, with free fan-out, of size at most s. If F_s(z) differs from F_s(z xor e_i) for any truth-table coordinate i, then the function represented by z has circuit size at most s+2m+4. Consequently, with B(m,t)=sum_{g=0}^t (m+g+2)[3(m+g+2)^2]^g, the number of such sensitive z is at most B(m,s+2m+4). Proof: The two neighboring truth tables have opposite F_s values, so one endpoint, call it h, has a circuit of size at most s. The other endpoint z differs from h only at input a_i. Its singleton indicator is the width-m minterm for a_i, built with at most m NOT gates and m-1 AND gates. XOR this indicator with h using (h OR q) AND NOT(h AND q), which uses four additional gates (OR, AND, NOT, AND). Thus the changed endpoint has size at most s+(2m-1)+4=s+2m+3, hence at most s+2m+4. By the circuit description-count bound, at most B(m,s+2m+4) distinct functions satisfy that size bound, proving the consequence. Scope is exactly the stated model; this is a local sensitivity bound, not a lower bound for F_s.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

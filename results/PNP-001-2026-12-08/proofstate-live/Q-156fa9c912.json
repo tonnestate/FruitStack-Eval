@@ -11921,5 +11921,46 @@
   "kind": "LEMMA",
   "closes": "G0004",
   "closes_valid": true
+ },
+ {
+  "at": 1796700641.0165331,
+  "session": "pnp-desk/research/R5596",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The independent checker associated the empty string with F=empty at N=0 even though the claim quantifies p in P=Pref(F); for F=empty, P is empty, so there is no p to check. The assertion failure (0,set(),'') was a checker-domain bug, not a counterexample to S0850.",
+  "evidence": "Prior experiment cm-4663bf28440148f7 failed at (0, set(), '') because its checker admitted a prefix outside P. A corrected exhaustive verification is requested in this session, enumerating every F subset of {0,1}^N for N=0..4 and only p in Pref(F), checking K_p=Pref(R_p) and the equality characterization for every pair p,q."
+ },
+ {
+  "at": 1796700994.7817068,
+  "session": "pnp-desk/research/R5596",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct proof included. A finite discovery computation is requested independently to search all nonempty F for N<=5 and every depth t; its outcome is supporting evidence only.",
+  "id": "S1291",
+  "proved_step": "statement: FIXED-DEPTH RESIDUAL COUNT BOUND. Let N>=0, let F be a nonempty subset of {0,1}^N, and for each t in {0,...,N} and p in {0,1}^t define R_p={u in {0,1}^{N-t}: pu in F}. Then the number of distinct nonempty sets among {R_p:p in {0,1}^t} is at most min(2^t, |F|). Proof: There are 2^t prefixes, giving the first bound. For the second, for each distinct nonempty residual set A choose one prefix p_A with R_{p_A}=A, and choose one word w_A in F with prefix p_A. If A and B are distinct residuals then their chosen prefixes are distinct. A word has exactly one length-t prefix, so w_A != w_B. Thus A maps injectively to a word of F, proving the second bound. The residual suffix sets themselves need not be pairwise disjoint; the injection is via the selected prefixes and their witness words. This is a fixed-depth state-count bound and gives no lower bound for MCSP streaming update time.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796701256.3153713,
+  "session": "pnp-desk/research/R5596",
+  "model": "gpt-6-luna",
+  "id": "S1292",
+  "proved_step": "statement: TOTAL PREFIX-AUTOMATON STATE BOUND. Let N>=0 and let F be a nonempty subset of {0,1}^N. Let P=Pref(F). For each t=0,...,N, let d_t be the number of distinct nonempty sets R_p={u in {0,1}^{N-t}: pu in F}, as p ranges over {0,1}^t. Then the minimal complete DFA for P has exactly 1+sum_{t=0}^N d_t states, and hence at most 1+sum_{t=0}^N min(2^t,|F|) states. Proof: For any prefix p of length t, its continuation language in P is Pref(R_p): z is accepted after p iff pz is a prefix of some word in F, iff z is a prefix of some u in R_p. If R_p is empty, this continuation language is empty; all such prefixes belong to one dead residual class. If R_p is nonempty, Pref(R_p) has maximum word length N-t, and its words of that maximum length are exactly R_p. Thus two nonempty prefix residual languages can be equal only if their depths agree, and at that same depth equality is equivalent to equality of R_p. Distinct residual languages are exactly the Myhill-Nerode classes, so the complete DFA has one dead state plus sum_t d_t states. For each t, d_t<=2^t since there are 2^t prefixes. Also d_t<=|F|: choose for each distinct nonempty R_p one representative prefix p and a word w_p in F extending p. Distinct residuals have distinct representative prefixes, and a word of F has only one prefix of length t; therefore the selected words are distinct. Summing proves the bound. Scope: a state-count bound for the exact prefix automaton of an arbitrary finite family; it gives no real-gate transition-cost bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796701420.194089,
+  "session": "pnp-desk/research/R5596",
+  "model": "gpt-6-luna",
+  "id": "S1293",
+  "proved_step": "statement: EXPLICIT PREFIX-AUTOMATON STATE BOUND FROM FAMILY CARDINALITY. Let N>=0 and let F be a nonempty subset of {0,1}^N, and put M=|F| and k=floor(log_2 M). For each t let d_t count the distinct nonempty residual sets R_p={u in {0,1}^{N-t}:pu in F}. Then the minimal complete DFA for Pref(F) has at most 1+M(N-k+2) states. Proof: By the residual characterization, its state count is 1+sum_{t=0}^N d_t, and d_t<=min(2^t,M). Since k<=N (M<=2^N), split the sum at k. The early terms satisfy sum_{t=0}^k min(2^t,M) <= sum_{t=0}^k 2^t = 2^{k+1}-1 <= 2M, because 2^k<=M. The remaining N-k terms, for t=k+1,...,N, each contribute at most M, so their sum is at most M(N-k). Therefore the total is at most 1+2M+M(N-k)=1+M(N-k+2). This is an upper bound on the number of DFA states, not on the cost of constructing the automaton or computing its transition function from an MCSP decision circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
  }
 ]
