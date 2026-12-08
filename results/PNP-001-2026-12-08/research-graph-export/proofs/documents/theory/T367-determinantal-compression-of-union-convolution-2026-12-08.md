@@ -97,6 +97,23 @@ Consequence: ℬ = {b₁ = b₂ = 1} (complement of size 3) cannot be realised.
 The other chat's references: T141 exists (`T141-exact-projection-self-completion-limits-2026-11-29.md`, elimination
 identity). T279 has no theory file of its own; it is only cited, e.g. in T364 and `consolidation/`.
 
+## 5b. Consolidation (owner / other chat, 2026-12-08; checked by Claude by derivation)
+- **Pivot index ≠ pinned index: WIDERLEGT as an identification.** The 4×4 example refutes only the stronger demand i = pinned
+  coordinate. T367 holds with ∃i. Also i = 2 works: det M₂(d, e₁) = 1, and the second factor, det M₂(d, P₂ + e₁) with row
+  (1,1,1,0), is also 1.
+- **Interface size O(q²): BEWIESEN (existence).** By §5a the complement of ℬ is an affine subspace of F₂^q or empty. So it is
+  described by ≤ q + 1 homogenised equations, i.e. O(q²) bits, independent of the number of internal supports. Its polynomial
+  construction is not proved. Scope as in §5a: linear interface only.
+- **One linear query → one pin: BEWIESEN.** With P̃ = [[1, aᵀ], [0, P]] and z̃ = (1, z):
+  z̃ ⊙ P̃z̃ = 0 ⇔ z ⊙ Pz = 0 ∧ aᵀz = 1.
+- **Witness from a pin decider: BEWIESEN (classical search-to-decision).** A witness of P supported in T∖j is exactly a
+  witness of the principal submatrix P_{T∖j}. So greedy deletion with ≤ n − 1 decider calls leaves T on which every pinned
+  witness has full support. Hence z* = 1_T, which can be checked via P_TT 1_T = 0 (Thm 10.6s). Cost O(n·T_D + n³).
+- **Precise crux (Claude, Hypothese, not derived).** 10.6w is NP-complete for complementarity on an affine subspace
+  (k equations). The P̃ trick absorbs exactly one equation. With a linear interface, a single pin cannot enforce a conjunction
+  of two (§5a). So single pinning for arbitrary P is NP-hard iff k affine conditions can be compressed into one pin by
+  gadgets whose interface variables are themselves under complementarity. Neither direction is shown.
+
 ## 6. Status
 - §1–§3 BEWIESEN (owner; precisions by Claude). §4 BEWIESEN (owner; checked).
 - §5 OFFEN; complexity of the single repair query open.
@@ -110,3 +127,6 @@ identity). T279 has no theory file of its own; it is only cited, e.g. in T364 an
 - 2026-12-08 §5a: external "counterexample" to §5 rejected. It fixed i = pinned coordinate; with i redundant (i = 3),
   H₃(1110) = 1, so the equivalence stands. Single-pinning boundary obstruction BEWIESEN (ℬ = union of affine hyperplanes,
   complement affine). It excludes local linear-interface gadgets only; the complexity of the single query stays OFFEN.
+- 2026-12-08 §5b: identification pivot index = pinned index WIDERLEGT (T367 with ∃i stands). Interface representation O(q²)
+  bits (existence), one linear query → one pin (P̃), witness from a pin decider in O(n·T_D + n³): BEWIESEN. Open: polynomial
+  single-pin decider; crux = compressing k affine conditions into one pin.
