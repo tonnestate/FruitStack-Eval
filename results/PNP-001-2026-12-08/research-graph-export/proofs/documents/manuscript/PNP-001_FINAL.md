@@ -1564,7 +1564,7 @@ Matching (§11.4–§11.5d), Rado cores (Theorem 10.6b), affine and polar contra
 | T315/T316, T349–T352 | Lean | elimination identities; the registers of T349–T352 concern 3-colouring and enter only through the closure |
 | T363 §16.1, §16.3, §23 | closure sound and polynomial; commitments at hull-exact states proved; assumption (A) refuted | the polar–PHASE–XOR closure is one admissible closure |
 | Thm 10.6b, 10.6i, Cor 10.6j; Thm 5.5f, Cor 5.5o | proved | Rado core and syndrome compensation as closure operations |
-| Lemma 10.6q, Prop 10.6r, 10.6w, Thms 10.6s–10.6v, 10.6x–10.6z (T365, T366; 2026-12-08) | proved on paper, not formally verified | plane collapse, zero-basis reconstruction, support normal form $z\odot Pz=0$, cycle theorem, principal and rectangular pivots, determinantal repair channel; exact for $\delta\le1$ with symmetric SCC blocks; nullity of minimal repairs $\le\delta+k$; compression theorem $\operatorname{wt}(w)\le\delta+k$, $\delta'\le2\delta+k$ (from a given repair) |
+| Lemma 10.6q, Prop 10.6r, 10.6w, Thms 10.6s–10.6v, 10.6x–10.6zb (T365–T367; 2026-12-08) | proved on paper, not formally verified | plane collapse, zero-basis reconstruction, support normal form $z\odot Pz=0$, cycle theorem, principal and rectangular pivots, determinantal repair channel; exact for $\delta\le1$ with symmetric SCC blocks; nullity of minimal repairs $\le\delta+k$; compression theorem $\operatorname{wt}(w)\le\delta+k$, $\delta'\le2\delta+k$ (from a given repair) |
 | §11.4, Cor 11.5, Thm 11.5d (`PNP_RecursiveExchange.lean`) | proved | the matching case: here the exchange components are alternating cycles |
 | §§5.5–5.9 | proved | weighted certificates, compressed elimination, bidirectional composition, rank elimination, signatures |
 | exchange between a partial and a complete exact cover for $3$-uniform clauses | **not in the repository** | proved here (Theorem 5.10b) |
@@ -3376,6 +3376,43 @@ Every step is a Gaussian elimination over $\mathbb F_2$. $\square$
 - **Open research question (owner).** Can the row and column sets $I,J$ be determined directly from the remaining (uncertified) clauses, without a known repair, so that repair and basis change merge into one algebraic construction step?
 - No polynomial cube test of $(1+f)g_i$ is claimed.
 - No treatment of the general case $\delta\ge2$ is claimed.
+
+Clay $\mathrm P=\mathrm{NP}$ remains open, not refuted.
+
+### 10.5f. Determinantal factorisation, single pinning and the interface obstruction (2026-12-08)
+
+Continuation of §10.5e, taken from `theory/T367`. Derived by the owner, with checks by Claude and an external chat, by derivation only. **Status: proved on paper; not formally verified.** Novelty against the repository and the literature has not been checked.
+
+**Theorem 10.6za (filter elimination and matroid form).** In the notation of Theorem 10.6x:
+1. $B_i(d)=\det M_i(d,a)\cdot\det M_i(d,m_i(d)+a)$, where $M_i(d,x)$ is $M(d)$ with row $i$ replaced by $x^{\mathsf T}$ and $m_i(d)$ is row $i$ of $M(d)$. Equivalently, $B_i(d)=1$ if and only if all of the following hold:
+   - the rows $R(d)$, $j\ne i$, are independent;
+   - $a\notin\operatorname{span}R(d)$;
+   - $m_i(d)\in\operatorname{span}R(d)$.
+2. (Cauchy–Binet) Write $\det(UXV^{\mathsf T})=\sum_{|S|=r}\det U_S\det V_S\,x^S$ with $X=\operatorname{diag}(x_{j,b})$. Every coefficient matrix has rank $\le1$, and the coefficient of the transversal $\{(j,d_j)\}$ is $B_i(d)$.
+3. $B_i\not\equiv0$ on the cube if and only if the column matroids $M[U]$, $M[V]$ and the partition matroid (one option per row) have a common basis. Each pairwise intersection gives a polynomial exclusion test. None of them is sufficient.
+4. Joint nonvanishing of two general row-wise affine rank-one determinants on the Boolean cube is NP-complete, by reduction from 3-SAT. Here $\det A_C=1+(1+l_1)(1+l_2)(1+l_3)$ and $\det B_v=\prod(1+d_j)+\prod d_j$. In the repair channel the two matrices differ in one row only. That case is the single linear repair query.
+5. The index $i$ is existentially quantified and is a **redundant** row of $M(\operatorname{supp}z)$. It must not be identified with a pinned coordinate. For $P=\left(\begin{smallmatrix}1&1&0&0\\0&1&1&0\\0&1&1&1\\1&0&0&1\end{smallmatrix}\right)$, $a=e_1$ and $z=(1,1,1,0)$, the index $i=1$ fails (rank 2), while $i=2,3$ give $B_i=1$.
+
+**Theorem 10.6zb (single pinning).**
+1. *One linear query becomes one pin.* With $\widetilde P=\left(\begin{smallmatrix}1&a^{\mathsf T}\\0&P\end{smallmatrix}\right)$ and $\tilde z=(1,z)$:
+$$\tilde z\odot\widetilde P\tilde z=0\iff z\odot Pz=0\ \wedge\ a^{\mathsf T}z=1.$$
+2. *Witness from a decider.* Let $D(P,i)$ decide $\exists z:\ z\odot Pz=0,\ z_i=1$. A witness supported in $T\setminus j$ is exactly a witness of the principal submatrix on $T\setminus j$. So greedy deletion with at most $n-1$ calls to $D$ leaves a set $T$ on which every pinned witness has full support, and $z^*=\mathbf 1_T$. This can be checked by $P_{TT}\mathbf 1_T=0$ (Theorem 10.6s). The cost is $O(n\,T_D+n^3)$. This is classical search-to-decision self-reduction.
+3. *Boundary obstruction.* For $u\odot(Au+Bb)=0$, $u_1=1$, with linear boundary $b\in\mathbb F_2^q$, put $\mathcal B=\{b:\exists u\}$. Then
+$$\mathcal B=\bigcup_S\{b:\lambda_S^{\mathsf T}B[S,:]\,b=\lambda_S^{\mathsf T}A[S,1]\}.$$
+   Here $S$ ranges over sets with $1\in S$ and $A[S,S\setminus1]$ of full column rank, and $\lambda_S$ spans its left kernel. The complement of $\mathcal B$ is therefore affine or empty.
+   - Hence $\mathcal B$ has a representation of $O(q^2)$ bits, independent of the internal supports. This is existence only.
+   - A single pin cannot enforce a conjunction such as $b_1=b_2=1$ through a linear interface.
+
+*Proofs.*
+- For 10.6za(1): idempotence $g_i^2=g_i$, plus linearity of the determinant in row $i$.
+- For 10.6zb(3): a minimal-support witness forces full column rank, since otherwise adding a kernel vector keeps $u_1=1$ and shrinks the support. Conversely, every solution of $A[S,S\setminus1]v=A[S,1]+B[S,:]b$ gives $u=e_1+v$ with $(Au+Bb)_S=0$ and $\operatorname{supp}u\subseteq S$.
+- The rest is direct substitution. $\square$
+
+**What is not claimed.**
+- No polynomial decider for single pinning with arbitrary $P$, and no NP-hardness proof for it.
+- 10.6zb(3) excludes only gadgets whose interface variables enter linearly and are not themselves under complementarity. It does not decide the complexity of the single query.
+- The polynomial construction of the $O(q^2)$ interface representation is not proved.
+- *Open crux (hypothesis, not derived).* Complementarity on an affine subspace with $k$ equations is NP-complete (Proposition 10.6w), and $\widetilde P$ absorbs exactly one equation. Single pinning is NP-hard if $k$ affine conditions can be compressed into one pin by complementarity-bound gadgets.
 
 Clay $\mathrm P=\mathrm{NP}$ remains open, not refuted.
 
