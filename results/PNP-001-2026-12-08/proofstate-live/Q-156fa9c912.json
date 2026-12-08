@@ -12023,5 +12023,25 @@
   "proved_step": "statement: UNIQUE TRANSCRIPT PROJECTION FOR TOPOLOGICAL CIRCUITS. Let C:{0,1}^N\u2192{0,1} be a fan-in-two Boolean circuit with h gates in a fixed topological order, and let y=(y_1,\u2026,y_h) encode one output bit per gate. Define H_C(x,y)=C_out(x,y) \u2227 \u2227_{i=1}^h (y_i \u2194 g_i(x,y_1,\u2026,y_{i\u22121})), where each g_i is gate i's operation on its predecessors and C_out is the designated output wire (or input bit for a zero-gate circuit). For every x there is exactly one y satisfying all gate-consistency equations: the recursively evaluated gate-value vector y_C(x). Thus H_C(x,y_C(x))=C(x), H_C(x,y)=0 for y\u2260y_C(x), and \u2203y H_C(x,y)=C(x). Given C and x, y_C(x) and H_C(x,y_C(x)) are computable in O(h) gate evaluations. Proof: Induct on i. Once x and y_1,\u2026,y_{i\u22121} are fixed, the equation for y_i forces the unique value g_i(x,y_1,\u2026,y_{i\u22121}); induction determines exactly one full vector y. Substituting it satisfies every consistency conjunct and leaves the designated output equal to C(x). Every other vector has a first index where it differs from the forced vector, so its corresponding consistency equation fails. Therefore existentially quantifying y yields C(x). This applies only to transcripts of a fixed deterministic circuit; it does not eliminate the existential quantification over circuit descriptions in EXT or give a transition-cost bound for arbitrary MCSP decision circuits.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796708137.9889035,
+  "session": "pnp-desk/research/R5612",
+  "model": "gpt-6-luna",
+  "id": "S1298",
+  "proved_step": "statement: FIXED-LENGTH RESIDUAL TRANSITION LEMMA. Let N\u22651, F\u2286{0,1}^N, and for each prefix p of length at most N define R_p={u\u2208{0,1}^{N\u2212|p|}: pu\u2208F}. For |p|<N and b\u2208{0,1}, define the derivative D_b(R_p)={z\u2208{0,1}^{N\u2212|p|\u22121}: bz\u2208R_p}. Then D_b(R_p)=R_{pb}. Hence an exact deterministic recognizer for F can update its residual-language state after reading b by applying D_b; this state contains exactly the information of which continuations complete p to a member of F.\nproof: Fix p with |p|<N and b\u2208{0,1}. For any z of length N\u2212|p|\u22121, z\u2208D_b(R_p) iff bz\u2208R_p by definition of D_b. By definition of R_p, bz\u2208R_p iff p(bz)\u2208F. Since p(bz)=(pb)z, this is equivalent to z\u2208R_{pb}. Thus the two sets are equal. Induction on the number of input bits shows that starting from R_\u03b5 and applying the derivative for each read bit yields R_p after every prefix p. Acceptance at length N is exactly whether the resulting zero-length continuation set contains \u03b5. Therefore these residual sets suffice for exact recognition, and two prefixes with different residual sets must be represented differently by any deterministic recognizer: a continuation in their symmetric difference distinguishes them. This is an information characterization only; it does not bound the gate cost of computing or updating the represented set.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796708442.366397,
+  "session": "pnp-desk/research/R5612",
+  "model": "gpt-6-luna",
+  "id": "S1299",
+  "proved_step": "statement: COFACTOR-EXISTENTIAL COMMUTATION WITH REPRESENTATION COST SEPARATION. Let H:{0,1}^t\u00d7{0,1}^q\u00d7{0,1}^r\u2192{0,1} be any Boolean predicate represented by a fan-in-two circuit of h gates, where the first t+q inputs are data bits and the last r inputs are witnesses. Define P(u,v)=OR_{w\u2208{0,1}^r} H(u,v,w). For fixed u and b\u2208{0,1}, define P_{u,b}(z)=P(u,b,z). Then P_{u,b}(z)=OR_w H(u,b,z,w), and this function has a fan-in-two circuit of at most 2^r h+2^r\u22121 gates by substituting each witness w into a separate copy of H and ORing outputs. If a circuit for P_u(v)=P(u,v) is already given, P_{u,b} has a circuit with at most its gate count by substituting b for the corresponding input. Proof: expand P as the defining finite disjunction and substitute v=b; substitution distributes through the disjunction, giving the equality. For the first bound, there are 2^r restricted copies of H, each with at most h gates; a binary OR tree uses 2^r\u22121 gates. For the second, input substitution in the given P_u circuit changes no gate and computes exactly its cofactor. Thus existential projection itself adds a nonuniform circuit-size bound, but obtaining or updating a useful representation can still require the expensive construction of P_u; the lemma does not derive P from arbitrary MCSP decision circuit H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

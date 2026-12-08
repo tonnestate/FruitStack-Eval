@@ -9902,5 +9902,23 @@
   "proved_step": "MODULAR SCAN CIRCUIT LEMMA. For every integer ell>=2, every S>=1 and every fixed integer A, the predicate [ (x-A mod 2^S) mod ell = ell-1 ] on S-bit x has a fan-in-two AND/NOT circuit with O(S log ell) gates. Proof: Let z=x-A modulo 2^S, computed by ripple subtraction with O(S) gates. Process z's S bits from most significant to least significant, maintaining a binary register r in {0,...,ell-1}, initially 0. For next bit b, t=2r+b lies in [0,2ell-1], so t mod ell equals t if t<ell and t-ell otherwise. The comparison t>=ell against a fixed constant uses O(log ell) fan-in-two gates; conditional selection between t and t-ell uses O(log ell) gates, since both are O(log ell)-bit strings and each output bit is a constant-size Boolean formula in the condition and the two candidate bits. Thus one scan step costs O(log ell), and all S steps cost O(S log ell). At termination r=z mod ell, so testing r=ell-1 costs O(log ell) additional gates. Constants A and ell are hardwired, and all arithmetic is on the stated finite bit widths. This establishes the modular-predicate subclaim needed for grouped interval encodings; it makes no P-vs-NP claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796706090.734349,
+  "session": "pnp-desk/research/R5607",
+  "model": "gpt-6-luna",
+  "id": "S1081",
+  "proved_step": "INVOLUTION RECODING LEMMA. For every integer m>=2, every m-element set Q, and every involution delta:Q->Q (delta(delta(q))=q), with S=ceil(log2 m), there exists an injection psi:Q->{0,1}^S such that the induced transition on psi(Q) extends to a total S-bit Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Let p be the number of 2-cycles and f the number of fixed points, so 2p+f=m. List the 2-cycles as (a_i,b_i), i=0,...,p-1, and fixed points as c_j, j=0,...,f-1. Set psi(a_i)=binary(2i), psi(b_i)=binary(2i+1), and psi(c_j)=binary(2p+j), using S-bit strings. These are distinct integers in [0,m-1], hence define an injection. Define h(x)=1 iff the S-bit integer x is less than 2p. Define total F on S-bit inputs by leaving bits 1,...,S-1 unchanged and replacing bit 0 by x_0 XOR h(x). (If p=0, take h identically zero.) A constant-threshold comparison h has an O(S)-gate fan-in-two AND/NOT implementation by the standard most-significant-bit lexicographic recurrence; XOR with h has constant-size AND/NOT implementation. Thus F uses O(S) gates. For x=2i or 2i+1, h(x)=1, so F toggles the least significant bit and sends the two codes to each other, exactly implementing delta on that 2-cycle. For x=2p+j, h(x)=0, so F(x)=x, exactly implementing the fixed point. F is defined on every S-bit input, including unused strings, and is therefore a total extension. The m=1 case has S=0 and the unique transition is the zero-bit identity, requiring zero gates. This proves an O(log m) upper bound for the involution subclass only; it gives no bound for arbitrary permutations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796708757.7214224,
+  "session": "pnp-desk/research/R5613",
+  "model": "gpt-6-luna",
+  "id": "S1082",
+  "proved_step": "RESTRICTED SUBCLASS LEMMA \u2014 involutions. For every m>=2 and every permutation delta of an m-element set satisfying delta^2=id, there is an injective stationary encoding into S=ceil(log2 m) bits whose transition extends to a total fan-in-two Boolean circuit of size O(log m). Proof: Write the state set as f fixed points and p disjoint transpositions, so m=f+2p. Assign fixed points codes 0,...,f-1. Assign transposition i the pair of codes f+2i and f+2i+1, for 0<=i<p. This uses exactly m distinct codes in [0,m-1], hence fits in S bits and is injective. On valid codes below f, the transition is identity. On valid codes in [f,m), it toggles the least significant bit, since each transposition occupies an aligned consecutive pair. The predicate x<f is one S-bit comparison to a constant, implementable with O(S) fan-in-two gates; the output is x when x<f and x XOR 1 otherwise, using O(S) gates. These formulas define a total map on all S-bit inputs. Thus the transition circuit has O(S)=O(log m) gates. Scope: involutions only; no claim for arbitrary permutations or P vs NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

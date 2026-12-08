@@ -9684,5 +9684,50 @@
   "proved_step": "Self-contained completion-count lemma. Fix m\u22651, N=2^m, and the fan-in-at-most-two basis {AND, OR, NOT, 0, 1}, with free fan-out. Put B(m,s)=\u03a3_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. For any partial truth table fixing q distinct positions, at most min(2^(N\u2212q), B(m,s)) of its completions are computed by circuits of at most s gates. Proof: For a circuit with exactly g gates, order its gates topologically. Each gate has at most three operation choices (AND, OR, NOT), and each has at most (m+g+2)^2 choices of incoming wires, counting primary inputs, constants, and earlier gates; this overcounts NOT gates and permits invalid descriptions, which is safe for an upper bound. The output has at most m+g+2 choices. Thus there are at most (m+g+2)[3(m+g+2)^2]^g descriptions. Summing over g\u2264s bounds the number of computed total truth tables by B(m,s). Each total truth table contributes at most one completion compatible with the fixed positions, while there are 2^(N\u2212q) completions altogether. This yields the claim. It is an existence/counting fact about low-complexity truth tables, not a lower bound on the circuit complexity of MCSP.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796706437.147489,
+  "session": "pnp-desk/research/R5608",
+  "model": "gpt-6-luna",
+  "id": "S1044",
+  "proved_step": "Lemma (output-complement threshold shift). For every m>=1, s>=0, and truth table z in {0,1}^{2^m}, if z is computable by a fan-in-at-most-two AND/OR/NOT circuit with constants, free fan-out, and at most s gates, then its bitwise complement is computable in the same model with at most s+1 gates. Proof: append one charged NOT gate to the output wire of a circuit for z. The resulting output is 1 exactly where z is 0, so it computes the bitwise complement. Consequently MCSP_s(z)=1 implies MCSP_{s+1}(complement(z))=1. Exact scope: all m>=1 and s>=0 in the stated basis.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796706510.7095394,
+  "session": "pnp-desk/research/R5608",
+  "model": "gpt-6-luna",
+  "evidence": "Argument from the output-NOT construction in the recorded claimed step S1044, applied once to f and once to its complement. No computation was needed for this identity.",
+  "id": "S1045",
+  "proved_step": "Lemma (two-sided output-complement bound). Let m>=1 and let C(f) be the minimum number of gates in a fan-in-at-most-two Boolean circuit over AND, OR, NOT and constants, with free fan-out, computing f:{0,1}^m->{0,1}; the output may be an input or a constant. Then |C(f)-C(1-f)|<=1. Proof: Given a circuit computing f with C(f) gates, append one NOT gate to its output, obtaining a circuit for 1-f with C(f)+1 gates. Thus C(1-f)<=C(f)+1. Apply the same construction to 1-f to obtain C(f)<=C(1-f)+1. These inequalities imply the claimed absolute-difference bound. The proof includes constant and input functions because the model allows the output wire to be an input or constant. Consequence for MCSP predicates: for every s>=0 and truth table z, MCSP_s(z)=1 implies MCSP_{s+1}(1-z)=1, and conversely. This is an exact threshold-shift identity in implication form; it yields no lower bound for the MCSP decision function.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796706628.263922,
+  "session": "pnp-desk/research/R5608",
+  "model": "gpt-6-luna",
+  "evidence": "Complete argument from the output-NOT construction: append a NOT gate in either direction to obtain |C(z)-C(1-z)|<=1, then separate the cases C(z)<=s-1 and C(z)>=s+2.",
+  "id": "S1046",
+  "proved_step": "Lemma (complement disagreement is confined to the threshold boundary). In the recorded fan-in-at-most-two AND/OR/NOT circuit model with constants and free fan-out, let C(z) be the minimum circuit size of the function represented by truth table z. For each integer s>=1, the predicates [C(z)<=s] and [C(1-z)<=s] agree whenever C(z) is outside {s,s+1}; equivalently, disagreement implies C(z) in {s,s+1}. Proof: Output complementation gives |C(z)-C(1-z)|<=1. If C(z)<=s-1, then C(1-z)<=s, so both predicates are true. If C(z)>=s+2, then C(1-z)>=s+1, so both predicates are false. Hence any disagreement requires C(z) in {s,s+1}. This is an exact boundary localization, not a circuit lower bound for MCSP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796706651.4411652,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1044: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The Lean kernel accepted the earlier theorem, but its circuit definition was an expression tree. That proves the threshold shift for trees, not for the stated model of circuits with free fan- (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796707152.426421,
+  "session": "pnp-desk/research/R5608",
+  "model": "gpt-6-luna",
+  "evidence": "Direct gate-cone argument; no computation needed. Scope is arbitrary fan-in-at-most-two Boolean circuits with constants/free fan-out. It yields only a linear bound for a fully input-dependent function and does not close Q-10bbdfaf2a's N(log N)^k target.",
+  "id": "S1047",
+  "proved_step": "statement: Lemma (essential inputs are charged to gate fan-ins). Let f:{0,1}^N->{0,1} be computed by a fan-in-at-most-two Boolean circuit with s gates, constants allowed, and free fan-out. If the output is a gate, then f depends on at most 2s input variables. More generally, if the output is a primary input or a constant, f depends on at most one input variable. Proof: Take the output cone, which contains t<=s gates. Any input variable on which the output function essentially depends must occur as a primary-input source of at least one wire entering a gate in this cone; otherwise changing that variable changes no value in the cone and cannot change the output. The cone has at most 2t incoming gate-input slots, so it has at most 2t distinct primary-input sources. If the output is itself a primary input or constant, the claim follows directly. Thus for any function depending essentially on all N inputs, every circuit whose output is a gate has s>=ceil(N/2).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
