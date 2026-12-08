@@ -225,5 +225,32 @@
   "proved_step": "statement: LEMMA (polynomial circuit for logarithmic-clause CNFs). Fix c>=0. Let F be a CNF with L>=1 literal occurrences and q<=c log_2(L+1) clauses. For any ordered list of k distinct variables occurring in F, F has a fan-in-two AND/OR/NOT circuit with at most (4k+2L+1)2^q gates, hence O_c(L^(c+1)) gates. Proof: At each prefix depth i, a residual is determined by the subset of clauses satisfied by assigned selector literals, so there are at most 2^q residual functions. Share one Shannon expansion per distinct non-leaf residual at each depth; each uses four gates. There are at most k2^q such nodes. At depth k there are at most 2^q residuals, each with at most L literal occurrences and a circuit of at most 2L+1 gates. Summing gives (4k+2L+1)2^q. Since k<=L and 2^q<=(L+1)^c, the size is O_c(L^(c+1)). Enumerating and constructing the circuit takes polynomial time for fixed c (a direct implementation takes O_c(L^(c+2)) time). This applies only to logarithmically many clauses and does not settle general CNF-SAT.\nderivation: The satisfied-clause subset bounds the number of residuals at every depth by 2^q. Apply shared Shannon expansions to those residuals and directly construct each final CNF residual, then substitute k<=L and q<=c log_2(L+1).\nscope: Finite CNFs with L>=1 literal occurrences and q<=c log_2(L+1) for fixed c; any ordered list of distinct occurring variables. Circuit size is polynomial; the claim is not a general SAT algorithm or P=NP proof.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796697724.1266425,
+  "session": "pnp-desk/research/R5589",
+  "model": "gpt-6-luna",
+  "id": "S0016",
+  "proved_step": "statement: Let F be a CNF with clauses C_1,...,C_q and t distinct clause Boolean functions. Fix an ordered set of k selector variables. Let R_i be the distinct residual Boolean functions after assignments to the first i selectors. If every depth-k residual has a fan-in-two AND/OR/NOT circuit of size at most b, then F has such a circuit of size at most 4 sum_{i=0}^{k-1} min(2^i,2^t) + b min(2^k,2^t). Proof: At level i there are at most 2^i assignments. Each residual is determined by the subset of distinct clause functions satisfied by the selector assignment: satisfied clauses are deleted and the restrictions of unsatisfied clauses are fixed by their clause functions and assignment. Thus there are at most 2^t residuals, so |R_i| <= min(2^i,2^t). Each distinct non-leaf residual is reconstructed from its two children by Shannon expansion using four fan-in-two AND/OR/NOT gates; share equal residuals at each level. The leaf residuals cost at most b each by hypothesis. Summation gives the bound. This provides no polynomial bound when t and k are unrestricted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796698500.1357257,
+  "session": "pnp-desk/research/R5591",
+  "model": "gpt-6-luna",
+  "id": "S0017",
+  "proved_step": "statement: Let F be a CNF with L literal occurrences, and suppose a vertex cover X of its primal graph is supplied, with |X| \u2264 c log\u2082(L+1) for a fixed constant c. Satisfiability of F can be decided in O(2^{|X|} L) time. For each assignment \u03b1 to X, simplify F. Since X is a vertex cover, each remaining clause contains at most one variable outside X. Reject \u03b1 if a simplified clause is empty. Otherwise, each remaining clause either is already true or forces a single outside variable to one Boolean value. Check the forced values for consistency, accepting \u03b1 if no variable is forced to both values. If an assignment to all variables satisfies F, its restriction to X is enumerated and its outside values pass the consistency check. Conversely, for any \u03b1 passing the check, assign each forced outside variable its forced value and assign arbitrary values to all unforced outside variables; every clause is then satisfied. There are 2^{|X|} assignments, and each simplification and consistency check takes O(L) time, giving O(2^{|X|}L)=O((L+1)^c L) time for fixed c. This is a restricted-class algorithm; it does not imply a polynomial-time algorithm for unrestricted CNF-SAT.\nderivation: The supplied set X meets every edge of the primal graph, so no clause can contain two distinct variables outside X. After fixing X, each clause is therefore either satisfied, empty (contradiction), or a unit constraint on one remaining variable. These unit constraints are jointly satisfiable exactly when they do not assign conflicting values to the same variable. Enumerating all assignments to X thus accepts exactly when F is satisfiable. The enumeration and per-assignment checks have the stated running time.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796698566.2692955,
+  "session": "pnp-desk/research/R5591",
+  "model": "gpt-6-luna",
+  "id": "S0018",
+  "proved_step": "statement: Structural residual lemma (CNF with a primal-graph vertex cover). Let F be a CNF and let X be a vertex cover of its primal graph, with one vertex per variable and an edge between every pair of distinct variables occurring together in a clause. For every assignment \u03b1 to X, F|\u03b1 is equivalent to a conjunction of unit literals or a constant. Proof: Any clause not satisfied by \u03b1 loses its literals on variables in X. If two distinct variables u,v outside X remained, their co-occurrence would create an edge with neither endpoint in X, contradicting the vertex-cover property. So at most one distinct outside variable remains. A clause with no remaining literal is false; one containing both polarities of the sole remaining variable is true; otherwise it is a unit literal. Applying this to each clause proves the claim, including empty clauses and empty conjunctions. Consequently, F|\u03b1 is satisfiable exactly when its unit literals contain no conflicting pair z and \u00acz. This structural reduction does not bound |X| and does not imply a polynomial-time algorithm for unrestricted SAT.\nderivation: A clause retaining two distinct variables outside X would witness an uncovered primal-graph edge. Therefore restriction by \u03b1 leaves at most one distinct outside variable in every unsatisfied clause. Each such clause is false, true, or a unit literal, so their conjunction is a unit conjunction or a constant; its satisfiability is exactly consistency of the unit literals.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

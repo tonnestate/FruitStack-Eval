@@ -11897,5 +11897,29 @@
   "proved_step": "statement: FIXED-ENCODER PREFIX-CONSTRAINT UPDATE LEMMA. Let E:{0,1}^r -> {0,1}^N be a Boolean circuit, and for each prefix p define A_p(w)=1 iff E(w) begins with p. For |p|<N and b in {0,1}, A_empty(w)=1 and A_{pb}(w)=A_p(w) AND [E_{|p|+1}(w)=b]. In a basis with AND and NOT gates, this update adds at most two gates. Moreover, EXT_E(p)=1 iff A_p has a satisfying assignment w. Proof: The empty prefix imposes no output constraints. E(w) begins with pb exactly when it begins with p and its next output bit equals b, which gives the recurrence. The equality test uses at most one NOT gate (or none when b=1); conjunction uses one AND gate. By definition, a witness satisfying A_p is precisely an encoder input whose output begins with p. This bounds symbolic predicate updates for a fixed encoder only; it does not bound the cost of deciding satisfiability of A_p or transitions of arbitrary MCSP decision circuits.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796697094.7948341,
+  "session": "pnp-desk/research/R5588",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof by induction on prefix length. The earlier finite experiment cm-f000704e2f4e4bf4 checked a bounded-witness update invariant for all Boolean H on {0,1}^2\u00d7{0,1}; it is finite corroboration only, not evidence for the general proof.",
+  "id": "S1289",
+  "proved_step": "statement: EXPLICIT WITNESS-COFACTOR STREAMING CONSTRUCTION. Let H:{0,1}^N\u00d7{0,1}^r\u2192{0,1} be represented by a fan-in-two Boolean circuit with h gates, and let G(x)=\u2228_{w\u2208{0,1}^r}H(x,w). There is an explicit streaming representation of every residual G_p(z)=G(pz) using at most 2^r copies of circuits with at most h gates each. On reading one input bit, the representation can be updated by cofactoring each copy, using O(2^r h) gate-description operations (up to the chosen circuit encoding); at the end, ORing the 2^r outputs computes G. Proof: Initially retain one copy of H(\u00b7,w) for each w\u2208{0,1}^r, obtained by substituting the witness bits into H. After prefix p, retain the corresponding circuits H(p\u00b7,w). On reading bit b, substitute b for the first remaining input in every retained circuit. Substitution cannot increase the number of gates, and the resulting list is exactly {H(pb\u00b7,w):w\u2208{0,1}^r}. Induction on prefix length proves the representation invariant. At length N, each circuit is a constant H(p,w), so their OR equals G(p) by definition. Updating all 2^r circuits costs O(2^r h) description operations under a gate-list encoding, and their total size is at most 2^r h. This construction requires neither equality testing nor duplicate removal. It establishes an explicit update procedure but gives no polynomial bound when r grows with input size.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE",
+  "closes": "G0004",
+  "closes_valid": true
+ },
+ {
+  "at": 1796697188.547327,
+  "session": "pnp-desk/research/R5588",
+  "model": "gpt-6-luna",
+  "evidence": "Direct case analysis on the image of B and the definition of existential projection; residual updates follow by input substitution in A. This is a bounded subclass lemma, not a result for arbitrary witness-dependent H.",
+  "id": "S1290",
+  "proved_step": "statement: WITNESS-SEPARABLE XOR PROJECTION LEMMA. Let A:{0,1}^N\u2192{0,1} and B:{0,1}^r\u2192{0,1}, and define H(x,w)=A(x) XOR B(w), G(x)=exists w H(x,w)=1. If B has singleton image {b}, then G=A XOR b. If B has image {0,1}, then G is constant one. Given the image classification, after any prefix p the residual is respectively A(p\u00b7) XOR b or constant one. The first representation uses at most h_A+1 gates, and each next-bit update uses O(h_A) gate-list operations, independent of r. Proof: The witness domain is nonempty, including when r=0. If B is constantly b, every witness gives H(x,w)=A(x) XOR b, so the existential projection equals that function. If B takes both Boolean values, then for every x there is a w with B(w)=1 XOR A(x); that witness gives H(x,w)=1, so G is identically one. Cofactoring A by the next input bit does not increase its gate count. Retaining the fixed XOR with b or constant one gives the stated residual and update bounds. The lemma assumes the image classification is supplied; computing it may require 2^r evaluations of B.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0004",
+  "closes_valid": true
  }
 ]

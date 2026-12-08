@@ -9548,5 +9548,58 @@
   "proved_step": "statement: Single-entry MCSP sensitivity band. Fix m>=1 and s>=0. Let C(h) be the minimum number of gates in a fan-in-at-most-two AND/OR/NOT circuit with constants 0,1, charged NOT gates, and free fan-out computing h:{0,1}^m->{0,1}. Let f,g differ at exactly one input a. Then |C(f)-C(g)|<=2m+4. Consequently, if exactly one of F_s(f)=[C(f)<=s] and F_s(g)=[C(g)<=s] is 1, then both C(f) and C(g) lie in [max(0,s-2m-3),s+2m+4]. Proof: Let P_a be the indicator of input a, formed as the AND of its m literals. The literals require at most m NOT gates and the conjunction at most m-1 binary AND gates, so P_a costs at most 2m-1 gates. Since f and g differ only at a, g=f XOR P_a. Given a circuit for f, implement this XOR as (f AND NOT P_a) OR (NOT f AND P_a), using at most five additional gates: two NOT gates, two AND gates, and one OR gate. Thus C(g)<=C(f)+2m+4. Reversing f,g gives the absolute-difference bound. For a threshold crossing, write C_low<=s<C_high. The difference bound gives C_high<=C_low+2m+4<=s+2m+4 and C_low>=C_high-(2m+4)>=s+1-(2m+4)=s-2m-3; also C_low>=0. Hence both complexities are in the stated interval. Scope: all m>=1, s>=0, and adjacent truth tables in the stated model. This structural lemma does not imply a lower bound for the MCSP decision function. Barrier diagnostic: the local correction construction relativizes in form; this proof gives no natural-property, algebrization, or localization result and makes no P != NP claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796695496.168892,
+  "session": "pnp-desk/research/R5584",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive repair of the already recorded connectivity suggestion: it corrects the invalid claim that coordinate permutations are transitive on all truth-table positions. Permutations are only transitive within a Hamming-weight layer; an edge crossing the nonempty proper small-circuit set gives essentiality on its two incident layers. The size condition is explicit and uses the stated circuit description count.",
+  "id": "S1031",
+  "proved_step": "statement: Repair of the boundary- edge essentiality argument. Let m>=1, N=2^m, and let A_s be the set of truth tables of m-bit Boolean functions computed by circuits of size at most s over fan-in-two AND, OR, NOT, with constants and free fan-out. Define B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. If B(m,s)<2^N, then there is a k in {0,...,m-1} such that every truth-table coordinate indexed by an input u with |u|=k or |u|=k+1 is essential for the MCSP predicate 1_{A_s}. Proof: A_s is nonempty because it contains a constant truth table. The circuit-description count gives |A_s|<=B(m,s)<2^N, so A_s is proper. The N-dimensional Boolean cube is connected; hence some cube edge has one endpoint z in A_s and the other endpoint z' outside A_s. Let the flipped truth-table coordinate be u, and let |u|=k. Thus the MCSP predicate differs on z,z' and coordinate u is essential. Input-coordinate permutations preserve circuit size and act on truth-table positions by permuting the m-bit strings. For any v with |v|=k, some input-coordinate permutation sends u to v; applying this permutation to both endpoints gives a witness edge showing coordinate v essential. The same permutation group is transitive on positions of weight k+1. Since the edge endpoints differ at u, which has weight k, the other endpoint of the index-space edge has weight k+1; its orbit gives a witness for every coordinate of weight k+1 as well. Therefore both adjacent layers are entirely essential. The conclusion does not assert essentiality on other layers.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-10bbdfaf2a",
+  "closes_valid": true
+ },
+ {
+  "at": 1796695604.4097087,
+  "session": "pnp-desk/research/R5584",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1031 claimed that essentiality holds on both weight-k and weight-(k+1) layers. The edge flips one truth-table coordinate u; input-coordinate permutations act transitively only among positions of the same Hamming weight as u, and cannot transfer essentiality to the adjacent layer.",
+  "id": "S1032",
+  "proved_step": "statement: Single-layer essentiality repair. Let m>=1, N=2^m, and let A_s be the truth tables computed by circuits of at most s gates in the fan-in-two AND/OR/NOT model with constants and free fan-out. Define B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. If B(m,s)<2^N, then there exists k in {0,...,m} such that every truth-table coordinate indexed by u in {0,1}^m with |u|=k is essential for the indicator 1_{A_s}. Proof: A_s is nonempty because it contains a constant truth table. The circuit-description count gives |A_s|<=B(m,s)<2^N, so A_s is proper. The N-dimensional Boolean cube is connected, so an edge has one endpoint in A_s and one outside it. Let u be the coordinate flipped along that edge. The indicator 1_{A_s} changes across the edge, so coordinate u is essential; set k=|u|. Permuting the m input variables preserves circuit size and acts transitively on positions of weight k. Applying these permutations to the witness edge shows that every position of weight k is essential. This argument yields no conclusion for any other weight layer.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796695703.8010967,
+  "session": "pnp-desk/research/R5584",
+  "model": "gpt-6-luna",
+  "gap": "For the assigned direct MCSP circuit-lower-bound question, the boundary-orbit lemma yields only essentiality on one orbit of truth-table positions; a superlinear lower bound for general circuits computing the MCSP predicate remains open.",
+  "gap_id": "G0247",
+  "id": "S1033",
+  "proved_step": "statement: Boundary-orbit lemma. Let m>=1, N=2^m, and let A be a nonempty proper subset of {0,1}^N invariant under every permutation of the m input coordinates. For z in {0,1}^N, write 1_A(z)=1 iff z is in A. Then there are a truth-table position u in {0,1}^m and a table z such that 1_A(z) differs from 1_A(z^u), where z^u is obtained by flipping the bit at u. Moreover, every position v with |v|=|u| is essential for 1_A. Proof: The N-dimensional Boolean cube has vertex set {0,1}^N and edges joining tables that differ in one coordinate. It is connected: between any two tables, flipping each coordinate on which they differ gives a path. Since A is nonempty and proper, choose a in A and b outside A and take such a path from a to b. Along the path there is a first edge whose endpoints have different membership in A. Write its endpoints as z and z^u. Thus flipping coordinate u changes 1_A, so u is essential. For any v with |v|=|u|, there is a permutation pi of the m input variables with pi(u)=v. Its induced coordinate permutation T_pi on truth tables preserves A by the assumed invariance. Applying T_pi to the witness pair gives two tables T_pi(z) and T_pi(z^u) that differ exactly at v and have different membership in A. Hence v is essential. The lemma gives no conclusion about positions of weight different from |u| and makes no assertion about the circuit complexity of 1_A.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796695791.3170786,
+  "session": "pnp-desk/research/R5584",
+  "model": "gpt-6-luna",
+  "gap": "The conditional bound becomes useful only if the essential layer k is known to have large binomial coefficient. The boundary-orbit argument does not locate k, and even a central layer gives only an order N/sqrt(m) lower bound, below the assigned N(log N)^k target.",
+  "gap_id": "G0248",
+  "id": "S1034",
+  "proved_step": "statement: Essential-input circuit bound and conditional consequence. Let f be computed by a fan-in-at-most-two Boolean circuit with g gates, free fan-out, and output allowed to be a primary input, constant, or gate. Then f has at most 2g+1 essential input variables. Consequently, if the indicator of a nonempty proper input-coordinate-permutation-invariant set A of truth tables has every coordinate in some weight-k layer essential, then every circuit for 1_A has at least (binom(m,k)-1)/2 gates. Proof: If the output is a gate, consider its backward dependency cone. Every essential primary input must occur as an input to some gate in this cone; otherwise changing that input cannot affect the output. The cone has at most 2g incoming gate-input slots, so it contains at most 2g distinct essential inputs. If the output is a primary input, the function has at most one essential input; if it is constant, it has none. Thus in all cases the number is at most 2g+1. For the consequence, the k-th layer has binom(m,k) distinct positions, all essential by hypothesis, so binom(m,k) <= 2g+1; rearranging gives the stated bound. This consequence is conditional on the specified layer being essential and supplies no guarantee that k is central.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796696499.8603232,
+  "session": "pnp-desk/research/R5585",
+  "model": "gpt-6-luna",
+  "id": "S1035",
+  "proved_step": "statement: Depth-d restriction recombination lemma. Fix integers n>=d>=0 and s>=0. Let f:{0,1}^n->{0,1}, and for each a in {0,1}^d let f_a be the restriction obtained by fixing the first d input bits to a. If every f_a has a fan-in-two AND/OR/NOT circuit with constants and free fan-out of at most s gates, then f has such a circuit with at most 2^d s + 3(2^d-1) + d gates. Proof: Take disjoint copies of the 2^d cofactor circuits. Build a complete binary decision tree on the first d variables, with a cofactor circuit at each leaf. At each internal node at depth j use the literal x_{j+1}: form the AND of its complement with the 0-child output, form the AND of x_{j+1} with the 1-child output, then OR the two results. Share one NOT gate per each of the d tested variables, so each internal node costs three gates and all complemented literals cost d gates total. Induction from the leaves shows each node outputs the cofactor selected by the tested bits; hence the root computes f. There are 2^d leaves and 2^d-1 internal nodes, giving the stated bound. When d=0 the tree is a single cofactor circuit and the bound is s. Therefore if C(f)>T then some depth-d cofactor has complexity greater than (T-3(2^d-1)-d)/2^d. This restriction propagation lemma does not establish a superlinear lower bound for MCSP; it quantifies the cost of recombining all depth-d restrictions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -9802,5 +9802,52 @@
   "proved_step": "statement: Grouped-cycle endpoint arithmetic lemma. Let a block contain c cycles, each of length ell>=1, encoded consecutively as integers a+k*ell+j for 0<=k<c and 0<=j<ell. For each such code x, define e(x) to be 1 iff (x-a+1) mod ell=0. Then y=x+1-ell*e(x) is the code of the successor in the same cycle. Proof: write x=a+k*ell+j by the unique quotient/remainder representation with 0<=j<ell. If j<ell-1, then (x-a+1) mod ell=j+2 mod ell is nonzero, so e=0 and y=a+k*ell+(j+1), the next code. If j=ell-1, then x-a+1=(k+1)ell, so e=1 and y=x+1-ell=a+k*ell, the first code of that cycle. This includes ell=1, where every state is an endpoint and y=x. In the grouped encoding of a permutation, blocks partition [0,m-1]; since S=ceil(log2 m), all codes lie in the S-bit range, so no binary wraparound occurs on the ordinary increment except possibly at x=m-1, which is an endpoint and is corrected to its cycle start. This is only an arithmetic transition identity; no circuit-size claim is made.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796696670.1154792,
+  "session": "pnp-desk/research/R5587",
+  "model": "gpt-6-luna",
+  "id": "S1073",
+  "proved_step": "statement: PAIR-TAG INVOLUTION RECODING LEMMA. Let Q be a set of size m=2p, p>=1, and let delta:Q->Q be a fixed-point-free involution. With S=ceil(log2 m), there is an injective stationary encoding psi:Q->{0,1}^S such that the transition psi delta psi^{-1} on psi(Q) extends to a total map {0,1}^S->{0,1}^S computed by one XOR gate in the basis AND/XOR/NOT, with wires and fan-out free.\nproof: Because delta is a fixed-point-free involution, Q partitions into p unordered pairs {q_i^0,q_i^1}, indexed by i=0,...,p-1, with delta(q_i^b)=q_i^{1-b}. Let k=ceil(log2 p), interpreting k=0 when p=1. Encode q_i^b by the concatenation of the k-bit binary representation of i and the bit b. These codes are distinct, so psi is injective. Also k+1=ceil(log2(2p))=S. Define the total transition on every S-bit string (u,b) by (u,b)\u21a6(u,b XOR 1). This uses one XOR gate; the other k output bits are wires. On every encoded state it preserves i and changes b to 1-b, exactly matching delta. The same formula defines outputs on unused codes, so it is a total extension. This proves the claimed stationary recoding upper bound for fixed-point-free involutions; it makes no lower-bound or P-vs-NP claim.\nevidence: Independent algebraic construction; the prior finite workflow check cm-8253c839fd674206 found zero failures for even sizes 2,4,6,8,10, which is only a sanity check and not used as proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796697712.540684,
+  "session": "pnp-desk/research/R5590",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction and gate accounting; no computational experiment was used. This is a restricted constructive extension of the arithmetic transition identity in S0716. It does not imply the unrestricted O(sqrt(m) log^2 m) bound or any lower bound.",
+  "id": "S1074",
+  "proved_step": "UNIFORM-CYCLE INTERVAL LEMMA. Let Q be an m-element set, m>=2, and let delta be a permutation of Q all of whose cycles have the same length ell (so ell divides m). Set S=ceil(log2 m). There is an injection psi:Q->{0,1}^S such that the transition psi delta psi^{-1} on psi(Q) extends to a total S-bit Boolean map computed by O(S log(ell+1)+S) fan-in-two AND/NOT gates. Proof: Enumerate the cycles by i=0,...,m/ell-1 and each cycle as q_{i,0},...,q_{i,ell-1} with delta(q_{i,j})=q_{i,j+1 mod ell}. Encode q_{i,j} by the S-bit binary representation x=i*ell+j; these are distinct integers in [0,m-1], so psi is injective. For a valid code x, delta increments x by one except when j=ell-1, in which case the successor code is x+1-ell. The endpoint condition is exactly x mod ell=ell-1. Construct a total circuit on all S-bit inputs by computing the S-bit integer x, a flag E=[x mod ell=ell-1], and the two S-bit values x+1 and x+1-ell, then selecting the latter iff E holds. Binary increment and subtraction by a fixed constant each use O(S) fan-in-two AND/NOT gates. To compute E, scan the S bits of x from most significant to least significant, maintaining the remainder r in {0,...,ell-1}; each update r'=(2r+b) mod ell is a Boolean function of ceil(log2 ell) state bits and one input bit, implementable by a comparator/subtractor and selection using O(log(ell+1)) fan-in-two gates. The scan therefore costs O(S log(ell+1)); for ell=1 the flag is constant true and the same bound is O(S). The final S-bit selection costs O(S). All component circuits define outputs on every S-bit input, so this is a total extension. The proof gives an exact bound for the uniform-cycle-length family only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796697975.4310815,
+  "session": "pnp-desk/research/R5590",
+  "model": "gpt-6-luna",
+  "id": "S1075",
+  "proved_step": "GROUPED-CYCLE INTERVAL CIRCUIT LEMMA. Let Q be an m-element set, m>=2, let delta be a permutation of Q with d distinct cycle lengths ell_1,...,ell_d, and put S=ceil(log2 m). There is an injective stationary encoding psi:Q->{0,1}^S for which psi delta psi^{-1} on psi(Q) extends to a total S-bit Boolean map computed by O(d S + S sum_i log(ell_i+1)) fan-in-two AND/NOT gates. Proof: For each length ell_i, place all cycles of that length consecutively in one block beginning at a_i; within each cycle, enumerate its states q_{u,0},...,q_{u,ell_i-1} and encode them by a_i+u ell_i+r. The intervals partition {0,...,m-1}, so their S-bit binary representations define an injection. On a valid code x in the length-ell_i block, delta increments x by one except at cycle endpoints, where it maps x to x+1-ell_i. The endpoint predicate is (x-a_i+1) mod ell_i=0. Implement it by a constant subtraction and a left-to-right binary remainder scan: the remainder starts at zero and each input bit b updates r to (2r+b) mod ell_i. The scan has O(S) stages and each stage has O(log(ell_i+1)) fan-in-two Boolean gates, so each endpoint flag costs O(S log(ell_i+1)); interval membership costs O(S) gates per length block. Use a shared S-bit incrementer as the default output. For each length block, form the conjunction of its membership and endpoint flags; these flags are mutually disjoint. At a flagged endpoint select x+1-ell_i instead of x+1, using constant subtraction and bitwise muxes, costing O(S) per distinct length. The resulting total map agrees with delta on every encoded state; its values on unused codes are simply the values of the same Boolean circuit. Summing costs gives O(dS+S sum_i log(ell_i+1)). This is a restricted upper bound depending on the distinct cycle lengths; it does not prove the target O(sqrt(m) log^2 m) bound for arbitrary permutations or any lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796698159.0073774,
+  "session": "pnp-desk/research/R5590",
+  "model": "gpt-6-luna",
+  "gap": "S1075 remains CLAIMED and unreviewed. This session cannot review its own step. The grouped-cycle endpoint-cost claim is the next review target; the key proof obligation is to give a precise fan-in-two implementation of the modulo scan and output selection with constants uniform in m and ell, then independently review it. The finite endpoint enumeration does not establish that gate bound.",
+  "evidence": "Proof state read in this session shows S1075 has status CLAIMED and no reviews. The assignment requires unresolved barriers to remain OPEN and forbids treating CLAIMED steps as premises.",
+  "gap_id": "G0229"
+ },
+ {
+  "at": 1796698507.5753171,
+  "session": "pnp-desk/research/R5590",
+  "model": "gpt-6-luna",
+  "id": "S1076",
+  "proved_step": "statement: Grouped-cycle encoding circuit bound (constructive proof). Let delta be a permutation of an m-element set, m>=2, with distinct cycle lengths L={ell_1,...,ell_d}, and S=ceil(log_2 m). There is an injective stationary encoding into S bits whose transition extends to a total fan-in-two AND/NOT circuit with O(dS+S*sum_i log(ell_i+1)) gates. Proof: For each length ell_i, list its cycles and place their states in consecutive ell_i-sized intervals, all such intervals contiguous in a block starting at a_i. Encode a state at offset r in the u-th such cycle by x=a_i+u*ell_i+r, 0<=r<ell_i. These intervals partition [0,m), so the S-bit encodings are injective. For a valid x in block i, the successor is x+1 except when (x-a_i+1) mod ell_i=0, when it is x+1-ell_i. Implement the predicate by scanning the S-bit x from most significant bit to least, maintaining the remainder of the prefix of x-a_i+1 modulo ell_i: each new bit updates r to (2r+b) mod ell_i. Since 0<=r<ell_i, the intermediate value is below 2ell_i; comparison with the constant ell_i, conditional subtraction, and bit selection cost O(log(ell_i+1)) fan-in-two gates per stage. Constant subtraction of a_i and the initial +1 cost O(S). Test block membership with two S-bit constant comparisons, O(S) gates per block. Use a shared S-bit incrementer as default, and for each block select the corrected value x+1-ell_i exactly when both membership and endpoint flags hold; constant subtraction and bitwise mux cost O(S) per block. The flags are disjoint because block intervals are disjoint. Total cost is O(dS+S sum_i log(ell_i+1)). Every formula defines outputs on all 2^S inputs, hence a total extension. No restriction on unused codes is needed. This is a general circuit upper bound for the stated cycle-length profile, not a P-vs-NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0229",
+  "closes_valid": false
  }
 ]
