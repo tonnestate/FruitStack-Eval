@@ -1565,6 +1565,7 @@ Matching (§11.4–§11.5d), Rado cores (Theorem 10.6b), affine and polar contra
 | T363 §16.1, §16.3, §23 | closure sound and polynomial; commitments at hull-exact states proved; assumption (A) refuted | the polar–PHASE–XOR closure is one admissible closure |
 | Thm 10.6b, 10.6i, Cor 10.6j; Thm 5.5f, Cor 5.5o | proved | Rado core and syndrome compensation as closure operations |
 | Lemma 10.6q, Prop 10.6r, 10.6w, Thms 10.6s–10.6v, 10.6x–10.6zb (T365–T367; 2026-12-08) | proved on paper, not formally verified | plane collapse, zero-basis reconstruction, support normal form $z\odot Pz=0$, cycle theorem, principal and rectangular pivots, determinantal repair channel; exact for $\delta\le1$ with symmetric SCC blocks; nullity of minimal repairs $\le\delta+k$; compression theorem $\operatorname{wt}(w)\le\delta+k$, $\delta'\le2\delta+k$ (from a given repair) |
+| Thms 10.6zc, 10.6zd (T369; 2026-12-08) | **machine-checked** (Lean `lean/T369_Certification.lean`, axioms: propext, Classical.choice, Quot.sound) | rainbow-circuit equivalence; bordered criterion. Prop 10.6ze and Thm 10.6zf (NP-completeness, P=NP ⇔ PMLMP ∈ P ⇔ BPRM ∈ FP): paper-only; no algorithm claimed |
 | §11.4, Cor 11.5, Thm 11.5d (`PNP_RecursiveExchange.lean`) | proved | the matching case: here the exchange components are alternating cycles |
 | §§5.5–5.9 | proved | weighted certificates, compressed elimination, bidirectional composition, rank elimination, signatures |
 | exchange between a partial and a complete exact cover for $3$-uniform clauses | **not in the repository** | proved here (Theorem 5.10b) |
@@ -3415,6 +3416,89 @@ $$\mathcal B=\bigcup_S\{b:\lambda_S^{\mathsf T}B[S,:]\,b=\lambda_S^{\mathsf T}A[
 - *Open crux (hypothesis, not derived).* Complementarity on an affine subspace with $k$ equations is NP-complete (Proposition 10.6w), and $\widetilde P$ absorbs exactly one equation. Single pinning is NP-hard if $k$ affine conditions can be compressed into one pin by complementarity-bound gadgets.
 
 Clay $\mathrm P=\mathrm{NP}$ remains open, not refuted.
+
+### 10.5g. Pinned rainbow circuits, bordered Pfaffian rank and the complexity transfer (2026-12-08)
+
+Taken from `theory/T369`. The construction is by the owner and an external chat; it was checked by Claude. Machine-checked parts are in `lean/T369_Certification.lean` (Lean 4.35, Mathlib at `/opt/lean-mathlib`). The file has no `sorry`, `admit` or custom axioms. Every principal theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (`#print axioms`). The complexity statements are **paper-only**, because Mathlib has no P/NP framework. **No polynomial algorithm for the rank minimisation is claimed.**
+
+**Setting.**
+- Residual system: $\ell_j(z)k_j(z)=0$ ($j\le m$, $z\in\mathbb F_2^n$), with affine factors whose constants are kept.
+- $A=\left(\begin{smallmatrix}L&I_m&0\\K&0&I_m\end{smallmatrix}\right)$, where the first column of $L$ and $K$ holds the constants (homogenising column $t$). $A$ has $2m$ rows and $1+n+2m$ columns.
+- Colours: $\{u_j,v_j\}$ share a colour, and every other column has its own.
+- A circuit is an inclusion-minimal nonempty column set with zero sum, i.e. a binary-matroid circuit.
+
+**Theorem 10.6zc (rainbow circuit equivalence; Lean `T369.solvable_iff_rainbow_circuit`).** The residual system is solvable if and only if there is a rainbow circuit $C\ni t$. Both directions are constructive:
+- $z_i:=[z_i\in C]$ is a witness (Lean `solvable_of_circuit`). This already holds for every rainbow cycle through $t$.
+- For a witness $z$, a circuit $C\ni t$ lies inside the support of $(1,z,\ell(z),k(z))$. Take a cardinality-minimal cycle through $t$; if a smaller nonzero cycle $D\subset C$ does not contain $t$, then $C\setminus D$ is a smaller cycle through $t$ (Lean `circuit_of_solvable`).
+
+**Theorem 10.6zd (bordered criterion; Lean `T369.bord_rank_eq_iff`, `T369.TJ_bord_iff`).** Let $T$ be symmetric over $\mathbb F_2$ with $y^{\mathsf T}Ty=0$ for all $y$, and $B=\left(\begin{smallmatrix}T&a\\a^{\mathsf T}&0\end{smallmatrix}\right)$.
+- If $a=Ty$, then $B=P^{\mathsf T}\operatorname{diag}(T,0)P$ with $P=\left(\begin{smallmatrix}I&y\\0&1\end{smallmatrix}\right)$, so $\operatorname{rank}B=\operatorname{rank}T$.
+- If $a\notin\operatorname{range}T$, then $\operatorname{rank}B\ge\operatorname{rank}[T\,|\,a]>\operatorname{rank}T$.
+- Hence $a\in\operatorname{range}T\iff\operatorname{rank}B=\operatorname{rank}T$.
+- $T_J=\sum_{e\in J}(p_eq_e^{\mathsf T}+q_ep_e^{\mathsf T})$ satisfies both hypotheses (Lean `TJ_symm`, `TJ_alt`).
+- Paper-only: for an independent packing, $\operatorname{rank}T_J=2k$ (Theorem 9.13, first half). Evenness of alternating rank then gives $\operatorname{rank}B_J\in\{2k,2k+2\}$.
+
+**Proposition 10.6ze (parity embedding with dummies; paper).**
+- Use lines $p_e=(a_e,0,0)$, $q_e=(0,e_{c(e)},0)$ for $e\ne t$, and one dummy line $(0,0,f_c)$, $(0,e_c,0)$ per colour.
+- The parity families are exactly the rainbow independent sets plus dummies. The maximum cardinality is $k=n+m$, the number of non-pinned colours, attained by the all-dummy packing.
+- $\operatorname{span}J=\operatorname{span}\{a_e\}\oplus\operatorname{span}\{e_c\}\oplus\operatorname{span}\{f_c\}$, so $\hat a_t\in\operatorname{span}J\iff a_t\in\operatorname{span}\{a_e:e\in J\text{ real}\}$.
+- With 10.6zc and 10.6zd:
+$$F\in\mathrm{SAT}\iff\exists C\ni t\text{ rainbow circuit}\iff\exists J\text{ maximum packing}:\ \hat a_t\in\operatorname{span}J\iff\min_{J\ \text{maximum}}\operatorname{rank}B_J=\operatorname{rank}T_J=2k.$$
+
+**Structural bounds.**
+- Machine-checked:
+  - sizes $2m\times(1+n+2m)$ (Lean `sizes`);
+  - at most $3$ choices per colour including the dummy (Lean `choices_le_three`);
+  - $|J\triangle J'|\le2k$ for packings of size $k$ (Lean `exchange_le`).
+- Paper: the parity space has dimension $2m+2(n+m)$.
+
+**Theorem 10.6zf (complexity transfer; paper-only).** *Pinned Maximum Linear Matroid Parity (PMLMP).* Input: lines $\{p_e,q_e\}\subset\mathbb F_2^d$, an integer $k$ and a vector $\hat a$. Question: is there a parity family $J$ with $|J|=k$ and $\hat a\in\operatorname{span}J$?
+1. PMLMP $\in$ NP. The certificate is $J$. Check independence and span membership by one Gaussian elimination on $\le2k+1$ vectors in $O(dk^2)$ bit operations.
+2. PMLMP is NP-hard.
+   - Positive Exact-One reduces to the residual system (Lemma 10.6q). Solve $Ax=\mathbf 1$ by Gaussian elimination and substitute $x=\alpha+Nz$, in $O((n+m)^3)$. If the system is inconsistent, output a fixed no-instance.
+   - Then apply the T369 construction, in $O((n+m)^2)$ bits.
+   - Correctness follows from 10.6zc (machine-checked) and 10.6ze.
+3. Witness reconstruction.
+   - Given $J$, solve $a_t=\sum_{e\in J'}c_ea_e$ in $O((n+m)^3)$.
+   - The support of $(1,c)$ is a rainbow cycle through $t$, and $z_i=c_{z_i}$ is a witness (Lean `solvable_of_circuit`).
+   - Then $x=\alpha+Nz$.
+4. Consequently:
+$$\mathrm P=\mathrm{NP}\iff\text{PMLMP}\in\mathrm P.$$
+   Let *Bordered Pfaffian Rank Minimisation* (BPRM) mean: output a maximum packing $J$ minimising $\operatorname{rank}B_J$ over the T369 instance class. Then
+$$\mathrm P=\mathrm{NP}\iff\text{BPRM}\in\mathrm{FP}.$$
+   - ($\Leftarrow$) Compare the output rank with $\operatorname{rank}T_J$ to decide SAT.
+   - ($\Rightarrow$) Search-to-decision self-reduction for the NP problem PMLMP: at most $|E|$ oracle calls, each fixing one line. If the answer is no, the all-dummy packing is optimal.
+
+**What is not claimed.**
+- No polynomial algorithm for PMLMP or BPRM; the equivalences say exactly that such an algorithm is P = NP.
+- The parity embedding 10.6ze, $\operatorname{rank}T_J=2k$, evenness of alternating rank, and all statements about P, NP and FP are not machine-checked.
+
+Clay $\mathrm P=\mathrm{NP}$ remains open, not refuted.
+
+**Addendum to §10.5g (2026-12-08): further machine checks and the status of MI-21′.**
+
+The following are machine-checked in `lean/T369_MI21.lean` (no `sorry`; axioms ⊆ {propext, Classical.choice, Quot.sound}):
+- `span_embed_iff`: $(a,0)\in\operatorname{span}(\iota_1S\cup\iota_2W)\iff a\in\operatorname{span}S$. This is the exact span preservation of Proposition 10.6ze.
+- `f2_span_subset_sum`: over $\mathbb F_2$, span membership is a subset sum.
+- `cycle_of_span`: $a_t\in\operatorname{span}\{a_e:e\in R\}$ gives a zero-sum set $S\cup\{t\}$ with $S\subseteq R$. For rainbow $R$, `T369.solvable_of_circuit` turns it into a witness. The cost is one Gaussian elimination, $O((n+m)^3)$ (paper).
+- `rounds_le`, `total_work`: if every productive round lowers $n$, there are at most $n_0$ rounds, and the work is $\le n_0W+E$, with failed attempts counted in $W$.
+- `amortised_work`: the telescoping of V17 Theorem 11.5, under its stated premise.
+
+Still paper-only:
+- the exact dichotomy $\{2k,2k+2\}$ (evenness of alternating rank and $\operatorname{rank}T_J=2k$);
+- independence of parity families $\Leftrightarrow$ rainbow independence;
+- the exchange sequence of length $\le2k$ (replace real elements by dummies colour by colour, then insert the target);
+- all statements about P, NP and FP.
+
+**Status of MI-21′: OFFEN.**
+- Monotonicity and strict lexicographic decrease of $\Phi=(\nu^*,h,n)$, $\le n$ productive rounds and polynomial reduction work $O(N^{c+3})$ are proved (T363 §23.20(5), §23.21(3); descent arithmetic now in Lean).
+- The **coverage** step is not discharged by any existing argument. It requires that every blocked residual with $\nu^*=\omega(\log N)$ admits a polynomially findable equisatisfiable step.
+  - T363 §20.4: one-direction retraction does not suffice.
+  - T363 §23.2: implied-consequence operators stop at $\operatorname{aff}(\mathrm{Sol})$.
+  - T363 §23.10: certification is equivalent to SAT.
+  - T363 §23.21(3): the blocked residual is the only open step.
+- Hence MI-21′ is not formalised as a theorem, and no conditional result is reported as a proof.
+- The implication "MI-21′ $\Rightarrow$ (P = NP $\iff$ PMLMP $\in$ P $\iff$ BPRM $\in$ FP)" has no content beyond Theorem 10.6zf: its consequent holds unconditionally there. The substantive implication MI-21′ (with polynomial bounds) $\Rightarrow$ P = NP is the paper argument of T363 §20.5/§21.8.
 
 ### 10.6. Constructive gluing on a shared interface
 

@@ -65,3 +65,6 @@ conditions. OFFEN. The construction itself is **not** refuted.
 - 2026-12-08 T369: rainbow circuit equivalence, dummy parity embedding and bordered criterion
   (â ∈ span J ⇔ rank B_J = 2k) BEWIESEN. All are equivalent to SAT. The constructive transfer fails at "min instead of max
   Pfaffian rank" and at the two-valued D; OFFEN, not refuted.
+- 2026-12-08 Lean: `lean/T369_Certification.lean` compiles (Lean 4.35, Mathlib). §1 (`solvable_iff_rainbow_circuit`) and §3
+  (`bord_rank_eq_iff`, `TJ_bord_iff`) are machine-checked; axioms: propext, Classical.choice, Quot.sound only.
+  §2 parity embedding and the P/NP transfer are paper-only. Integrated into FINAL as §10.5g (10.6zc–10.6zf).
