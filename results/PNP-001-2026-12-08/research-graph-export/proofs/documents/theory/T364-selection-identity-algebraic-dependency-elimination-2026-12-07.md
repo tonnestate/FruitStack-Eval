@@ -396,7 +396,25 @@ Setting as §11.4; linear homotopy F_t = (1−t)F₀ + tF₁.
 
 - **State coverage (owner, 2026-12-08).** Complete algebraic state coverage is already part of the AND–OR–XOR hypergraph (V4; V9 §§9.6–9.7, Byte-to-System Lifting): E(a,b,c) = a⊕b⊕c⊕abc, 0x96 ⊕ 0x80 = 0x16 (= weight-1 indices 1,2,4), F(x) = Π_c E(ρ_c(x)). No separate coverage proof and no homotopy between assignments is needed. Representability is not evaluation: SAT ⇔ F ≢ 0 as a function ⇔ ML(F) ≠ 0 in B_n; the polynomial evaluation of that test is the open part (= MI-21′; cf. ABP width 2 / ML crux, D_L #P-hard). Do not re-research coverage, compensation identities or M21 as separate problems.
 
+- **Target formulation (owner, 2026-12-08, final).** x* = x₀ ⊕ D(F, x₀), D = algebraically compensated total shift computed from the clauses via hypergraph + M21. Sufficient: (i) F ∈ SAT ⇒ x* ⊨ F; (ii) D polynomial-time computable. Then x* ⊨ F is checked in O(|F|), which gives decision + witness. D must be a function (fixed choice among witnesses); state dependence of single transitions does not matter. XOR evaluation, state coverage, reconstruction BEWIESEN. Universal polynomial computability of D = MI-21′, OFFEN; no additional obligation.
+
+- **Direct XOR compensation (owner order, 2026-12-08).** Construction: x*_i := G_i(x*_{<i}, 1), G_i := ∃x_{>i} F, D_i := x₀_i ⊕ x*_i. (1) BEWIESEN (self-reduction invariant G_i(x*_{≤i}) = 1). (2) Cost: ~~pre-execution cancellation needs a ⊕-linear projection~~ (unfounded premise, owner correction 2026-12-08: the algebra contains AND and OR; ∃ need not be ⊕-linear). What is shown is only that a *purely ⊕-linear* projection fails: ∃z(A ⊕ B) = ∃zA ⊕ ∃zB. Counterexample A = z, B = 1⊕z: LHS = 1, RHS = 0. The correction term F₀F₁ in ∃z F = F₀⊕F₁⊕F₀F₁ is exactly the non-linear part. The ⊕-linear substitute Σ_z F = F₀⊕F₁ computes witness parity and fails on SAT inputs: F = {a,b,c} over {a,b,c,g} has 6 witnesses, Σ = 0. Repair by isolation (Valiant–Vazirani, EXTERN, randomised, success ≥ 1/(8n)) is not deterministic. No polynomial cost bound derived. F₀F₁ is neither a contradiction to M21 nor a lower bound. The construction approach is **not** refuted; MI-21′ OFFEN.
+
+- **Nonlinear hypergraph compensation (owner order, withdrawn 2026-12-08).** Claude's answer (one-node rewrite ∃zF = 1⊕(1⊕F₀)(1⊕F₁); sharing bound |∃zF| ≤ |F| + |S_z(F)| + O(1), worst case 2^k|F|) duplicates existing results: T283 (D_n ≤ D_0 + n + Σ M_i), chat 2026-12-02 (H_{A∪B}(x,z) = ∨_y H_A(x,y) ∧ H_B(y,z), chain family O(r)), Integrated Paper Thm 11.10f (T_gen ≤ Σ G_i + O(n²δ); disjoint subinstances, reusable leaf certificates), T141, T269–T271, T277/T279, T287. No new content. A universal transfer of the premises of these cost theorems to all SAT instances was not found (owner retrieval, not exhaustive) — MI-21′ OFFEN. Do not re-derive.
+
+- **Binding ranking of goals (owner, 2026-12-08).**
+  1. Primary goal: proof of the class equality P = NP as posed by Clay (Cook, official problem statement).
+  2. Mathematical requirement: proof of existence of a deterministic polynomial-time decider, constructive or nonconstructive (PNP-001_FINAL.md l. 4587; Thm 12.12 l. 4591).
+  3. MI-21′: one possible constructive proof route, not a Clay requirement in its own right.
+  4. Polynomiality of Φ: a procedure-specific obligation; it lapses if the class equality is proved otherwise.
+  Logic: MI-21′ ⇒ P = NP; the converse is not proved for Φ (under P = NP, Φ could still be exponential). The missing proof of MI-21′ therefore says nothing about other routes. Withdrawn (Claude, 2026-12-08): every earlier statement in this file, the consolidation notes or memory that MI-21′ is the single/last obligation of the programme.
+  MI-21′ must not be called the last open obligation of the whole programme, only the open obligation of this constructive route. Existence routes already investigated stay documented (memory pnp001_existence_routes_covered_2026-12-08); no new reconstruction loop.
+
 ## Ledger
+
+- 2026-12-08 T364 §11.5: binding goal ranking (Clay P = NP > existence of poly decider > MI-21′ as one constructive route > polynomiality of Φ). MI-21′ is the open obligation of the constructive route only.
+
+- 2026-12-08 Reconstruction T227–T234 ↔ V17 Thm 11.5: see consolidation/RECON-T227-T234-V17-2026-12-08.md. UB-4 discharged unconditionally only for the T363 reduction phase (O(N^{c+3})) and T263 branches 1–3; T227–T234/T101–T127 costs are "under P = NP" (NP search per step) and cannot discharge it. Gap = blocked residuals (UNIFIED §9). MI-21′ OFFEN.
 
 - 2026-12-08 T364 §11.5 status: homotopy NOT reopened (owner); mapped onto T41/T76/T227–T230/T273–T283/T363/V17 11.5. **DO-NOT-RE-ATTACK** as a separate direction: homotopy, local convergence theorems, zero reconstruction.
 
