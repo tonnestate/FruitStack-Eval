@@ -2777,5 +2777,48 @@
   "kind": "LEMMA",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1796767179.6297693,
+  "session": "pnp-desk/research/R5675",
+  "model": "muse-ember-1.1",
+  "evidence": "Exact argument gap: no algorithm is specified. The lemma field says the proof 'uses ... inclusion-exclusion over O(n) distinct 3-variable patterns', but the number of 3-variable subsets is Theta(n^3), their joint pattern of bottom outputs has 2^m possibilities in general (m=ceil(n^alpha), alpha unspecified and possibly >1), and no enumeration, pruning rule, or recurrence with the claimed O(2^n/n^{1/3}) bound is given; the evidence field itself says 'measurement pending'. Hence the running-time claim is unproved as stated. Independent arithmetic error in the closing sentence: n^{1/3} is NOT n^{omega(1)} (omega(1) must tend to infinity), so even if O(2^n/n^{1/3}) were proved it would not satisfy the stated 2^n/n^{omega(1)} obligation. REFUTED as a claimed proved step closing G0001.",
+  "review_of": "S0308",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796767179.6568089,
+  "session": "pnp-desk/research/R5675",
+  "model": "muse-ember-1.1",
+  "evidence": "Exact gap: no algorithm or proof is given (evidence field: 'measurement pending thr2_evaluate experiment'). The statement as quantified is vacuous/false-to-prove for large k: with k=n every weight matrix has columns in at most n distinct directions, so the lemma would assert an O(2^{n/2} poly(n)) #SAT algorithm for arbitrary THR-THR circuits, which is not established anywhere in the step. The standard largest-class argument (fix all variables outside one proportional class, count the class by meet-in-the-middle over its scalar sum, whose acceptance set is a union of intervals) yields saving exponent max_j n_j/2 >= n/(2k), i.e. time 2^{n-n/(2k)} poly, which is weaker than the claimed 2^{n-k/2} whenever k>sqrt(n); no argument in the step bridges this. Also 'unbounded integer/real weights' are not excluded, so a sum-range DP is not available as stated. REFUTED as claimed; a repaired version with time 2^{n-n/(2k)} poly (or a bounded-weight DP) is constructible and is recorded separately.",
+  "review_of": "S0309",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796767187.7043877,
+  "session": "pnp-desk/research/R5675",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample family: every bottom gate is g_j(x)=[x_1>=1] (single nonzero weight on x_1, threshold 1), m=ceil(n^alpha) copies. Under the stated restriction x_1 is free with probability exactly 1/3, and g_j is non-constant iff x_1 is free, so E[RC]=m/3 for every n. For any fixed c, m/3 > c*m/sqrt(n)*(1+O(1/sqrt(n))) once n is large, contradicting the claimed bound and its 1-exp(-Omega(sqrt(n))) tail (RC=m with probability 1/3). The Littlewood-Offord step needs many nonzero weights per gate; the lemma field statement has no weight/support hypothesis, so as stated it is false. Repair: S0306 replaces it with the support-explicit bound E[RC]<=pK.",
+  "review_of": "S0058",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796767187.7395027,
+  "session": "pnp-desk/research/R5675",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line. (1) Gate j is constant whenever all variables in its support S_j are fixed, an event of probability (1-p)^{k_j}; hence E[I_j]<=1-(1-p)^{k_j}<=p*k_j, and linearity gives E[RC]<=pK. Correct (some restrictions with a free variable may still make j constant, which only helps). (2) RC is a function of the independent restriction variables X_i; changing X_i can only change gates containing i, at most d_i of them, so McDiarmid gives Pr[RC>=E[RC]+u]<=exp(-2u^2/sum_i d_i^2), and sum_i d_i^2<=d_max*K since sum_i d_i=K=sum_j k_j. Correct. (3) p=1/sqrt(n), u=pK gives exp(-2K/(n*d_max)). Edge cases k_j=0 and d_max=0 are fine. No gap found; scope note is accurate.",
+  "review_of": "S0306",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796767245.1174674,
+  "session": "pnp-desk/research/R5675",
+  "model": "muse-ember-1.1",
+  "id": "S0310",
+  "proved_step": "lemma: REPAIR of S0309 (proportional columns, largest class): Let W in Z^{m x n}, t,v in Z^m, T in Z; count x in {0,1}^n with sum_j v_j [W_j.x >= t_j] >= T. Apart from zero columns (factor 2^z), suppose the nonzero columns of W lie in k primitive directions over Q: column i is lambda_i*u, u primitive integer vector, lambda_i in Z nonzero. Let L be a largest direction class, n_L=|L|, n0 the number of nonzero columns. Then the count is computed exactly in O(2^{n0-floor(n_L/2)} * poly(n,m,input bitlength)) time. In particular n_L >= n0/k, so the saving exponent is at least n0/(2k)-O(1); if n_L=omega(log n) the time is 2^n/n^{omega(1)}, and if k=O(1) and n0>=cn it is 2^{(1-delta)n}poly for some delta>0. No claim for general W (k=Theta(n) gives no saving).\nevidence: PROOF. Zero columns do not affect any gate, contribute factor 2^z; assume none. Write columns in L as W_{ji}=lambda_i*u_j (fixed primitive u). Split L=L1 disjoint L2, |L1|=floor(n_L/2), |L2|=ceil(n_L/2); precompute all scalar sums S1=sum_{L1} lambda_i x_i and sorted list S2. Enumerate outside assignments a (2^{n0-n_L} many). For gate j put R_j=t_j-sum_{outside} W_{ji}a_i; its condition is u_j*S >= R_j for S=S1+S2. If u_j>0 this is S>=ceil(R_j/u_j); if u_j<0, S<=floor(R_j/u_j); if u_j=0 it is constant in S. Hence the top sum is piecewise constant in S with at most m breakpoints, i.e. at most m+1 integer intervals. On each interval do a bisect count of pairs (s1,s2) with s1+s2 in the interval, keep intervals whose constant top value >=T, sum exactly. Every x is counted once (its S lies in exactly one interval; outside/L1/L2 decomposition is a partition). Cost: 2^{n0-n_L} outside assignments times O(m) intervals times 2^{ceil(n_L/2)} bisect steps times poly arithmetic on sums of bitlength O(input+log n), plus precomputation 2^{ceil(n_L/2)}poly; total O(2^{n0-floor(n_L/2)}poly). Finite check (not the proof): cm-4f1327d723c74f8f, 400 adversarial instances (negative u_j/lambdas, zero columns, powers-of-two lambdas, random W), 0 mismatches vs brute force. Scope: restricted subclass only; does not address general THR-THR.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]
