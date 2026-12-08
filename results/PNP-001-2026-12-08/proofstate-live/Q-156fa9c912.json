@@ -11834,5 +11834,68 @@
   "proved_step": "LEMMA (Repair of S0840, cofactored witness-circuit counting). Basis: q gate types, fan-in <=2, constants 0/1. Let H:{0,1}^N x {0,1}^r -> {0,1} have a circuit of h gates on (x1..xN,w1..wr), L(x)=\u2203w H(x,w). For p in {0,1}^t (0<=t<=N), let L_p(z)=L(pz), z in {0,1}^{N-t}. Claim: L_p(z)=\u2203w H_p(z,w) where H_p is obtained by hardwiring x_i:=p_i (i<=t), has <=h gates and m_t=N-t+r inputs; hence #distinct L_p over p of length t is <= \u2211_{j=0}^{h} (q (m_t+j+2)^2)^j <= (h+1) q^h (N+r+h+2)^(2h), and total over t=0..N is <= (N+1)(h+1) q^h (N+r+h+2)^(2h). Proof: (1) Cofactoring: substitute constants p_i for x_i; each gate keeps type and two operand slots (an operand becomes constant if it was a hardwired input). Structural induction on gates gives H_p(z,w)=H(pz,w); gate count remains h (no addition; folding optional). (2) Projection: L_p(z)=L(pz)=\u2203w H(pz,w)=\u2203w H_p(z,w). (3) Counting: a j-gate circuit on m inputs chooses per gate 1 of q types and 2 operands from m inputs + j prior gate outputs + 2 constants, so <= (q (m+j+2)^2)^j descriptions. Distinct L_p imply distinct witness-relation functions H_p (same H_p function => same projection), hence <= distinct <=h-gate descriptions on m_t inputs. Since m_t+j+2 <= N+r+h+2, sum_{j=0}^{h} q^j (N+r+h+2)^(2j) <= (h+1)q^h (N+r+h+2)^(2h). Uniform over t gives the (N+1) factor. Scope: state-count upper bound only; no update/transition algorithm, no realizability control, does not close EXT-vs-H_C.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796692931.2495651,
+  "session": "pnp-desk/research/R5580",
+  "model": "gpt-6-luna",
+  "gap": "Pending exact full text of S0850 and computation output; no lemma recorded yet. Need distinguish equality of prefix-closure residuals K_p across different prefix lengths and establish whether nonempty R_p is reconstructible from K_p.",
+  "evidence": "Requested S0850 text and an exhaustive discovery search over all finite word families through N=3 for a different-length, nonempty residual collision; awaiting host results.",
+  "gap_id": "G0252"
+ },
+ {
+  "at": 1796692994.000221,
+  "session": "pnp-desk/research/R5580",
+  "model": "gpt-6-luna",
+  "id": "S1284",
+  "proved_step": "statement: RESIDUAL-STATE DERIVATIVE AND RECONSTRUCTION LEMMA. Let N\u22650, F\u2286{0,1}^N, P=Pref(F). For each p\u2208P let R_p={u\u2208{0,1}^{N\u2212|p|}: pu\u2208F} and K_p={z\u2208{0,1}^{\u2264N\u2212|p|}: pz\u2208P}. Then (i) K_p=Pref(R_p); (ii) for every bit b, K_{pb}={z:bz\u2208K_p}; (iii) if K_p\u2260\u2205, then the maximum-length elements of K_p are exactly R_p, so K_p determines both N\u2212|p| and R_p; if K_p=\u2205, p has no completion and all such dead prefixes have the same continuation language. Consequently the exact prefix automaton can update its state by the left derivative z\u21a6bz and can reconstruct the remaining exact completion set from every live state.\nproof: For any z with |z|\u2264N\u2212|p|, z\u2208K_p iff pz\u2208P iff there exists y such that pzy\u2208F. The latter is equivalent to zy\u2208R_p for some y, which says exactly that z is a prefix of some element of R_p. This proves (i). For |z|\u2264N\u2212|p|\u22121, z\u2208K_{pb} iff pbz\u2208P iff bz\u2208K_p, proving (ii); the empty/depth boundary has no admissible extensions and the derivative is empty. If R_p is nonempty, every element of R_p has length N\u2212|p| and belongs to Pref(R_p). Every proper prefix of such an element has smaller length, and no prefix of an element of R_p can be longer than N\u2212|p|. Hence the maximum-length members of Pref(R_p)=K_p are precisely R_p; their common length determines the remaining depth. If R_p is empty, (i) gives K_p empty. Thus the state update and reconstruction claims follow.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796693118.4889815,
+  "session": "pnp-desk/research/R5580",
+  "model": "gpt-6-luna",
+  "id": "S1285",
+  "proved_step": "statement: PREFIX-AUTOMATON STATE-COUNT BOUND. Let N\u22650 and F\u2286{0,1}^N with M=|F|. The minimal DFA recognizing Pref(F), with acceptance exactly at words in Pref(F), has at most 1+\u03a3_{t=0}^N min(2^t,M) states. This includes F=\u2205, where the DFA has one rejecting sink.\nproof: At depth t, each live prefix p of a word in F has residual R_p={u\u2208{0,1}^{N\u2212t}:pu\u2208F}. There are at most 2^t such prefixes. Distinct nonempty residuals at this depth are disjoint subsets of F, so there are at most M of them. Nonempty residuals from different depths cannot coincide because their words have different fixed lengths. All empty residuals coincide as one rejecting sink. By the Myhill\u2013Nerode characterization, summing the per-depth bounds for nonempty residuals and adding the sink proves the claim. If F=\u2205, only the sink remains.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796693485.5683644,
+  "session": "pnp-desk/research/R5580",
+  "model": "gpt-6-luna",
+  "evidence": "Direct counting from definitions, independent of all claimed proof-state steps: at fixed depth every word of F contributes one prefix; there is at most one rejecting sink.",
+  "id": "S1286",
+  "proved_step": "statement: FINITE-FAMILY PREFIX-AUTOMATON LEVEL BOUND. Let N\u22650 and F\u2286{0,1}^N with M=|F|. The minimal DFA for Pref(F) has at most 1+\u03a3_{t=0}^N min(2^t,M) states. Proof: At depth t, let P_t be the length-t prefixes of words in F. There are at most 2^t, and at most M because each of the M words contributes exactly one length-t prefix. Every nonempty residual state of Pref(F) is represented by some p\u2208P_t; merging equal residuals only decreases the count. All invalid continuations share at most one empty residual (dead) state. Summing over t and adding this possible state gives the claimed bound. If F is empty, the complete minimal DFA has one state, also covered.\nproof: For each t, |P_t|\u2264min(2^t,M). Every prefix in Pref(F) has length at most N and belongs to exactly one P_t. The number of distinct right-residual languages is no greater than the number of their prefix representatives, hence at most \u03a3_t |P_t|, plus at most one empty residual. This is exactly the displayed upper bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796693486.6130633,
+  "session": "pnp-desk/research/R5580",
+  "model": "gpt-6-luna",
+  "evidence": "Direct counting from definitions, independent of all claimed proof-state steps: at fixed depth every word of F contributes one prefix; there is at most one rejecting sink.",
+  "id": "S1287",
+  "proved_step": "statement: FINITE-FAMILY PREFIX-AUTOMATON LEVEL BOUND. Let N\u22650 and F\u2286{0,1}^N with M=|F|. The minimal complete DFA recognizing Pref(F) has at most 1+\u03a3_{t=0}^N min(2^t,M) states. Proof: At depth t, let P_t be the length-t prefixes of words in F. There are at most 2^t, and at most M because each of the M words contributes exactly one length-t prefix. Every nonempty residual state of Pref(F) is represented by some p\u2208P_t; merging equal residuals only decreases the count. All invalid continuations share at most one empty residual (dead) state. Summing over t and adding this possible state gives the claimed bound. If F is empty, the complete minimal DFA has one state, also covered.\nproof: For each t, |P_t|\u2264min(2^t,M). Every prefix in Pref(F) has length at most N and belongs to exactly one P_t. The number of distinct right-residual languages is no greater than the number of their prefix representatives, hence at most \u03a3_t |P_t|, plus at most one empty residual. This is exactly the displayed upper bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796693714.7069917,
+  "session": "pnp-desk/research/R5580",
+  "model": "gpt-6-luna",
+  "id": "S1288",
+  "proved_step": "statement: FIXED-ENCODER PREFIX-CONSTRAINT UPDATE LEMMA. Let E:{0,1}^r -> {0,1}^N be a Boolean circuit, and for each prefix p define A_p(w)=1 iff E(w) begins with p. For |p|<N and b in {0,1}, A_empty(w)=1 and A_{pb}(w)=A_p(w) AND [E_{|p|+1}(w)=b]. In a basis with AND and NOT gates, this update adds at most two gates. Moreover, EXT_E(p)=1 iff A_p has a satisfying assignment w. Proof: The empty prefix imposes no output constraints. E(w) begins with pb exactly when it begins with p and its next output bit equals b, which gives the recurrence. The equality test uses at most one NOT gate (or none when b=1); conjunction uses one AND gate. By definition, a witness satisfying A_p is precisely an encoder input whose output begins with p. This bounds symbolic predicate updates for a fixed encoder only; it does not bound the cost of deciding satisfiability of A_p or transitions of arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

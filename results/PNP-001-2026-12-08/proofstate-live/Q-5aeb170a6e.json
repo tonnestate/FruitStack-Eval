@@ -189,5 +189,41 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S0011: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The repaired Lean file has been submitted for verification, but no kernel result has been returned yet, so I cannot claim the proof was accepted. (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796692834.0887303,
+  "session": "pnp-desk/research/R5579",
+  "model": "gpt-6-luna",
+  "lemma": "For every CNF F with clauses C_1,...,C_q and selector set X, let A be an assignment to X and let sigma(A)={j : C_j has a literal made true by A}. The residual function F|A on the non-selector variables is determined by sigma(A): it is the conjunction, over j not in sigma(A), of C_j with all selector literals removed; if any such clause becomes empty the residual is identically false, and if there are no such clauses it is identically true. Proof: Simplifying a clause under A deletes it precisely when some selector literal is true, which is exactly membership in sigma(A). For every clause not deleted, all selector literals are false and hence disappear, leaving its selector-free subclause. This subclause is independent of A. Conjoining these fixed subclauses gives the asserted residual, with the stated empty-clause and empty-conjunction conventions. Thus assignments with the same satisfied-clause set induce the same residual function. This exact characterization does not bound the number of possible signatures by a polynomial when q is unrestricted.",
+  "id": "S0013",
+  "proved_step": "For a CNF with clauses C_1,...,C_q and a fixed selector set X, the residual Boolean function after any assignment to X is determined by the subset of clauses satisfied by that assignment. Namely, delete the satisfied clauses and remove all selector literals from every remaining clause; the resulting conjunction, with empty clause interpreted as false and empty conjunction as true, is the residual function. Proof: A clause is deleted under restriction exactly if it has a selector literal made true. Otherwise every selector literal in it is false and restriction removes those literals, leaving its selector-free subclause. The latter is fixed by the original clause and does not depend on which selector assignment made all its selector literals false. Therefore the conjunction of these subclauses depends only on the set of deleted clauses. This proves equality as Boolean functions, including the empty-clause and empty-conjunction cases.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796693751.0268283,
+  "session": "pnp-desk/research/R5581",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "statement: LEMMA (clause-subset bound on selector residuals). Let F be a CNF with q clauses, and let X be any ordered list of k distinct variables. For i=0,...,k, let R_i be the set of Boolean functions on the non-selector variables obtained by restricting F after assignments to the first i variables of X. Then |R_i| <= min(2^i,2^q). Proof: There are 2^i assignments to the first i selectors, so at most 2^i residual functions. Also, for each such assignment, record the subset J of original clauses satisfied by a selector literal. Every clause in J disappears. Every clause outside J remains after all selector literals in that clause are deleted; the resulting conjunction, including the conventions that an empty clause is false and an empty conjunction is true, is determined by J. Thus there are at most 2^q residual functions. Taking both bounds proves the claim.\nderivation: The two upper bounds follow respectively from counting assignments and from the explicit map from each selector assignment to its subset of selector-satisfied clauses. Equal subsets produce the same residual CNF under the stated restriction operation, hence the same Boolean function.\nscope: All finite CNFs, any number q of clauses, any ordered selector list of distinct variables, and every prefix length i. This lemma bounds residual count only; it does not assert a polynomial bound when q is unrestricted or yield a general SAT algorithm.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796693888.7308605,
+  "session": "pnp-desk/research/R5581",
+  "model": "gpt-6-luna",
+  "lemma": "Repair note for S0014: at prefix i, the residual CNF deletes a clause iff a literal of one of the first i assigned selectors satisfies it; otherwise it deletes only those first-i selector literals, all of which are false under the assignment. Literals of later selectors remain in the residual. With this precise restriction, the satisfied-clause subset J determines the residual: retain exactly clauses outside J and remove from each retained clause the literals belonging to the first i selectors. This repairs the phrase 'all selector literals' in S0014. The resulting bound |R_i|<=min(2^i,2^q) follows by the same two counting arguments."
+ },
+ {
+  "at": 1796694031.5070066,
+  "session": "pnp-desk/research/R5581",
+  "model": "gpt-6-luna",
+  "id": "S0015",
+  "proved_step": "statement: LEMMA (polynomial circuit for logarithmic-clause CNFs). Fix c>=0. Let F be a CNF with L>=1 literal occurrences and q<=c log_2(L+1) clauses. For any ordered list of k distinct variables occurring in F, F has a fan-in-two AND/OR/NOT circuit with at most (4k+2L+1)2^q gates, hence O_c(L^(c+1)) gates. Proof: At each prefix depth i, a residual is determined by the subset of clauses satisfied by assigned selector literals, so there are at most 2^q residual functions. Share one Shannon expansion per distinct non-leaf residual at each depth; each uses four gates. There are at most k2^q such nodes. At depth k there are at most 2^q residuals, each with at most L literal occurrences and a circuit of at most 2L+1 gates. Summing gives (4k+2L+1)2^q. Since k<=L and 2^q<=(L+1)^c, the size is O_c(L^(c+1)). Enumerating and constructing the circuit takes polynomial time for fixed c (a direct implementation takes O_c(L^(c+2)) time). This applies only to logarithmically many clauses and does not settle general CNF-SAT.\nderivation: The satisfied-clause subset bounds the number of residuals at every depth by 2^q. Apply shared Shannon expansions to those residuals and directly construct each final CNF residual, then substitute k<=L and q<=c log_2(L+1).\nscope: Finite CNFs with L>=1 literal occurrences and q<=c log_2(L+1) for fixed c; any ordered list of distinct occurring variables. Circuit size is polynomial; the claim is not a general SAT algorithm or P=NP proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

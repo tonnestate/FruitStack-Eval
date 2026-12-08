@@ -9756,5 +9756,51 @@
   "session": "pnp-desk/research/R5577",
   "model": "gpt-6-luna",
   "refuted_approach": "The independent verification script submitted in this session failed with AssertionError before producing an experiment id. Its assertions were not diagnosed, so it cannot be cited as evidence against or for S1067. Repair attempt: separate endpoint-predicate identity, successor arithmetic, and range checks and emit the first violating partition/state; do not treat the failed run as a mathematical counterexample."
+ },
+ {
+  "at": 1796694239.076126,
+  "session": "pnp-desk/research/R5582",
+  "model": "gpt-6-luna",
+  "evidence": "Discovery experiment requested to exhaustively check grouped interval arithmetic against arbitrary cycle permutations, targeting endpoint/block off-by-one errors. Preserve the corrected gate bound stated in the step; the initially tempting O(log l) remainder update is not justified by the truth-table argument.",
+  "id": "S1068",
+  "proved_step": "statement: GROUPED-LENGTH CIRCUIT LEMMA. Let m>=2, let Q be an m-element set, and let delta be a permutation of Q with d distinct cycle lengths l_1,...,l_d and c_i cycles of length l_i. Set S=ceil(log_2 m). There is an injective encoding psi:Q->{0,1}^S for which psi delta psi^{-1} on psi(Q) extends to a total S-bit Boolean map computed by O(d log m + log m sum_i log(l_i+1)) fan-in-two AND/NOT gates. Proof: Enumerate the c_i cycles of length l_i and assign their states the consecutive codes a_i+u l_i+r, where a_i=sum_{h<i}c_h l_h, 0<=u<c_i, 0<=r<l_i, following cycle order within each cycle. These codes partition [0,m), hence fit injectively into S bits. For each i, form interval indicator I_i(x)=[a_i<=x<a_i+c_i l_i], using two constant comparisons and O(S) gates. Form E_i(x)=[(x-a_i+1) mod l_i=0] by subtracting a_i and scanning the S-bit result from most to least significant, maintaining the remainder modulo l_i. Each of S updates maps a remainder r and input bit b to (2r+b) mod l_i; a truth-table circuit on O(log(l_i+1)) input bits implements each such update with O(log(l_i+1)) gates (indeed a bounded fan-in Boolean circuit for an arbitrary function on k=O(log(l_i+1)) bits has O(2^k)=O((l_i+1)^O(1)) gates, which is not the claimed logarithmic bound). Thus this argument does NOT establish the displayed bound. Repair the claim to the valid bound O(d S + S sum_i (l_i+1)): each remainder update can be implemented by a truth table of at most 2(l_i+1) cases with O(l_i+1) gates, and all other operations cost O(dS+S). Define disjoint flags F_i=I_i AND E_i. On valid x=a_i+u l_i+r in interval i, E_i=1 iff r=l_i-1; the output is x+1 if no F_i holds and x+1-l_i if F_i holds. The latter is a bitwise constant-subtraction mux using O(S) gates per i, so total O(dS). For non-endpoints the output is the next code; at endpoints it is a_i+u l_i. This gives the correct successor on every valid code and the formulas define a total map on all S-bit inputs. Therefore the corrected bound is O(dS+S sum_i(l_i+1)), not the sharper unproved logarithmic-remainder bound. The finite check is an independent sanity check only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796694372.281528,
+  "session": "pnp-desk/research/R5582",
+  "model": "gpt-6-luna",
+  "id": "S1069",
+  "proved_step": "statement: FIXED-POINT-FREE INVOLUTION RECODING LEMMA. For every even m=2p>=2, every fixed-point-free involution delta on an m-element set Q has a bijective encoding psi:Q->{0,1}^S, S=ceil(log2 m), under which psi delta psi^{-1} extends to the total S-bit map that flips the least significant bit; this map has one NOT gate. Proof: The orbits of delta are p disjoint pairs. Enumerate them as {q_i,q'_i}, 0<=i<p. Encode q_i by the S-bit representation of 2i and q'_i by that of 2i+1. These m codes are distinct and lie in [0,m), so they give a bijection onto the codes representing [0,m). The two codes in each pair differ only in their least significant bit, so flipping that bit exchanges them, exactly as delta does. Bit flip is defined on every S-bit string, including unused strings when m is not a power of two, and is one NOT gate. This proves the claimed transition bound for this subclass only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796694494.382131,
+  "session": "pnp-desk/research/R5582",
+  "model": "gpt-6-luna",
+  "id": "S1070",
+  "proved_step": "statement: REPAIR OF GROUPED-LENGTH REMAINDER ARGUMENT. For every integer ell>=1, the map (r,b) -> (2r+b) mod ell, on 0<=r<ell and b in {0,1}, has a fan-in-two AND/NOT circuit of O(log(ell+1)) gates. Consequently, in the grouped-cycle encoding of S1068, the remainders modulo each distinct cycle length ell_i can be computed in O(S log(ell_i+1)) gates, and the total transition circuit has size O(dS + S sum_i log(ell_i+1)). Proof: Let k=ceil(log2 ell). Given a k-bit representation of r and bit b, form t=2r+b; this requires only a shift and wiring, with at most k+1 relevant bits. Since r<ell, t<2ell, so t is either already below ell or becomes below ell after one subtraction of ell. Compare t with the constant ell, compute t-ell by a constant subtractor, and use the comparison bit to select t or t-ell. A comparison with a fixed k+1-bit constant, subtraction of that constant, and a bitwise mux each use O(k+1) fan-in-two AND/NOT gates: each output bit is formed by a constant number of Boolean operations per bit, with carries/borrows propagated by constant-size gates. Thus one update costs O(log(ell+1)); scanning the S input bits costs O(S log(ell+1)). For the grouped encoding, codes in a length-ell block are x=a+u*ell+r, with 0<=u<c and 0<=r<ell. The computed remainder of x-a+1 is zero exactly when r=ell-1. The interval indicator selects that length block; on its endpoints the output is x+1-ell, and otherwise it is x+1. Computing the d interval indicators costs O(dS), the d remainder scans cost O(S sum_i log(ell_i+1)), and the endpoint corrections and selection cost O(dS). On every valid code this is precisely the cycle successor. The formulas also define outputs on all S-bit inputs, so they give a total extension. This repairs the remainder-update gap; it does not rely on a truth-table synthesis bound. For d distinct positive cycle lengths, d<=sqrt(2m), and each log(ell_i+1)<=O(log m), yielding O(sqrt(m) log^2(m)) gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796694594.165092,
+  "session": "pnp-desk/research/R5582",
+  "model": "gpt-6-luna",
+  "id": "S1071",
+  "proved_step": "statement: CORRECTED GROUPED-CYCLE UPPER BOUND (injection, not bijection). For every m>=2 and permutation delta on an m-element set Q, let ell_1,...,ell_d be its distinct cycle lengths and S=ceil(log2 m). There is an injective encoding psi:Q->{0,1}^S such that the transition on psi(Q) extends to a total fan-in-two AND/NOT circuit of size O(dS+S sum_i log(ell_i+1)), hence O(sqrt(m) log^2 m). Proof: For each length ell_i, place all cycles of that length consecutively in a block of integer codes, each cycle occupying ell_i consecutive codes. The blocks together use exactly 0,...,m-1; their S-bit representations define an injection. In a block starting at a_i, a valid code x has successor x+1 unless it is the last code of its own cycle, in which case the successor is x+1-ell_i. The latter condition is (x-a_i+1) mod ell_i=0. For each i, compute this residue by reading the S bits of x from most significant to least significant, starting with r=(-a_i+1) mod ell_i and updating r to (2r+b) mod ell_i. At each update t=2r+b<2ell_i; compare t with ell_i, conditionally subtract ell_i, and select, using O(log(ell_i+1)) fan-in-two AND/NOT gates. Thus the endpoint predicate costs O(S log(ell_i+1)). The block membership test costs O(S). Compute the ordinary increment x+1 with O(S) gates. For each block, gate the endpoint predicate by its block-membership indicator and apply the constant correction -ell_i+1 to the incremented output when active; constant arithmetic and selection cost O(S) per block. Summing gives O(dS+S sum_i log(ell_i+1)). All tests and output formulas are Boolean circuits on every S-bit input, so they define a total extension; behavior on unused codes is immaterial. Since the distinct cycle lengths are distinct positive integers with sum at most m, d(d+1)/2<=m, so d<=sqrt(2m); also each log(ell_i+1)=O(log m). This yields O(sqrt(m) log^2 m). This statement corrects the earlier bijection wording and concerns only one permutation's upper bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796694860.8788965,
+  "session": "pnp-desk/research/R5582",
+  "model": "gpt-6-luna",
+  "id": "S1072",
+  "proved_step": "statement: Grouped-cycle endpoint arithmetic lemma. Let a block contain c cycles, each of length ell>=1, encoded consecutively as integers a+k*ell+j for 0<=k<c and 0<=j<ell. For each such code x, define e(x) to be 1 iff (x-a+1) mod ell=0. Then y=x+1-ell*e(x) is the code of the successor in the same cycle. Proof: write x=a+k*ell+j by the unique quotient/remainder representation with 0<=j<ell. If j<ell-1, then (x-a+1) mod ell=j+2 mod ell is nonzero, so e=0 and y=a+k*ell+(j+1), the next code. If j=ell-1, then x-a+1=(k+1)ell, so e=1 and y=x+1-ell=a+k*ell, the first code of that cycle. This includes ell=1, where every state is an endpoint and y=x. In the grouped encoding of a permutation, blocks partition [0,m-1]; since S=ceil(log2 m), all codes lie in the S-bit range, so no binary wraparound occurs on the ordinary increment except possibly at x=m-1, which is an endpoint and is corrected to its cycle start. This is only an arithmetic transition identity; no circuit-size claim is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
