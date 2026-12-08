@@ -88,7 +88,152 @@ Via §5: SCCs are {1} and {2,3}, the latter symmetric. Sink basis {011}; for the
     several conditions.
 - Novelty against the corpus not checked. P = NP OFFEN, nicht WIDERLEGT.
 
+## 9. Principal pivot transform and support compression (owner, 2026-12-08; checked by Claude)
+
+Notation: y = Pz, so 𝒵(P) is {z ⊙ y = 0}.
+
+**366.6 Principal pivot transform (BEWIESEN; classical PPT, signs vanish over F₂).** Let P_SS be invertible and swap z_S ↔ y_S.
+- Solve z_S = P_SS^{-1}y_S + P_SS^{-1}P_SS̄ z_S̄ and substitute into y_S̄. This gives
+  P′ = [[P_SS^{-1}, P_SS^{-1}P_SS̄], [P_S̄S P_SS^{-1}, P_S̄S̄ + P_S̄S P_SS^{-1}P_SS̄]] with y′ = P′z′.
+- The pairs (z_i, y_i) are only swapped, so z ⊙ Pz = 0 ⇔ z′ ⊙ P′z′ = 0.
+- The map z ↦ z′ is linear and invertible, so every affine or quadratic side condition transfers.
+- **Interpretation in T365 (Claude).** y_i = p_iᵀz = b_i is the second zero form of clause i. The pivot on S therefore exchanges
+  the basis forms a_i ↔ b_i for i ∈ S. P_SS invertible ⇔ the exchanged basis is again independent. PPT = simultaneous basis
+  exchange inside the core.
+
+**366.7 Minimal linear repair = single exchange (BEWIESEN, owner; checked).** Let T be the support of an inclusion-minimal
+z ∈ 𝒵(P) with aᵀz = 1.
+1. **dim ker P_TT = 1.** Suppose the dimension is ≥ 2. Then some v ≠ 0 lies in ker P_TT ∩ a_T^⊥. The vector w = 1_T ⊕ v lies in
+   ker P_TT, is admissible by 366.1, satisfies aᵀw = 1, and has support T ∖ supp v ⊊ T. This contradicts minimality.
+2. **A pivot exists.** Rank |T| − 1 ⇒ adj(P_TT) = 1_T bᵀ with b ≠ 0. Its diagonal entries are the principal minors
+   det P_{T∖i, T∖i} = b_i, so some b_i = 1.
+3. **The repair becomes e_i.** Pivot on S = T ∖ {i}. Then z′_S = y_S = (P_TT1_T)_S = 0 and z′_S̄ = e_i, so z′ = e_i.
+
+**366.8 Nullity bound (BEWIESEN, owner; checked).** Let G(z) = Π_{j≤δ}(1 + q_j(z)) · Π_{affine}(1 + ℓ + c), of degree ≤ 2δ + k.
+Let T be the support of an inclusion-minimal nonempty complete repair, with G(0) = 0 (x_B not already a witness).
+- Every kernel vector of P_TT is admissible (366.1).
+- A kernel vector v ≠ 1_T has supp v ⊊ T, so G(v) = 0 by minimality.
+- So G restricted to ker P_TT is the indicator of the single point 1_T. That indicator has ANF degree exactly d = dim ker P_TT.
+- Linear parametrisation does not raise the degree. Hence **d ≤ 2δ + k**. 366.7 is the case δ = 0, k = 1 (d ≤ 1).
+
+**Limit of 366.8 (Claude, BEWIESEN).** For d ≥ 2 the analogue of 366.7, a pivot inside T compressing 1_T to support d, is not
+guaranteed. It needs a nonsingular principal submatrix of order |T| − d, and principal rank can be smaller than rank for
+non-symmetric matrices.
+- Example: P_TT = [[0,1,1],[0,0,0],[0,0,0]] has rank 1, P_TT1 = 0 and kernel {z₂ = z₃} of dimension 2.
+- 111 is the unique kernel vector with z₁ = z₂ = 1, i.e. k = 2, d = 2 ≤ 2δ + k.
+- Every 1×1 principal minor is 0, so no pivot inside T yields support 2.
+For d = 1 the all-ones kernel vector forces a nonzero diagonal cofactor (step 2); that is why 366.7 works.
+
+**Status.** 366.6–366.8 BEWIESEN; the limit example is added by Claude. Open: constructing the pivot (equivalently the exchanged
+basis) without prior knowledge of T. The bound d ≤ 2δ + k constrains minimal repairs; without T it yields no algorithm. It is not
+introduced as a necessary condition. Novelty against the corpus not checked; PPT and delta-matroids are classical (EXTERN). P = NP
+OFFEN, nicht WIDERLEGT.
+
+## 10. Complementarity normal form and determinantal repair query (owner, 2026-12-08; checked by Claude)
+
+**366.9 Symmetrisation (BEWIESEN).** Put u = (z, ℓ_1(z), …, ℓ_δ(z)), v = (Pz, k_1(z), …, k_δ(z)), w = (u, v) and
+Q = [[0, I_s], [I_s, 0]] (s = r + δ). Then Qw = (v, u), so w ⊙ Qw = 0 ⇔ u ⊙ v = 0 ⇔ {z ⊙ Pz = 0, ℓ_j k_j = 0}. All links
+(v₁ = Pu₁, u₂ = ℓ(u₁), v₂ = k(u₁), Az = b) are affine: Lw = c. Projection to z recovers solutions. Q is a symmetric permutation
+matrix.
+- **Precision (Claude).** This is the classical complementarity form over F₂. G_Q is a perfect matching of 2-cycles with zero
+  diagonal, so 𝒵(Q) alone is unconstrained (W(Q) = everything). The whole difficulty moves into Lw = c; 366.3/366.4 do not
+  apply once affine constraints are present.
+- The intersection {w ⊙ Qw = 0} ∩ {Lw = c} encodes Positive Exact-One (owner). Asymmetry is therefore not the fundamental
+  obstruction.
+
+**366.10 Selector matrices (BEWIESEN).** M(d) = I + diag(d)(P + I): row i is e_iᵀ if d_i = 0 and P_i if d_i = 1. Then
+𝒵(P) = ∪_d ker M(d): z ∈ ker M(d) forces z_i = 0 or (Pz)_i = 0, and conversely take d = supp z. Also ker M(1_T) ≅ ker P_TT and
+det M(1_T) = det P_TT. Each variable d_i occurs in one row only, so
+~~f(d) = Σ_T det P_TT · d^T~~ (Claude, wrong ANF coefficients; owner correction 2026-12-08). Correct:
+**f(d) = det M(d) = ⊕_T det((P+I)_TT) · d^T** (row i = e_i + d_i(P+I)_i, multilinear expansion), with evaluation identity
+f(1_T) = det P_TT = ⊕_{S⊆T} det((P+I)_SS) (Möbius relation between the principal minors of P and of P + I).
+
+**366.11 Determinantal repair (BEWIESEN, owner; checked).** Let g_i(d) = det M_i(d, a), where row i is replaced by aᵀ, and
+H_i = (1 + f)·g_i. Then ∃ z ∈ 𝒵(P) with aᵀz = 1 ⇔ ∃ i, d ∈ {0,1}^r with H_i(d) = 1.
+- (⇐) g_i(d) = 1 makes the rows ≠ i independent, so rank M(d) ≥ r − 1. f(d) = 0 then gives rank exactly r − 1 with row i
+  redundant, so rowspace = span(rows ≠ i) ∌ a. Hence some z ∈ ker M(d) has aᵀz = 1; Gauss reconstructs it.
+- (⇒) Take a minimal repair support T and d = 1_T. By 366.7 the nullity is 1, so f(d) = 0, and a ∉ rowspace because
+  aᵀ1_T = 1. Choose i so that the rows ≠ i form a basis of the rowspace; then g_i(d) = 1.
+
+**Precision (Claude): what the test really is.** "H_i ≢ 0 on the Boolean cube" is cube satisfiability of H_i, not formal PIT.
+- Formal nonzeroness of the non-multilinear product is not equivalent: e.g. d(1 + d) is formally nonzero but vanishes on the cube.
+- f and g_i are multilinear, so for each of them separately formal PIT = cube nonvanishing.
+  - f(0) = det I = 1, so f ≢ 0 always.
+  - g_i ≢ 0 ⇔ some per-row choice (e_j or P_j, row i = aᵀ) is independent. This is a partition-matroid ∩ linear-matroid problem,
+    poly by matroid intersection.
+- The difficulty sits exactly in the filter (1 + f): find a per-row choice with corank exactly 1 whose rowspace misses a, i.e.
+  matroid-intersection feasibility combined with a singularity constraint. Multilinearising f·g_i expands in general.
+- An efficient cube test for (1 + f)g_i would solve the single linear repair query for arbitrary P (owner's implication, correct).
+  As stated, the test is equivalent to that query, not a reduction to a known polynomial class.
+
+**External (EXTERN, not read by Claude).** Chatterjee–Ghosh–Gurjar–Raj, "Characterizing and Testing Principal Minor Equivalence
+of Matrices", STOC 2025, arXiv:2410.01961: deterministic poly test whether two matrices have equal principal minors. f is exactly
+the principal-minor polynomial of P + I (its evaluations are those of P), so the connection is genuine. Per 366.1, 𝒵(P) ≠ {0} depends only on principal minors; the
+query with a depends on more (g_i). The cited result does not provide the filtered product (owner).
+
+**366.15 Repair channel as union convolution (owner, 2026-12-08; checked by Claude, BEWIESEN).** With f = ⊕_S α_S d^S
+(α_S = det((P+I)_SS)) and g_i = ⊕_T β_T d^T, and using d^S d^T = d^{S∪T} in B_r, the repair channel B = (1+f)g_i has ANF
+coefficients γ_U = β_U ⊕ ⊕_{S∪T=U} α_S β_T. Because α_∅ = 1, this simplifies to **γ_U = ⊕_{S∪T=U, S≠∅} α_S β_T** (Claude).
+Repair exists ⇔ ∃U: γ_U = 1 (ANF uniqueness). B is evaluable at any point in polynomial time (two determinants over F₂), so the
+query is an existence question over a polynomial-time evaluable channel ("stream" reading: decide on an implicitly represented
+exponential object without listing it). The convolution can have exponentially many nonzero coefficients, so no polynomial
+evaluation follows. The transfer of the principal-minor-equivalence test (Chatterjee–Ghosh–Gurjar–Raj; published result checked
+by the owner, not by Claude) to this union convolution is not proved. OFFEN.
+
+**Status.** 366.9–366.11 BEWIESEN; precisions by Claude. Open: cube test of (1 + f)g_i, i.e. singular-plus-independent selection,
+for non-symmetric P; δ ≥ 2. Novelty against the corpus not checked. P = NP OFFEN, nicht WIDERLEGT.
+
+## 11. Rectangular basis pivot and sharpened nullity bound (owner, 2026-12-08; checked by Claude)
+
+**366.12 Rectangular pivot (BEWIESEN).** Let T be the support of a complete repair, d = dim ker P_TT and ρ = |T| − d. Choose
+I, J ⊆ T with |I| = |J| = ρ and det P_IJ ≠ 0; such a submatrix always exists, unlike a principal one. New coordinates are
+w = (y_I, z_J̄), where J̄ is the complement in [r]. The change is a linear bijection:
+z_J = P_IJ^{-1}(y_I + P_{IJ̄} z_J̄).
+- **Compression.** For z = 1_T: y_I = 0 (I ⊆ T, y_T = 0) and supp z_J̄ = T ∖ J, so wt(w) = d.
+- **Normal form (precision by Claude).** Give every coordinate the partner form of its clause: partner(y_i) = z_i and
+  partner(z_j) = y_j = (Pz)_j, both linear in w. Let P′ be the matrix of these partner forms. Then w ⊙ P′w = 0 encodes every
+  represented clause.
+  - Clauses in I ∩ J̄ appear twice; the solution set is unchanged.
+  - Clauses in J ∖ I are no longer represented and become extra products z_j y_j = 0. Since J ∖ I ⊆ T ∖ I, |J ∖ I| ≤ d, so
+    δ′ ≤ δ + d.
+- **Example.** P_TT = [[0,1,1],[0,0,0],[0,0,0]], I = {1}, J = {2}, P_12 = 1, w = (z₂+z₃, z₁, z₃), and 111 ↦ 011 (weight 2 = d).
+  Clause 2 becomes an extra condition; clause 1 is doubly represented.
+
+**366.13 Sharpened nullity bound (BEWIESEN, owner; checked).** For an inclusion-minimal complete repair with G(0) = 0:
+**d ≤ δ + k** (previously 2δ + k).
+- At 1_T pick, for each product ℓ_j k_j, a vanishing factor f_j.
+- On K = ker P_TT (all points admissible by 366.1) the affine system {f_j = 0, Az = b} contains 1_T and has dimension ≥ d − δ − k.
+- If d > δ + k it has another point v ≠ 1_T, which is a complete repair with supp v ⊊ T. If v ≠ 0 this contradicts minimality;
+  if v = 0 it contradicts G(0) = 0.
+- 366.7 is the case δ = 0, k = 1. The bound is tight in the example above (δ = 0, k = 2, d = 2).
+
+**366.14 Constructive support reduction (BEWIESEN).** Given any complete repair z: compute K, choose vanishing factors, solve the
+affine system on K. If its dimension is > 0, move to another solution; it has strictly smaller support or is 0, and 0 means x_B is
+already a witness. At most r rounds, Gauss per round. At termination d ≤ δ + k. Then apply 366.12: wt(w) ≤ δ + k and
+δ′ ≤ 2δ + k.
+
+**Status.** 366.12–366.14 BEWIESEN (owner; checked by Claude; partner-matrix construction and the v = 0 case made explicit).
+Limit: the reduction needs a valid repair to start with. Its first polynomial construction is not proved. Novelty against the
+corpus not checked. P = NP OFFEN, nicht WIDERLEGT.
+
 ## Ledger
 - 2026-12-08 T366: principal-kernel form of 𝒵(P); linear repair queries ⇔ a ∉ W(P)^⊥; admissible basis for symmetric P
   (W = ∩ ker d_Cᵀ); recursion over symmetric SCC blocks with diagonal-only coupling (precision: include (0, g_i)); δ ≤ 1 decided
   exactly with witness for symmetric SCC blocks (BEWIESEN). Open: non-symmetric SCCs, δ ≥ 2.
+- 2026-12-08 T366 §9: PPT invariance of z ⊙ Pz = 0 (= simultaneous basis exchange a_i ↔ b_i); minimal linear repair has nullity 1
+  and becomes e_i after one pivot; nullity of minimal complete repair ≤ 2δ + k (ANF degree). Compression to support d for d ≥ 2 not
+  guaranteed (counterexample). Open: pivot construction without knowing T. OFFEN.
+
+- 2026-12-08 T366 §10: complementarity normal form w ⊙ Qw = 0, Lw = c (difficulty moves entirely into Lw = c); selector
+  matrices M(d), f = principal-minor polynomial; determinantal repair query ⇔ ∃ d: (1+f)g_i = 1 (BEWIESEN). Cube test ≠ formal PIT;
+  residual = matroid-intersection feasibility with corank-1 constraint. OFFEN.
+- 2026-12-08 T366 §11: rectangular basis pivot (no principal minor needed) compresses a repair to weight d with δ′ ≤ δ + d;
+  nullity of minimal complete repair d ≤ δ + k (sharpened from 2δ + k); constructive support reduction from any given repair
+  (BEWIESEN). First construction of a repair OFFEN.
+- 2026-12-08 Integrated into FINAL §10.5e: Prop 10.6w, Thm 10.6x (corrected ANF f = ⊕ det((P+I)_TT) d^T, union convolution),
+  Thm 10.6y (rectangular pivot, d ≤ δ + k), Thm 10.6z (standalone compression theorem wt(w) ≤ δ + k, δ′ ≤ 2δ + k from a given repair).
+  Open research question (owner): determine I, J directly from the uncertified clauses, merging repair and basis change.
+- 2026-12-08 Owner: §10.5e consolidated; compression and reconstruction theorems 10.6q–10.6z are **not to be reopened**.
+  Reference verified by the owner against ACM: Chatterjee–Ghosh–Gurjar–Raj, STOC 2025, pp. 1067–1078, DOI 10.1145/3717823.3718146
+  (PME test; equality of symbolic determinants with rank-one coefficient matrices); paper citation updated. Next open question:
+  evaluate ∨_U γ_U ≠ 0 (union convolution of f and g_i) without generating all coefficients; transfer of that proof not shown.

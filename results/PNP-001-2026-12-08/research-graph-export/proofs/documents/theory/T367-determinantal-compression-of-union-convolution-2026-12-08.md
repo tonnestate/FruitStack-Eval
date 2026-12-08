@@ -1,0 +1,76 @@
+# T367 — Determinantal compression of the union convolution (owner, 2026-12-08; checked by Claude)
+
+Builds on FINAL Thm 10.6x (§10.5e; consolidated, not reopened). Checking by Claude was by derivation only: no experiments, no
+corpus audit.
+
+Reference (EXTERN, verified by the owner against ACM): Chatterjee–Ghosh–Gurjar–Raj, STOC 2025, pp. 1067–1078,
+DOI 10.1145/3717823.3718146; the owner studied §5 (Cauchy–Binet, matroid intersection).
+
+## 1. Filter elimination (BEWIESEN)
+In B_r every element is idempotent, so g_i² = g_i and H_i = (1 + f)g_i = g_i(f + g_i). M(d) and M_i(d, a) differ only in row i,
+and the determinant is linear in that row, so f + g_i = det M_i(d, m_i(d) + a). Hence
+**H_i(d) = det M_i(d, a) · det M_i(d, m_i(d) + a)**.
+This is an exact transformation, not a relaxation.
+
+**Precision (Claude).** Both matrices share the r − 1 rows R(d) = {rows j ≠ i}. Then
+H_i(d) = 1 ⇔ R(d) is independent, a ∉ span R(d), and m_i(d) ∈ span R(d).
+- (⇒) Both determinants are 1, so R is independent and a ∉ span R. From f = 0, m_i ∈ span R.
+- (⇐) a ∉ span R and m_i ∈ span R give m_i + a ∉ span R.
+So the singularity condition is gone from the determinant pair but reappears as the membership m_i ∈ span R. The combinatorial
+content is unchanged.
+
+## 2. Cauchy–Binet compression (BEWIESEN)
+For each row j there are two labelled options (j, 0), (j, 1). U and V (r × 2r) hold the corresponding row vectors of M_i(d, a) and
+M_i(d, m_i(d) + a) as columns; X = diag(x_{j,b}). Then
+- det(UXVᵀ) = Σ_{|S|=r} det U_S det V_S x^S;
+- the coefficient of the transversal S(d) = {(j, d_j)} is H_i(d);
+- UXVᵀ = Σ x_{j,b} u_{j,b} v_{j,b}ᵀ, so every coefficient matrix has rank ≤ 1. This is the representation class of the STOC 2025
+  paper.
+
+## 3. Three-matroid characterisation (BEWIESEN)
+H_i ≢ 0 on the cube ⇔ the column matroids M[U], M[V] and the partition matroid (one option per row) have a common basis.
+Polynomial **necessary** tests, i.e. exclusion tests:
+- no common basis of M[U] and M[V] (owner);
+- also, separately (Claude): M[U] ∩ partition (g_i ≢ 0) and M[V] ∩ partition (f + g_i ≢ 0), each by two-matroid intersection.
+The converse fails without the transversal condition.
+
+## 4. NP-completeness of the general joint nonvanishing test (BEWIESEN, owner; checked by Claude)
+Use one variable per literal occurrence.
+- **Clause gadget.** A_C = [[1, 1+l₁, 0], [0, 1, 1+l₂], [1+l₃, 0, 1]] has det A_C = 1 + (1+l₁)(1+l₂)(1+l₃) = OR. Each occurrence
+  variable appears in one row.
+- **Consistency gadget.** For the k occurrences of a variable, rows b_j = (1+d_j)e_j + d_j e_{j+1} (cyclic) give
+  det B_v = Π(1+d_j) + Π d_j. This is 1 iff all copies are equal (k = 1: det = 1).
+- **Block diagonals.** det A(d) det B(d) = 1 ⇔ F ∈ SAT.
+- **Shape.** Both matrices have one row per occurrence. Each variable sits in one row of A and one row of B, and after a row
+  permutation (det unchanged over F₂) the variable controls row j of both. All coefficient matrices have rank 1. Evaluation is
+  polynomial, so the test is in NP.
+
+Hence joint nonvanishing of two row-wise affine rank-one determinants on the Boolean cube is NP-complete. This is consistent with
+the classical NP-hardness of three-matroid intersection (provenance class: classical, from memory).
+
+## 5. What remains: the shared-row structure (OFFEN)
+In our channel the two matrices differ in one row only: rank(M_i(d, a) − M_i(d, m_i + a)) ≤ 1. The reduction of §4 does not have
+this property: A and B share no rows.
+
+**Precision (Claude): exact form of the special problem.** The condition reads: choose, for each row j ≠ i, e_j or P_j such that
+the choices are independent, span a hyperplane H with a ∉ H, and contain m_i ∈ {e_i, P_i} (two cases for d_i).
+- Equivalently, there is c with cᵀa = 1, cᵀm_i = 0, and full-rank option choice inside c^⊥.
+- Here c is exactly a kernel vector z of M(d): option e_j is allowed iff z_j = 0, and P_j iff (Pz)_j = 0.
+- So the shared-row form is the single linear repair query ∃z: z ⊙ Pz = 0, aᵀz = 1 itself, in determinantal coordinates.
+
+**Cheapest kill test for this route (Claude).** Decide the complexity of the single query for arbitrary P.
+- If 3-SAT reduces to "∃z: z ⊙ Pz = 0, z₁ = 1", the shared-row structure gives no escape. This is plausible but unproved:
+  diag-1 vertices impose "active ⇒ odd active out-degree", which gives parity/implication gadgets.
+- If the single query is in P, it is a usable building block for δ ≤ 1 without SCC symmetry.
+Status: not derived. Next step: try the reduction explicitly; it is pure derivation.
+
+## 6. Status
+- §1–§3 BEWIESEN (owner; precisions by Claude). §4 BEWIESEN (owner; checked).
+- §5 OFFEN; complexity of the single repair query open.
+- Novelty against corpus and literature not checked. No general polynomial decider follows. P = NP OFFEN, nicht WIDERLEGT.
+
+## Ledger
+- 2026-12-08 T367: H_i = det M_i(d,a)·det M_i(d,m_i+a) (exact; equivalent to independent transversal R with a ∉ span R ∋ m_i);
+  Cauchy–Binet rank-one compression; three-matroid characterisation with polynomial exclusion tests; joint nonvanishing of two
+  general row-wise rank-one determinants NP-complete via 3-SAT (BEWIESEN). Shared-row case = single repair query; its complexity
+  OFFEN (kill test: 3-SAT → ∃z: z ⊙ Pz = 0, z₁ = 1).

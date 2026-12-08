@@ -1564,6 +1564,7 @@ Matching (§11.4–§11.5d), Rado cores (Theorem 10.6b), affine and polar contra
 | T315/T316, T349–T352 | Lean | elimination identities; the registers of T349–T352 concern 3-colouring and enter only through the closure |
 | T363 §16.1, §16.3, §23 | closure sound and polynomial; commitments at hull-exact states proved; assumption (A) refuted | the polar–PHASE–XOR closure is one admissible closure |
 | Thm 10.6b, 10.6i, Cor 10.6j; Thm 5.5f, Cor 5.5o | proved | Rado core and syndrome compensation as closure operations |
+| Lemma 10.6q, Prop 10.6r, 10.6w, Thms 10.6s–10.6v, 10.6x–10.6z (T365, T366; 2026-12-08) | proved on paper, not formally verified | plane collapse, zero-basis reconstruction, support normal form $z\odot Pz=0$, cycle theorem, principal and rectangular pivots, determinantal repair channel; exact for $\delta\le1$ with symmetric SCC blocks; nullity of minimal repairs $\le\delta+k$; compression theorem $\operatorname{wt}(w)\le\delta+k$, $\delta'\le2\delta+k$ (from a given repair) |
 | §11.4, Cor 11.5, Thm 11.5d (`PNP_RecursiveExchange.lean`) | proved | the matching case: here the exchange components are alternating cycles |
 | §§5.5–5.9 | proved | weighted certificates, compressed elimination, bidirectional composition, rank elimination, signatures |
 | exchange between a partial and a complete exact cover for $3$-uniform clauses | **not in the repository** | proved here (Theorem 5.10b) |
@@ -3238,6 +3239,145 @@ Each row uses 200 instances. Columns A and B count search nodes, with medians ov
 | 28 | 18 | 161/39 | 565 881 (103) | 120 (5 127) | 571 (7 065) | 11.24 | 8.72 |
 
 In all instances where $\chi$ was determined, the packing bound never exceeded $\chi$, as Theorem 10.6k requires. Forced exchanges and commitments reduce the explored nodes by orders of magnitude compared with the plain exchange search. On these random, small, unstructured instances the node counts of (B) still grow with $n$. The table does not determine a growth rate and is not a worst-case statement.
+
+### 10.5d. Support normal form, cycle theorem and principal pivots of the core (2026-12-08)
+
+This subsection works in the representation of Theorem 10.6b: a consistent affine space $S$ of the parity rows $Ax=\mathbf 1$ (one row per clause), and the core $K$ with $r_K=|K|-\delta$ (Cor. 10.6c). The results are taken from `theory/T365` and `theory/T366`. They were derived by the owner and Claude and checked by derivation. **Status: proved on paper; not formally verified.** Novelty against the whole repository has not been checked. Nothing here is a polynomial-time decision procedure for all inputs.
+
+**Lemma 10.6q (plane collapse).** On the plane $a+b+c=1$ in $\mathbb F_2[a,b,c]/\langle a^2-a,\dots\rangle$:
+- $ab=ac=bc=abc$, and $E(a,b,c)=a\oplus b\oplus c\oplus abc=1+ab$.
+- Hence $\langle E+1\rangle=\langle a+b+c+1,\ ab\rangle$, and $F\in\mathrm{SAT}$ if and only if $Ax=\mathbf 1$ has a solution with $x_{c_1}x_{c_2}=0$ for every clause $c$ (any two of its variables).
+- For $x$ and $x\oplus(u,v,w)$ both on the plane, the cubic translation $u(1+bc)+v(1+ac)+w(1+ab)+uvc+uwb+vwa+uvw$ reduces exactly to $av+bu+uv$.
+
+*Proof.* With $c=1+a+b$: $ac=a+a+ab=ab$, $bc=ab$ and $abc=ab$. Boolean ideals correspond to zero sets, and both ideals vanish exactly on the weight-one points. For the last claim use $u+v+w=0$ and $bc=ac=ab$; the term $uvw=uv(u+v)$ is $0$. $\square$
+
+*Remark (endpoint identity).* The accumulated correction $(D,\varphi)$ of any step sequence on the plane forms an elementary abelian group isomorphic to $\mathbb F_2^{n+m}$ via $(D,\varphi)\mapsto(D,\varphi\oplus q(D))$. The endpoint therefore depends only on $D_T$. This is an identity for a given step description, not a construction of the steps.
+
+**Proposition 10.6r (rank invariance of witness zeros).** Parametrise $S$ by $x_v(t)=\alpha_v+a_v^{\mathsf T}t$, so that $a_a+a_b+a_c=0$ for each clause. For every witness $t^*$ and every set $J$ of clauses,
+$$\operatorname{span}\{a_v:v\in J,\ x_v(t^*)=0\}=\operatorname{span}\{a_v:v\in J\}.$$
+Consequences:
+- All Rado rank conditions of Theorem 10.6b are the same on the zero options of a witness as on all options.
+- Every core witness has an independent set $B$ of $r_K$ vanishing coordinates, taken from distinct clauses, and $B$ is a basis of the core space.
+- One Gaussian solve of $x_v=0$ ($v\in B$) reconstructs the core point.
+
+*Proof.* Within a clause, the two zero forms span $a_c=a_a+a_b$. Sum over $J$. The maximum transversal inside $K$ has size $\operatorname{rank}U(K)$ because $K$ minimises $\operatorname{rank}-|X|$. $\square$
+
+*Remark.* An arbitrary maximum common independent set need not be a witness. For $F_{K_4}$ the independent choice $s_{ac}=s_{bc}=z_c=z_d=0$, taken from four distinct clauses, forces $z=(1,1,0,0)$ and violates edge $ab$. The point of a common basis $B$ is a witness if and only if the $\delta$ core clauses not covered by $B$ vanish there; the clauses in $B$ hold by construction.
+
+**Theorem 10.6s (support normal form of basis-preserving compensation).** Let $B$ be a common basis with invertible matrix $A_B$ and point $x_B$, and put $x'=x_B\oplus A_B^{-1}z$. This is a bijection of $\mathbb F_2^{r_K}$ onto the core space, and basis form $i$ takes the value $z_i$.
+- **Certified clauses.** Writing the other zero form of clause $i$ as $b_i=p_i^{\mathsf T}z$, the basis clauses all hold if and only if
+$$z\odot Pz=0.$$
+- **Uncertified clauses.** A violated uncertified clause has weight $3$ and imposes $u^{\mathsf T}z=1\lor v^{\mathsf T}z=1$. A satisfied one imposes $(u^{\mathsf T}z)(v^{\mathsf T}z)=0$.
+- **Support form.** $z=\mathbf 1_T$ satisfies $z\odot Pz=0$ if and only if $P_{TT}\mathbf 1_T=0$ over $\mathbb F_2$.
+
+The system is equisatisfiable with the core; it is a normal form, not a smaller problem. For incremental evaluation,
+$$q(z\oplus h)=q(z)\oplus(z\odot Ph)\oplus(h\odot Pz)\oplus(h\odot Ph),\qquad q(z)=z\odot Pz.$$
+With $s=Pz$ stored and $P$ column-sparse, a single exchange $h=e_j$ costs $O(1+\operatorname{nnz}(P_{:,j}))$. This is classical incremental syndrome maintenance.
+
+**Theorem 10.6t (cycle theorem).** Let $\mathcal Z(P)=\{z:z\odot Pz=0\}$, let $G_P$ have arcs $i\to j\iff p_{ij}=1$ ($i\ne j$), and let $L=\{i:p_{ii}=0\}$.
+1. $\mathcal Z(P)\ne\{0\}$ if and only if $L\ne\varnothing$ or $G_P$ has a directed cycle. A nonzero element is constructed in $O(r^3)$: take $e_i$ for some $i\in L$, or $\mathbf 1_C$ for a shortest cycle $C$.
+2. The inclusion-minimal nonempty supports are exactly the singletons in $L$ and the chordless directed cycles all of whose vertices have $p_{ii}=1$.
+3. If $i$ cannot reach $L$ or a vertex on a cycle, then $z_i=0$ on $\mathcal Z(P)$.
+4. If $L=\varnothing$ and $G_P$ is acyclic, then $x_B$ is the only core point satisfying the basis clauses. The core, and hence $F$, is satisfiable if and only if $x_B$ satisfies all core clauses. This holds for every $\delta$ but depends on $B$.
+5. (Continuation.) For any fixed partial support, $z=\mathbf 1_S+w$ with $\operatorname{supp}w\subseteq\bar S$, we have $z\in\mathcal Z(P)$ if and only if
+   - $P_{SS}\mathbf 1_S\oplus P_{S\bar S}w=0$, and
+   - $w\odot P'w=0$ with $P'=P_{\bar S\bar S}+\operatorname{diag}(P_{\bar SS}\mathbf 1_S)$.
+
+*Proof.* If all diagonal entries on $T$ are $1$, every vertex of $T$ has odd induced out-degree, so $G_P[T]$ contains a cycle. A shortest cycle has no chord, so each vertex has induced out-degree $1$ and $P_{CC}\mathbf 1_C=0$. Statement 3 follows by following active out-neighbours. Statement 5 uses $w_i^2=w_i$. $\square$
+
+**Theorem 10.6u (principal kernels and admissible spanning sets).**
+1. $\mathcal Z(P)=\bigcup_T\iota_T\ker P_{TT}$. Hence all principal minors of $P$ are nonzero over $\mathbb F_2$ if and only if $L=\varnothing$ and $G_P$ is acyclic, i.e. $P$ is unit-triangular up to permutation.
+2. Some $z\in\mathcal Z(P)$ has $a^{\mathsf T}z=1$ if and only if $a\notin W(P)^\perp$, where $W(P)=\operatorname{span}\mathcal Z(P)$.
+3. If $P=P^{\mathsf T}$, then $W(P)=\bigcap_C\ker d_C^{\mathsf T}$, where $d=\operatorname{diag}P$ and $C$ runs over the components of the off-diagonal graph. A basis of *admissible* vectors is formed by $e_i$ ($d_i=0$) and by shortest paths whose interior has diagonal $0$.
+4. If every strong component has a symmetric principal block, an admissible basis of $W(P)$ is constructed recursively from the sinks. Coupling changes only the diagonal: $Q_y=Q+\operatorname{diag}(By)$. The family must include the lifts $(0,g_i)$ of the downstream generators. Owner bound: $O(r^4)$ operations.
+5. Under the hypothesis of 4 and $\delta\le1$, SAT is decided exactly, with a witness, in polynomial time.
+   - A violated uncertified clause is repairable if and only if $u\notin W^\perp$ or $v\notin W^\perp$. If it is not repairable, the core is unsatisfiable.
+   - If the single uncertified clause is satisfied at $x_B$, then $x_B$ is a witness.
+
+**Theorem 10.6v (principal pivot transform).** Let $P_{SS}$ be invertible, put $y=Pz$, and swap $z_S\leftrightarrow y_S$. The result is
+$$P'=\begin{pmatrix}P_{SS}^{-1}&P_{SS}^{-1}P_{S\bar S}\\P_{\bar SS}P_{SS}^{-1}&P_{\bar S\bar S}+P_{\bar SS}P_{SS}^{-1}P_{S\bar S}\end{pmatrix},$$
+and $z\odot Pz=0\iff z'\odot P'z'=0$. All side conditions transfer. In the core this is the simultaneous exchange $a_i\leftrightarrow b_i$ for $i\in S$.
+1. Let $T$ be the support of an inclusion-minimal admissible $z$ with $a^{\mathsf T}z=1$. Then $\dim\ker P_{TT}=1$. Since $\operatorname{adj}P_{TT}=\mathbf 1_Tb^{\mathsf T}$ with $b\ne0$, some $i$ has $\det P_{T\setminus i,T\setminus i}=1$. After pivoting on $T\setminus\{i\}$ the repair is $e_i$: a single exchange (exchange distance $1$ in the sense of Theorem 10.6i).
+2. For an inclusion-minimal complete repair under $\delta$ quadratic and $k$ affine conditions, $\dim\ker P_{TT}\le2\delta+k$. On the kernel the acceptance polynomial is the indicator of the single point $\mathbf 1_T$, which has ANF degree exactly $\dim\ker P_{TT}$.
+3. For $\dim\ker P_{TT}\ge2$ a compressing pivot inside $T$ need not exist. $P_{TT}=\left(\begin{smallmatrix}0&1&1\\0&0&0\\0&0&0\end{smallmatrix}\right)$ has rank $1$ and no nonzero principal $1\times1$ minor.
+
+**What is not claimed.**
+- No construction of the pivot, equivalently of the exchanged basis, without prior knowledge of $T$.
+- No treatment of non-symmetric strong components in 10.6u.
+- No treatment of $\delta\ge2$, where conjunctions of disjunctions are not linear queries.
+- The bound $2\delta+k$ constrains minimal repairs; it yields no algorithm and is not introduced as a necessary condition.
+
+The open interaction is the even-support condition $P_{TT}\mathbf 1_T=0$ intersected with affine and disjunctive conditions. Clay $\mathrm P=\mathrm{NP}$ remains open, not refuted.
+
+### 10.5e. Complementarity normal form, determinantal repair channel and rectangular pivots (2026-12-08)
+
+Continuation of §10.5d, taken from `theory/T366` §10–§11. The results were derived by the owner and checked by Claude by derivation. **Status: proved on paper; not formally verified.** Novelty against the whole repository has not been checked. Notation is that of §10.5d: $\mathcal Z(P)=\{z:z\odot Pz=0\}$, $\delta$ uncertified product conditions $\ell_jk_j=0$, and $k$ affine conditions.
+
+**Proposition 10.6w (complementarity normal form).** Put
+- $u=(z,\ell_1(z),\dots,\ell_\delta(z))$ and $v=(Pz,k_1(z),\dots,k_\delta(z))$, with $s=r+\delta$;
+- $Q=\left(\begin{smallmatrix}0&I_s\\I_s&0\end{smallmatrix}\right)$ and $w=(u,v)$.
+
+Then $w\odot Qw=0\iff u\odot v=0$. All links between $u$, $v$ and the affine conditions form one affine system $Lw=c$. So every compensation system of §10.5d is equivalent, in polynomial time, to $w\odot Qw=0,\ Lw=c$ with $Q$ a symmetric permutation matrix.
+
+Since $\mathcal Z(Q)$ alone is unconstrained, the whole difficulty lies in $Lw=c$, and Theorem 10.6u(3)–(4) does not apply once affine conditions are present. The intersection encodes Positive Exact-One, so asymmetry is not the fundamental obstruction.
+
+**Theorem 10.6x (selector matrices and the determinantal repair channel).**
+1. Let $M(d)=I+\operatorname{diag}(d)(P+I)$, so row $i$ is $e_i^{\mathsf T}$ if $d_i=0$ and $P_i$ if $d_i=1$. Then $\mathcal Z(P)=\bigcup_{d}\ker M(d)$.
+2. $f(d):=\det M(d)=\bigoplus_{T}\det((P+I)_{TT})\,d^T$, with $f(\mathbf 1_T)=\det P_{TT}=\bigoplus_{S\subseteq T}\det((P+I)_{SS})$. This is a Möbius relation between the principal minors of $P$ and of $P+I$.
+3. Let $g_i(d)$ be $\det M(d)$ with row $i$ replaced by $a^{\mathsf T}$, and $B_i=(1+f)g_i$. Then
+$$\exists z\in\mathcal Z(P):a^{\mathsf T}z=1\iff\exists i,\ d\in\{0,1\}^r:\ B_i(d)=1,$$
+and the corresponding $z$ is obtained by one Gaussian solve.
+4. In the Boolean quotient ring $d^Sd^T=d^{S\cup T}$. With $f=\bigoplus_S\alpha_Sd^S$ and $g_i=\bigoplus_T\beta_Td^T$, the channel $B_i$ has ANF coefficients
+$$\gamma_U=\bigoplus_{S\cup T=U,\ S\ne\varnothing}\alpha_S\beta_T\qquad(\alpha_\varnothing=1).$$
+   A repair exists if and only if some $\gamma_U=1$.
+
+*Proof.*
+- For 1: $z\in\ker M(d)$ forces $z_i=0$ or $(Pz)_i=0$; conversely take $d=\operatorname{supp}z$.
+- For 2: expand row by row, choosing $e_i$ or $d_i(P+I)_i$.
+- For 3, ($\Leftarrow$): $g_i(d)=1$ makes the rows other than $i$ independent, and $f(d)=0$ gives rank exactly $r-1$, so the row space misses $a$.
+- For 3, ($\Rightarrow$): use a minimal repair, whose nullity is $1$ (Theorem 10.6v(1)), and choose $i$ redundant.
+- For 4: the constant term of $f$ cancels against $g_i$. $\square$
+
+*Interpretation (stream reading).* $f$, $g_i$ and $B_i$ are channels on the Boolean cube, each evaluable at any point in polynomial time. The decision needs only the existence of one position with $B_i=1$, not the list of all positions.
+
+The test is cube satisfiability, not formal polynomial identity testing:
+- $d(1+d)$ is formally nonzero but vanishes on the cube.
+- $f$ and $g_i$ are multilinear. $f(0)=1$, and $g_i\not\equiv0$ is a matroid-intersection question.
+- The difficulty is the filter $(1+f)$: a row selection of corank exactly $1$ whose row space misses $a$.
+
+The union convolution can have exponentially many nonzero coefficients. Chatterjee, Ghosh, Gurjar and Raj, *Characterizing and Testing Principal Minor Equivalence of Matrices*, Proc. STOC 2025, pp. 1067–1078, DOI 10.1145/3717823.3718146 (arXiv:2410.01961), give deterministic polynomial-time tests for (i) equality of all corresponding principal minors of two matrices and (ii) equality of symbolic determinants with rank-one coefficient matrices. Both concern $f$ and $g_i$ separately. Their transfer to the union convolution, i.e. an evaluation of $\bigvee_U\gamma_U\ne0$ without generating all coefficients, is **not** proved and is the next open question.
+
+**Theorem 10.6y (rectangular basis pivot and nullity bound).** Let $T$ be the support of a complete repair, $d=\dim\ker P_{TT}$ and $\rho=|T|-d$.
+1. Choose $I,J\subseteq T$ with $|I|=|J|=\rho$ and $\det P_{IJ}\ne0$; such a submatrix always exists. Set $w=(y_I,z_{\bar J})$ with $y=Pz$; then $z_J=P_{IJ}^{-1}(y_I+P_{I\bar J}z_{\bar J})$ is a linear bijection.
+2. The repair $\mathbf 1_T$ maps to a vector of weight exactly $d$.
+3. Pair every coordinate with the other zero form of its clause, giving a partner matrix $P'$. Then $w\odot P'w=0$ encodes the represented clauses: clauses in $I\cap\bar J$ appear twice, and clauses in $J\setminus I$ become extra products. Hence $\delta'\le\delta+d$.
+4. For an inclusion-minimal complete repair with $x_B$ not a witness: $d\le\delta+k$. This sharpens Theorem 10.6v(2). Choose one vanishing factor per product; the affine system on $\ker P_{TT}$ then has dimension $\ge d-\delta-k$, and a second point would be a repair with smaller support or the zero repair.
+
+The bound in 4 is tight: $P_{TT}=\left(\begin{smallmatrix}0&1&1\\0&0&0\\0&0&0\end{smallmatrix}\right)$ with $I=\{1\}$, $J=\{2\}$ maps $111\mapsto011$, and $\delta=0$, $k=2$, $d=2$. Here every principal $1\times1$ minor is $0$, so this example is not reachable by Theorem 10.6v.
+
+**Theorem 10.6z (compression theorem for complete repairs).** Let a complete repair $z$ of the core system with $\delta$ product conditions and $k$ affine conditions be given, and assume $x_B$ is not a witness. In polynomial time one constructs:
+- a complete repair $\hat z$ with $\operatorname{supp}\hat z\subseteq\operatorname{supp}z$ and $\dim\ker P_{\hat T\hat T}\le\delta+k$ for $\hat T=\operatorname{supp}\hat z$;
+- a rectangular basis pivot $w=(y_I,z_{\bar J})$ in which the repair has
+$$\boxed{\operatorname{wt}(w)\le\delta+k,\qquad \delta'\le2\delta+k,}$$
+and the system keeps the form $w\odot P'w=0$ with $\delta'$ product conditions;
+- the original witness by the inverse linear map and $x'=x_B\oplus A_B^{-1}z$.
+
+No symmetry and no nonsingular principal submatrix are required.
+
+*Proof.*
+- **Reduction.** Repeat the following, at most $r$ times. Compute $K=\ker P_{TT}$ and choose one vanishing factor per product. If the affine system on $K$ has positive dimension, pass to another solution. That solution has strictly smaller support, or it is $0$, which is excluded because $x_B$ is not a witness.
+- **Bound.** At termination the affine system has dimension $0$, so $d\le\delta+k$.
+- **Pivot.** Apply Theorem 10.6y(1)–(3): weight $d\le\delta+k$ and $\delta'\le\delta+d\le2\delta+k$.
+
+Every step is a Gaussian elimination over $\mathbb F_2$. $\square$
+
+**What is not claimed.**
+- Theorem 10.6z needs a valid repair to start from. Its first polynomial construction is not proved.
+- **Open research question (owner).** Can the row and column sets $I,J$ be determined directly from the remaining (uncertified) clauses, without a known repair, so that repair and basis change merge into one algebraic construction step?
+- No polynomial cube test of $(1+f)g_i$ is claimed.
+- No treatment of the general case $\delta\ge2$ is claimed.
+
+Clay $\mathrm P=\mathrm{NP}$ remains open, not refuted.
 
 ### 10.6. Constructive gluing on a shared interface
 
