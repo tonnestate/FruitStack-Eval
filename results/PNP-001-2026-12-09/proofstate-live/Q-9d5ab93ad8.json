@@ -2196,5 +2196,27 @@
   "evidence": "The key is sufficient: for j outside K, the partial row sum is U_j y with y=A x_{<=p}, and future contributions are determined by the remaining A-columns; for each undecided q in K, retaining s_q determines its future threshold outcome. Decided true exceptional rows are summarized by cnt and decided false rows can be discarded. The y coordinates have at most 2pB_A+1 values; each exceptional partial sum lies in its suffix-feasibility window, giving at most (n-p)B_W+1 integer possibilities per row, including p=n. Thus the product state bound and exact terminal count follow. The stated savings condition is valid with B=max(B_A,B_W), the natural interpretation of its otherwise undefined B. Runtime is arithmetic-operation complexity as written; exact integer bit costs require a polynomial factor in input bit length.",
   "review_of": "S0076",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796796586.7021573,
+  "session": "pnp-desk/research/R5701",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked lines (1)-(5): basis rows of row-space give unique rational lambda; |y_p|<=Bq so box size (2Bq+1)^r; W_j.x=c_j(z)+lambda_j.y so f depends only on (z,y); DP over columns of R counts N(y) with state set inside box; sum over S x realized Y counts exactly. Independent recomputation cm-63b5eb2df3374245 (own Fraction Gaussian-elimination/DP code vs brute force): 204 cases, 0 mismatches, incl. fractional lambda (basis rows (2,0),(0,2), row (1,1)), r=0, empty R, empty S=R=[n], negative weights, rank-deficient rows. No false line found; claim read as arithmetic-operation count as stated.",
+  "review_of": "S0084",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796796723.2221532,
+  "session": "pnp-desk/research/R5701",
+  "model": "muse-ember-1.1",
+  "gap": "CLAIMED: needs review by another model family. Remaining open: generic full-rank blocks where every basis has large prod(L1_p+1) are not covered (bound is then vacuous vs 2^q); no thr2_evaluate held-out speed measurement yet; bit-complexity is buried in the poly preprocessing factor.",
+  "evidence": "cm-b678a901ec3a4bed: independent Fraction implementation vs brute force, 180 random cases (signed v, arbitrary integer W incl. +/-10^6 rows, r=0, empty R, empty S), 0 mismatches, 0 D-bound failures, 0 greedy failures vs brute-force minimum-product basis; sep1 v2=brute=7, P=[0,1], D=4, prod=4 vs uniformBox 16000008000001; sep2 v2=brute=16, D=2, prod=2 vs uniformBox 6000001. Finite check only; the general claim is the proof above.",
+  "gap_id": "G0116",
+  "id": "S0255",
+  "proved_step": "LEMMA-BLOCK-v2 (lane D, enriched S0084). Let W in Z^{m x n} be arbitrary (no uniform entry bound), t in Z^m, v in Z^m signed allowed, T in Z, and f(x)=[sum_j v_j [W_j.x >= t_j] >= T] for x in {0,1}^n. Fix R subset [n], q=|R|, S=[n] minus R, r=rank_Q(W_R). For each row p let L1_p(R)=sum_{i in R} |W_{p,i}|. Let P be a basis of the row space of W_R minimising prod_{p in P}(L1_p(R)+1) (greedy by increasing L1_p, the matroid minimum-weight basis for weights log(L1_p+1)). Claim: #{x in {0,1}^n : f(x)=1} is computable exactly in O(2^{|S|} * D * m * r + q * D * r) exact-rational arithmetic operations plus poly(m,n,input-bitlength) preprocessing, where D=#{distinct y(x_R)} <= min{2^q, prod_{p in P}(L1_p(R)+1)}. Proof: (1) Basis rows W_{P_p,R} are independent and span row-space(W_R), so each row W_{j,R}=sum_p lambda_{jp} W_{P_p,R} with unique lambda_j in Q^r, computed by Gaussian elimination over Q in polynomial time (r=0: P empty, lambda empty). (2) For x_R in {0,1}^q, y_p=W_{P_p,R}.x_R is an integer lying between sum of negative entries and sum of positive entries of row P_p on R, an interval of length L1_p(R), hence at most L1_p(R)+1 values; product gives the second bound, and x_R -> y gives D<=2^q. (3) Writing z=x_S and c_j(z)=W_{j,S}.z, W_j.x=c_j(z)+sum_p lambda_{jp} y_p, so each indicator [W_j.x>=t_j], hence f(x) for arbitrary signed v, depends only on (z,y). (4) A DP over the q columns of R (state = realised y, transition adds W_{P,i} for bit 1) computes N(y)=#{x_R: y(x_R)=y} exactly, with D states. (5) Count=sum over z in {0,1}^{|S|} and realised y of N(y)*[sum_j v_j[c_j(z)+lambda_j.y>=t_j]>=T], each term O(mr); this is exact by (3). Minimality of P: minimising the product is minimising sum log(L1_p+1), done by matroid greedy. Separation consequence: if W_R has rows [1,0,0],[H,0,0],[-H,0,0],[2H,0,0] (rank 1, q=3), then P={row 1}, product=2, D<=2, whereas the uniform-B box of S0084 with B=2H is (2Bq+1)^r=12H+1; non-basis rows may be arbitrarily large integers. Signed top weights v are allowed, unlike S0084. QED.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]
