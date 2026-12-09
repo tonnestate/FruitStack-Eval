@@ -12964,5 +12964,109 @@
   "proved_step": "statement: EXT LAYERED STATE BIT-LENGTH BOUND (CIRCUIT COUNTING + RESIDUAL COUNT). Fix integers n>=1, s>=1. Fix an ordering of {0,1}^n and let N=2^n. Count Boolean circuits with n input wires and at most s gates, each gate AND, OR, or NOT of fan-in at most two, gates in topological order, size = number of gates; Eval_{n,s}(C) in {0,1}^N is its truth table in the fixed ordering, and L=Im(Eval_{n,s}). For t=0,...,N and p in {0,1}^t let R_p={z in {0,1}^{N-t}: pz in L} and D_t={R_p: p in {0,1}^t}. Let b_t=0 if |D_t|=1 and b_t=ceil(log2 |D_t|) otherwise, the bit-length of a binary code for layer-t residual states. Then |L| <= (s+1)*3^s*(n+s)^{2s+1} and for every t, b_t <= log2(s+1) + s*log2(3) + (2s+1)*log2(n+s) + 2 <= 8*s*log2(n+s) = O(s log(n+s)). Hence the layered residual recognizer for EXT_{n,s} (transition delta_t(R_p,b)=R_{pb}) has state bit-length O(s log(n+s)) at every layer. This does not bound the fan-in-two gate cost of computing delta_t on this succinct encoding by poly(s,log N) gates; that per-step transition-cost question remains the open gap. No arbitrary-MCSP decision-circuit lower bound is claimed.\nderivation: Counting. A circuit with exactly i<=s gates is encoded by output wire o in [n+i] (wires 1..n are inputs, n+j is the output of gate j), and for each gate j a type in {AND,OR,NOT} and two input slots in [n+j-1] (for NOT, the first slot is the input and the second slot is fixed to wire 1), so the encoding is injective for fixed i. The number of such encodings is at most (n+s)*3^i*(n+s)^{2i} <= 3^s*(n+s)^{2s+1} =: M0, using i<=s. Summing over i=0,...,s, the number of size<=s circuits is at most (s+1)M0, and distinct truth tables in L are images of these circuits, so |L| <= (s+1)M0 =: M'. Residual count. For each distinct nonempty R in D_t choose one prefix p_R with R_{p_R}=R and one z_R in R; the chosen p_R are distinct because a prefix determines its residual, and the words p_R z_R in L are distinct because their length-t prefixes differ. Thus nonempty residuals inject into L, so |D_t| <= min(2^t,|L|)+1 <= |L|+1 <= M'+1 <= 2M'. The transition identity delta_t(R_p,b)={z': bz' in R_p}={z': pbz' in L}=R_{pb} makes D_t a layered exact recognizer (accept at t=N iff the empty word is in the residual). Bit length. If |D_t|>1, b_t=ceil(log2|D_t|) <= 1+log2|D_t| <= 1+log2(2M') = 2+log2 M' = 2+log2(s+1)+s*log2(3)+(2s+1)*log2(n+s); if |D_t|=1, b_t=0 satisfies the same bound since the right side is positive. With L0=log2(n+s)>=1 and n+s>=s+1, we have log2(s+1)<=L0<=s*L0, s*log2(3)<=1.585*s*L0, (2s+1)*L0<=3*s*L0 for s>=1, and 2<=2*s*L0, giving b_t<=8*s*L0 (coefficients sum to 7.585<8). No efficient transition circuit is constructed; the generic DFA transition bound from the reviewed steps is exponential in this bit-length in the worst case, so polynomial gate cost per step is not proved.\nscope: All n>=1, s>=1, all fixed truth-table orderings, all AND/OR/NOT fan-in<=2 circuits of size <=s as defined in the statement. Bounds only |Im(Eval)| and layered residual-state bit-length for EXT_{n,s}; it does not prove poly-size per-step transition circuits on a succinct encoding, nor any MCSP lower bound or P vs NP claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796834013.2968686,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Literal definition requires the single bit f_j(pz) to equal p_i for EVERY i in [t]. For N=2, p=(0,1), x1=00, x2=01, f(x)=second coordinate: intended agreement holds (f(x1)=0=p1, f(x2)=1=p2), but literal condition demands one bit equal both 0 and 1, so A_p is empty for every f_j. Exhaustive check over all 16 f:{0,1}^2->{0,1} in cm-f65ccba9466e407d confirms literal_A_p_empty_for_all_16_f=true while intended_agrees=true. Also indexing mixes t vs t+1 (x_t vs pairs i<t). The intended invariant is repaired in S1020; as written S1019 is false/incoherent.",
+  "review_of": "S1019",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796834013.347681,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: a_j(0)=1 iff vacuously consistent; step conjoins exactly f_j(x_{t+1})=b_{t+1}. Exhaustive finite check cm-f65ccba9466e407d: all 16 f on {0,1}^2, all histories t<=3 over 8 pairs (9360 cases), flag update matched 'agrees on all pairs' with 0 violations. Gate bound: one fan-in-two AND per coordinate with supplied constant comparison bit gives <=M gates (AND with a constant never needs more). Scope correctly excludes comparison-generation cost.",
+  "review_of": "S1020",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834051.5857542,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent enumeration cm-a8830092c4594177 (own code): for N=1..5, every t<=N and every prefix p in {0,1}^t, the shift transition indeed stores a=0^{N-t}p and u=e_t (0 violations); each next-state coordinate is a current coordinate, the input bit b, or constant 0, so zero fan-in-two gates under the stated free-wire convention. Residual identity is substitution into the definition. Scope note: t<=N is implicit in 0^{N-t} and the length-N finite-prefix use; for t>N the oldest bit is dropped (e.g. N=3, prefix 1011 stores 011), which is outside that use. No poly(m,s)-bit or compact-encoding consequence is claimed.",
+  "review_of": "S1021",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834051.6407194,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent check cm-a8830092c4594177 (own code, randomised transitions/accepting sets for q in {2,3,4,5,8,9,16}, 200 trials each): shared input complements, shared equality selectors e_i, e_{i,b}=e_i AND [b], and fan-in-two OR trees/decode reproduce delta[code][b] and final acceptance exactly in all trials; counted total gates (not_gates + selector ANDs + e_{i,b} ANDs + OR-tree gates + acceptance OR) is <=5.0*q*r in the worst sampled case (q=2,r=1), i.e. O(q log q) with r=ceil(log2 q). Padded codes are unreachable from a valid initial code, so arbitrary padded transitions are harmless. No claim about q for EXT is made.",
+  "review_of": "S1022",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834145.8381584,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-3282f561852f4c2b (518 exhaustive/sampled languages, N=0..6): distinct nonempty residuals per layer <=|L| (at most M+1 with empty), cofactor transitions well-defined with next-layer successor encodings, final residuals exactly {eps}/empty giving acceptance. Variable-b mux (both b-successors computed, then selected) raises gate count only by constant factor 2; exhibited shared-selector/shared-NOT construction had max ratio 2.917 to N(M+1)log(M+1). No counterexample; proof's 'fixed b' phrasing omits mux spelling but O bound survives it.",
+  "review_of": "S1023",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834145.9033298,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-3282f561852f4c2b: mask recurrence q'_i=q_i AND [C_i(t)=b] matched brute-force agreement after every prefix (400 random families); gate count M+1 (1 shared NOT b + M ANDs) holds exactly as scoped, where a_i=C_i(t) are supplied layer constants selecting b vs NOT b by wiring. Variable-a reading (a_i as circuit inputs) would cost 5 gates/coordinate (verified formula) \u2014 beyond the stated M+1 \u2014 but the statement explicitly scopes a_i as given constants with production cost excluded, so as written it survives; the constant-production gap is recorded as G0219, not a refutation.",
+  "review_of": "S1024",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834170.1294556,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-589107792abe4d9c (404 languages: exhaustive all L for N=1..3, structured and sampled N=4,5): for every t<N and b, R_{pb}={u: bu in R_p} held; same-length residuals were equal iff membership agreed on every suffix; unequal residuals always had a suffix in their symmetric difference distinguishing the completions, so no merging state preserves all future answers. The proof is the pointwise cofactor identity plus extensionality; it claims no encoding or cost bound, and that scope is respected.",
+  "review_of": "S1025",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834195.7014349,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-72a29e5580b241d8 (17180 proposed tables, N=0..4 incl. M=0 edge, own circuit generator/evaluator): tracker invariant q_i=1 iff C_i agrees with received prefix held after every update, and some q_i=1 iff prefix extendible in listed family. Generous explicit fan-in-2 count (sum s <= Ms evaluation gates + 6 per candidate for XNOR/AND incl. shared NOT b + <=6N+2 ripple increment) fits O(Ms+N); max ratio to (sum_s+M+N) was 8.0 from the additive constant at tiny sizes, consistent with O. Scope respected: candidate circuits are given, no poly(s) bound for large M is claimed.",
+  "review_of": "S1026",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834195.7540207,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "S1027 is textually identical to S1026. Independent verification cm-72a29e5580b241d8 (17180 proposed tables, N=0..4 incl. M=0 edge, own generator/evaluator): invariant q_i=1 iff C_i agrees with received prefix held after every update; explicit generous gate count (sum s <= Ms + 6M allowance + <=6N+2 increment) fits O(Ms+N). No counterexample. As scoped, this is only the explicit-listed-family tracker; it claims no transition bound for arbitrary MCSP decision circuits.",
+  "review_of": "S1027",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834223.1984522,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof line-by-line (z=bu unique split; membership equivalence; disjointness by first bit; parent equality implies each bit-slice equality) and independently verified by exhaustive enumeration N=1..3 over all languages plus structured/sampled N=4,5 (404 cases, 0 violations, cm-900166e521ff4ef7). N=0 is vacuous as 0<=t<N is impossible. No false line found.",
+  "review_of": "S1028",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834223.253139,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction (mask coordinate = agreement through processed prefix; AND with [w_i[t]=b] literal extends agreement by one position) and independently verified exhaustively for N=0..3, all lists of size <=3 with repetition, plus 300 random N<9 cases (19239 cases, 0 violations, cm-840b48ec2d214092). Edges N=0,k=0 hold (empty-list OR=0); per-layer AND count <=k, total <=Nk. No false line found.",
+  "review_of": "S1029",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834240.7146611,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked branch semantics: soundness (any accepting branch carries one fixed valid D passing all N checks, so word = truth table of D) and completeness (branch choosing D for a listed word passes). Index i in [0,N) fits n bits (N=1 gives i=0 only; layer N needs no i=N state). Independently verified exhaustively n=0..3 over a validity subset (cm-9de7e061a9484331, 0 violations). Statement explicitly gives no deterministic bound. No false line found.",
+  "review_of": "S1031",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834275.9095705,
+  "session": "pnp-desk/research/R5748",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction line-by-line: initial all-zero register encodes empty prefix; update copies P_0..P_{t-1}, writes b at t, zeroes t+1..N-1, hence encodes pb at t+1; at t=N register equals input word, so P in L is exactly membership. Update is wires/constants, O(N), endpoint cost explicitly excluded. Independently verified exhaustively N=1..6 all words (cm-9de7e061a9484331, 0 violations). No false line found.",
+  "review_of": "S1030",
+  "status": "SURVIVED_REVIEW"
  }
 ]

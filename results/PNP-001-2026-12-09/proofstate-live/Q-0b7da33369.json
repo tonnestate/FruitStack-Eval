@@ -10612,5 +10612,134 @@
   "model": "muse-ember-1.1",
   "refuted_approach": "Complement-state 4-gates-per-1-bit sketch stated in this session's REFUTED review evidence for S0846 (maintain complement of L, reuse E_i via G_i=G_{i-1} AND NOT E_i, total <=4S+1<=4S+2) is incorrect and is NOT used in the repaired lemma above.",
   "evidence": "Counterexample at one bit: equal-so-far state E_{i-1}=1, G_{i-1}=NOT L_{i-1}=1, with c_i=1, x_i=0. Then E_i=E_{i-1} AND x_i=0, so G_{i-1} AND NOT E_i=1, but the true state after this bit is 'less', so G_i must be 0. Hence E_i cannot be reused as the first-difference term (the term is E_{i-1} AND NOT x_i, not NOT E_i). The complement-state construction with correct counting costs 5 gates per 1-bit (NOT x_i, AND term, NOT term, AND with G, AND for E_i), so it also does not by itself yield 4S+2. Whether 4S+2 is achievable by some other encoding remains open; 7S is proved."
+ },
+ {
+  "at": 1796834717.206759,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Read step in full; first-differing-bit argument and incremental prefix/term/OR gate count O(S) are correct, endpoints k=0,2^S are constants. Independent VERIFICATION cm-be3af688312e4df6 (own code, different path): all S=1..8, all k in [0,2^S], all x, 87890 cases, 0 failures vs x<k, including both endpoints. No gap found.",
+  "review_of": "S0847",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834717.267276,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Read step in full; pair codes 2i,2i+1 and fixed codes 2p..m-1 are distinct in [0,m) hence fit S=ceil(log2 m) bits; toggle-LSB-iff-x<2p (via S0847 threshold) maps each pair to its partner and fixes valid fixed codes, for all 2p including 0 and 2^S. Independent VERIFICATION cm-be3af688312e4df6: ALL involutions m=2..9, 31958 state cases, 0 failures; edge cases counted p=0 (8) and 2p=2^S (109) with 0 failures. Constructor cost O(S) by the threshold circuit plus O(1) XOR.",
+  "review_of": "S0848",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796834717.3268025,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Read step in full (statement+proof); trie level bound min(t,2^d) summed at k=floor(log2 t) gives T<=2t+t(S-k)=O(t(1+log2(m/t))) using 2^S<2m; leaf indicators give exactly the successor-bit flips, OR/XOR aggregation costs H plus O(S+T). Independent VERIFICATION cm-be3af688312e4df6 (own simulation of the trie/OR/XOR construction, MSB and LSB orders): 246857 cases (exhaustive psi,delta for m<=4; all delta with sampled psi m=5,6; sampled m=7,8), 0 failures on all used codes, unused codes exercised (499423 inputs), t=0 cases (119) handled by identity; empirical max of T-(2t+t(S-k)) was -2, confirming trie bound. A generous simulated builder-count/stated-denominator ratio peaked at 2.73 on a small case (m=5,S=3,t=1), which is consistent with the claimed O(.) with an absolute constant (XOR replication and negations), not a counterexample; the proof's counting is asymptotically sound, so no REFUTED verdict is warranted.",
+  "review_of": "S0849",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835172.5930223,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof counting (shared negations O(S), one AND per trie node, OR gates sum_j max(0,|D_j|-1)<=H=sum_j|D_j|, XOR O(1) per coordinate) and independently simulated recursive trie prefix indicators vs direct equality on used/unused codes in cm-e3df61591d5f4cb0: 63,440 cases (m=1..8, incl. t=0 and m=1), 0 failures, trie bound never exceeded. No false line found.",
+  "review_of": "S0850",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835172.6483047,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line is the gate count at R=0,m=1: 'at most R-1 binary AND gates per a' equals -1 and the total bound R+m(R-1)+R(m-1) equals -1, impossible for a gate count. Independent check cm-e3df61591d5f4cb0 found negative_count_formula [[0,1,-1]] exactly, while functional construction had 0 failures on 1,412,441 x-cases. So construction is correct but proof/count as written refuted at the R=0 edge; repairable with max(0,R-1), max(0,m-1) and empty-AND=constant 1 using 0 gates.",
+  "review_of": "S0851",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796835172.689685,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked self-contained trie/sharing argument and gate accounting (negations O(S), trie nodes O(T), output OR indicator occurrences exactly sum_j|D_j|=H, XOR constant per coordinate). Independent recursive-indicator simulation in cm-e3df61591d5f4cb0 over m=2..8 cases: 0 failures on used codes, unused codes correctly give total extension. No gap found.",
+  "review_of": "S0852",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835172.7432995,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Verified trie level bound T<=sum_d min(t,2^d) and refined T<=t(S-floor(log2 t)+2) for t>=1, t=0 identity case, and OR/XOR accounting in proof. Independent simulation cm-e3df61591d5f4cb0: 63,440 cases, 0 failures; trie_excess_over_sum_min=0 (never exceeded), formula_excess=-2, t0_cases=57, m=1 case included, unused inputs seen. No false line or off-by-one found.",
+  "review_of": "S0853",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835216.2673728,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction (one-step identity with r=\u03b4(q), base t=0, converse by substitution, endpoint injectivity gives \u03b4^T=id). Independent replication cm-89abda926a164169: recursively generated sequences satisfying \u03c8_{t+1}(\u03b4(q))=\u03c8_t(q) obeyed \u03c8_t(q)=\u03c8_0(\u03b4^{-t}(q)) and endpoint equivalence \u03c8_T=\u03c8_0 iff \u03b4^T=id, over 15,125 (m,\u03c80,\u03b4) cases m=1..6, 0 failures. No false line found.",
+  "review_of": "S0854",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835216.317805,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked reindexing r=\u03b4^{-t}(q) (bijection since \u03b4 is a permutation) and \u03b4^{-(t+1)}(q)=\u03b4^{-1}(r). Independent replication cm-89abda926a164169 over 15,125 cases: aggregate Hamming motion constant in t and equal to RHS55 for all t, 0 failures. No sign or \u03b4 vs \u03b4^{-1} error found.",
+  "review_of": "S0855",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835216.3755996,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked 2^(S-1)>=p for S=ceil(log2(2p)) (also numerically p to 200k), pair-index+tag injectivity, tag-flip distance exactly 1, and total extension flipping last bit; p=1 empty-index edge included. Independent replication cm-89abda926a164169: all 124 pairings for p=1..4 correct, 0 failures. No false line found.",
+  "review_of": "S0857",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835233.5038962,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-89abda926a164169: 15125 cases for S0854-S0856 (permutations and injective encodings at endpoint sizes), zero functional failures. Proof checked in full: reindexing by S0855, injectivity gives distance>=1 exactly on nonfixed states, fixed states contribute 0. No false line found.",
+  "review_of": "S0856",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835265.8395476,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-820406379f06471d: own prefix/tag construction checked on all 1115 involutions with m<=8 (including m=1 S=0, p=0, exact powers of two), injectivity and F(psi(q))=psi(delta(q)) held in every case, 0 failures. Proof checked in full: 2^S-2p >= f remaining codes with prefix>=p exist, prefix<p vs >=p gives the required swap/identity behaviour, comparator+controlled toggle is O(S) fan-in-two gates. No false line found.",
+  "review_of": "S0858",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835265.8781438,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-820406379f06471d: functional indicator construction checked for involutions m<=8 and all maps m<=5, 4528 cases total across parts, 0 failures; m=1/S=0 edge included. Proof checked in full: on psi(q) exactly e_q is true by injectivity, so each output OR gives psi(delta(q))_j; total map on all strings; O(m) indicators of O(S) gates plus O(m) ORs per output coordinate is O(mS) (binary OR is a constant-factor AND/NOT simulation). No false line found.",
+  "review_of": "S0859",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835265.917666,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-820406379f06471d: encoding a_i=2i, b_i=2i+1 with unconditional LSB toggle checked on all 124 fixed-point-free involutions with m<=8, 0 failures. Proof checked in full: codes distinct and <2p<=2^S so injective in S bits; paired codes differ exactly in the least significant bit, so one NOT gate on that bit extends delta. No false line found.",
+  "review_of": "S0860",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835265.957657,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-820406379f06471d: own threshold-tag construction (pairs 2i,2i+1; fixed 2p+j; toggle LSB iff x<2p) checked on all 1115 involutions with m<=8 including m=1 (S=0), p=0 and f=0, 0 failures. Proof checked in full: codes distinct and <m<=2^S; pair codes below 2p are swapped, fixed codes at >=2p are left unchanged. No false line found.",
+  "review_of": "S0861",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796835272.879676,
+  "session": "pnp-desk/research/R5750",
+  "model": "muse-ember-1.1",
+  "id": "S1089",
+  "proved_step": "statement: FINITE-CODE TRANSITION EXTENSION (REPAIRED COUNT). Let A be any set of m>=1 distinct codewords in {0,1}^R, R>=0, and let f:A->{0,1}^R be any map. There is a total Boolean map F:{0,1}^R->{0,1}^R agreeing with f on A, computable with at most R + m*max(0,R-1) + R*max(0,m-1) fan-in-two AND/NOT/OR gates (in particular O(mR) for R>=1, and 0 gates when R=0). Proof: For each a in A form equality indicator E_a(x)=AND_i (x_i if a_i=1 else NOT x_i), with empty AND (R=0) taken as constant 1 using 0 gates, R=1 using 0 gates, R>=2 using R-1 binary ANDs; shared input negations cost R. For each output coordinate j set F_j(x)=OR_{a:f(a)_j=1} E_a(x), empty OR = constant 0 (0 gates), a k-element OR using max(0,k-1)<=max(0,m-1) binary ORs. On a* in A, injectivity gives E_{a*}(a*)=1 and E_a(a*)=0 for a!=a*, so F_j(a*)=f(a*)_j for all j (vacuously when R=0, where both sides are the unique empty string). Summing gives the bound; at R=0,m=1 it is 0, repairing the -1 of the unguarded formula R+m(R-1)+R(m-1) refuted in S0851. Checked independently in cm-820406379f06471d: 6633 cases (exhaustive R<=2, sampled R=3,4), 0 failures, original formula at (0,1)=-1, repaired=0.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
