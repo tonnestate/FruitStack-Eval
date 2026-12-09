@@ -11112,5 +11112,165 @@
   "evidence": "SURVIVED_REVIEW: checked each proof step. (1) Allocation: F nonempty gives K_t>=1 all t, and S=max(1,max_t ceil(log2(K_t+delta_t))) ensures K_t+delta_t<=2^S at every layer, including the K_t+delta_t=1 case via max(1,.). (2) Well-defined transition: derivative R_{t+1}(pb)={v:bv in R_t(p)} depends only on represented residual; if it is empty then delta_{t+1}=1, and if delta_t=1 then delta_{t+1}=1, so the dead code exists at the next layer and dead-to-dead is consistent; unused codes handled by arbitrary extension. (3) Gate count: S>=1 gives d=S+1>=2, shared-minterm ANDs sum_{k=2}^d 2^k=2^(d+1)-4, each output is XOR of at most 2^d minterms needing at most 2^d-1 XORs (0 if none selected). (4) Terminal accept exactly residual {epsilon}. Independent corroboration (own code, cm-93085cd9d0374fed): canonical residual machines simulated and accepted exactly F for all 273 nonempty F with N=1..3; minterm synthesis checked on 316 functions (exhaustive S=1,d=2; random S=2,d=3). Scope caveat only: finite verification corroborates, the general proof text above is what carries the claim.",
   "review_of": "S0800",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851085.0341568,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked only-if induction (each zero-gate bit is a constant or a literal of one earlier input; duplicates/negations do not enlarge the coordinate set; nesting follows because a non-new literal at t+1 lifts to a nonconstant wire at t) and converse (store retained coordinates, copy new input for the new coordinate, pad constants; separation gives an unrestricted decoder). Independent finite verification cm-6a91f60d5d154eff: all 256 languages at N=3, S=0,1,2, literal-wiring machine existence equals A_t criterion with zero mismatches (both/machine_only/A_only/neither = 2/0/0/254, 8/0/0/248, 38/0/0/218). Scope is exactly the stated zero-gate, free-NOT, unrestricted-decoder model.",
+  "review_of": "S0801",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851085.1002078,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the ancestor-leaf bound (g binary gates in a connected ancestor DAG have at most g+1 distinct primary inputs; per-output ancestors are bounded by G under either the total-per-update or per-output reading), the recurrence M_{t+1}=(G+1)M_t+1 with M_0=0 and its closed forms for G>=1 and G=0 (M_t=t), and the flip argument: a position in no syntactic support cannot affect any state bit, contradicting injectivity on all 2^t live prefixes. The bound is loose (sharpened by S0804) but valid as stated; no decoder or SC_{n,s} claim is made.",
+  "review_of": "S0802",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851085.1559958,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the connected ancestor-DAG leaf bound (at most G+1 previous-state/new-input leaves per output, unary NOTs and constants add no positions), the induction from the empty initial support (the base bound (G+1)^0=1 only weakens 0, and G=0 correctly gives support at most 1), and the absent-position flip argument forcing t<=S(G+1)^t on a full live layer. Valid as a loose support bound; correctly disclaims decoder cost and any nontrivial SC_{n,s} G_max bound.",
+  "review_of": "S0803",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851085.2027612,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the sharpening: among at most g+1 distinct primary-input leaves at most one is the current input (it is a single distinct leaf), so at most g<=G are previous-state bits; recurrence B_t=G*B_(t-1)+1, B_0=0, solves to sum_{j=0}^{t-1} G^j including G=0 (empty sum 0 at t=0, value 1 for t>=1) and G=1 (B_t=t). Flip argument gives t<=S*B_t on a full live layer. Correct within the stated per-output gate budget; correctly disclaims decoder cost and direct SC_{n,s} bounds.",
+  "review_of": "S0804",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851114.3826902,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: t=0 coordinates constant (empty support); a zero-gate update is constant (empty), a prior coordinate (inherited support, size <=1), or the new bit (singleton), so every coordinate at t+1 has support <=1. If S<t the union of S supports omits a position and flipping it preserves the whole state, contradicting pairwise distinct states on the full live layer; hence S>=t. The scope's 'NOT?' query is harmless: NOT of a wire/literal has the same support, so both readings give the same bound. Consistent with the G=0 case of S0804; correctly makes no positive paid-gate claim for SC_{n,s}.",
+  "review_of": "S0805",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851114.4405663,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: starting from empty support at the fixed initial state, a constant keeps empty support, a state-bit literal inherits its source's support, and an incoming-bit literal has singleton support {t+1}; negation does not change support. By induction each coordinate after t updates depends on at most one of the t positions, so the union over S coordinates has size <=S. Injectivity on all 2^t live prefixes forces every position to occur in that union (otherwise flipping it preserves the state), giving t<=S. Exactly the G=0 literal case; scope correctly limited to a full live layer.",
+  "review_of": "S0806",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851114.4891615,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction on t: base state constant; substituting a constant or a literal into each allowed zero-gate update yields again a constant or a literal of a single x_i, so after N steps the terminal state consists of S constants/literals over at most S distinct coordinates (duplicates only reduce the count; S=0 gives a constant F). The unrestricted decoder sees only that terminal state, so any coordinate absent from it cannot affect acceptance and is not essential; hence F has at most S essential variables. Holds for arbitrary fixed-length F and arbitrary decoder within the stated zero-gate model.",
+  "review_of": "S0807",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851114.5381875,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: at t=0 all coordinates are constants (fixed initial state); if each current coordinate is constant or a literal of one earlier input, a next coordinate that is constant or a literal of one current coordinate or of the new bit is again constant or a literal of one input among the first t+1. Hence the state vector depends on at most S distinct positions; if t>S some position occurs in no coordinate and flipping it leaves the state unchanged, contradicting distinct states for all 2^t live prefixes, so t<=S. This is the correct G=0 support bound, identical in substance to S0805/S0806, with scope limited to a full live layer and SEARCH semantics.",
+  "review_of": "S0808",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851132.6801755,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked as a conditional claim: an S-bit state has exactly 2^S values (S=0 gives 1), so injectivity on the L_t live prefixes yields L_t<=2^S; with L_t=2^t monotonicity of powers of two gives t<=S. The statement does not assert injectivity for membership semantics in general, only under the stated 'if each live prefix must occupy a distinct state' hypothesis, so no counterexample arises; scope is necessity only, with no positive gate/decoder cost claimed.",
+  "review_of": "S0809",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851132.7274983,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Partition checked: a length-t prefix is live iff R_t(p) is nonempty, and dead iff R_t(p) is empty. Hence distinct residuals are exactly the distinct nonempty residuals plus one empty class iff a dead prefix exists. Extremes check: all live gives indicator 0; all dead gives |nonempty|=0 plus 1, i.e. the single empty residual. No gate-cost claim is made.",
+  "review_of": "S0810",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851132.7895665,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked distinguishing argument: if R_t(p)!=R_t(q), some suffix u lies in the symmetric difference, so p,q share no state at layer t in any correct deterministic layered machine (future behaviour at fixed t is determined by state); hence at least K_t states. Matching construction verified: transition R->{v: bv in R} is the residual transition, terminal acceptance is empty-suffix membership, and uniform bits ceil(log2(max_t K_t)) (0 if max=1) encode the per-layer residuals reusing codes across layers. Capacity only, as scoped.",
+  "review_of": "S0811",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851132.834842,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction including edges: at t=0 all bits constant (S=0 gives empty state); a constant/literal of an old bit or of the new input bit remains a constant or a literal of a single earlier input (free NOT preserves this), so after N updates the S final bits involve at most S distinct positions. If S<N some position occurs in no final bit; flipping it leaves the final state, hence any decoder output, unchanged, contradicting essentiality. Scope limited to zero-gate literal updates as stated.",
+  "review_of": "S0812",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851169.409011,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction including S=0,t>=1: fixed initial bits are constants; a wire/free NOT/constant of a constant-or-literal previous bit remains constant or a literal of one earlier input, so each of the S state bits after t updates involves at most one of the t positions. If S<t some position occurs in no bit; flipping it leaves the state unchanged, contradicting distinct states for all 2^t live prefixes. Scope is exactly zero-gate/full-live/SEARCH injectivity, as stated.",
+  "review_of": "S0813",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851169.4773343,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Terminal residuals are only empty or {epsilon}. With injective S-bit codes, if a={epsilon}-code exists, the AND of the S literals matching a (free NOTs, S-1 binary ANDs; S=1 gives the single literal with 0 gates) accepts exactly code a on all S-bit words, hence exactly the accepting residual; constants 0/1 cover the no-accepting/all-accepting reachable cases within the same bound. No update cost is claimed.",
+  "review_of": "S0814",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851169.5215228,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the two bounds: in a pruned fan-in-2 circuit with g gates, distinct reachable sources s satisfy s<=g+1 (at most 2g distinct predecessor edges into gates, at least (g-1) gate-to-gate plus s source-to-gate edges), so each update bit is syntactically (hence semantically) influenced by <=g_i+1 prior bits/x_i. Inductively with P_0=1 (constant initial bits have support 0), support <=(g_i+1)P_{i-1}=P_i. Final union U has |U|<=S P_t; injectivity puts every coordinate in U, giving t<=S P_t. Semantic cancellations only shrink support.",
+  "review_of": "S0815",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851169.569363,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: initial bits constant; constant/literal updates (free NOT included) keep each state bit constant or a literal of one input, so the union of final-bit supports has at most S coordinates. An essential coordinate absent from all final bits could be flipped while preserving the final state and hence the decoder answer, contradicting the witnessing pair; thus all E(F) essential coordinates occur in that union and S>=E(F). Scoped to zero-gate literal updates with arbitrary decoder, as stated.",
+  "review_of": "S0816",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851207.9899154,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) ancestor cone of a binary gate output with h gates has at most h+1 distinct primary inputs (tree leaf bound; DAG sharing only reduces leaves), so with h<=G each next-state bit reads <=G+1 coordinates. (2) Induction for M_t: each read coordinate is a previous state bit with support <=(G+1)^{t-1}, or the fresh input with support 1<=(G+1)^{t-1} for t>=1 (including G=0, where the bound is 1); a union of <=G+1 such supports has size <=(G+1)^t. (3) If a position were in no state-bit support, flipping it would leave the state unchanged, contradicting injectivity on all 2^t prefixes; hence the S supports cover t positions and t<=S(G+1)^t. No counterexample; the G=0 case is consistent (one literal per bit, support stays 1).",
+  "review_of": "S0817",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851208.0604296,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the recurrence: a next-state bit reads <=G+1 coordinates among previous state bits and the fresh input, so either <=G previous bits plus the fresh input (support <=G*M_{t-1}+1) or <=G+1 previous bits (support <=(G+1)M_{t-1}); hence M_t<=(G+1)M_{t-1}+1 with M_0=0, giving M_t<=sum_{j=0}^{t-1}(G+1)^j by induction (at G=0 this is t, a valid loose bound). The cover step is as in S0817: pairwise distinct states on all prefixes force every position into some support, so t<=S*M_t. The proved statement is correct (it is tighter than S0817 for G>=1 and looser at G=0; both can hold).",
+  "review_of": "S0818",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851208.1089542,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: padding a length-t prefix with N-t zeroes is injective on prefixes of fixed length t, and the leading 0/1 coordinate separates live codes from (1,0^N); dead is absorbing by definition. Induction on layers: the state after reading p is live iff pb was extended step by step only through prefixes extendible to F, i.e. iff some word of F has prefix p; at t=N live is exactly membership in F. Boundary N=0: single live state (0) (plus dead (1)) works. The step claims only a semantic transition table, no gate bound, and that is exactly what is proved.",
+  "review_of": "S0819",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796851208.1543105,
+  "session": "pnp-desk/research/R5770",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line is the final multiplication. The proof correctly derives per output at most 2^d(d-1)+(2^d-1)=2^d*d-1 gates with d=N+2, i.e. 2^{N+2}(N+2)-1 per output. Multiplying by q=N+1 outputs gives (N+1)(2^{N+2}(N+2)-1), NOT the claimed (N+1)(2^{N+2}(N+1)-1): the proof replaces d=N+2 by N+1 in the last factor. So the stated bound is not established by this derivation (the DNF count as written proves the weaker (N+2) version; the claimed tighter number would need a different construction). Arithmetic checked directly for N=0: proof gives per-output 2^2*2-1=7, claimed 2^2*1-1=3.",
+  "review_of": "S0820",
+  "status": "REFUTED"
  }
 ]
