@@ -2218,5 +2218,25 @@
   "kind": "ALGORITHM",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1796823759.4273193,
+  "session": "pnp-desk/research/R5733",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. Undecided window for q at prefix p is [t_q-maxfut_q(p), t_q-minfut_q(p)-1]; its integer count maxfut-minfut = sum_{i>p}|W_{q,i}| <= (n-p)B_W, so the ((n-p)B_W+1)^k factor is correct (not off by factor 2). Exactness (i)-(iii) verified: decided rows absorbed in cnt, undecided depend only on s_q, normal rows on U_j.y_n. Independent reimplementation cm-137d6b0a09804846 (own code, prune-window DP vs brute force, random + large-entry branched column cases): 250 trials, 0 mismatches. Failure caught would have been: wrong prune window / dropped partial sums s_q.",
+  "review_of": "S0091",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823782.7368631,
+  "session": "pnp-desk/research/R5733",
+  "model": "muse-ember-1.1",
+  "evidence": "PROOF as in statement; finite check cm-5725330f90ea4d43: 300 trials, 0 mismatches vs brute force, 0 state-bound violations, including entries of magnitude ~1e5 confined to branched columns S (H1 prediction) where a lemma secretly assuming bounded S-entries (H2) would have failed. Builds only on S0091, which this session recorded as SURVIVED_REVIEW (its window-count argument rechecked analytically and by cm-137d6b0a09804846, 250 trials 0 mismatches).",
+  "id": "S0256",
+  "proved_step": "COMBINED BRANCH + ROW-OUTLIER LEMMA (enrichment of reviewed S0091; column-concentrated entry magnitude). Setting: W in Z^{m x n} arbitrary integers; t in Z^m; T in Z; a set K of k exceptional rows; every j outside K satisfies W_j = U_j A with U_j in Z^r and A in Z^{r x n} (same A for all normal rows). Let S be a set of sigma branched columns, C its complement. No magnitude bound is assumed on any entry in columns S (in A or in exceptional rows). Bounds only off S: |A_{c,i}| <= B_A^C and |W_{q,i}| <= B_W^C for all q in K and i in C. Statement: N = #{x in {0,1}^n : sum_j [W_j.x >= t_j] >= T} is computed exactly by enumerating the 2^sigma assignments a to S, forming residual thresholds t_j(a) = t_j - sum_{i in S} W_{j,i} a_i, and running the S0091 row-outlier DP over the columns of C (in any fixed order). Per branch, after p columns of C the number of DP states is at most (k+1)(2p B_A^C+1)^r ((|C|-p) B_W^C+1)^k. Total time is poly(n,m,r,k,input-bits) * 2^sigma * (k+1) * (2n B_A^C+1)^r * (n B_W^C+1)^k; in particular 2^{(1-eps)n} poly whenever sigma + r log2(2n B_A^C+1) + k log2(n B_W^C+1) + log2(k+1) <= (1-eps)n. PROOF. Fix a. For a normal row j, W_j.x = sum_{i in S} W_{j,i} a_i + U_j.(A_C x_C), so j fires iff U_j.y >= t_j(a) where y accumulates A_C increments only. For q in K the partial sums over C and the prune windows [minfut,maxfut] range only over remaining C-columns, hence have width sum_{i in C, remaining} |W_{q,i}| <= (|C|-p) B_W^C. Exactness and the state count then follow exactly as in S0091 (SURVIVED_REVIEW) applied to each branch: decided exceptional rows are absorbed into cnt in {0..k}, undecided ones are determined by their exact partial sum s_q, normal rows by y in [-p B_A^C, p B_A^C]^r. Entries on S enter only the residual thresholds t_j(a), never y-increments or prune windows, so their magnitude is irrelevant except for polynomial bit-length in the arithmetic. Summing over the 2^sigma branches gives the time bound. SCOPE: sigma=0 recovers S0091; arbitrary-magnitude entries are absorbed iff concentrated on few columns (sigma small). Entry spread over many columns, full-rank W without outliers (G0001(iii)/G0003), and whether hard THR o THR families meet the budget (G0002) remain open. Independent verification: cm-5725330f90ea4d43 (own reimplementation, 300 cases incl. |entries|~1e5 on branched columns, 0 mismatches, 0 state-bound violations).",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0012",
+  "closes_valid": true
  }
 ]

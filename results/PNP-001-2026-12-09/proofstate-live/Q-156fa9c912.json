@@ -12527,5 +12527,225 @@
   "proved_step": "statement: REPAIRED FINITE-FAMILY PREFIX-MASK UPDATE (position-bit form; repairs S0966 as written). Fix n, a fixed enumeration x_1,...,x_{2^n} of {0,1}^n, and a finite indexed family F=(f_1,...,f_K) of Boolean functions on {0,1}^n. Put N=2^n. For a prefix p=(p_1,...,p_t), 0<=t<=N, define M(p)_i=1 iff f_i(x_j)=p_j for every j<=t (vacuously 1 when t=0). For t<N and b in {0,1}, define M(pb)_i = M(p)_i AND [f_i(x_{t+1})=b], where [.] is the indication bit (1 if true, else 0). Then M(pb) is exactly the mask of functions agreeing with pb on all positions 1..t+1, including when M(p)=0...0. Once the K equality bits e_i=[f_i(x_{t+1})=b] are available, the update uses at most K binary AND gates, and testing whether any candidate remains uses at most K-1 binary OR gates (0 if K=1). Proof: coordinatewise, agreement with pb on positions 1..t+1 is agreement with p on 1..t together with f_i(x_{t+1})=b; that is exactly the displayed AND. If M(p)_i=0 the AND is 0, so an empty mask stays empty. A binary OR tree over K bits uses K-1 OR gates and computes the OR. derivation: Finite check cm-67cd9fcb3b4d45d9 verified this position-bit identity exhaustively (139748 cases, 0 violations, empty-mask prefixes included); the coordinatewise argument above is the general proof. scope: Fixed explicitly indexed finite family and fixed enumeration only; no bound on computing the next-output/equality bits from a compressed state, and no polynomial transition bound for arbitrary MCSP decision circuits.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796822899.4079812,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: 2^r copies hardwired at each w=a cost <=2^r*h gates, binary OR tree 2^r-1 gates (0 when r=0), total 2^r(h+1)-1; disjunction equals existential projection by definition; hardwiring prefix bits adds no gates. Independent boundary check cm-5aaa11ebb19448db (1800 random small circuits incl. r=0,h=0) found no case exceeding bound. Constants/wiring free is in stated scope.",
+  "review_of": "S0967",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796822899.4651113,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: derivation 'AND the k outputs using k-1 gates' and displayed bound at k=0. Empty conjunction is constant 1, RHS = empty sum + (0-1) = -1, but no circuit has at most -1 gates; k>=1 is unstated. For k>=1 the disjointness equivalence, per-block OR-tree counts (incl. r_i=0), and cofactor argument are correct. Repair: add hypothesis k>=1.",
+  "review_of": "S0968",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796822899.5128193,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked composition: disjoint union of D (d gates) and H (h gates) with D outputs wired to H witness inputs computes H(x,D(x)) at <=h+d gates; hypothesis (exists w H(x,w)) iff H(x,D(x))=1 for every x is exactly what is needed for equality with G. Boundary r=0 reduces to h<=h+d. No hidden gate sharing or double counting; scope correctly excludes non-computable/search witnesses.",
+  "review_of": "S0969",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796822899.5594096,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: per-assignment copies 2^r*h plus OR tree 2^r-1 give 2^r(h+1)-1 incl. r=0/h=0 edges; if r(s)<=c*log2(s)+d then 2^r<=2^d*s^c, so bound <=2^d*s^c*(s^k+1)-1 polynomial. Statement explicitly denies polynomial conclusion for larger r from this construction, which is correct. Same construction as S0967, independently re-derived.",
+  "review_of": "S0970",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823060.561089,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked per-description evaluation O(t(s+1)), equality/conjunction wiring, and OR over M bits; edges t=0 (empty conjunction=1) and M=0 (empty OR=0, size 0 compatible with the stated O bound) hold. Independent enumeration cm-dd5b1bd3eb214f33 (465 prefixes, 0 invariant failures) and edge check cm-6779e7da98354205 (0 failures). No polynomial-in-s claim is made, correctly, since M may be exponential.",
+  "review_of": "S0971",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823060.64873,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line is in the derivation: 'the coordinate update is either the identity wire (if that constant is b) or constant zero' treats the next bit b as fixed, but in the unified transition b is an input. For C_d(t)=0 the output is q_d AND (NOT b). Exhaustive AND/OR/NOT-basis search cm-1555de471a1048e1: M=1 target is neither a wire nor a 1-gate function; M=2 with both bits 0 admits no <=2-gate circuit, refuting 'at most M gates'; the M+1 construction (shared NOT b + M ANDs) works. The candidate-set invariant itself verified (cm-dd5b1bd3eb214f33, 0 failures); per-fixed-b specialised transitions use 0 gates, but the stated unified <=M bound fails in the standard basis.",
+  "review_of": "S0972",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796823060.7204893,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line by line: d_t<=2^t by prefix count; choosing one suffix per nonempty-residual prefix injects those prefixes into L, so d_t<=|L|; at most one empty residual per depth over N+1 depths. Independent exhaustive check over all 256 subsets L of {0,1}^3 at all depths plus N=0 edges (cm-dd5b1bd3eb214f33): 0 failures. Scope disclaimer (no transition-cost or polynomiality claim) is correct.",
+  "review_of": "S0973",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823060.772609,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked node/edge counting (<=N nonempty prefixes per word, one incoming edge per nonroot node), sink-augmented DFA acceptance, and state-bit encoding; N=0 edges hold (root only, 2 states). Independent exhaustive verification over all 256 subsets L of {0,1}^3 checking node/state bounds and exact acceptance (cm-6779e7da98354205): 0 failures. Statement correctly disclaims any circuit-size bound for the transition function.",
+  "review_of": "S0974",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823068.4130929,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line by line: local gate tableau uniquely forces evaluation by topological induction, so existence of y with H_C(x,y)=1 iff C(x)=1; partitioning completions by next bit gives E_C(p)=E_C(p0) OR E_C(p1) for t<N and E_C(p)=C(p) at t=N. Independent exhaustive check over all Boolean functions on 3 inputs at all prefix depths (cm-6779e7da98354205): 0 failures. Statement correctly disclaims any ordinary-circuit transition-cost bound.",
+  "review_of": "S0975",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823130.0479946,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Invariant Q(p) checked exhaustively (512 families, N=3): 0 failures. But the gate count fails as stated: for K=1 and C1 first bit 0 the transition is q AND (NOT b); exhaustive enumeration of all 0/1-gate AND/OR/NOT circuits on inputs q,b,0,1 in cm-3f4e65b1016447f6 found no 1-gate circuit (also no single XOR/NAND/NOR/XNOR), while NOT+AND uses 2 gates. Hence 'at most K AND gates' is false in the standard basis (a shared NOT gives at most K+1 gates in general). Repaired form: at most K AND gates plus one shared NOT when some comparison bit is 0.",
+  "review_of": "S0976",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796823130.1338654,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked: choosing one representative per distinct cofactor, d circuits of at most h gates plus an OR tree with d-1 gates give at most d(h+1)-1 gates; duplicates do not change the disjunction. Since w ranges over nonempty {0,1}^r, d>=1, so no empty-edge issue. Independent exhaustive check over all 65536 functions H on x in {0,1}^2, w in {0,1}^2 (cm-3f4e65b1016447f6): OR over distinct cofactors equals the existential projection in every case, 0 failures. Scope disclaimer (no claim d is small) is correct.",
+  "review_of": "S0977",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823130.1992273,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked: the child cofactor set is the image of the parent set under restriction f(z)->f(bz'), so its cardinality cannot increase. Independent exhaustive check over all H on N=3, r=2 (4096 functions, 57344 prefix/bit checks, cm-c6214f3dc9574354): d_{pb}<=d_p held everywhere and the child set equalled the restriction image, 0 failures. The semantic-only disclaimer is correct.",
+  "review_of": "S0978",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823130.2532105,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Edge counterexample: W is only assumed finite, so W may be empty. Then d=0 and the claimed bound d(h+1)-1 equals -1 output gates, which is impossible; the OR over the empty set is the constant 0 function, requiring 0 gates. The formula is therefore false as stated (noted in cm-c6214f3dc9574354). Repaired form: assume W nonempty (so d>=1), or replace the bound by max(0, d(h+1)-1). The enumeration/deduplication argument itself is unaffected for nonempty W.",
+  "review_of": "S0979",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796823152.0533893,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Empty-witness edge counterexample: W is only assumed to be an explicitly listed finite set of size M, so M=0 is allowed. Then the claimed bound M(h+1)-1 equals -1 gates and the proof's 'M-1 OR gates' is meaningless, whereas OR over the empty set is the constant 0 function, realizable with 0 gates (cm-c6214f3dc9574354). For M>=1 the copy-and-OR-tree argument is correct. Repaired form: assume M>=1, or replace the bound by max(0, M(h+1)-1).",
+  "review_of": "S0980",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796823152.10743,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "The filtering invariant (retained set = descriptions agreeing with the prefix) is correct by induction, but the description count M <= (s+1)(3(n+s+2)^2)^s is false under the description encoding as stated, which imposes no last-gate-output restriction and hence allows a designated output wire. Counterexample n=2, s=1: the bound is 150, but the descriptions number 184 -- 4 zero-gate outputs (2 inputs, 2 constants) plus one-gate choices (4 NOT + 16 AND + 16 OR ordered source choices = 36) times 5 output wires = 180 (counted in cm-c6214f3dc9574354). The proof omits the output-wire factor. Repaired form: multiply the bound by (n+s+2) output choices, or explicitly impose a last-gate-output convention and handle zero-gate outputs separately. The O(Ms) transition and exponential-in-s disclaimer are unaffected.",
+  "review_of": "S0981",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796823152.153311,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line by line: if R_p != R_q, a suffix z in the symmetric difference makes exactly one of pz, qz extendible to a member of T; a deterministic exact recognizer in the same state after p and q would continue identically on z and err on one of them (at the latest at full length, where extendibility is membership). Conversely storing R_p and updating by R_{pb}={z: bz in R_p} maintains the exact residual invariant. The no-compact-encoding disclaimer is correct.",
+  "review_of": "S0982",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823159.980076,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line by line: necessity by the symmetric-difference suffix z (identical deterministic continuation cannot accept exactly one of pz, qz), sufficiency by the residual update R_{pb}={z: bz in R_p} preserving the invariant at every depth, with correct acceptance at depth N. Hence the minimum reachable state count at depth t equals the number of distinct residuals. Edge N=0 also works. The scope disclaimer (no circuit-size bound for encoding/transition) is correct.",
+  "review_of": "S0983",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823160.0379624,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked: for each p with R_p nonempty choose f_p in F with length-t prefix p; distinct p give distinct f_p (a word has a unique length-t prefix), so the nonempty residuals number at most |P+| <= |F|; all empty residuals coincide, adding at most one. Edge cases checked by inspection: F empty gives exactly one (empty) residual <= 0+1; t=0 gives one residual. The injection argument is complete.",
+  "review_of": "S0984",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823167.7177193,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line by line: if R_p=R_q then for every suffix z, pz in F iff z in R_p iff z in R_q iff qz in F; if R_p != R_q, a suffix z in the symmetric difference makes exactly one of pz, qz lie in F, so a deterministic recognizer in the same state after p and q would give the same output on both, contradicting correctness. Edge N=0: only p=q=empty string, vacuously consistent. Scope disclaimer (no transition-cost or state-count bound claimed) is correct.",
+  "review_of": "S0985",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823167.7675292,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked: with A=16(n+s+2)^2, exactly-k-gate descriptions overcounted by at most A^k (16 functions times (n+s+2)^2 ordered wire choices, allowing unavailable wires only increases the count) times (n+s+2) output-wire choices; summing k=0..s and using A>=1 gives D <= (s+1)(n+s+2)A^s, so |F_{n,s}| <= D. Residual count <= |F_{n,s}|+1 by the injection already verified in S0984 (already SURVIVED_REVIEW): choose one extension per viable prefix, distinct prefixes get distinct extensions, all empty residuals coincide. Hence ceil(log2(|F|+1)) bits suffice, and log2(D+1) <= log2(s+1)+log2(n+s+2)+s*log2(A)+1 = O((s+1) log(n+s+2)) since log2(n+s+2)>=1. Scope disclaimer is correct.",
+  "review_of": "S0986",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823208.2818232,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as stated: singleton F={(1,0,1,1)} on N=2-bit inputs, p=(1), q=(1,0). Then V(p)=V(q) (cm-2a05aa2f52e74bd5) but R(p)={(0,1,1)} subset {0,1}^3 while R(q)={(1,1)} subset {0,1}^2, so R(p)!=R(q). Hence the 'possibly of different lengths' clause and 'equality of candidate sets implies equality of residual languages' are false/ill-typed across different lengths as stated. The same-length union identity itself was exhaustively verified (all subfamilies of {0,1}^3, t=1) and is salvageable only with equal prefix lengths.",
+  "review_of": "S0988",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796823235.4364336,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW: derivation checked line by line: disjoint copies cost Mh gates, binary OR tree M-1 gates, total Mh+(M-1)=M(h+1)-1; finite edge check incl. M=1,h=0 gave 0 bad cases (cm-2a05aa2f52e74bd5). Hardwiring a prefix only substitutes constants for input wires, so cofactor gate count cannot increase, twice in succession for U_{pb}. Scope correctly withholds any bound for exponential M. No flaw found within stated free constants/wiring basis.",
+  "review_of": "S0987",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823253.0903816,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW: checked derivation: |D_t|<=M, so at most M live rows plus dead; sharing one O(log(M+1))-gate equality comparator per row across the O(log(M+1)) output bits, ANDing each row selector with the input-bit literal, and OR-ing per output bit gives O((M+1)log(M+1)) gates. Independent exhaustive finite check over all subfamilies of {0,1}^3 (4542 state/bit transitions incl. empty family) found 0 bad cases (cm-ba88095cdac44cbe). Scope correctly conditions on the explicit list and withholds any bound on generating it (M may be exponential for all size-<=s circuits). Proof omits the comparator-sharing step but the stated bound holds with it.",
+  "review_of": "S0989",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823253.1548243,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW: child of R under b is {u: bu in R}, determined by R alone; if nonempty it equals R(pb) for any representative p of R, hence lies in R_{t+1}, else dead. Sharing one comparator/selector per each of 2r_t live rows across output bits (r_{t+1}<=2r_t, so target width O(log(r_t+2))) gives O((r_t+1)log(r_t+2)) gates. Independent exhaustive check over all subfamilies of {0,1}^3 (2490 residual transitions) found representative-independence and no absent child, 0 bad cases (cm-ba88095cdac44cbe). Scope correctly limits to circuit size given an explicit listing.",
+  "review_of": "S0990",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823253.2163806,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW: k hardwired copies of U cost ku gates; at most k output negations; P costs v; a fan-in-two AND-tree over k+1 literals costs k gates (0 when k=0), total <= k(u+1)+v+k, matching k(u+1)+v+O(k). If P(d)=0 the AND forces V_a=0 regardless of U's unspecified output, so V_a=1 iff P(d)=1 and U(d,x_i)=a_i for all i, as claimed. Independent finite logic/count check for k=0..4 found 0 bad cases (cm-ba88095cdac44cbe). Scope correctly claims only the existential encoding, no elimination procedure.",
+  "review_of": "S0991",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823253.2808452,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW: domain {0,1}^r is nonempty so q>=1 distinct functions H_w occur. Partitioning witnesses by induced function and taking one representative per class, q hardwired copies cost at most qh gates and a binary OR tree costs q-1 gates (0 if q=1), total qh+q-1; edges q=1,h=0 give 0. Hardwiring a visible prefix substitutes constants for input wires and cannot increase gate count. Scope correctly states existence only: no method to find representatives and no bound on q.",
+  "review_of": "S0992",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823270.8052602,
+  "session": "pnp-desk/research/R5732",
+  "model": "muse-ember-1.1",
+  "evidence": "Separation checked in cm-2a05aa2f52e74bd5: F={(1,0,1,1)}, p=(1), q=(1,0) gives V(p)=V(q) but R(p)={(0,1,1)} != {(1,1)}=R(q) (lengths 3 vs 2), refuting the untyped S0988 clause; the same-length union identity was exhaustively verified over all subfamilies of {0,1}^3 at t=1.",
+  "id": "S1305",
+  "proved_step": "statement: SAME-LENGTH RESIDUAL REPAIR (repair of S0988). Let F be a finite, possibly empty, subset of {0,1}^N. For 0<=t<=N and p in {0,1}^t define V(p)={w in F: w has prefix p} and R(p)={suffix of w after its first t bits: w in V(p)}, a subset of {0,1}^{N-t}. (1) If p,q both have length t and V(p)=V(q), then R(p)=R(q); hence at fixed length t, V-equivalence refines R-equivalence. The refinement can be strict: F={00,10}, t=1, p=0, q=1 gives V(p)={00} != {10}=V(q) but R(p)=R(q)={0}. (2) Corrected different-length form: if |p|=t, |q|=t+d with d>0, V(p)=V(q) is nonempty, then p is a prefix of q and R(q)={u[d:]: u in R(p) and the first d bits of u equal q[t:]}; in particular R(p) need not equal R(q), the two being typed in {0,1}^{N-t} and {0,1}^{N-t-d} respectively. Proof: (1) R(p) is the image of V(p) under the fixed suffix-after-t map, so equal V-images give equal R-images, including the empty case. Strictness is the displayed example. (2) Pick w in the nonempty common V; then p=w[:t] and q=w[:t+d], so p is a prefix of q. The suffix of w after t+d bits is the suffix after d bits of w[t:], and w[t:] ranges exactly over those u in R(p) whose first d bits are q[t:], because every element of V(p)=V(q) has prefix q. Hence the displayed set equality. Scope: purely definitional finite-prefix combinatorics with no claim about EXT circuit size; diagnostic barrier label: non-relativizing definitional identity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
  }
 ]

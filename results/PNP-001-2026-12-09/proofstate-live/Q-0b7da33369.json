@@ -10519,5 +10519,57 @@
   "evidence": "Same independent check as S0837 (cm-40786978ad294af9): width identity ceil(log2(2p))=ceil(log2 p)+1 verified p=1..100000; exhaustive pairings p<=6 and random larger pairings 26928 cases total, 0 bad. Pair-index-plus-tag encoding is injective, length r+1=S including r=0 at p=1, and copying index bits plus one NOT on the tag exchanges each pair exactly.",
   "review_of": "S0839",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823894.4833832,
+  "session": "pnp-desk/research/R5734",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent own trie-circuit construction (cm-fca00f55ce344b5e): 32663 cases over S<=4 exhaustive maps plus larger random/edge cases, 0 failures; checks parent-prefix AND indicators, mutual exclusivity of leaf indicators, per-coordinate OR of differing (q,j) incidences, XOR toggle logic, empty and singleton domains, and gate count O(S+T+H) with observed max ratio 3.25. Edge cases empty/singleton/full listed with no failures. No false line found; statement survived review.",
+  "review_of": "S0841",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796823972.0348454,
+  "session": "pnp-desk/research/R5734",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent own construction (cm-e572c203584242d3): exhaustive over ALL fixed-point-free involutions for S=1,2,3 (109 cases) plus 300 sampled S=4 involutions, 0 failures; checks pair-index/tag injectivity, F(u,b)=(u,1-b) sends each code to its delta-partner, and the S=1 empty-index edge. Gate count is exactly one NOT by construction (remaining coordinates wires). No false line found; statement survived review.",
+  "review_of": "S0842",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796824008.3479567,
+  "session": "pnp-desk/research/R5734",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent own construction (cm-bb3e9135e80743ed): all 3734 involutions for m=2..9; encoding and intended map F(x)=x^1 if x<2p else x hold throughout, and the S-bit prefix comparator holds whenever 2p<2^S. FIRST FALSE LINE is the boundary sentence: when 2p=2^S every S-bit code satisfies x<2p, so the predicate is identically TRUE (toggle-only), not identity; all 109 boundary cases fail the identity assertion for a nontrivial swap. Minimal counterexample m=2,p=1,S=1 swap: identity gives 0->0, correct is 0->1; S-bit comparator against c=2 computes x<0 (false) at x=0. Repair: split c=2^S as constant-true predicate (one NOT), recorded separately.",
+  "review_of": "S0844",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796824008.4128585,
+  "session": "pnp-desk/research/R5734",
+  "model": "muse-ember-1.1",
+  "evidence": "As a proved_step this is incomplete: its own proof states it establishes the encoding and behavior on valid codes only and that the claimed O(log m) circuit bound still requires an explicit threshold circuit proof, so the circuit part is not established by this step. The encoding/intended-map subclaim itself survived independent checking (cm-bb3e9135e80743ed, all 3734 involutions m=2..9, 0 encoding failures); the refutation is of the step as a completed lemma proof. The missing threshold construction is supplied by the separate repaired lemma closing G0219.",
+  "review_of": "S0843",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796824008.4856539,
+  "session": "pnp-desk/research/R5734",
+  "model": "muse-ember-1.1",
+  "id": "S1086",
+  "proved_step": "statement: Repaired involution recoding lemma (repair of S0843/S0844). For every involution delta on a set Q of size m>=2, with S=ceil(log2 m)>=1 and p transposed pairs, there is an injective encoding psi:Q->{0,1}^S and a total S-bit map F computable by O(S) fan-in-two AND/NOT gates with F(psi(q))=psi(delta(q)) for all q in Q. Encode the ith transposed pair as codes 2i and 2i+1 for 0<=i<p, and the fixed points as 2p,...,m-1. Let c=2p, bit 0 the least significant bit. If c=0, F is the identity (0 gates). If c=2^S, F toggles bit 0 and fixes all other bits (one NOT gate). If 0<c<2^S, F_0(x)=x_0 XOR [x<c] and F_j(x)=x_j for j>=1, where [x<c] is computed by an MSB-first prefix comparator: process bits S-1 down to 0 maintaining E (prefix equal to c's prefix) and L (prefix already less), with L'=L OR (E AND NOT x_i AND c_i) and E'=E AND [x_i=c_i]. Proof: The pair/fixed code assignment is injective and uses codes <m<=2^S. Paired codes 2i,2i+1 differ only in bit 0 and are both <c (in the case c=2^S all codes are <c), so toggling bit 0 sends each pair member to its partner; fixed codes are >=c, the predicate is false, and every bit is preserved. If c=0 the predicate is constantly false; if c=2^S it is constantly true since every S-bit x satisfies x<2^S -- this is the boundary case mis-stated in S0844. For 0<c<2^S the comparator invariant (E iff processed prefix equals c's prefix, L iff processed prefix is already smaller) is preserved by the stated updates by induction from the most significant bit, so final L=[x<c]; each bit costs O(1) gates and the output XOR costs O(1), total O(S). This is an upper bound for involutions only, with no P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0219",
+  "closes_valid": true
+ },
+ {
+  "at": 1796824019.1456153,
+  "session": "pnp-desk/research/R5734",
+  "model": "muse-ember-1.1",
+  "id": "S1087",
+  "proved_step": "statement: Uniform power-of-two cycle recoding lemma. Let S>=1, 1<=t<=S, m=2^S, and let delta be a permutation of an m-element set Q all of whose cycles have length 2^t (so delta has exactly 2^(S-t) cycles). Then there is an injective encoding psi:Q->{0,1}^S and a total S-bit map F computable by O(t) fan-in-two AND/NOT gates (hence O(S) gates) such that F(psi(q))=psi(delta(q)) for all q in Q. Construction: enumerate the cycles by u in {0,1}^(S-t) (empty when t=S) and, within each cycle, enumerate its elements in delta-order by position k in {0,1}^t; encode the element at (u,k) as the concatenation (u,k). Define F(u,k)=(u,k+1 mod 2^t), where the t-bit increment is the ripple circuit: carry c_0=1, for bit i=0..t-1 (least significant first) y_i=x_i XOR c_i and c_{i+1}=x_i AND c_i; the S-t cycle-id bits are wires. Proof: the (u,k) assignment is a bijection Q->{0,1}^S because cycles are disjoint and positions within a cycle are distinct, so psi is injective (indeed bijective). By construction delta sends (u,k) to (u,k+1 mod 2^t), with wrap from k=2^t-1 to 0 inside the same cycle. The ripple invariant is that after i bits the lower i output bits equal the lower i bits of k+1 and c_i=1 iff the lower i bits of k are all 1; induction on i gives y=k+1 mod 2^t. Each bit uses O(1) fan-in-two AND/NOT gates (XOR and AND in O(1) gates), total O(t). For t=1 this is the one-NOT low-bit toggle of S0842; for t=S there are no wires and F is a pure t-bit increment. This discovery was first checked computationally (cm-1e5005889cd24021, 121814 exhaustive/sampled cases, 0 failures, including all wrap cases). This is an upper bound for uniform power-of-two cycle permutations only, with no P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
