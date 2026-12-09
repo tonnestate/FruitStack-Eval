@@ -10833,5 +10833,126 @@
   "kind": "LEMMA",
   "closes": "Q-08a1c5b68f",
   "closes_valid": true
+ },
+ {
+  "at": 1796820348.6235855,
+  "session": "pnp-desk/research/R5729",
+  "model": "muse-ember-1.1",
+  "evidence": "As written false at F=empty: then L_t=0, d_t=1 for all t, S=max ceil(log2 1)=0, and claimed decoder bound is 2^(S+1)-4+r(2^S-1)=-2, impossible for a gate count (shared-minterm sum over lengths 2..0 is empty=0, not -2). Counterexample N=1, F=empty (vacuous witness designation). The rest of the argument checks for F nonempty, where S>=1; repair is to assume F nonempty or replace 2^(d+1)-4 by 0 for d<2.",
+  "review_of": "S0704",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796820348.6684186,
+  "session": "pnp-desk/research/R5729",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: same state after t bits + determinism => identical outputs on all common suffixes => equal residual sets R_t(p); contrapositive gives distinct states for K_t distinct residuals at fixed t, hence |Q|>=K_t for every t and b>=ceil(log2(max_t K_t)) since |Q|<=2^b. No gap found; edge case max=1 gives b>=0 correctly. Scope limits (membership only, no gate bound) are respected.",
+  "review_of": "S0705",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820348.7117724,
+  "session": "pnp-desk/research/R5729",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked arithmetic and construction: signed prefixes of lengths 2..d cost sum_{k=2}^d 2^k=2^(d+1)-4 AND gates and yield all minterms; each output uses the smaller of accepting/rejecting sets, r=min(w_j,2^d-w_j), costing max(r-1,0) binary OR gates plus free negation, constants when r=0. d>=2 avoids the empty-sum defect. Bound matches. No counterexample in small cases.",
+  "review_of": "S0706",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820367.5899837,
+  "session": "pnp-desk/research/R5729",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: delta_t([p],b)=[pb] is well-defined because p~_t p' implies pb~_{t+1}p'b for every continuation bit b; r_t<=2^S by S=max ceil(log2 r_t), so injective S-bit encoding exists; signed-prefix construction costs sum_{k=2}^d 2^k=2^(d+1)-4 for d>=2 and each of S outputs costs at most 2^d-1 OR gates, giving the claimed bound. Edge case S=0 independently verified (cm-e2f885f0b7ba4e4e): d=1, transition has 0 output bits, empty sum is 0 matching 2^2-4=0, bound 0 is correct and consistent with the nonempty-F hypothesis. Induction shows reached state encodes the residual class, and at t=N that class decides membership. Scope limits respected: constructive upper bound only, no G_max lower bound and no SC witness-output claim; this survival does not confirm closure of G0193, whose transition-cost/witness obligations remain open.",
+  "review_of": "S0707",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820402.2079444,
+  "session": "pnp-desk/research/R5729",
+  "model": "muse-ember-1.1",
+  "lemma": "statement: Repaired SEARCH transducer bound (repair of REFUTED S0704). Let F subset {0,1}^N, N>=1, be NONEMPTY, with a designated r-bit witness w(x) for each x in F. With L_t, d_t, S as in S0704, S>=1 (since for t=0, L_0=1), and there is a deterministic layered SEARCH transducer with S state bits, live states disjoint from dead states, acceptance exactly F, output w(x) on x in F, each transition at most 2^(S+2)-4 + S(2^(S+1)-1) nonconstant gates and final decoder at most 2^(S+1)-4 + r(2^S-1) nonconstant gates in the AND/XOR/NOT/constant basis with shared gates and free fan-out. For F=empty the same formulas must be read with the signed-prefix cost max(2^(d+1)-4,0) / empty sum = 0 (verified in cm-e2f885f0b7ba4e4e), not the literal -2. proof: identical to S0704 for F nonempty, where S>=1 so sum_{k=2}^{S+1}2^k=2^(S+2)-4 over a non-empty range for transitions and sum_{k=2}^{S}2^k=2^(S+1)-4 for the decoder; the empty case is handled by the empty-sum convention, independently enumerated in cm-e2f885f0b7ba4e4e. scope: finite F, nonempty case as stated; constructive upper bound only, no optimality or P-vs-NP claim.",
+  "evidence": "Independent enumeration cm-e2f885f0b7ba4e4e: true shared-minterm cost matches 2^(d+1)-4 for d>=1 and is 0 at d=0, where the literal formula gives -2; repaired decoder bound is 0 at S=0 and matches the as-written bound for S>=1."
+ },
+ {
+  "at": 1796820450.2546768,
+  "session": "pnp-desk/research/R5729",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent enumeration cm-e2f885f0b7ba4e4e: true shared signed-prefix cost C(d) equals 2^(d+1)-4 for d=1..6 and equals 0 at d=0 where the literal formula gives -2; the repaired decoder bound C(S)+r(2^S-1) is 0 at S=0 and agrees with S0704 for S>=1.",
+  "id": "S1134",
+  "proved_step": "statement: Repaired SEARCH transducer construction with explicit transition and decoder bounds (repair of REFUTED S0704). Let F subset {0,1}^N, N>=1, and designate for each x in F a valid witness w(x) in {0,1}^r. For each layer t let L_t be the number of live length-t prefixes (prefixes of some member of F), let d_t=1 iff a dead length-t prefix exists (a length-t prefix that is not a prefix of any member of F), and put S=max_t ceil(log2(L_t+d_t)). For integer d>=0 define C(d)=sum_{k=2}^d 2^k with the empty sum equal to 0, so C(d)=max(2^(d+1)-4,0) and C(d)=2^(d+1)-4 for d>=1. There is a deterministic layered transducer with S state bits, distinct states for all live prefixes at each layer, dead states disjoint from live states, acceptance exactly F, and output w(x) on every x in F. In the fan-in-two AND/XOR/NOT/constant basis with shared gates and free fan-out, each transition has at most C(S+1)+S(2^(S+1)-1)=2^(S+2)-4+S(2^(S+1)-1) nonconstant gates, and the final decoder has at most C(S)+r(2^S-1) nonconstant gates. In particular, if F is nonempty then S>=1 and the decoder bound is literally 2^(S+1)-4+r(2^S-1) as in S0704; if F is empty then S=0 and the repaired decoder bound is 0, not -2. proof: At each layer t, L_t+d_t>=1 because every length-t prefix is live or dead, and L_t+d_t<=2^S by the definition of S as a maximum of ceilings. Hence injectively assign S-bit codes to the live prefixes and, if d_t=1, one further disjoint code for all dead prefixes, with unused codes arbitrary. Define a transition on a reachable live code by mapping (code(p),b) to code(pb) when pb is live and to the dead code otherwise; map dead codes to dead codes. For any Boolean map on d input bits, build all full-assignment minterms using shared signed-prefix conjunctions: a length-k signed prefix (k>=2) is one fan-in-two AND of its length-(k-1) prefix and its next literal, length-one literals are free via NOT, so the shared cost is exactly sum_{k=2}^d 2^k=C(d), including all 2^d full minterms. Each output is the XOR of its accepting minterms, costing at most 2^d-1 binary XOR gates (constant 0 if there are none). With d=S+1 and S output bits this gives the transition bound, and the formula is valid for S=0 since then d=1 and C(1)=0. At layer N each live state identifies a unique x in F (a live length-N prefix is itself an element of F), so define the decoder there to accept and output w(x) on live codes, and to reject with arbitrary witness bits on dead codes. Applying the same minterm construction on S input bits with r witness outputs gives the decoder bound C(S)+r(2^S-1). If F is nonempty and N>=1, then at t=N, L_N=|F|>=1 and d_N=1 iff |F|<2^N; in all cases L_N+d_N>=2, so S>=ceil(log2(L_N+d_N))>=1 and C(S)=2^(S+1)-4. If F is empty, then L_t=0 and d_t=1 for every t, so S=0, the unique state is dead, both bounds above equal 0, and the repaired formulas hold. Induction on prefix length shows that after reading any prefix p the machine is in the live code of p if p is live and in a dead code otherwise; hence acceptance is exactly membership in F and the output on x in F is w(x). scope: Finite F subset {0,1}^N with N>=1, fixed designated r-bit witness per accepted word, deterministic layered transducers, injective live-prefix states with one disjoint dead state per layer when needed, fan-in-two AND/XOR/NOT/constants, shared gates and free fan-out. Constructive upper bound only; not an optimality/Pareto claim and not P-versus-NP progress. This repairs only the F=empty/S=0 defect in S0704 and does not discharge the SC transition-cost or witness obligations of Lemma M.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796820752.242311,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof line-by-line and independently by enumeration cm-d597d77be0ff4a22 (6651 partial maps, d=1 edge case included, 0 failures). Edge cases: d=1 gives P empty and free literals; A_j empty gives constant 0 with 0 gates; |A_j|=1 needs 0 OR gates. Induction on prefix length is valid because every length-(k-1) prefix needed for a length-k prefix in P(A_j) is also in P(A_j) (or a free length-1 literal). Distinct full minterms are disjoint, so outputs are 1 exactly on A_j and 0 outside D. No counterexample found; gate count |P(A_j)|+max(|A_j|-1,0) matches construction.",
+  "review_of": "S0708",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820752.2945616,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof line-by-line and independently by enumeration cm-d597d77be0ff4a22 (all 256 F subset of {0,1}^3, 0 failures). Lower bound: same layer-t state + same future bits => same decision for all suffixes, hence equal residuals, so distinct residuals need distinct states. Upper bound: transition R_t(p)->R_{t+1}(pb) is well-defined because R_t(p)=R_t(q) iff for all v, bv in R_t(p) iff bv in R_t(q); induction on read prefix holds, including t=0 and t=N (K_N<=2). Time-dependent transitions do not affect the argument since both prefixes are at the same layer t. No counterexample found.",
+  "review_of": "S0709",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820757.7174637,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Line-by-line check: distinct residuals R_t(p)!=R_t(q) differ on some suffix u, so same state would force same decision on pu,qu, contradiction (lower bound). Converse: successor {v:bv in R} depends only on R, so transition on residual classes is well-defined; induction reaches R_t(p) at layer t; at t=N accept iff epsilon in R_N. Includes N=0/t=0 boundary (single empty prefix). Independently enumerated in cm-d597d77be0ff4a22 for all 256 F subseteq {0,1}^3 with 0 failures (same theorem as S0709). No counterexample; scope correctly excludes gate-size/witness semantics.",
+  "review_of": "S0711",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820801.6394515,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line-by-line: prefixes p,p' in same layer-t state receive identical suffixes u from that state, so final decisions on pu,p'u coincide; correctness forces R_t(p)=R_t(p') for all u, hence distinct residuals need distinct states, at least K_t. Holds for arbitrary time-dependent transitions/encodings and t=0,N boundaries. Independently enumerated for all 256 F subset {0,1}^3 in cm-d597d77be0ff4a22 with 0 failures. Scope correctly excludes gate cost and witness output; no counterexample found.",
+  "review_of": "S0712",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820810.2439253,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line-by-line: differing residuals differ on some suffix u, so a common layer-t state would force identical decisions on pu,p'u, contradicting exact recognition, hence >=K_t states. Sufficiency: residual R transitions on b to {u:bu in R}, well-defined from R alone, reaches R_t(p) by induction, accepts at N iff epsilon in residual. Boundaries t=0,N included. Independent enumeration cm-d597d77be0ff4a22 (all 256 F subseteq {0,1}^3) and SC-profile verification cm-ec42a946ebdb40f2 found no counterexample. Scope correctly excludes update-circuit cost.",
+  "review_of": "S0713",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820842.0902505,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: edge-indicator construction correct on valid one-hot inputs; OR cost sum_v max(d_v-1,0)<=2q since sum_v d_v=2q, d_v=0 uses free constant and d_v=1 a wire. Independent enumeration cm-f4c94b0d93944495 over all delta for (q,r) in (1,1),(1,2),(1,3),(2,2),(2,3),(2,4),(3,2),(3,3): 1160 maps, simulated circuit, 0 failures. Scope as stated: upper bound only.",
+  "review_of": "S0714",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820842.1389527,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Same construction as S0714; sharpened count 2q+sum max(d_v-1,0) verified by cm-f4c94b0d93944495 identity cost=4q-|Im delta| on all 1160 enumerated delta, 0 failures. Logic checked case-by-case for d_v=0,1 and collisions.",
+  "review_of": "S0715",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820842.2175238,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Determinism argument and well-definedness of residual transition checked; t=N acceptance via residual {empty} correct. Independently enumerated in cm-d597d77be0ff4a22 (residual equality iff same state forced) and cm-ec42a946ebdb40f2 for SC_{3,s}, 0 failures at checked sizes. Finite-layered scope as stated.",
+  "review_of": "S0716",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796820861.8441436,
+  "session": "pnp-desk/research/R5730",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction checked case by case: t=0 all coordinates constant; a zero-gate update output is constant, a wire, or NOT of a wire from prior state or new bit, so the constant-or-signed-input-literal invariant propagates to t+1. Hence state at layer t is a function of the <=S used input positions; distinct live-prefix states force injectivity of projection onto those positions. Basis/scope as stated (zero counted gates only); no positive-count claim made.",
+  "review_of": "S0717",
+  "status": "SURVIVED_REVIEW"
  }
 ]
