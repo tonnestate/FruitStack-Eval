@@ -10694,5 +10694,144 @@
   "evidence": "Checked: R_t(p) is the disjoint union {0v:v in R_{t+1}(p0)} + {1v:v in R_{t+1}(p1)}, so ordered child pair determines parent; conversely stripping first bit of 0-suffixes / 1-suffixes of R_t(p) recovers R_{t+1}(p0)/R_{t+1}(p1). Hence equal parents iff equal child pairs, K_t counts distinct pairs, K_t<=K_{t+1}^2. Scope disclaimer on update cost under recoding is correct.",
   "review_of": "S0686",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814423.7175984,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the fiber count line by line: nonempty fibers for fixed b partition R_t, so the OR-tree cost sum(|fiber|-1) is at most K_t per bit, the number of nonempty fibers is at most K_t (AND step, 2K_t total) and at most K_{t+1} targets (final OR); equal residuals have equal sections/children. Independent one-hot simulation in verification cm-3b9cae864e124ac3 reproduced the transition on valid states; no false line found.",
+  "review_of": "S0687",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814423.7768142,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Formalised the component argument: variable-containing components merge at most two per fan-in-two XOR gate, NOTs/constants merge none, sharing does not create extra merges, and the output depends on all of I, so at least k-1 XOR gates are necessary for k>=2 (0 for k<=1 via free NOT); the chain attains it. Exhaustive XOR-reachability BFS for k<=5 in cm-3b9cae864e124ac3 agreed; no false line found.",
+  "review_of": "S0688",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814423.8418574,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Necessity checked: prefixes in one deterministic state agree after every common suffix, hence have equal residual sets, giving at least K_t layer-t states. Sufficiency checked: section transition on residual sets is well-defined (equal sets have equal sections), and at layer N residual {epsilon} vs empty exactly encodes membership. Independent finite checks in cm-3b9cae864e124ac3 agreed; no false line found.",
+  "review_of": "S0689",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814423.9089592,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked shift-register invariant by induction (N-t zeros then t-bit prefix; q=x at t=N) with wiring-only updates, geometric sum_{k=2}^N 2^k=2^(N+1)-4 for prefix conjunctions, and OR-tree bound m-1<=2^N-1 per each of r+1 decoder outputs (constants for empty/full). Shift-register/decoder simulation in cm-3b9cae864e124ac3 agreed; no false line found.",
+  "review_of": "S0690",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814503.7340667,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Core coloring argument checked and correct for F nonempty: adjacent p,p' sharing a common suffix u would reach the same final state and witness for distinct pu,p'u, contradicting unique determination. But the statement quantifies over arbitrary F including F=empty: then P_t is empty and chi(H_t)=0, so ceil(log2 chi(H_t)) is undefined and the concluding state-bit bound is ill-formed/false as stated (cm-ee4cf8497c6d48f1 empty_boundary: P_t size 0, chi_empty 0, log2 undefined). Repair: restrict to F nonempty, or replace chi by max(1,chi). First false line is the consequence 'yielding the bit bound' applied without the nonempty hypothesis.",
+  "review_of": "S0691",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796814503.7834795,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: encoding (p,0,...,0) is injective at each layer, the update only wires old coordinates, the input bit and constants (zero counted gates), and at layer N the state equals the input word so an F-decoder accepts exactly F. Independent literal-encoding simulation for all subsets, N<=3 (276 cases) in verification cm-ee4cf8497c6d48f1 passed; no false line found.",
+  "review_of": "S0692",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814503.82984,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Necessity checked: equal layer-t states give equal acceptance for every suffix, hence equal residuals, so distinct residuals need distinct states (>=K_t). Sufficiency checked: the section transition R'={v: bv in R} is independent of the representative prefix, and final residual {epsilon} vs empty encodes membership exactly; uniform bits ceil(log2(max_t K_t)) with log2(1)=0 is consistent since max_t K_t>=1. Independent residual-automaton simulation for all subsets, N<=3 (278 cases) in cm-ee4cf8497c6d48f1 passed; no false line found.",
+  "review_of": "S0693",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814503.8734262,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction checked: q starts at 1 and stays 1 iff every input bit so far agrees with w (free NOT supplies the needed literal, one AND per update, q=0 is absorbing), so final q=1 iff x=w; S=1<N for N>=2. Independent simulation for all w,x and N=2..6 (5456 cases) in verification cm-ee4cf8497c6d48f1 passed; no false line found.",
+  "review_of": "S0694",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814541.1031206,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Necessity checked: same layer-t state forces same answer on every suffix, hence equal residuals, so distinct residuals need distinct states. Sufficiency checked: residual transition {u:bu in R} depends only on R, final residual {eps} vs empty decides membership, reachable states exactly K_t>=1, width ceil(log2 K_t) with 0 at K_t=1. Independent residual-automaton simulation for all F, N<=3 (1082 layer cases) in cm-b14a6d75800d4788 passed; no false line found.",
+  "review_of": "S0695",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814541.1547031,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked determinism step: prefixes reaching same layer-t state give same final answer on pu and p'u for every suffix u, hence R_t(p)=R_t(p'); distinct residuals need distinct states, at least K_t states and ceil(log2 K_t) bits since S bits encode at most 2^S states. Independent simulation over all F, N<=3 in cm-b14a6d75800d4788 passed; no false line found.",
+  "review_of": "S0696",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814541.2026696,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked gate accounting in stated basis (fan-in-2 XOR and NOT counted, constants/wires free): k=0 costs 0 <= b_j; k>=1 costs (k-1)+b_j via XOR chain plus optional NOT; summing over outputs gives the claimed bound. Independent enumeration of all (I_j,b_j) for d<=4, q<=3 (38860 cases) verifying cost<=bound and XOR-chain parity in cm-b14a6d75800d4788 passed; no false line found.",
+  "review_of": "S0698",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814541.2495308,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked fixed-decoder argument: equal terminal state forces equal D(q), so disjoint correct-witness sets cannot share a state, and rejection for invalid streams cannot coincide with a witness output for valid streams; hence pairwise-incompatible valid streams plus any invalid stream have pairwise distinct terminal states. Independent enumeration of all 2-state assignments/decoders for two disjoint-witness valid streams plus one invalid stream in cm-b14a6d75800d4788 found no correct 2-state assignment (72 assignments checked, consistent with >=3 states); no false line found.",
+  "review_of": "S0699",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814563.018607,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked symmetric-difference argument: equal layer-t state forces identical suffix behaviour, hence equal residuals; distinct residuals need distinct states (>=K_t). Sufficiency: one state per residual, derivative transition well-defined since equal residuals have equal derivatives, accept iff empty suffix in residual. Independent fresh enumeration for all F, N<=3 (1082 layer cases) in cm-7b659df7c63f41a1 verified automaton decisions and well-definedness; no false line found.",
+  "review_of": "S0700",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814563.070227,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both directions: each parent residual has exactly two bit-derivatives, so K_{t+1}<=2K_t; R={0u:u in R_0} union {1u:u in R_1} reconstructs parent uniquely from ordered child pair, so parent map is injective and K_t<=K_{t+1}^2. Independent enumeration of all F, N<=3 (804 adjacent pairs) in cm-7b659df7c63f41a1 found no violation; no false line found.",
+  "review_of": "S0701",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814563.1127539,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked bounds K_t<=2^t (prefixes) and K_t<=2^(2^(N-t)) (subsets of suffix universe), and construction assigning k=min(...) distinct subsets to distinct prefixes (empty to any remainder, duplicating at most empty) attaining k distinct residuals including N=0. Brute-force maxima over all F for N<=3 in cm-7b659df7c63f41a1 matched min(2^t,2^(2^(N-t))) at every (N,t); no false line found.",
+  "review_of": "S0702",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814563.154366,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked delta_t(R,b)={v:bv in R} is representative-independent and equals R_{t+1}(pb); induction gives state=R_t(p), layer-N residuals are only empty and {eps}, accepting exactly latter decides F; lower bound via suffix in symmetric difference. Independent fresh simulation for all F, N<=3 (1082 cases) in cm-7b659df7c63f41a1 passed; scope correctly excludes gate/witness cost; no false line found.",
+  "review_of": "S0703",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796814620.4669,
+  "session": "pnp-desk/research/R5722",
+  "model": "muse-ember-1.1",
+  "id": "S1133",
+  "proved_step": "statement: Stationary-encoding lookup upper bound for residual transitions. Let N>=0, F subset {0,1}^N, R_t(p) be the layer-t residuals, K_t their number, and Q be the tagged disjoint union over t=0..N of the layer-t residual sets. Put M=|Q|=sum_t K_t and S=0 if M=1, else S=ceil(log2 M). Let psi:Q->{0,1}^S be injective (possible since 2^S>=M). For t<N, b in {0,1}, and a code psi(R) with R a layer-t residual, define Delta_{t,b}(psi(R))=psi(R'), where R'={v: bv in R} is a layer-(t+1) residual; extend arbitrarily from reachable layer-t codes to a total map f_{t,b}:{0,1}^S->{0,1}^S. Then, counting each fan-in-2 AND, OR and NOT gate once, with input wires, fan-out and constants 0/1 free, there is a circuit for the one-step map (z,b)->f_{t,b}(z) of size at most S(S+1)(1+2^{S+1}), and hence at most S(S+1)(1+4M) when M>1. On reachable codes it implements exactly R_t(p) --b--> R_{t+1}(pb) under psi. Scope: deterministic membership layered transducers; arbitrary off-reachable extension; upper bound only, no lower bound or P vs NP conclusion.\nproof: Delta is well-defined because R' depends only on R, and R' equals R_{t+1}(pb) for any p with R_t(p)=R. If M=1 then S=0 and the output is empty, of cost 0, matching the bound. Assume S>=1 and put L=S+1 inputs (z_1,...,z_S,b). For each output coordinate j, implement f_j by DNF: compute the at most L negated inputs (at most L NOT gates); for each a in {0,1}^L with f_j(a)=1 form the conjunction of the L literals fixed by a using an AND-tree (at most L-1=S AND gates; if there is no such a, use constant 0); combine the at most 2^L conjunctions with an OR-tree (at most 2^L OR gates). The per-coordinate cost is at most L + S*2^L + 2^L = L(1+2^L). Summing over S coordinates gives at most S(S+1)(1+2^{S+1}). If M>1, minimality of S=ceil(log2 M) gives 2^{S-1}<M, hence 2^{S+1}<4M and the second bound follows. Correctness on reachable codes is immediate from the definition of Delta and the derivative identity. QED",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
  }
 ]
