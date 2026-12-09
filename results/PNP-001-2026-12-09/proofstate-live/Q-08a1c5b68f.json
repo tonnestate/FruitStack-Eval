@@ -10954,5 +10954,111 @@
   "evidence": "Induction checked case by case: t=0 all coordinates constant; a zero-gate update output is constant, a wire, or NOT of a wire from prior state or new bit, so the constant-or-signed-input-literal invariant propagates to t+1. Hence state at layer t is a function of the <=S used input positions; distinct live-prefix states force injectivity of projection onto those positions. Basis/scope as stated (zero counted gates only); no positive-count claim made.",
   "review_of": "S0717",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827089.9667225,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) ancestor-graph leaf bound: a binary-gate DAG with at most G_i gates and free unary NOTs/constants has at most G_i+1 distinct primary wires reachable from one output, sharing only reduces distinct wires; (2) induction step: k old wires (k<=G_i+1, or k<=G_i if the new input wire is present) give support <=k*P_{i-1} resp. <=G_i*P_{i-1}+1 <= (G_i+1)*P_{i-1}=P_i since P_{i-1}>=1; (3) flipping a coordinate absent from all S syntactic supports leaves the state unchanged, contradicting pairwise distinctness, so t<=S*P_t. Independent exact test cm-d61403b9f0674895: 600 random shared-fan-out circuits with free NOTs, 0 violations, extremal case saturates P=3. No false line found.",
+  "review_of": "S0784",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827114.6361332,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: the sufficiency half of the 'if and only if some set of input coordinates distinguishes every pair' (no cardinality bound vs S bits). Counterexample: S=1, t=2, all four prefixes live. D={1,2} distinguishes every pair, but by the (correct) first sentence a single zero-gate bit is constant or one literal, taking at most 2 values, so cannot assign 4 distinct states. Independent exhaustive check cm-00e00074569448d3 (t<=3, S=1..3, all live subsets, 828 cases): original unbounded characterization mismatches in 349 cases, first at (t=2,S=1,live={(0,0),(0,1),(1,0)}); repaired version with |D|<=S mismatches in 0 cases. Necessity direction (distinct states => involved coordinate set distinguishes) is sound; what broke is only the missing |D|<=S bound in sufficiency.",
+  "review_of": "S0785",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796827114.6810524,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Repair of refuted S0785: adds the missing |D|<=S bound; verified exhaustively t<=3, S=1..3 (cm-00e00074569448d3, 0 mismatches). Counterexample to original: S=1,t=2, all four prefixes, D={1,2} distinguishes but no single literal bit is injective.",
+  "id": "S1135",
+  "proved_step": "statement: Repaired zero-gate coordinate characterization (repair of S0785). In a layered binary transducer with fixed initial state, S state bits, free wires/NOTs/constants and zero counted gates per update, at a fixed layer t: live prefixes can be assigned pairwise distinct states iff there exists a set D of input coordinates with |D|<=S that distinguishes every pair of live prefixes (they differ on D).\nproof: Necessity. By induction on updates, each state bit at layer t is a constant or a literal (\u00b1x_j) of one coordinate j<=t: true at t=0 (constants); a zero-gate update copies a wire (old bit, incoming bit, or constant) optionally negated, preserving the form. Let D be the set of coordinates occurring in the S bits; |D|<=S since each bit contributes at most one coordinate. Two live prefixes agreeing on D give every bit the same value, hence the same state; so distinct states imply D distinguishes every pair. Sufficiency. Given D, |D|<=S, distinguishing all live pairs: dedicate one state bit to each coordinate of D (capture x_j when it arrives, using free wiring, then hold it; sign fixed arbitrarily), and pad remaining bits with constants. The resulting state is the restriction of the prefix to D, which is injective on the live set by hypothesis. Finite check cm-00e00074569448d3: for t<=3, S in {1,2,3}, all live subsets (828 cases), this bounded equivalence holds in every case (0 mismatches), while S0785's unbounded version fails in 349 cases.\nscope: Fixed layer t, zero counted gates, free wires/NOTs/constants, fixed initial state. Layerwise encoding only; does not assert a single fixed schedule across all layers, dead-state separation, or a global SC_{n,s} machine.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796827120.3025312,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) t=1: initial state constant, so each output bit is a function of the new input bit alone, support <=1=(G+1)^0, for every G>=0 including G=0; (2) ancestor bound: a fan-in-two DAG with <=G counted gates and free NOTs/constants has <=G+1 distinct primary wires (old state bits / new input) reaching one output, sharing only reduces the count; (3) induction: if each prior bit and the new input have support <=B with B>=1, the new output support is <=(G+1)B, giving (G+1)^(t-1); (4) injectivity on all 2^t prefixes forces every coordinate into the union of the S supports, so t<=S(G+1)^(t-1). This is the uniform-G special case of S0784, independently enumerated with 0 violations in cm-d61403b9f0674895. No false line found.",
+  "review_of": "S0786",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827124.2647896,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) determinism from fixed initial state assigns each live prefix a vector in {0,1}^S; (2) SEARCH distinct-state semantics makes this map injective, so |P_t|<=|{0,1}^S|=2^S; (3) corollary is explicitly conditional on the supplied exact profile |P_7|=38 for SC_{3,1} (stated in scope): 2^5=32<38 forces S>=6. Gate restriction indeed not needed for the count, as stated. Conditional scope is honest; counting line is sound. No false line found.",
+  "review_of": "S0787",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827148.4199739,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) ancestor leaf bound g+1 distinct primary wires for <=g counted binary gates (free NOTs/constants, sharing only reduces distinct wires) is sound; (2) the recurrence M_{t+1}<=(G+1)M_t+1 follows (even if all G+1 primaries are old bits plus optionally the new singleton, the bound is a valid superset bound), giving M_t<=((G+1)^t-1)/G<=(G+1)^t for G>=1, and the G=0 case is handled separately (at most one input position per coordinate); (3) flipping a position absent from all S supports leaves the state unchanged, contradicting injectivity on all 2^t prefixes, so t<=S(G+1)^t. The bound is weaker than S0786 but correctly derived. No false line found.",
+  "review_of": "S0788",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827148.4661858,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) one output's ancestor graph in a <=G-gate fan-in-two circuit has <=G+1 distinct primary inputs (each binary gate adds at most one leaf; bypass has <=1); (2) hence next support lies in a union of at most G+1 previous supports plus at most the new singleton, so M_{j+1}<=(G+1)M_j+1 with M_0=0, inductively M_t<=sum_{i<t}(G+1)^i=((G+1)^t-1)/G for G>=1; (3) injectivity on all 2^t prefixes forces every position into the union of the S supports, of size <=S*M_t. Scoped as necessary condition only. No false line found.",
+  "review_of": "S0789",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827148.5151603,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order, including edge cases t=0 (one nonempty residual, no dead) and t=N: (1) live prefixes have nonempty residuals, dead prefixes empty residual, so K_t counts exactly the distinct live residuals; distinct residuals needing distinct states forces >=K_t states, and any dead prefix needing a state disjoint from all live states forces >=K_t+1 when a dead prefix exists; (2) conversely one state per distinct nonempty residual (plus one empty-residual state if needed) attains the bound; (3) transition {v:bv in R} is well-defined on residuals and the empty residual maps to itself, so the assignment is transition-consistent. No false line found.",
+  "review_of": "S0790",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827148.560159,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order: (1) determinism + SEARCH semantics gives L_t pairwise distinct live states at layer t; (2) if delta_t=1 a dead prefix's state differs from every live state, adding one more distinct state, giving >=L_t+delta_t distinct states, hence S_t>=ceil(log2(L_t+delta_t)) since an S_t-bit register has 2^{S_t} states (edge cases L_t+delta_t=1 and F empty give the correct 0-bit/singleton count); (3) tightness is claimed only as a single-layer occupancy bound with separate codes per live prefix plus one dead code, explicitly with no cross-layer compatibility, gate, or decoder claim. No false line found.",
+  "review_of": "S0791",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827285.4505053,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in order, including t=0, sharing/unrestricted fan-out, and free NOTs/constants: compressing unary NOTs, the ancestor DAG of an output with g_a<=G binary gates is weakly connected (or g_a=0 with at most one leaf), its V=g_a+L+C nodes (L primary leaves, C constants) have at least V-1 distinct underlying edges but at most 2*g_a edge slots, hence L<=g_a+1<=G+1. With k old-state primaries and e in {0,1} for the new input, support <= k*M_t+e <= (G+1)*M_t+1, giving M_t=((G+1)^t-1)/G by induction. A coordinate absent from all S supports could be flipped without changing the state, contradicting pairwise-distinct live states, so t<=S*M_t. Independent enumeration cm-9396adeea2c14afb (500 shared/NOT circuits, 200 four-layer transducers at Gmax=2) found 0 violations, max support ratio 1.0.",
+  "review_of": "S0792",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827285.5103033,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked all cases including g=0: expanding distinct ancestor gates from the output, each expansion removes one frontier gate-wire and adds at most two predecessor wires (already-expanded shared gates are not re-added), so the final distinct primary leaves are at most G+1, matching the weakly-connected edge-count bound. Hence k+e<=G+1 for k old-state and e new-input primaries, semantic support is contained in the union of those <=k old supports plus the new coordinate, giving the recurrence M_{t+1}<=(G+1)M_t+1 and closed form ((G+1)^t-1)/G. The distinct-states conclusion follows as in S0792. Independent check cm-9396adeea2c14afb found 0 leaf/support violations over sharing and free-NOT circuits. No false line.",
+  "review_of": "S0793",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796827285.570682,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: the stated bound 'number of distinct states at layer t is at least L_t+d_t' (hence S_t>=ceil(log2(L_t+d_t))). Counterexample F={0,1}^N, t=1: L_t=2, d_t=0, but both live prefixes have the same residual (all suffixes), K_t=1, and the one-state always-accept machine recognises F using 1<2 states. Independent exhaustive enumeration cm-9396adeea2c14afb over all F subseteq {0,1}^3 found 445 (F,t) cases with L_t>K_t and this case (L_1=2,K_1=1,d_1=0). The proof itself retreats to the correct K_t+d_t bound, which is S0795; as stated with L_t the claim is false.",
+  "review_of": "S0794",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796827285.6275487,
+  "session": "pnp-desk/research/R5738",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked including F empty and t=N: if two prefixes have different residuals, a suffix in exactly one residual forces different machine states (same state + same suffix would give same acceptance), so each of the K_t distinct nonempty residuals needs its own state; the empty residual, when present (d_t=1), differs from all of them and needs one more, giving >=K_t+d_t states and width >=ceil(log2(K_t+d_t)) since S bits have 2^S states. Independent exhaustive residual enumeration and residual-machine construction for all F subseteq {0,1}^3 in cm-9396adeea2c14afb had 0 construction failures, including F={0,1}^3,t=1 with K_t=1,d_t=0. No false line.",
+  "review_of": "S0795",
+  "status": "SURVIVED_REVIEW"
  }
 ]
