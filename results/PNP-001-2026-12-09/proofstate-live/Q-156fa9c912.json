@@ -12051,5 +12051,65 @@
   "evidence": "Checked complete proof and independent exhaustive computation cm-67b6be1d276c4fd6 (VERIFICATION): 305 random/structured fan-in-two circuits (N,r<=3, h<=5, ops AND/OR/XOR), representatives chosen from truth tables f_w; OR-of-representatives equaled brute-force existential on all cases, d in {1,2,3,4}, d=1 edge cases passed (0 OR gates), bound dh+d-1<=d(h+1)-1 held, prefix cofactors matched. Argument audit: fixing w resp. prefix inputs substitutes constants without adding gates (even keeping useless gates preserves count), OR tree uses exactly d-1 gates for d>=1, duplicate witnesses have identical f_w so equivalence is exact. No gap found; scope is representation size only as stated.",
   "review_of": "S0845",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796778143.166774,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked gate count and cofactor inclusion. For each distinct f in F_p choose a representative witness w; fixing p,w in the h-gate circuit for H gives a circuit for f with at most h gates, so d_p copies plus d_p-1 OR_gates total d_p(h+1)-1 (d_p>=1 since witness set nonempty; d_p=1 gives h). Every function in F_{pb} is the first-variable cofactor at b of z maps to H(pz,w) for some w, and equal members of F_p have equal cofactors, so distinct cofactors are a subset of the cofactored image and d_{pb}<=d_p. No counterexample found; the step's own disclaimer that duplicate identification may be expensive is respected.",
+  "review_of": "S0846",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796778143.2224684,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line is the converse: if R_p != R_q choose z in their symmetric difference. When |p| != |q|, R_p and R_q live over suffix lengths N-|p| and N-|q|, so symmetric difference/acception is not defined as stated, and acceptance for the language Pref(F) depends on Pref(R_p), not on a single completion. Literal statement is also false for a complete DFA: N=1, F={0,1} gives distinct R_p sets {{0,1},{epsilon}} so D=2, but a complete DFA recognizing Pref(F)={epsilon,0,1} needs a third non-accepting sink state for a second input bit after 0 or 1. The statement is repairable for partial/trie prefix states (see S0850-style depth/empty handling and shallow-side distinguishing suffix), but as stated/proved it does not survive.",
+  "review_of": "S0849",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796778242.661977,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample (complete-DFA reading): n=1, N=2, s large enough for all four 1-variable truth tables, F={00,01,10,11}. Distinct R_p over p in Pref(F) are 3: {00,01,10,11} at depth 0, {0,1} at depth 1, {epsilon} at depth 2. But the minimal COMPLETE DFA for Pref(F) has 4 states: those 3 plus the sink for strings of length >=3 / leaving Pref(F), whose residual is empty. The proof's step 'choose z in their symmetric difference; exactly one of pz,qz belongs to F' also fails at mixed depths (the other string need not have length N). The inequality ceil(log2 D) as a lower bound survives; the equality for a complete deterministic automaton does not. Independent enumeration cm-38e6a807d5f941de gives the same phenomenon at N=1, F={0,1}: distinct_R=2, complete_DFA=3.",
+  "review_of": "S0848",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796778242.733143,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked step by step: for |z|<=N-|p|, pz in Pref(F) iff exists y with pzy in F iff z is a prefix of some u in R_p, so K_p=Pref(R_p). If R_p nonempty, its elements are exactly the maximum-length words of Pref(R_p), recovering R_p and hence the depth N-|p| from K_p; empty residual gives K_p=empty at every depth. Hence K_p=K_q iff (|p|=|q| and R_p=R_q) or R_p=R_q=empty. No counterexample in the exhaustive small cases of cm-38e6a807d5f941de (full, empty, singleton, and 3-of-4 families at N=1,2); Myhill-Nerode conclusion follows for continuation languages.",
+  "review_of": "S0850",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796778242.7832775,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exact enumeration cm-38e6a807d5f941de: N=1,F={0,1} complete_DFA=3=2+1; N=1,F=empty complete_DFA=1=0+1; N=2,F={(0,0)} complete_DFA=4=3+1; N=2,F={(0,0),(0,1),(1,0)} complete_DFA=5=4+1. Proof below is general; experiment is a finite sanity check of the sink term.",
+  "id": "S1300",
+  "proved_step": "statement: REPAIRED DEPTH/SINK COUNT. Let N>=0, F subseteq {0,1}^N, P=Pref(F). For p in P let R_p={u in {0,1}^{N-|p|} : pu in F} (nonempty) and K_p={z in {0,1}^* : pz in P}=Pref(R_p). Let D_partial=|{K_p : p in P}|. Then (1) D_partial=|{R_p : p in P}|; (2) the minimal complete DFA recognising P has exactly D_partial+1 states, the extra state being the empty-residual sink {z : xz in P}=empty reached by every x not in P; (3) a partial/truncated prefix automaton that stops at depth N and leaves transitions leaving P undefined needs exactly D_partial reachable states. Hence a complete exact encoding needs ceil(log2(D_partial+1)) bits, while encoding only reachable prefix states needs at least ceil(log2 D_partial) bits (D_partial=0 iff F is empty).\nproof: (1) If R_p=R_q then Pref(R_p)=Pref(R_q), i.e. K_p=K_q. Conversely if both residuals are nonempty and K_p=K_q, the common maximum word length in K_p=K_q equals both N-|p| and N-|q|, so |p|=|q|; and R_p (resp. R_q) is exactly the set of maximum-length words of K_p (resp. K_q), so R_p=R_q. Thus p maps to R_p and p maps to K_p have the same fibres, giving equal counts; at different depths nonempty residuals lie in disjoint length layers, which is why no extra depth tag is needed for nonempty R_p. (2) By Myhill-Nerode the minimal complete DFA states are the distinct residuals L_x={z : xz in P} over all x in {0,1}^*. If x in P then L_x=K_x (nonempty, and containing epsilon); if x not in P then L_x is empty. The empty residual differs from every K_p, giving D_partial nonempty classes plus one sink class. The sink is reachable: if F is empty take x=epsilon; if F is nonempty take w in F, then w0 has length N+1>N so w0 not in P. Transitions are well-defined: from the class of K_p on bit a go to K_{pa} if pa in P and to the sink otherwise (a in K_p iff pa in P, and K_{pa}=K_{qa} whenever K_p=K_q by the same maximum-length argument applied after appending a); the sink loops to itself. A state is accepting iff epsilon is in its residual, i.e. iff it is not the sink. This is a complete DFA with D_partial+1 states and Myhill-Nerode necessity gives minimality. (3) Deleting the sink and the transitions into it yields a partial automaton with exactly the D_partial reachable K_p states, exact on all strings of length <=N. The bit bounds are the standard counting bounds for D_partial+1 resp. D_partial distinguishable states. This repairs the S0848/S0849 gap: equality of (nonempty) completion sets counts partial-automaton states; a complete automaton needs one further sink, into which all empty residuals at all depths collapse.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-156fa9c912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796778351.574652,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent brute force cm-275c98471e9f4e41 (own encoding, not the proof derivation): 304 random/forced circuits (AND/OR/XOR/NAND/NOR/EQ/NOT/const gates, g<=6, repeated same-wire inputs), 1314 assignments y; for every y the gate-equation system had exactly one solution w, equal to topological evaluation, and projection on output wire equalled C(y); zero violations. This checks the induction step across all gate types including degenerate 0/1-ary and repeated-input cases. No counterexample found; proof correct as stated.",
+  "review_of": "S0851",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796778356.3340871,
+  "session": "pnp-desk/research/R5684",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent brute force cm-275c98471e9f4e41 (own residual/DFA encoding, not the proof derivation): 328 languages (all subsets of {0,1}^{<=2} plus 200 random subsets of {0,1}^{<=3}); residual transition R_p--a-->R_{pa} never ill-defined (0 violations), residual DFA agreed with L on all strings length <=5 (0 mismatches), and for every tested P (prefix set, singleton, non-prefix-closed, empty) reachable-by-P states equalled distinct residuals among P (0 violations). Checked edge case L={00}, P={0}: 1 residual among P, R_0={[empty]}, distinguishes sink/depth behaviour. No counterexample; proof correct as stated, within its stated scope (no gate-cost implication).",
+  "review_of": "S0852",
+  "status": "SURVIVED_REVIEW"
  }
 ]
