@@ -10571,5 +10571,46 @@
   "proved_step": "statement: Uniform power-of-two cycle recoding lemma. Let S>=1, 1<=t<=S, m=2^S, and let delta be a permutation of an m-element set Q all of whose cycles have length 2^t (so delta has exactly 2^(S-t) cycles). Then there is an injective encoding psi:Q->{0,1}^S and a total S-bit map F computable by O(t) fan-in-two AND/NOT gates (hence O(S) gates) such that F(psi(q))=psi(delta(q)) for all q in Q. Construction: enumerate the cycles by u in {0,1}^(S-t) (empty when t=S) and, within each cycle, enumerate its elements in delta-order by position k in {0,1}^t; encode the element at (u,k) as the concatenation (u,k). Define F(u,k)=(u,k+1 mod 2^t), where the t-bit increment is the ripple circuit: carry c_0=1, for bit i=0..t-1 (least significant first) y_i=x_i XOR c_i and c_{i+1}=x_i AND c_i; the S-t cycle-id bits are wires. Proof: the (u,k) assignment is a bijection Q->{0,1}^S because cycles are disjoint and positions within a cycle are distinct, so psi is injective (indeed bijective). By construction delta sends (u,k) to (u,k+1 mod 2^t), with wrap from k=2^t-1 to 0 inside the same cycle. The ripple invariant is that after i bits the lower i output bits equal the lower i bits of k+1 and c_i=1 iff the lower i bits of k are all 1; induction on i gives y=k+1 mod 2^t. Each bit uses O(1) fan-in-two AND/NOT gates (XOR and AND in O(1) gates), total O(t). For t=1 this is the one-NOT low-bit toggle of S0842; for t=S there are no wires and F is a pure t-bit increment. This discovery was first checked computationally (cm-1e5005889cd24021, 121814 exhaustive/sampled cases, 0 failures, including all wrap cases). This is an upper bound for uniform power-of-two cycle permutations only, with no P-vs-NP consequence.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796829501.7491693,
+  "session": "pnp-desk/research/R5742",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW. Checked the minterm construction independently (cm-b1def40e3fa24f4b, own brute-force code): 64663 sparse cases across S=1..4 including D empty, D=X, singletons and random maps, 0 failures. Minterms for distinct q are disjoint, exactly e_x is active on D and none off D, so F(x)=f(x) on D and F(x)=x off D; gate count O(S(|D|+1)) follows from at most S|D| selected coordinate incidences plus O(S|D|) minterm work and shared input negations. No counterexample or gap found.",
+  "review_of": "S0840",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796829501.8123512,
+  "session": "pnp-desk/research/R5742",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW. Independently verified the pair/index recoding and threshold-toggle semantics (cm-b1def40e3fa24f4b): 13830 involution cases (all involutions for m=2..7 plus random m=8..16, including p=0 and 2p=2^S boundaries), 0 failures. Codes 0..m-1 are distinct, psi is injective, P(x)=[x<2p] toggles exactly the paired codes {2i,2i+1} and fixes codes >=2p; prefix-comparator plus one XOR gives O(S+1) gates as claimed. Indexing of the least-significant bit in the text is loose but the defined construction is correct.",
+  "review_of": "S0845",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796829501.8678923,
+  "session": "pnp-desk/research/R5742",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as proved (statement itself is repairable; see repaired lemma to follow). First false line: the proof counts 'at most seven gates' per bit 'yielding at most 7S gates; in particular the claimed linear bound holds with 7S rather than 4S+2' - but 7S > 4S+2 for every S>=1 (S=1: 7>6), so the stated constant 4S+2 is not established; additionally OR(a,b) via NOT(NOT a AND NOT b) is 4 gates as written, not 'at most three', without shared negations the proof does not set up. Semantics of [x<c] itself verified independently (cm-b1def40e3fa24f4b: 5460 cases, 0 failures), but that checks the function, not the claimed 4S+2 gate count. Repair: maintain only E_i and complement of L_i; a c_i=1 bit costs NOT x_i, AND for E_i, NOT E_i, AND for complement-L (4 gates, reusing E_i as the first-difference term), a c_i=0 bit costs 1 AND, plus one final NOT: total <=4S+1<=4S+2.",
+  "review_of": "S0846",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796829549.9795825,
+  "session": "pnp-desk/research/R5742",
+  "model": "muse-ember-1.1",
+  "evidence": "Finite independent check cm-dbe1c1e9f0eb49a4 (own simulation of exactly this recurrence and gate accounting): exhaustive over all x,c for S=1..8, 87380 cases, 0 failures; max counted gates = 7S, attained at c=all-ones. The general claim rests on the induction in the proof, not on the finite check. This repairs S0846 by weakening 4S+2 to the proved 7S; the O(S) comparator needed by the SURVIVED_REVIEW step S0845 is unchanged.",
+  "id": "S1088",
+  "proved_step": "statement: REPAIRED PREFIX-COMPARATOR LEMMA (repair of S0846). For every S>=1 and constant c in {0,1}^S, the predicate [x<c] on x in {0,1}^S (most-significant bit first, read as an integer) has a fan-in-two AND/NOT circuit of at most 7S gates, with constants and wires free. In particular the bound is O(S); the constant 4S+2 in S0846 is NOT claimed here (S0846 as proved gave only 7S, and 7S>4S+2 for all S>=1). Proof: Let c_0,...,c_{S-1} and x_0,...,x_{S-1} be the bits MSB-first. Initialize E_{-1}=1 (empty prefix equal) and L_{-1}=0 (constant wires). For each i, if c_i=0 set E_i=E_{i-1} AND (NOT x_i) and L_i=L_{i-1} (wire); if c_i=1 set E_i=E_{i-1} AND x_i and L_i=L_{i-1} OR (E_{i-1} AND NOT x_i). E_i is the conjunction that the first i+1 bits equal the corresponding bits of c, so E_{i-1} in the term means the first-difference position is exactly i. Gate count for c_i=0: one NOT and one AND (2 gates). For c_i=1: one AND for E_i; one NOT for x_i and one AND for the term E_{i-1} AND NOT x_i; OR(a,b) implemented as NOT((NOT a) AND (NOT b)) uses 4 gates (NOT a, NOT b, AND, NOT); total 7 gates. Hence at most 7 gates per bit, at most 7S total (some ANDs against the constant E_{-1}=1 at i=0 may be elided, which only lowers the count). Correctness by induction on i: L_i is true iff the processed prefix is already lexicographically smaller than c's prefix, i.e. iff the first differing position j<=i has x_j=0 and c_j=1. If x=c no term ever fires and L_{S-1}=0; if x<c exactly the first-difference term fires and L propagates thereafter; if x>c the first difference has x_j=1,c_j=0 (no term fires there, and E stays 0 afterwards so no later term fires), giving L_{S-1}=0. Thus L_{S-1}=[x<c], including c=0^S (constantly false) and c=1^S. This supplies an explicit O(S) comparator; it makes no lower-bound claim and does not by itself improve S0845 beyond its stated O(S+1).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796829550.0429509,
+  "session": "pnp-desk/research/R5742",
+  "model": "muse-ember-1.1",
+  "refuted_approach": "Complement-state 4-gates-per-1-bit sketch stated in this session's REFUTED review evidence for S0846 (maintain complement of L, reuse E_i via G_i=G_{i-1} AND NOT E_i, total <=4S+1<=4S+2) is incorrect and is NOT used in the repaired lemma above.",
+  "evidence": "Counterexample at one bit: equal-so-far state E_{i-1}=1, G_{i-1}=NOT L_{i-1}=1, with c_i=1, x_i=0. Then E_i=E_{i-1} AND x_i=0, so G_{i-1} AND NOT E_i=1, but the true state after this bit is 'less', so G_i must be 0. Hence E_i cannot be reused as the first-difference term (the term is E_{i-1} AND NOT x_i, not NOT E_i). The complement-state construction with correct counting costs 5 gates per 1-bit (NOT x_i, AND term, NOT term, AND with G, AND for E_i), so it also does not by itself yield 4S+2. Whether 4S+2 is achievable by some other encoding remains open; 7S is proved."
  }
 ]
