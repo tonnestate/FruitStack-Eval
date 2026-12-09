@@ -11088,5 +11088,29 @@
   "kind": "LEMMA",
   "closes": "G0015",
   "closes_valid": true
+ },
+ {
+  "at": 1796844061.1679556,
+  "session": "pnp-desk/research/R5762",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as stated: the minimum is K_t+delta_t, not always K_t+1, where delta_t=1 iff a dead (empty-residual) prefix exists at layer t. First counterexample (independent enumeration cm-93085cd9d0374fed, 1071 layers over all nonempty F, N=1..3): N=1, F={0}, t=0 has K_0=1, delta_0=0 (the sole length-0 prefix is live), so 1 state suffices, not K_0+1=2. Same for F={0,1} at every layer (K_t=1, delta_t=0). The proof's step requiring a separate dead state assumes a dead prefix exists at that layer without hypothesis; this also matches the binding spec precision S_t>=ceil(log2(L_t+[L_t<2^t])). The derivative formula D_b(R)={v:bv in R} itself is correct.",
+  "review_of": "S0798",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796844061.2322643,
+  "session": "pnp-desk/research/R5762",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as stated: with S=max(1,ceil(log2 K)), K=max_t K_t, the allocation S bits plus one dead code is impossible when K is a power of two and a dead prefix is reachable. Concrete counterexample (cm-93085cd9d0374fed): F={000,010,011}, N=3 has layers (K_t,delta_t)=(1,0),(1,1),(2,1),(1,1); Kmax=2, so S=1 gives 2 codes but layer t=2 needs K_2+delta_2=3 codes. The claimed gate bound at S=1 (7 gates) therefore does not cover this case; the proof itself concedes insufficiency and switches to S'=ceil(log2(K+1))=2, whose bound differs, so the stated bound is not proved. Correct allocation is S0800's S=max(1,max_t ceil(log2(K_t+delta_t))).",
+  "review_of": "S0799",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796844061.291314,
+  "session": "pnp-desk/research/R5762",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW: checked each proof step. (1) Allocation: F nonempty gives K_t>=1 all t, and S=max(1,max_t ceil(log2(K_t+delta_t))) ensures K_t+delta_t<=2^S at every layer, including the K_t+delta_t=1 case via max(1,.). (2) Well-defined transition: derivative R_{t+1}(pb)={v:bv in R_t(p)} depends only on represented residual; if it is empty then delta_{t+1}=1, and if delta_t=1 then delta_{t+1}=1, so the dead code exists at the next layer and dead-to-dead is consistent; unused codes handled by arbitrary extension. (3) Gate count: S>=1 gives d=S+1>=2, shared-minterm ANDs sum_{k=2}^d 2^k=2^(d+1)-4, each output is XOR of at most 2^d minterms needing at most 2^d-1 XORs (0 if none selected). (4) Terminal accept exactly residual {epsilon}. Independent corroboration (own code, cm-93085cd9d0374fed): canonical residual machines simulated and accepted exactly F for all 273 nonempty F with N=1..3; minterm synthesis checked on 316 functions (exhaustive S=1,d=2; random S=2,d=3). Scope caveat only: finite verification corroborates, the general proof text above is what carries the claim.",
+  "review_of": "S0800",
+  "status": "SURVIVED_REVIEW"
  }
 ]
