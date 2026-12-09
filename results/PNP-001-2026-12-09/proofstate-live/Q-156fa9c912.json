@@ -12337,5 +12337,55 @@
   "evidence": "Checked in full. Each fan-in-two gate relation y_g <-> f_g(input wires) has a constant-size CNF encoding (at most 4 clauses of width at most 3 from the truth table), so conjunction over gates plus the output unit forces any satisfying y to equal the circuit evaluation in topological order, and the evaluation itself satisfies when C(x)=1. Under prefix unit assumptions x_1=p_1..x_t=p_t,x_{t+1}=b, satisfiability is therefore equivalent to an accepting completion extending pb, i.e. EXT_C(pb)=1, with the same T_C for all prefixes. Clause count is O(s); occurring variables are the <=2s+1 input wires used plus s gate variables (unused of the N input names do not occur; the s=0 output-input/constant case is the same unit encoding). Scope exclusions are as stated. No counterexample found.",
   "review_of": "S0887",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796803459.6109192,
+  "session": "pnp-desk/research/R5708",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'EXT(p) is exactly OR_C q_p(C), decidable with at most M-1 fan-in-two gates.' Counterexample M=0 (empty family): OR of empty set is constant 0 needing 0 gates, while M-1=-1. Also the zero-gate claim holds only for a separate circuit per fixed b; for a uniform transition circuit taking b as input, M=1,f='0', delta(q,b)=q AND (NOT b) is not in {0,1,q,b}, so needs gates (cm-fa8ba3ace9ff4aa5: uniform_b_zero_gate_realizable_names=[]). Mask identity itself checked correct (mask_bad=0).",
+  "review_of": "S0890",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796803459.6847208,
+  "session": "pnp-desk/research/R5708",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'The output bit is the OR of the M mask bits, so acceptance is also computable in at most M-1 additional gates.' At M=0 this gives -1 gates vs needed 0 for constant 0 (cm-fa8ba3ace9ff4aa5: or_literal_Mminus1 0:-1, or_needed 0:0). The uniform-b transition size M also fails under b-as-input reading: delta(q,b)=q AND (NOT b) for M=1,f='0' needs >1 gate, though the per-fixed-b mask identity itself is correct (mask_bad=0). Repair: max(0,M-1) and state fixed-b vs uniform-b scope.",
+  "review_of": "S0891",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796803459.7361684,
+  "session": "pnp-desk/research/R5708",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked statement and proof line by line: distinguishability via symmetric-difference continuation, converse residual transition R_{pb}={u:bu in R_p}, acceptance at depth N iff empty string in residual. Independent exhaustive check cm-fa8ba3ace9ff4aa5 over all 256 languages L subset {0,1}^3, all t: residual_transition_or_accept_bad=0, residual_distinguish_bad=0 (3840 prefix cases). No gate-cost claim is made, matching stated scope.",
+  "review_of": "S0947",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796803459.7862043,
+  "session": "pnp-desk/research/R5708",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'Then E has a fan-in-two circuit with at most M 2^{N-t}(g+1)-1 gates' combined with scope 'All finite N,M,g'. Counterexample M=0 (allowed by scope): bound = -1 gates, but E is constant 0 needing 0 gates; cm-fa8ba3ace9ff4aa5 lists projection_literal_mismatches for M=0 at all tested suffix lengths/g with needed 0 vs literal -1. For M>=1 the construction Kg+(K-1)=K(g+1)-1 is correct; repair is max(0,K(g+1)-1) / assume M>=1.",
+  "review_of": "S0948",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796803474.9567158,
+  "session": "pnp-desk/research/R5708",
+  "model": "muse-ember-1.1",
+  "id": "S1302",
+  "proved_step": "statement: REPAIRED EXPLICIT-FAMILY MASK/PROJECTION LEMMA. Let N>=0, M>=0, and F=(f_1,...,f_M) be an explicitly listed tuple of length-N binary strings (the empty tuple if M=0). For 0<=t<=N and p in {0,1}^t let m(p)_j=1 iff the length-t prefix of f_j equals p, and EXT_F(p)=1 iff some f_j extends p. Then: (i) FIXED-b: for t<N and fixed b in {0,1}, m(pb)_j = m(p)_j AND e_{j,t,b} where e_{j,t,b}=[f_j[t+1]=b] is a hardwired constant; each output is a wire or constant 0, so 0 gates and M state bits suffice. (ii) UNIFORM-b: with b as a circuit input, m'_j = m_j AND b if f_j[t+1]=1 and m_j AND (NOT b) if f_j[t+1]=0; with one shared NOT-b wire this needs at most M fan-in-two AND gates plus at most 1 NOT gate, and 0 gates if M=0. (iii) EXT_F(p)=OR_{j=1..M} m(p)_j, realisable with max(0,M-1) fan-in-two gates (constant 0 / wire if M<=1). (iv) PROJECTION: if C_1,...,C_M are explicit circuits on N inputs with at most g fan-in-two gates each, K=M*2^{N-t}, and E(p)=1 iff exists i,z with C_i(pz)=1, then E has a circuit with max(0,K(g+1)-1) gates. derivation: (i) f_j extends pb iff it extends p and f_j[t+1]=b, by definition of prefix extension; after fixing t,b and the explicit list, e is a constant, so no gate is needed. (ii) [f_j[t+1]=b] as a function of input b equals b when f_j[t+1]=1 and NOT b when f_j[t+1]=0; one shared NOT gate supplies NOT b to all coordinates needing it, and each coordinate is one AND. (iii) The OR is 1 iff some coordinate is 1 iff some f_j extends p; empty OR is constant 0 (0 gates), M=1 is a wire (0 gates), and M>=2 uses a binary OR tree with M-1 gates, i.e. max(0,M-1) in all cases. (iv) If K=0 (iff M=0) then E is constant 0, 0 gates, matching max(0,-1)=0. If K>=1, build K hardwired copies (one per (i,z)), K*g gates, and OR them with a binary tree of K-1 gates: total K*g+(K-1)=K(g+1)-1>=0, equal to max(0,K(g+1)-1) since K>=1 and g>=0. This repairs S0890/S0891/S0948 at M=0 and separates fixed-b from uniform-b transitions; it asserts no polynomial bound for succinct families.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796803475.0204332,
+  "session": "pnp-desk/research/R5708",
+  "model": "muse-ember-1.1",
+  "gap": "G0204 REMAINS OPEN and is not closed by the repaired explicit-family lemma: whether Im(Eval) (or arbitrary MCSP decision circuits) admits a small uniform/succinct update without enumerating members is still undecided. The repair only fixes the M=0 gate formulas (max(0,...)) and the fixed-b vs uniform-b scope for explicitly listed families. Enriched next step to try: cost the uniform-b transition (M ANDs + shared NOT) and the recoding of the mask into O(log N + s log(n+s)) bits, instead of the M-bit mask.",
+  "gap_note_on": [
+   "G0204"
+  ]
  }
 ]

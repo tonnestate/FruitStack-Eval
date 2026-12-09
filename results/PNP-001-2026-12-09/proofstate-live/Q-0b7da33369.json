@@ -10267,5 +10267,93 @@
   "evidence": "Independent check cm-a123acf2b4f943a2: PAIR cases m=2,4,6,8 (124 matchings) 0 failures, min 2^(S-1)-p=0. Proof verified directly: 2^S>=2p implies 2^(S-1)>=p in all cases, including m=2 (S=1, empty prefix, p=1) and p a power of two (equality); the hesitant parenthetical in the proof does not affect the inequality. Distinct (S-1)-bit prefixes plus final tag give injectivity, and complementing the final bit is one NOT gate exchanging each delta-pair. Correct as stated.",
   "review_of": "S0811",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804552.9179695,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof case-by-case (i<m-1, i=m-1, unused codes; m=2,S=1 and m a power of two including m-1=all-ones where B(m-1)=0) and independently replicated the incrementer/equality construction in finite code cm-813bd9ba333f463b for m>=2 including powers of two and non-powers: no counterexample found; gate count O(S) for ripple increment + S-literal equality + S AND-NOTs is correct.",
+  "review_of": "S0812",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804552.9660838,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked bit identity ceil(log2 p)+1=ceil(log2(2p)) for p>=1 including p=1 (0+1=1), powers of two and non-powers; pair-index/tag encoding is injective and delta swaps exactly the tag. Independently replicated in cm-813bd9ba333f463b over all fixed-point-free involutions at small even m with no counterexample; one NOT gate suffices.",
+  "review_of": "S0813",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804553.009173,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked codes 0..2p distinct and <2^S for S=ceil(log2(2p+1)); E=[x<2p] toggles LSB exactly on pair codes 2i<->2i+1 and E(2p)=0 fixes w; comparator O(S). Independently replicated in cm-813bd9ba333f463b for p>=0 including degenerate p=0 and powers-of-two boundaries, no counterexample.",
+  "review_of": "S0814",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804594.3465858,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked all cases: codes 2i,2i+1 (i<p) and 2p+j (j<f) are distinct in [0,m) and fit in S=ceil(log2 m) bits (m=1,S=0 handled separately; p=0 gives E identically 0 and F identity). E(x)=[x<2p] toggles the LSB exactly on pair codes 2i<->2i+1, preserving higher bits, and E=0 on fixed codes 2p+j so F fixes them. Constant comparator and toggle are O(S) fan-in-two gates, F total. No gap found.",
+  "review_of": "S0815",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804594.4008708,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: psi injective makes D_t well-defined on psi(Q); for every t,j in Z/mZ (m^2 pairs) j+t and j+t+1 are distinct mod m since m>=2, lambda injective forces distinct binary labels hence Hamming distance >=1. Summing gives >=m^2. Scoped as a decoder-table bound only, no circuit claim. Correct as stated.",
+  "review_of": "S0816",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804594.4446185,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked algebra for all (z,x): D(U(z,x))=(z+1+x) mod m = D(z,x)+1 mod m by associativity. |Z_m x Z_m|=m^2, two fixed-width registers of ceil(log2 m) bits injectively encode coordinates restricted to <m. Scope disclaimer present; no unjustified lower bound claimed.",
+  "review_of": "S0817",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804594.487625,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: the claim that for every valid nonexceptional code i<m, B(i)=enc(q_{i+1 mod m}) where B increments mod 2^S. Counterexample m=3,S=2,E empty (k=0), delta=sigma, i=2: B(2)=3 (mod 4) but enc(delta(q_2))=enc(q_0)=0, and no correction is active, so the constructed F(2)!=enc(delta(q_2)). The proof omits the wrap correction at x=m-1 when m<2^S and m-1 is nonexceptional. Statement is repairable by adding an [x=m-1] wrap test, but as written the step is refuted.",
+  "review_of": "S0818",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796804647.7364984,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-4015eab1e1ac4e74: exhaustive all delta for m=2..6, 296674 valid-code checks, all pass with C=E union {m-1}. Includes the exact former S0818 failure m=3,S=2,E empty,delta=sigma,i=2, where the wrap correction now gives enc(q_0)=0. Gate accounting checked: incrementer O(S), |C|<=k+1 equality tests O((k+1)S), per-bit correction/aggregation O((k+1)S) over a fixed complete fan-in-two basis. No gap found.",
+  "review_of": "S0819",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804647.7827973,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-4015eab1e1ac4e74: exhaustive S=1,2 all g,f plus 3000 sampled S=3 cases, 286176 checks, all pass. Indicators are mutually exclusive, so F=g off the at most k exceptional inputs and F(a_i)=b_i on them; r=0 empty OR is 0. Added cost G+O((k+1)S) as claimed; behaviour outside V unrestricted exactly as stated. No gap found.",
+  "review_of": "S0820",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804647.8292956,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-4015eab1e1ac4e74: exhaustive all permutations m=2..7, 40318 transitions, all pass. Cycle intervals partition [0,m), endpoints are distinct so corrections are exclusive; non-endpoints advance by +1 mod 2^S, endpoints (including length-1 cycles and the last interval) are corrected to the interval start. Cost O(S)+O(cS)+O(cS)=O((c+1)S). No gap found.",
+  "review_of": "S0821",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796804647.8752813,
+  "session": "pnp-desk/research/R5710",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent replication cm-4015eab1e1ac4e74: identity ceil(log2 p)+1=ceil(log2(2p)) checked p=1..64 including p=1, k=0, empty index (4160 code cases); code (i,b) is injective and complementing the final tag bit sends psi(q) to psi(delta(q)) with one NOT gate. The same total map defines behaviour on unused codes. No gap found.",
+  "review_of": "S0822",
+  "status": "SURVIVED_REVIEW"
  }
 ]
