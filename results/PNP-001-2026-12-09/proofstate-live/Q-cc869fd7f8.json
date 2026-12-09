@@ -914,5 +914,33 @@
   "kind": "ALGORITHM",
   "closes": "G0046",
   "closes_valid": true
+ },
+ {
+  "at": 1796800763.596447,
+  "session": "pnp-desk/research/R5705",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'Each clamped s_j has at most U_j-L_j+2 <= BK+2 values' (and P has at most 2V+1 values). The step states no integrality hypothesis on W_{j,i}, t_j, v_j. Counterexample to the bound as written: n=10, m=1, interval [0,10), K=10, B=1, v_1=1, weights w_i=2^{i-9} for i=0..8 and w_9=1, threshold t=511/512. At cut l=9, D=1, L=0, U=1; the 256 distinct prefix sums of the first 9 variables give 256 distinct clamped s values in (0,1], all distinct DP states (P=0), exceeding the claimed bound (2V+1)(BK+2)^D=3*12=36. Exactness of the DP itself is fine (independent replication cm-c51456e172ad4102: 300 interval trials, 0 mismatches under integer weights); the state bound needs integer weights/thresholds/top weights made explicit. Repaired version to be recorded separately.",
+  "review_of": "S0070",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796800763.6246428,
+  "session": "pnp-desk/research/R5705",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: (i) clamp invariant - residual threshold <=L_j is constant 1, >U_j constant 0, interior retained exactly, so (P,z_j) determines residual outer predicate; (ii) transitions local - reading next bit updates incident scores, gates enter/leave frontier at first/last support variable, empty-support gates evaluated initially; (iii) induction on cuts gives equal states identical residuals and prefix multiplicities count each assignment once; (iv) range bound U_j-L_j<=BK for integer weights with |S_j|<=K, |w|<=B, so <=BK+2 clamped values per active coordinate; P count 2V+1 uses integer coefficients (stated); (v) independent replication cm-c51456e172ad4102 (fresh DP impl. from invariant, brute-force ground truth): 400 arbitrary-support trials n<=9, 0 mismatches, 0 bound violations; 4 directed boundary instances (empty support, extreme thresholds +-100) also exact. Integrality of coefficients is essential and is in the statement.",
+  "review_of": "S0101",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796800928.7543912,
+  "session": "pnp-desk/research/R5705",
+  "model": "muse-ember-1.1",
+  "evidence": "cm-3780485b9a104293; cm-01f1d2616e1c413a; review of S0070 recorded this session (REFUTED as-written bound over Q, exactness survives); S0101 SURVIVED_REVIEW for the integer-coefficient subclass",
+  "id": "S0102",
+  "proved_step": "LEMMA (cell-canonical frontier states over Q; repair of S0070). Let C be a THR o THR circuit with m bottom gates, gate j outputting 1 iff w_j.x >= t_j, top gate outputting 1 iff sum_j V_j.g_j >= T, all weights/thresholds rational. Fix a variable order and level l, suffix indices R={l,...,n-1}. For gate j let Sigma_j^l = { w_j^R.y : y in {0,1}^{n-l} } be the set of distinct suffix subset sums, and for prefix a let theta_j(a)=t_j - w_j^{pre}.a. Define the cell of theta w.r.t. Sigma_j^l by c_j(theta)=#{s in Sigma_j^l : s < theta}. Then: (1) the residual bottom gate y -> [w_j^R.y >= theta_j(a)] depends only on c_j(theta_j(a)); hence the cell tuple (c_1,...,c_m) determines the full residual function C|a, and K_l(C) <= prod_j (|Sigma_j^l|+1) <= (2^{n-l}+1)^m, also K_l <= 2^l. (2) Cell transitions are deterministic: writing Sigma^l = Sigma^{l+1} union (Sigma^{l+1}+w_{j,l}) for the next variable, theta' = theta - w_{j,l}.b (b in {0,1}) has, for every s' in Sigma^{l+1}, s' < theta' iff s'+w_{j,l}.b < theta, and s'+w_{j,l}.b ranges over a subset of Sigma^l, so the new cell is a function of the old cell and b alone. (3) The frontier DP keyed by exact theta-tuples (exact rational updates theta <- theta - w_{j,l}.b) is exact over Q with no integrality hypothesis, and merging two prefixes with equal cell tuples preserves all future cell evolutions and the leaf top-gate evaluation (at l=n, Sigma_j^n={0}, two cells per gate, decided exactly); hence the DP count equals the brute-force #SAT count. (4) Cost honesty: the exact-key DP runs in time polynomial in the number E_l of distinct exact theta-tuples, m, n and the input bit length; canonicalising by cells in general requires comparing theta against suffix subset sums (a subset-sum-type comparison), so no polynomial per-merge cost is claimed for arbitrary rationals - the cell bound bounds the number of residual functions / cell classes, not the construction cost. (5) No worst-case exponent improvement is claimed: minimising min(2^l,(2^{n-l}+1)^m) over l still allows ~2^{mn/(m+1)}, trivial for m=n^alpha. Proof: (1) if c_j(theta)=c_j(theta') then for every s in Sigma_j^l, s<theta iff s<theta' (the count fixes the position among sorted distinct sums), so [s>=theta]=[s>=theta'] for all attainable suffix sums s=w_j^R.y; the bottom output vector, hence the top residual, agrees. (2) is the displayed equivalence plus determinism of the interval determined by the old count among the fixed set Sigma^l. (3) by induction on l: exact theta determines the bottom outputs for every completion, merging only equal-cell prefixes which by (1)-(2) give identical bottom outputs under every common suffix extension and identical leaf acceptance. (4) theta_j(a) is a sum of at most n input rationals, so exact rational arithmetic stays polynomial in input bit length per state. Finite check: independent exact-rational computation (lab cm-3780485b9a104293, cm-01f1d2616e1c413a) confirmed DP exactness over Q (0 mismatches) and that the S0070 as-written BK+2 bound fails over Q (257 distinct clamped states vs claimed 36 on the powers-of-two instance) while cell-canonical merging collapses those to the correct cell count with 0 mismatches.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0046",
+  "closes_valid": true
  }
 ]
