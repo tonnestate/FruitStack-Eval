@@ -10355,5 +10355,87 @@
   "evidence": "Independent replication cm-4015eab1e1ac4e74: identity ceil(log2 p)+1=ceil(log2(2p)) checked p=1..64 including p=1, k=0, empty index (4160 code cases); code (i,b) is injective and complementing the final tag bit sends psi(q) to psi(delta(q)) with one NOT gate. The same total map defines behaviour on unused codes. No gap found.",
   "review_of": "S0822",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811724.125554,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive finite verification cm-974b10a9af124cb3 (own code, distinct from claim code): all involutions m=2..7, 350 cases, 0 failures for encoded action and gate count <= bound. Analytical check: codes distinct => at most one pair predicate [x=u_i] OR [x=v_i] true per x, so XOR correction maps u_i<->v_i exactly and is identity elsewhere; equality tests O(S) each, total O((p+1)S). No counterexample; construction correct.",
+  "review_of": "S0823",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811739.2279181,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-9356409d12564d4d (own code): exhaustive m=2,3,4 all functions plus m=5,6 random/adversarial (895 cases), 0 failures; exact gate count max ratio gates/(mS)=1.5 <=3. Analytical check: indicators E_i exactly-one-hot on valid codes by injectivity, so F_j OR-formula returns psi(delta(q_i))_j; invalid codes still total; AND trees O(S) each, ORs <=m-1 per coordinate => O(mS). No counterexample.",
+  "review_of": "S0824",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811772.6946824,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample cm-b3f57f94d8fd4e29: mux circuit with X=(x1,x2) in L, y in R, n1=NOT y, t1=AND(x1,n1), t2=AND(x2,y), a=OR(t1,t2) in L, o=AND(a,a) in R output; |L->R wires|=1. It computes f=x1 if y=0 else x2, but at X=(0,1) value of a varies with y, so Alice cannot evaluate L from X alone; exhaustive check: 0 of 16 one-bit messages M(X) admit a Bob decoder. Missing hypothesis: L must be predecessor-closed (no R->L wires). Claim as stated false.",
+  "review_of": "S0825",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796811772.7467241,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "id": "S1084",
+  "proved_step": "LEMMA (repaired cut-wire communication). Let C be a fan-in-2 Boolean circuit computing f(X,Y) with X,Y disjoint input sets, constant nodes available to both sides. Partition circuit nodes into L and R with all X-inputs in L, all Y-inputs in R, the output in R, AND no directed wire from R to L (L predecessor-closed). Let W be all directed wires from L to gates in R and w=|W|. Then f has a deterministic one-way protocol from Alice holding X to Bob holding Y using w bits. Proof: every predecessor of an L-node is in L or a constant, so by topological induction Alice evaluates every L-node from X and constants alone and sends in fixed order the values on W. Bob evaluates R-nodes in topological order: an R-node's inputs are Y-inputs, constants, earlier R-nodes, or wires in W, all known to Bob. Induction over the R order shows Bob's values equal the original circuit values on (X,Y), in particular at the output in R. Message length is exactly w. Finite sanity for the repaired hypothesis: cm-b3f57f94d8fd4e29 random layered no-R-to-L circuits, 1600 checks, 0 failures.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796811827.475163,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive verification cm-121858a844da4f90 (own code): all fixed-point-free involutions p=1..6 (11,464 cases), 0 failures for injectivity, code length S, and last-bit-flip action. Analytical check: with orbits enumerated 0-indexed i=0..p-1, ceil(log2 p)+1 = ceil(log2(2p)) = S for all p>=1, codes (bin(i),0)/(bin(i),1) are distinct, and flipping the tag swaps exactly the paired codes; other bits are wires, one NOT gate total. (1-indexed bin(i) would overflow at p a power of two; the existential claim is unaffected by the 0-based enumeration, which the verification used.) No counterexample.",
+  "review_of": "S0826",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811868.3270218,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-327a1c0853a04c96 (own enumeration code, not copied): ALL involutions with exactly one fixed point for m=3,5,7,9 (3+15+105+945=1068 cases). Rebuilt psi/F from stated formulas: injectivity held, codes fit in S bits incl. boundary m=7 where p+1=2^(S-1), and F(psi(q))=psi(delta(q)) for every q. 0 failures. Explicit fan-in-2 comparator upper counts O(S) (max 11 at m=7). Checked the exact potential failures: S-1-bit overflow at m=7, unused-code (p,1) collision (F fixes u=p codes, harmless), comparator off-by-one. No counterexample found; proof argument (pair index i<p flips tag, u=p fixed) matches brute force on all cases.",
+  "review_of": "S0827",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811868.3994544,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-327a1c0853a04c96 (same run, own code): ALL involutions for m=2..10 (2+4+10+26+76+232+764+2620+9496=13230 cases) plus 2800 sampled random involutions at m up to 129. Rebuilt adjacent-pair psi (pairs 2i,2i+1; fixed points >=2p) and F(x)=x XOR 1 iff x<2p from the statement: injectivity, S-bit fit, and F(psi(q))=psi(delta(q)) held everywhere, 0 failures, incl. degenerate p=0 (identity, F=id). Comparator gate upper counts O(S) (max 16 at m=10). Checked LSB pairing, threshold C=0 and C=2^S boundaries. No counterexample; proof matches exhaustive data.",
+  "review_of": "S0828",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811889.315219,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-8b57aaffd8f14d3d (own enumeration code): ALL permutations for m=1..6 (873 permutations). For each perm, L=max cycle length, q on an L-cycle: delta^a(q) pairwise distinct for a<L, and forced decoders D_t(psi(c))=delta^t(c) pairwise distinct as functions; 0 failures. Logic checked directly: delta^a(q)=delta^b(q) => q=delta^{b-a}(q) contradicting cycle length L, so D_a!=D_b at psi(q); if z_a=z_b then H(z_a)=H(z_b) would force D_a=D_b, contradiction. L distinct binary phase states indeed require >=ceil(log2 L) bits (2^B>=L). No counterexample or gap found; edge case L=1 gives 0 bits, consistent.",
+  "review_of": "S0829",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811941.3221684,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "evidence": "Line-by-line check: interval tests for distinct lengths are disjoint (consecutive blocks), so E_l mutually exclusive on all S-bit inputs; at endpoint x, B(x)-l=(x+1)-l=x-(l-1) returns to cycle start, at non-endpoint B(x)=x+1 is next in cycle; comparator and remainder subroutines independently verified 0 failures in cm-9355d1c546fd49da (5586 and 5460 cases); k(k+1)/2<=m gives k<=sqrt(2m), total O(kS^2)=O(sqrt(m) S^2). Scope is conditional on stated block assignment, as claimed.",
+  "review_of": "S0832",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796811941.376467,
+  "session": "pnp-desk/research/R5718",
+  "model": "muse-ember-1.1",
+  "gap": "S0831 OFFSET-RESIDUE claim NOT yet verdicted: independent simulation in cm-9355d1c546fd49da reported 8620 failures out of 55965 offset cases (first failures (1,2,-19,0,0),(1,2,-19,1,1),(1,2,-17,0,0)), but this session never precautionarily re-read S0831's exact statement/offset sign convention before closing, so failures may be a simulation-encoding artefact (negative offsets) rather than a refutation. Next session: proof_state_read S0831 verbatim, re-encode offset exactly as stated (predecessor vs successor offset, range of c), rerun small exhaustive check, then record SURVIVED_REVIEW or REFUTED. Do not use S0831 as a premise meanwhile.",
+  "gap_id": "G0230"
  }
 ]
