@@ -290,5 +290,93 @@
   "proved_step": "statement: Let F be a CNF with L>=1 literal occurrences. Let X be a selector set, and let t be the number of clauses containing a literal on a variable in X. Then F has a fan-in-two AND/OR/NOT circuit of size at most (6L+1)2^t. Proof: Ignore selector variables absent from F and order the remaining k variables; k<=L. At each level, clauses without selector literals are unchanged. Each of the t affected clauses is either deleted when satisfied or reduces to its fixed selector-free subclause. Thus each residual is determined by the subset of affected clauses already satisfied, so there are at most 2^t residuals at every level. At the final level each residual is a CNF with at most L literal occurrences, computable with at most 2L+1 gates (or as a constant if it contains an empty clause). Reconstruct upwards: each distinct non-leaf residual uses four Shannon gates. The total is at most 4k2^t+(2L+1)2^t <= (6L+1)2^t. In particular, for fixed c, if t<=c log2(L+1), the bound is polynomial in L. This does not bound the unrestricted-t case.\nderivation: The affected-clause satisfaction subset determines every residual; count at most 2^t residuals per level, then apply shared Shannon reconstruction and the CNF leaf bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796838603.6969254,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified Shannon mux expansion tree bound: 2^k leaves each of size <=2L (or 0 for constants), 2^k-1 internal MUX nodes of size 4 gives total gates <= 2^k(2L) + 4(2^k-1) = 2^k(2L+4)-4. For k <= c log_2(L+1), 2^k <= (L+1)^c, so total size <= (L+1)^c (2L+4) - 4 = O_c(L^{c+1}). Correct proof and gate bounds.",
+  "review_of": "S0009",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838603.723258,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified residual DAG construction: at each level i < k, Shannon gate reconstruction uses 4 gates per distinct residual in R_i, and leaves at level k use supplied circuits of size s_g. Downward induction is sound, total size <= 4 sum_{i<k} |R_i| + sum_{g in R_k} s_g.",
+  "review_of": "S0010",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838603.7423608,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified standard CNF gate counting: r-1 OR gates for clause of length r, sum of (r-1) = L - q OR gates. At most L NOT gates for negative literals. q-1 AND gates to combine clauses. Total gates = (L-q) + L + (q-1) = 2L - 1.",
+  "review_of": "S0011",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838603.7608638,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified |R_i| <= min(2^i, 2^q) bound: each selector assignment satisfies a subset of the original q clauses, mapping to at most 2^q residual functions. Leaf circuits cost at most 2L+1 (or 0/1 for constants). Total DAG size bound 4 sum_{i=0}^{k-1} min(2^i, 2^q) + (2L+1) min(2^k, 2^q) is exact.",
+  "review_of": "S0012",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838620.5325916,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified residual function dependency: when assignment A to X satisfies clause C_j, C_j is deleted from F|A. When A does not satisfy C_j, all literals of X in C_j are false under A, leaving the selector-free subclause of C_j. This subclause is invariant across all assignments that fail to satisfy C_j. Hence F|A depends solely on {j : C_j is satisfied by A}.",
+  "review_of": "S0013",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838620.5570462,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified bounds: there are 2^i assignments to i selectors, and each maps to one of 2^q subsets of clauses satisfied by the selector assignment. Equal clause-satisfaction subsets yield identical residual functions by S0013, so |R_i| <= min(2^i, 2^q).",
+  "review_of": "S0014",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838620.5991828,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified generalization to t distinct clause functions: the residual depends only on which of the t distinct clause functions are satisfied by the selector assignment, bounding |R_i| <= min(2^i, 2^t). Shannon DAG gate summation 4 sum min(2^i, 2^t) + b min(2^k, 2^t) is sound.",
+  "review_of": "S0016",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.3744636,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified gate count and polynomial bound for q <= c log_2(L+1): DAG sharing gives at most k * 2^q non-leaf residuals (each costing 4 gates) and at most 2^q leaf residuals (each costing <= 2L+1 gates). Total size (4k+2L+1)2^q <= (6L+1)(L+1)^c = O_c(L^{c+1}).",
+  "review_of": "S0015",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.3925054,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified vertex cover algorithm correctness and O(2^{|X|} L) runtime: because X covers every primal-graph edge, fixing X leaves at most 1 distinct variable per remaining clause, reducing each clause to a unit literal or constant. Consistency check takes O(L) per assignment.",
+  "review_of": "S0017",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.4077704,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified structural lemma: no uncovered primal edge implies no residual clause has >= 2 distinct variables after restricting X. Each clause reduces to true, false, or a unit literal, so F|alpha is a unit CNF.",
+  "review_of": "S0018",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.4228666,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified incidence bound: only clauses containing at least one variable in X can vary under assignments to X. With T being the set of incident clauses, |T| <= d*k, and the number of residual functions at any level is bounded by min(2^i, 2^{|T|}). Shannon DAG reconstruction bound 4 sum min(2^i, 2^{|T|}) + (2L+1) min(2^k, 2^{|T|}) is correct.",
+  "review_of": "S0019",
+  "status": "SURVIVED_REVIEW"
  }
 ]
