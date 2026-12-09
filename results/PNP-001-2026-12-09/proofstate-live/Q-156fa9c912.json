@@ -12217,5 +12217,125 @@
   "evidence": "Read whole step. Checked charged count: one NOT, 2r ANDs, 2r terms partitioned across outputs so binary OR trees cost 2r-q'<=2r-1 (q'>=1 since r>=1, including r=1 boundary), total <=4r; on valid one-hot input exactly the selected term is 1, at output f_b(i). Independent VERIFICATION cm-1e8089c858324841 enumerated all f0,f1 pairs for r<=3, r'<=4 plus sampled larger/boundary maps: 5,474 cases, 0 failures.",
   "review_of": "S0867",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795925.817329,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked full step verbatim. Proof is correct: distinct residuals L_p != L_q give a suffix z with L_p(z)!=L_q(z), i.e. exactly one of pz,qz in L; deterministic one-pass machine from a common state on same z gives same final answer, contradiction. Hence injective on residuals, >=|R_t| states, >=ceil(log2|R_t|) bits if |R_t|>=1 (edge |R_t|=0 impossible for t<=N as 2^t>=1 prefixes). Scope disclaimer about EXT/MCSP charging is accurate and does not overclaim. No counterexample: determinism is explicitly hypothesized; randomized/nondeterministic machines are outside statement.",
+  "review_of": "S0868",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795943.2106419,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked full step verbatim. For every suffix z, T_{pb}[z]=1 iff pbz in L iff T_p[bz]=1, so T_{pb} is exactly the b-half of T_p under lexicographic order; the zero-gate claim is explicitly conditional on free wires/output selection. Distinct residuals differ on some suffix, so a deterministic exact decoder must separate D residuals, needing >=D states and >=log2 D bits (D>=1). No counterexample; randomized decoders are outside the stated deterministic scope.",
+  "review_of": "S0869",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795943.280562,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked full step verbatim, including h=0 edge. D_t<=2^t is immediate. For h>=1 each residual is an h-gate function on <=N inputs; counting descriptions gate-by-gate gives the claimed order. I checked the wire count under the standard model with both constants as wires: gate i has at most N+2+i available wires, so the product is <= g^h (N+h+1)^{2h}(N+h+2), which is <= (g(N+h+2)^2)^h (N+h+1) since (N+h+2)^{2h-1}>=(N+h+1)^{2h-1}; hence the stated bound holds (the proof's per-gate/output maxima are generous up to this slack). For h=0 and t>=1 residuals use <=N-t variables plus 2 constants, <=N+1 functions; t=0 gives D_0=1. Statement survives.",
+  "review_of": "S0870",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795943.3467813,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked full step verbatim. For each w in {0,1}^r, copying H and substituting constant witness inputs computes x|->H(x,w) with at most h gates; a binary OR tree over 2^r outputs uses 2^r-1 gates, total 2^r*h+(2^r-1)=2^r(h+1)-1, correct by existential semantics. Edges check: r=0 gives h (empty OR tree), h=0 gives 2^r-1. Fixing prefix inputs by substitution cannot increase gate count, so the same bound holds for every cofactor G_p. No counterexample.",
+  "review_of": "S0871",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795947.3011453,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked full step verbatim. q>=1 since witness set nonempty; choosing one representative per distinct slice H_w and OR-ing their h-gate copies with q-1 OR gates gives qh+(q-1)=q(h+1)-1 gates and computes exists w H(x,w)=1 because every witness belongs to a represented slice and duplicate slices do not change OR. Edges q=1 (no OR gates) and h=0 check. Fixing prefix inputs by substitution cannot increase size, so every prefix cofactor obeys the same bound. No counterexample.",
+  "review_of": "S0872",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795963.0172772,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. For fixed w, the child slice is the cofactor f_w(b\u00b7), so f_w=f_w' implies equal cofactors; the parent-class to child-class map is therefore well-defined, and surjective because every child class is represented by some w. Hence q_{pb}<=q_p for t<N (the only case with a next bit). Fixing the first t+1 inputs of H to pb gives a circuit for the child relation with at most h gates, so the reviewed distinct-slice construction (S0872, SURVIVED_REVIEW) gives size <=q_{pb}(h+1)-1<=q_p(h+1)-1; q_p>=1 since w ranges over a nonempty set. No counterexample; the t=N wording is vacuous for transitions and the bound at the full prefix is still the construction applied to the fully cofactored relation.",
+  "review_of": "S0873",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795974.0567489,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counting: shared NOTs for the k code literals (and b) cost O(k); each of the 2d selectors [q=u]AND[b=beta] is an AND-tree over k+1 literals costing O(k), total O(dk). For each of the k output coordinates the output is the OR of the selectors whose transition bit is 1: at most 2d terms, hence <2d OR gates per coordinate (0 if no terms, 0 if one), total O(dk). For the selected (q,b) exactly its selector is 1 and all others 0, so each output bit equals T(q,b)_j; other codes are padded arbitrarily, and k=0 needs no output gates. No counterexample found.",
+  "review_of": "S0877",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795974.1154687,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked injection: for each distinct nonempty residual at level t choose a prefix p and witness z with pz in F; the chosen full strings lie in F. If two chosen witnesses coincided, their common length-t prefix would force the two prefixes, hence the two residuals, to be equal; so distinct nonempty residuals give distinct elements of F, at most M of them, plus at most one empty residual, giving <=M+1 per level. Summing over the N+1 levels gives <=(N+1)(M+1) level-tagged states, and ceil(log2((N+1)(M+1))) bits provide at least that many codes (2^ceil>=count). The claimed scope (no efficient label/transition computation) is respected. No counterexample found.",
+  "review_of": "S0878",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795974.1629908,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked coordinatewise: a'_j=1 iff a_j=1 and f_j(t)=b iff f_j[0:t]=p and f_j(t)=b iff f_j[0:t+1]=pb, for every j and every t<N including t=N-1. At fixed t each f_j(t) is a constant, so the coordinate is a_j AND b (constant 1) or a_j AND NOT b (constant 0); one AND per coordinate and one shared NOT b gate shared across all zero coordinates gives <=M+1 fan-in-two gates, and M=0 needs none. Scope excludes compression and H_C conversion, as stated. No counterexample found.",
+  "review_of": "S0879",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795994.502968,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked coordinatewise: a'_j=1 iff f_j begins with p and f_j(t)=b iff f_j begins with pb, so the updated vector is exactly the agreement vector for pb. At fixed t, f_j(t) is a known constant, so each coordinate is a_j AND b or a_j AND NOT b: one fan-in-two AND gate on literals per coordinate, at most M gates total (0 if M=0). Scope is only an explicit listed family, as stated. No counterexample found.",
+  "review_of": "S0881",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796796002.0865195,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: initially every coordinate is 1 (empty prefix); if a_j marks agreement with the current length-t prefix, then a'_j=a_j AND [f_j(t)=b] is 1 iff f_j agrees with the extended prefix pb, for every j. At fixed t each f_j(t) is a constant, so each coordinate is a_j AND b or a_j AND NOT b, at most one AND gate on literals per coordinate, at most M total. The scope correctly notes M may be exponentially large and no poly(s,n) bound is claimed. No counterexample found.",
+  "review_of": "S0883",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796796002.2129283,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked injectivity: for distinct length-t prefixes p,q with t<=N, choose any x in {0,1}^N extending p (possible since t<=N); then a_p(x)=1 while a_q(x)=0 because x does not begin with q, so the survivor vectors differ. Thus all 2^t reachable states at level t are pairwise distinct, and an injective binary encoding with B bits needs 2^B>=2^t, i.e. B>=t. The t=0 case is vacuous/trivial. No counterexample found.",
+  "review_of": "S0884",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796796011.8800654,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'Each output is a wire from a_j or constant zero, so the Boolean gate cost is zero'. Counterexample: M=1, N=1, f_1=0, t=0, a_1=1, with b a circuit input. Then a'_1 = a_1 AND NOT b, which is neither the wire a_1 nor a constant; it needs a NOT and an AND. The exact encoding (a'_j=1 iff f_j begins with pb) is correct, but the zero-gate-count claim as stated for a transition circuit in input b is false; the repaired bound is <=M+1 gates (one AND per coordinate, one shared NOT), as in the survived S0879.",
+  "review_of": "S0885",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796796011.9325314,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: the claim that if two nonempty residuals R_t(p),R_t(p') intersect then p=p' and the residuals are equal. Counterexample: N=2, t=1, F={00,01,10}; R_1(0)={0,1} and R_1(1)={0} intersect in {0} but are distinct with p!=p'. The inference conflates pu with p'u: a common suffix u gives two possibly different members of F, not one string with both prefixes. The M+1 bound itself is true by the injection argument of the survived S0878, but this derivation is invalid, so the step as proved is refuted.",
+  "review_of": "S0886",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796796041.0782297,
+  "session": "pnp-desk/research/R5700",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. Each fan-in-two gate relation y_g <-> f_g(input wires) has a constant-size CNF encoding (at most 4 clauses of width at most 3 from the truth table), so conjunction over gates plus the output unit forces any satisfying y to equal the circuit evaluation in topological order, and the evaluation itself satisfies when C(x)=1. Under prefix unit assumptions x_1=p_1..x_t=p_t,x_{t+1}=b, satisfiability is therefore equivalent to an accepting completion extending pb, i.e. EXT_C(pb)=1, with the same T_C for all prefixes. Clause count is O(s); occurring variables are the <=2s+1 input wires used plus s gate variables (unused of the N input names do not occur; the s=0 output-input/constant case is the same unit encoding). Scope exclusions are as stated. No counterexample found.",
+  "review_of": "S0887",
+  "status": "SURVIVED_REVIEW"
  }
 ]
