@@ -1355,5 +1355,81 @@
   "evidence": "SURVIVED_REVIEW: checked each proof line -- (1) unit-weight free sum attains every integer in [minV,maxV], width k, so undecided iff fixed sum lies in exactly k integers; (2) -b=(1-b)-1 reduces fixed sum to Bin(m,1/2)+const, max atom q(m)=C(m,floor(m/2))/2^m; (3) q(m)<=sqrt(2/(pi(m-1))) for m>=2 via Wallis (even) and ratio (2r+1)/(2r+2) (odd), verified exactly for m=2..199; (4) k<=L/2, L>=4 gives q<=2/sqrt(L); (5) averaging gives 2p sqrt(L); tail Pr[Bin(L,p)>=j]<=C(L,j)p^j by E[C(K,j)]=C(L,j)p^j. Independent exact enumeration over all 3^L restrictions, L=4..9, all-positive/all-negative/balanced signs, all thresholds, p in {0.01..0.99}: 0 violations, max Pr/bound=0.418 (cm-4b3ece6e49c0494d). Stated scope assumes L>=4, so L<4 edge cases are outside the claim, not a gap.",
   "review_of": "S0034",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796848014.1926186,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as stated. Counterexample family: w_i=1 all i, F={0}, x_F fixed 0, t=1, any n>=2. Given fixed F and x_F, nonconstancy over x_O is deterministic: all-zero completion gives 0, x_1=1 gives 1, so indicator=1. RHS=sqrt(2)*A*W_F/sqrt(Neff)=sqrt(2)*A/sqrt(n-1) with W_F=1, Neff=n-1. For any fixed finite absolute A choose n>2*A^2+1, RHS<1=indicator, contradiction. Proof gap: Kolmogorov-Rogozin is applied to the wrong (fixed vs randomised) sum; the window event must be over the randomised variables outside F. Repaired swapped-role version recorded separately this session.",
+  "review_of": "S0031",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796848014.2214055,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED. Same aggregate S, different OR, and both implications fail. (1) W1=(1,0),t1=1 gives g1=1 at x=(1,0); W2=(-10,0),t2=1 gives g2=0; OR=1 but S=W1.x+W2.x=-9. So S<t_top (e.g.0) does not imply OR=0. (2) W1=W2=(5,0), t1=t2=10 at x=(1,0): g1=g2=0, OR=0, but S=10>=0. So S>=t_top does not imply OR=1. A plain weighted sum of bottom weight-vectors does not determine the OR of threshold outputs; thresholds are lost by aggregation.",
+  "review_of": "S0042",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796848014.2506065,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW. Checked proof line by line: gate can be 1 iff mx>=t, can be 0 iff mn<t, so undecided iff mn<t<=mx; mx-mn=sum_{i in F}|W_ji| for x_i in {0,1} free, fixed part cancels; integers in (mn,mx] number mx-mn, intersection with [-R,R] only shrinks count, divide by 2R+1. Scope is random thresholds only, as stated. Independent brute force this session (300 small instances, exact enumeration of t in [-R,R]) found 0 violations of p<=bound and of hi-lo=sum|W_F|; see physalis_code_run in this session.",
+  "review_of": "S0043",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796848041.8585782,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "evidence": "SURVIVED_REVIEW. Checked proof line by line: supports pairwise disjoint => the m block indicators are independent over uniform x; assignments on the disjoint union give prod_j N_j(b_j), variables outside the union contribute factor 2^(n-sum k_j); DP state range [-V,V] with V=sum|v_j| is correct (partial sums bounded by sum of |v_j|). Edge cases m=1, empty outside set (factor 2^0=1), v_j=0 all hold. Independent brute-force check this session (physalis_code_run cm-96dadaca345e439e, 200 random instances n in [3,9], disjoint blocks, DP over blocks vs direct enumeration): 0 mismatches. Scope as stated by author: does NOT reach O1 at m=n^1.5 since sum k_j<=n; exploratory evidence only, not a thr2_evaluate speed-up claim.",
+  "review_of": "S0055",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796848041.876676,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "gap": "NEW CLAIMED step (R5765), not a closure: no obligation id is closed. It strictly widens S0055 (per-gate disjointness -> per-block disjointness) and is the base case for a treewidth/block-decomposition route, but whether O1/O2 instances admit poly(n) many blocks of size O(log n) with V poly(n) is OPEN. Needs independent review by another model family before use as a premise; any speed-up claim needs thr2_evaluate measurement.",
+  "evidence": "Independent brute-force verification this session: physalis_code_run exact block DP vs direct enumeration, 300 random instances (n in [4,10], 1-3 blocks, up to 3 gates per block with arbitrary within-block overlap, signed v_j): 0 mismatches (see experiment id in session record). Proof is elementary (independence across blocks + convolution), no cited inequality.",
+  "gap_id": "G0070",
+  "id": "S0161",
+  "proved_step": "LEMMA-B (block-partition exact counting, generalises S0055). Let the variable set [n] contain pairwise disjoint blocks P_1,...,P_k (not necessarily covering [n]). Let f(x)=[sum_{j=1}^m v_j [w_j . x_{S_j} >= t_j] >= T] over x in {0,1}^n, integers w_j,t_j,v_j,T, where each gate support S_j is contained in a single block P_{b(j)} (gates inside one block may overlap arbitrarily; cross-block overlap is forbidden). Put V=sum_j |v_j|. Then #f = 2^{n - sum_b |P_b|} * (sum_{s>=T} dp_k[s]), where dp is the convolution over blocks of the histograms H_b[u]=#{y in {0,1}^{P_b} : sum_{j:b(j)=b} v_j [w_j.y >= t_j] = u}. Proof: assignments on distinct blocks are independent, the local score of block b depends only on x_{P_b}, the total top score is the sum of the k local scores, so the distribution of the total is the convolution of the H_b; variables outside all blocks are free and contribute the power-of-two factor; the top gate is the threshold s>=T on the convolved score. Running time: enumerate each block (2^{|P_b|} assignments, evaluate its gates) and convolve histograms over states in [-V,V]: O(sum_b 2^{|P_b|}*(g_b*max-support + |P_b|) + sum_b (2V+1)*|supp H_b| + n), with |supp H_b| <= min(2^{|P_b|}, 2V+1). Hence if every |P_b| <= c log n and V <= poly(n) (and m <= poly(n)), #f is computed in poly(n) time. S0055 is the special case where each block is a single gate support. Barrier/scope: this does not reach O1 (m=n^1.5 overlapping gates on all variables); a one-block partition is brute force. The open enriched question is which overlapping instances admit a small-block partition, or a bounded-treewidth support hypergraph generalising blocks.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796848041.8942795,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "gap": "Repairs the fixed-vs-randomised swap that refuted S0031: the window now comes from the FREE set F and the concentration is over the RANDOMISED set O. Still open: (1) source-check the exact Kolmogorov-Rogozin form and constant A; (2) averaging over a random free set F (heavy-weight control) - the G0002/G0004 averaging problem is unchanged; (3) top gate / running time. Does not close any obligation.",
+  "evidence": "Finite check this session (physalis_code_run cm-96dadaca345e439e): over n in [4,12], all free-set sizes, unit/positive/signed weight styles, all thresholds, max of P*sqrt(N_O)/W_F = 0.7906, consistent with a bound of the stated shape; finite evidence only, the inequality itself is cited, not proved, here.",
+  "gap_note_on": [
+   "G0002",
+   "G0004"
+  ],
+  "id": "S0162",
+  "proved_step": "REPAIRED L2-window lemma (swapped roles vs REFUTED S0031). Let g(x)=[sum_i w_i x_i >= t], integer weights, F subset [n] FREE (window), O=[n]\\F randomised uniformly, x_F free. Put W_F=sum_{i in F}|w_i| >= 1 (window width over completions of F given x_O) and N_O=sum_{i in O} min(|w_i|,W_F)^2. If N_O >= 1 then P_{x_O}[g undecided given x_O] <= sqrt(2)*A*W_F/sqrt(N_O), where A is the absolute constant in the Kolmogorov-Rogozin concentration inequality Q(S;L) <= A*L*(sum_j l_j^2 (1-Q(X_j;l_j)))^{-1/2} for 0<l_j<=L. Proof: given x_O, let s_O=sum_{i in O} w_i x_i, mn_F=sum_{i in F} min(0,w_i), mx_F=sum_{i in F} max(0,w_i); undecided iff s_O+mn_F < t <= s_O+mx_F iff s_O lies in the integer interval [t-mx_F, t-mn_F), which has exactly W_F=mx_F-mn_F integers. So the probability is at most Q(s_O; W_F) for the RANDOM sum over O; apply Kolmogorov-Rogozin with l_i=min(|w_i|,W_F)<=W_F, using Q(w_i x_i; l_i) <= 1/2 since an interval of length l_i<=|w_i| contains at most one of {0,w_i}; hence sum l_i^2 (1-Q_i) >= N_O/2. CONDITIONALITY: unlike the block lemma, this step still rests on the exact cited form/constant of Kolmogorov-Rogozin, which is not source-checked here (the same open point already flagged in S0031's gap); recorded as CLAIMED with that explicit hypothesis.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796848106.5508966,
+  "session": "pnp-desk/research/R5765",
+  "model": "muse-ember-1.1",
+  "id": "S0163",
+  "proved_step": "LEMMA-P (path-decomposition exact counting, generalises S0161/S0055). Fix an ordering of the n input variables. Let a=1..n be steps; a variable is ACTIVE at step i if it belongs to some bottom gate whose support has a variable already processed and a variable not yet processed (equivalently gates crossing the i|i+1 cut; active set defined at the cut). Let w = max_i |active set at cut i|. Process variables in order maintaining, for every assignment to the currently active variables together with the partially evaluated gate sums/scores of gates that have started but not finished, a count; on completing a gate add its contribution v_j*[W_j.x>=t_j] to the top score accumulator (top gate is an arbitrary threshold function of the m bottom values with integer top weights v_j and threshold T). Then the number of satisfying assignments equals the sum over terminal states with score >=T, computed exactly. State count <= 2^w * (product over started unfinished gates of their partial-sum ranges) * (top score range); in particular if all weights are in {0,1,-1} and gate supports have size <=k then each partial sum range <=2k+1, the top range <= (sum_j |v_j|+1), and total states <= 2^w * (2k+1)^m * (range) -- the exponential in n is replaced by an exponential in the pathwidth-like parameter w at the price of polynomial factors in the gate partial sums. Proof: induction on steps: after processing first i variables, two assignments agreeing on active variables and on all started-unfinished gate partial sums and on accumulated score of completed gates have identical futures (any gate determined by processed variables is completed and scored; a gate's future depends only on its partial sum and its unprocessed variables, which include the active overlap; variables no longer active occur in no unfinished gate). Table entries sum counts of agreeing assignments; terminal sum is exact count. Finite verification cm-dde83ab0064a4f47: 300 random instances (n<=9, integer weights -3..3, empty-support gates included 198 times, max active 9 in that sample) all match brute force. Barrier label: diagnostic only -- this is an exact FPT-in-pathwidth counting lemma, not a general THR o THR speedup claim; transfers (Williams/Kabanets) do not apply since w can be Theta(n) for dense supports.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796848622.91289,
+  "session": "pnp-desk/research/R5767",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exact Fraction check cm-95f3781dc2dd4ef9 (own code): central binomial C(k,floor(k/2))/2^k <= 1/sqrt(k) for k=1..400, 0 violations, max ratio 0.797386 at k=400; exact window probability for n=2..60, all 0<=f<n and t in [-2,n+3], 0 violations. Hand check: undecided iff a in [t-f,t-1] (f values, empty if f=0); odd k=2m+1 central term equals (2m+1)/(2(m+1))*C(2m,m)/4^m <= 1/sqrt(3m+1) <= 1/sqrt(k), even case as cited. Handles f=0 (probability 0) and out-of-range t. Scope unchanged: unit weights, conditional on F; closes no G0002 obligation.",
+  "review_of": "S0057",
+  "status": "SURVIVED_REVIEW"
  }
 ]

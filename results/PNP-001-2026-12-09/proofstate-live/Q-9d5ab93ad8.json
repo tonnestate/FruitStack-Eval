@@ -2238,5 +2238,23 @@
   "kind": "LEMMA",
   "closes": "G0012",
   "closes_valid": true
+ },
+ {
+  "at": 1796848622.9297426,
+  "session": "pnp-desk/research/R5767",
+  "model": "muse-ember-1.1",
+  "evidence": "Parts (1)-(4) checked by independent sufficiency check cm-cb3f6bc53ab54e65 (114 random instances n<=7, r,k<=2, B<=2, signed W, extreme thresholds): 0 cases where a shared key (cnt,y,undecided exceptional values) gave different final sums over some suffix, 0 violations of (V+1)(2pB+1)^r((n-p)B+2)^k, max keys/bound 0.5. The REFUTATION is of part (5) as stated: O(n m (V+1)(2nB+3)^(r+k)) does not imply 2^((1-eps)n) poly under only (r+k)log2(2nB+3) <= (1-eps)n-O(log n), since no polynomial bound on V=sum_j v_j (v_j>=1 arbitrary) is assumed. Arithmetic counterexample: n=100, r=k=0, B=1 satisfies the hypothesis (0 <= 90-O(log n)) but V=2^200 makes the (V+1) factor 2^200, far above 2^90 poly; exact-arithmetic bit costs are likewise unbounded as stated. Repair recorded separately: the V-free bound (2pB+1)^r((n-p)B+2)^k 2^k, since cnt for normal rows is a function of y and, for fixed (y, exceptional pattern), the decided exceptional contribution has at most 2^k subset values; alternatively assume V=poly(n). The core window/sufficiency argument survives; the runtime sentence as stated does not.",
+  "review_of": "S0081",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796848667.7720437,
+  "session": "pnp-desk/research/R5767",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent sufficiency/state check cm-cb3f6bc53ab54e65 (own code, 114 random instances n<=7, r,k<=2, B<=2, signed weights, extreme thresholds): 0 suffix disagreements within a shared key, 0 violations of the key-count bound. Counting proof by hand as stated; arithmetic counterexample to old part (5) with n=100, V=2^200 included in the same experiment output.",
+  "id": "S0257",
+  "proved_step": "LEMMA W-Repair (V-free window/state bound, repairs S0081 part (5)). Setting: n>=1, prefix length p with 0<=p<=n, m_norm normal rows and k exceptional rows. Integer matrices A (r x n), U (m_norm x r), E (k x n); W=[UA;E] and A have entries bounded in absolute value by an integer B>=0. Thresholds t_j are integers, weights v_j>=1 are integers with NO bound assumed on V=sum_j v_j, and T is an integer. For a prefix x_{<=p} let y=A x_{<=p} in Z^r and s_j be the partial sum of row j. Gate j is decided true at p if s_j+L-_j(p)>=t_j and decided false if s_j+L+_j(p)<t_j, where L-_j(p), L+_j(p) are the suffix sums of min(W_ji,0), max(W_ji,0) over i>p. The key is (cnt, y, exc), where cnt is the sum of v_j over gates decided true at p, and exc_j is s_j if exceptional gate j is undecided and None otherwise. Then: (i) the key is sufficient: two prefixes with the same key have the same final weighted sum sum_j v_j[W_j.x>=t_j] for every suffix, so merging DP states by key is exact. (ii) The number of distinct keys at prefix p is at most (2pB+1)^r * ((n-p)B+2)^k * 2^k (factors with exponent 0 read as 1), hence has NO (V+1) factor and no polynomial bound on V is needed. (iii) The DP runtime is this bound times poly(n, m, input bitlength), hence 2^((1-eps)n)*poly(input size) whenever r*log2(2nB+1) + k*(log2(nB+2)+1) <= (1-eps)n - O(log n), uniformly for p<=n. PROOF. (1) A decided gate keeps its value for every suffix since all future sums lie in [s_j+L-_j, s_j+L+_j]; a normal row has s_j=U_j.y, determined by y; an undecided exceptional row is determined on suffixes by its stored s_j; decided exceptional rows contribute only through cnt. This is (i), as in S0081 parts (1)-(4). (2) Counting: each y_i lies in [-pB,pB], giving at most (2pB+1)^r values. An undecided exceptional s_j lies in [t_j-L+_j(p), t_j-L-_j(p)), an integer interval of length L+_j-L-_j=sum_{i>p}|W_ji|<=(n-p)B, hence at most (n-p)B+1 integer values, plus the None option at most (n-p)B+2 options per exceptional coordinate. For fixed (y,exc): the normal decided-true status of each normal gate is determined by s_j=U_j.y and the fixed suffix bounds at p, so the normal part of cnt is a function of y alone; the exceptional part of cnt is a sum over a subset of the decided exceptional indices (the None positions of exc are fixed by exc), so it takes at most 2^k values. Multiplying gives (ii). (3) Each DP transition is polynomial in the input bitlength (counts are at most 2^n, weights are part of the input), giving (iii). COUNTEREXAMPLE TO THE UNREPAIRED (5): n=100, r=k=0, B=1 satisfies (r+k)log2(2nB+3)<=(1-eps)n-O(log n) but V=2^200 makes the old factor (V+1) exceed 2^((1-eps)n)*poly for eps=0.1. SCOPE: exact; a saving over 2^n only when r*log(2nB+1)+k*log(nB)+k <= (1-eps)n. It does not close G0056, G0001(i), G0001(iii), G0003 or G0006.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
