@@ -10348,5 +10348,222 @@
   "proved_step": "statement: Repair of S0942 (counted-NOT model of S0870). Fix m>=1, s>=0, N=2^m. Let MCSP_{m,s}:{0,1}^N->{0,1} accept exactly the truth tables of m-input Boolean functions computable with at most s gates in the fan-in-two AND/OR/NOT basis with constants 0,1 and free fan-out (NOT gates counted). Let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. Then MCSP_{m,s} has a circuit in the same basis of size at most N(B(m,s)+1)-1.\nscope: Explicit upper bound for the MCSP decision predicate in the stated counted-NOT model; it does not establish a lower bound for MCSP_{m,s} and does not prove the original N B(m,s)-1 bound of S0942.\nproof: Let A be the accepted set, M=|A|. The S0870 syntactic overcount, repeated here for self-containedness, gives M<=B(m,s): a circuit with exactly g<=s gates has at most (m+g+2)[3(m+g+2)^2]^g descriptions (output choice, per gate at most 3 types and at most (m+g+2)^2 ordered input pairs from m inputs, 2 constants and g earlier gates, overcounting NOT), and summing over g=0..s bounds the number of accepted tables. If M=0 output constant 0 with 0 gates, also at most N(B+1)-1 since B>=m+2>=3 and N>=2. Assume M>=1. For each input coordinate i needed negated by some a in A, add one shared NOT gate for not x_i; at most N NOT gates total. For each a in A, its N-literal minterm (x_i if a_i=1, not x_i if a_i=0) is the conjunction of N>=2 literals, computed by a binary AND tree with N-1 AND gates per minterm, M(N-1) total. OR the M minterm outputs with a binary OR tree using M-1 OR gates (0 if M=1), giving exactly indicator_A. Total size at most N+M(N-1)+(M-1)=N(M+1)-1<=N(B(m,s)+1)-1. This replaces S0942's minterm count by (N-1) ANDs per point plus the shared negated-literal NOTs, repairing the false line that a binary AND tree alone computes an N-literal minterm in N-1 gates under counted NOTs.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796888781.269442,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-5f830a104b6c460e: Hamming balls for m=1,2,3 and all t enumerated by flip-masks (not the binom formula) matched sum_{j<=t} binom(N,j); for m=2, s=0,1,2 explicit gate-sequence enumeration with free constants gave distinct |E_s|=4,8,14 <= B=4,379,70363. Analytic audit: at gate creation <=m+g+2 available wires (m inputs+2 constants+g prior), <=3(m+g+2)^2 type/input choices (overcounting NOT/unused second inputs is safe), <=m+g+2 output choices, summed over g<=s gives valid encoding upper bound B(m,s), hence |E_s|<=B; union bound over balls plus min(2^N,.) then proves claim. No flaw found; scope is only the neighborhood count.",
+  "review_of": "S0946",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888781.327854,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-5f830a104b6c460e checked mux identity ((1-x)&h0)|(x&h1) on all x,h0,h1 in {0,1}^3, cost exactly 2 AND+1 OR+1 NOT=4. RE-derived independently: keeping every gate of a minimum f-circuit and replacing the x wire by the constant wire computes the cofactor with the same gate count, hence <=C(f) even before simplification; disjoint union of optimal cofactor circuits plus the mux computes f under both x=0 and x=1, giving C(f)<=C(f_0)+C(f_1)+4. Edge m=1 (constant cofactors) fine. No flaw found.",
+  "review_of": "S0947",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888810.1251848,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-411f5624660c4140: for m=1,2,3 all f,g pairs, f XOR indicator(diff)=g bitwise and allocated construction cost t(m-1)+m+(t-1)+4 <= mt+m+3 for t>=1 (worst slack 0). Hand-check of edge m=1: minterm needs 0 AND gates, shared NOTs <=m; XOR (u OR v) AND NOT(u AND v) = OR+inner AND+NOT+outer AND = 4 gates. Arithmetic t(m-1)+m+(t-1)=mt+m-1 verified. No counterexample found.",
+  "review_of": "S0948",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888830.6895232,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-c464c409a8cc48a3: integer scan m=1..6 confirmed ceil((s-C(f)-m-2)/m) == floor((s-C(f)-m-3)/m)+1 for all tested values, and every t satisfying s+1<=C(f)+mt+m+3 has t>=floor((s-C(f)-m-3)/m)+1; no counterexample (worst=null). Premise S0948 itself SURVIVED_REVIEW in this session (cm-411f5624660c4140). Hand derivation matches. No counterexample found.",
+  "review_of": "S0949",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888830.7329488,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-c464c409a8cc48a3: bottom-up mux-tree simulation (((NOT x) AND h0) OR (x AND h1)) from cofactor tables built by restriction, for all f m<=3, all d<=m and all ordered variable choices (4184 cases): mux value equals f on every assignment, no bad case. Overhead counts checked: d=0:0, d=1:4, d=2:11, d=3:24 = 3(2^d-1)+d, with internal nodes 2^d-1 and d shared NOTs. Hand induction on tree matches. No counterexample found.",
+  "review_of": "S0950",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888847.687062,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof: union of |C| Hamming balls each of size sum_{i=0}^r binom(N,i); strict inequality vs 2^N gives point outside. Independent finite check cm-8ae6732fa00240f5 passed for counting bound. S0870 count bound cited is already SURVIVED_REVIEW. No MCSP decision-circuit lower bound claimed.",
+  "review_of": "S0951",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888863.6000638,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Verified delta_a indicator (at most m NOT + m-1 AND, m=1 edge gives 6) and mux (NOT delta, NOT f, 2 AND, 1 OR =5) total 2m+4; free fan-out reuse valid, symmetry gives reverse. Independent check cm-8ae6732fa00240f5 passed.",
+  "review_of": "S0952",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888863.6454875,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Arithmetic from |C(f)-C(g)|<=2m+4 (S0952 construction verified): if C(f)<=s<C(g) then C(g)<=s+2m+4 and C(f)>=s+1-(2m+4)>=s-(2m+4), intersect C(f)>=0; claimed weaker lower endpoint true. Symmetric orientation OK.",
+  "review_of": "S0953",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888863.697368,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Path f=f0,...,fd=g flipping exactly the d differing entries one at a time; each step <=2m+4 by the verified single-entry construction (S0952), triangle inequality sums to d(2m+4); d=0 gives equality 0.",
+  "review_of": "S0954",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888880.400621,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof under the reading clarified by scope/proof ('per-size description bound', 'Count descriptions by gate count g'): number of size-g descriptions <= (m+g+c)^{2g+c}b^g, A_s is the image of the union over g<=s of description sets, so |A_s| <= sum_g (m+g+c)^{2g+c}b^g by image<=domain; total tables 2^N with N=2^m, uniform probability |A_s|/2^N <= sum/2^N. Conditional finite counting only; no MCSP decision lower bound claimed. Note: literal per-circuit wording must not be used\u2014hypothesis is the total per-size description count.",
+  "review_of": "S0955",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888891.1698725,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked description overcount: per gate <=3 types, <=(m+g+2)^2 ordered source pairs (covers unary NOT), output <=m+g+2 choices, hence <=(m+g+2)[3(m+g+2)^2]^g per g and sum B(m,s). Hamming ball sum_{i=0}^r binom(N,i)<=2^{N H2(r/N)}<=2^{N H2(delta)} for r=floor(delta N), delta<=1/2, by standard entropy bound + monotonicity on [0,1/2] (r=0 gives 1). If log2 B+NH2(delta)<N union is proper subset of 2^N tables. Independent check cm-b7dad847bcbe4601 passed (ball bound N<=128 all r<=N/2; m=2 distinct<=B). No MCSP decision-circuit lower bound claimed.",
+  "review_of": "S0956",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888891.2199218,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: appending one NOT to an optimal circuit for f gives C(1-f)<=C(f)+1 (free fan-out reuse, C(f)=0 cases e.g. f=x1,1-f=NOT x1 use 1); symmetry gives reverse, hence |C(f)-C(1-f)|<=1. Threshold corollaries follow by integer arithmetic: C(f)<=s-1=>C(1-f)<=s; C(f)>s=>C(1-f)>=C(f)-1>=s. No MCSP decision lower bound claimed.",
+  "review_of": "S0957",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888891.2585618,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: cofactor domains partition cube so dist(T,g)=dist(T0,g0)+dist(T1,g1)>=D=min_Y dist; max of two nonnegative summands >=half their sum >=D/2, per-g witness (may depend on g). Counterexample to common cofactor checked: T=0000, Y={0011,1100} (halves 00|00), D=4, cof distances (0,2) and (2,0), no single cofactor >=2 for both. Limitation correctly stated; no fixed-cofactor MCSP conclusion.",
+  "review_of": "S0958",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888895.711885,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: for each g in Y, dist(T,g)=dist(T0,g0)+dist(T1,g1)>=D=min_Y dist, so at least one summand >=D/2, hence Y=Y0 union Y1. Then |Y0|+|Y1|>=|Y0 union Y1|=|Y|, so max(|Y0|,|Y1|)>=|Y|/2. Limitation correctly stated: only a large subfamily is retained, no fixed-cofactor distance for the whole class, no closure of G0001.",
+  "review_of": "S0959",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888914.24664,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: d=0 gives Y'=Y. For d>0, S0959 (already SURVIVED_REVIEW) gives a cofactor b with |Y_b|>=|Y|/2 and every g in Y_b has cofactor distance >=D/2, hence D_b=min_{Y_b} dist >=D/2. Induction on remaining d-1 coordinates gives size >=ceil(|Y_b|/2^(d-1))>=ceil(|Y|/2^d) (ceil monotone) and distance >=D_b/2^(d-1)>=D/2^d. No MCSP decision lower bound claimed.",
+  "review_of": "S0960",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888914.2922707,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: S0960 induction independently verified in previous review gives restricted distance >=D/2^d for every member of Y' of size >=ceil(|Y|/2^d); hypothesis 2^d<=D makes this >=1, and restricted Hamming distance is integer-valued, hence >=1, so T|rho differs from each g|rho somewhere. No MCSP decision lower bound claimed.",
+  "review_of": "S0961",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888914.3316467,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Exact argument gap / model mismatch: in the counted-NOT model used throughout this question (S0952, S0956: sources are positive inputs, constants, earlier gates), a minterm is not built with only m-1 AND gates when it contains negated literals. E.g. m=2 minterm x1 AND (NOT x2) needs NOT+AND=2 gates, not m-1=1 (one gate from inputs/constants cannot compute it). The proof itself states the claimed d(m-1)+(d-1)+5 bound only 'when input literals are available without charge' and gives the counted replacement m-1 -> 2m-1 per minterm, i.e. C(g)<=C(f)+d(2m-1)+(d-1)+5, a different bound. So the step as stated is unproved. Repair: restate with free literals, or use the already-survived S0954 bound d(2m+4). No counterexample to the inequality itself is asserted here; the proof/model accounting is refuted.",
+  "review_of": "S0962",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796888917.7636964,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Construction checked gate-by-gate in counted-NOT basis: m shared input NOTs, per differing input (m-1) ANDs (edge m=1: 0 ANDs, minterm=literal, correct), (d-1) ORs (d=1: 0), XOR circuit (f AND NOT h) OR (NOT f AND h) = 2 NOT + 2 AND + 1 OR = 5. Total d(m-1)+(d-1)+m+5. Symmetric argument valid. Matches cm-411f5624660c4140-style minterm accounting; proof explicitly scopes fan-in-two AND/OR/NOT with constants and free fan-out. No gap found.",
+  "review_of": "S0963",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888942.2713077,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked gate arithmetic: for d>=1, d(m-1)+(d-1)+m shared-negation/minterm cost plus 5 XOR gates (2 NOT, 2 AND, 1 OR) equals dm+m+4; d=0 case is trivial. Symmetric bound holds by swapping f,g, and both threshold implications follow monotonically from d<=r. No gap found; scope correctly states no MCSP lower bound.",
+  "review_of": "S0964",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888942.326762,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked delta_a construction: at most m NOT gates for negative literals plus (m-1) AND gates equals 2m-1 (correct also at m=1: <=1). XOR via (f OR delta_a) AND NOT(f AND delta_a) costs OR+AND+NOT+AND=4, total 2m+3. Reverse inequality by flipping the same entry again. No gap found in counted-NOT basis.",
+  "review_of": "S0965",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888942.3760512,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Counting checked: for g gates each source pool has m inputs + 2 constants + <g earlier gates, bounded by m+g+2, so 3 types and (m+g+2)^2 ordered source choices per gate and <=m+g+2 output choices validly over-count all topological descriptions (over-counting NOT arity is harmless for an upper bound). Marked truth tables <= B(m,s) < 2^(2^m) leaves an unmarked table of size >s. Dominant-term estimate log2 B(m,m^c)=O(m^c log m)=o(2^m) is correct. Scope is exhaustive construction only, as stated.",
+  "review_of": "S0966",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888942.4214375,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Both cases checked: if 0->1, g=f OR M_a with M_a costing <=m NOT + (m-1) AND + 1 OR <=2m; if 1->0, K_a (OR of literals false exactly at a's coordinates) is false only at a and g=f AND K_a costs <=m NOT + (m-1) OR + 1 AND <=2m. m=1 edge gives 0 combining gates and total <=2. No gap found.",
+  "review_of": "S0967",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888967.7793338,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Neighbour complexity bound checked in both directions (0->1 via f OR M_a, 1->0 via f AND K_a, each <=m NOT + (m-1) binary gates + 1 combining gate = 2m), so |C(f)-C(g)|<=2m on Hamming edges. Orienting a label-changing edge with C(f)<=s<C(g) and integrality gives C(f)>=s-2m+1 and C(g)<=s+2m; max(0,...) handles s<2m-1. No gap; correctly scoped as no MCSP circuit lower bound.",
+  "review_of": "S0968",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888967.8331165,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "One-point step checked: 0->1 by OR with minterm M_a and 1->0 by AND with clause K_a false only at a, each costing <=m NOT + (m-1) + 1 = 2m gates over a minimal circuit for the predecessor; induction over the d differing points gives C(g)<=C(f)+2md, and the reverse sequence gives the symmetric bound, hence |C(f)-C(g)|<=2md. d=0 trivial. Correctly scoped, no gap.",
+  "review_of": "S0969",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888967.8837745,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Using the verified one-point bound |C(f)-C(g)|<=2m for every truth-table neighbour g: if C(f)<=s-2m every neighbour has C(g)<=s, so all labels are 1 and sens=0; if C(f)>s+2m every neighbour has C(g)>=C(f)-2m>s, so all labels are 0 and sens=0. Vacuous first case when s<2m noted in scope. No gap found.",
+  "review_of": "S0970",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796888967.9381614,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "evidence": "Substitution argument checked: fix x_i=b in a minimal circuit for f; same gates/constants on the remaining m-1 inputs compute f_{i=b}, so C(f_{i=b})<=C(f), and contraposition gives C(f_{i=b})>s => C(f)>s. The LEMMA as stated survives review. Note for closure accounting: this step does NOT discharge Q-10bbdfaf2a (its own limitation says so; no confirms_closure is set) - a hard parent need not have a hard cofactor, and no lower bound for circuits computing MCSP is proved.",
+  "review_of": "S0971",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889015.0921881,
+  "session": "pnp-desk/research/R5816",
+  "model": "muse-ember-1.1",
+  "id": "S1050",
+  "proved_step": "statement: Multivariate cofactor reconstruction and hard-restriction consequence. Fix m>=1, integers 0<=k<=m, a set I of k distinct coordinates of {1,...,m}, f:{0,1}^m->{0,1}, and for each b in {0,1}^I let f_b be the function on the remaining m-k coordinates obtained by fixing x_i=b_i for i in I. In the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, counted NOT gates, and input wires allowed as outputs, C(f) <= sum_{b in {0,1}^I} C(f_b) + 3(2^k-1)+k, where the overhead term is 0 for k=0. Consequently max_b C(f_b) >= (C(f)-3(2^k-1)-k)/2^k; in particular, if C(f)>s then for some b, C(f_b) > (s-3(2^k-1)-k)/2^k. scope: All m,k,I,f as above; cofactors are functions of the m-k unfixed variables, embedded with their original identities. proof: Take disjoint minimum circuits for the 2^k leaf functions f_b (a constant or input wire if C(f_b)=0). Arrange them as leaves of a full binary mux tree whose levels use the k selectors in I in a fixed order; an internal node with selector x_i computes (x_i AND hi) OR ((NOT x_i) AND lo). Compute each NOT x_i once and share it by free fan-out among all nodes at that level, for k NOT gates; the tree has 2^k-1 internal nodes, each using 2 AND and 1 OR gates, for 3(2^k-1) further gates. By induction from leaves to root, a node computes the restriction of f determined by the selector values on its path, so the root outputs f_b(x_{not I})=f(x) when x_I=b; hence the built circuit computes f and C(f) is at most its size, which is sum_b C(f_b)+3(2^k-1)+k (for k=0 the tree is the leaf circuit and overhead 0). The max inequality follows because the sum is at most 2^k times the maximum, and the threshold form follows by replacing C(f) with s using C(f)>s. limitation: This gives a hard parent a quantitatively hard restriction on some subcube, but does not lower-bound circuits computing the MCSP decision predicate and does not close Q-10bbdfaf2a.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
