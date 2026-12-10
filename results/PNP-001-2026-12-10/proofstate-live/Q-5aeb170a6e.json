@@ -503,5 +503,70 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S0030: OPEN_UNPROVEN - no counterexample found; formal proof attempt TIME_CAP: no FINAL (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796890688.10207,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "The mux construction and gate count are an upper bound for the specified implementation. The stated consequence says: 'Hence this construction is polynomial only when 2^k is polynomial ...; for k=omega(log n) ... it is superpolynomial regardless of how small the individual cofactor circuits are'. The bound does not imply the constructed circuit has superpolynomial size: when F is the constant-zero function, every cofactor has a size-0 circuit, and the same function has a size-0 circuit regardless of k. Even if the described full tree is instantiated, its size is only a count of that implementation, not a lower bound. Repair: retain the lemma and replace the consequence by: the displayed construction's stated upper bound can be exponential in k; this provides no lower bound on circuit size, nor a polynomial-size guarantee for arbitrary F when k is large.",
+  "review_of": "S0023",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796890750.1875837,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement and proof. The bottom-up induction is valid: each residual class has well-defined child functions because functional equality is preserved under fixing the next selector bit; aliases compute the common child when the two children agree; otherwise the stated AND/OR mux computes the correct residual. Distinct leaf circuits contribute the stated sum, each non-alias node contributes exactly three counted gates, and at most one shared NOT per selector level contributes t<=k. The bounds A_i<=K_i and K_i<=2^i yield the stated inequalities. For the equality example, distinct prefixes yield distinct residuals by choosing z=0 and y=p0, and every pair of children differs; the exhibited coordinate-wise equality circuit uses 5k gates for equivalences plus k-1 AND gates, hence at most 6k-1 for k>=1. No counterexample or argument gap found. The conclusion correctly limits the residual-count measure to the construction and asserts no arbitrary-circuit lower bound.",
+  "review_of": "S0024",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796890795.269385,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement. For distinct prefixes p,p' of length i, evaluating at z=0^(k-i), y=p0^(k-i) makes the residual for p equal 1 and the residual for p' equal 0, so K_i=2^i. Since every level-i prefix is unique and its two level-(i+1) children are distinct, A_i=2^i. The coordinate equality circuit computes each equivalence with 2 NOT, 2 AND, and 1 OR gates, then combines k tests with k-1 AND gates, totaling 6k-1 counted gates for k>=1. The conclusion correctly restricts the residual count to the chosen order and construction and draws no general lower-bound claim. No counterexample or argument gap found.",
+  "review_of": "S0025",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796890835.9334567,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement and proof. In interleaved order, at positive even levels the residuals are exactly the zero function and the equality function on the remaining pairs; at level 1 there are the two possible current-bit equality tests, while at later odd levels there are those two tests plus the zero residual. The stated separating assignments show these functions are distinct, and the sum 1 + 2k + 2 + 3(k-1) equals 5k. In x-first order, for distinct prefixes p,p', choose z=0^(k-i), y=pz to separate their residuals, giving 2^i. The displayed equality circuit uses 5 gates per coordinate plus k-1 AND gates, totaling 6k-1. No counterexample or argument gap found; the scope correctly limits the conclusion to residual counts in the specified orders.",
+  "review_of": "S0026",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796890887.841887,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement. In x-first order, distinct prefixes p,p' differ at some j; setting y_j=1, all other y bits in the fixed prefix to 0, and all remaining x bits to 0 separates their residuals, giving K_i=2^i. In interleaved order, after each positive number of complete pairs the residual is either constant 1 or the OR on the remaining pairs, yielding two distinct functions; at the first odd level there are two residuals, and at later odd levels constant 1 plus the two distinct current-bit residuals, yielding three. The stated separating assignments establish distinctness, and the total is 1+2k+2+3(k-1)=5k. Each bottom AND and the top OR are threshold gates with the specified unit weights and thresholds. The scope correctly makes no general lower-bound claim. No counterexample or proof gap found.",
+  "review_of": "S0027",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796891024.6947668,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked both order-specific residual counts and the resulting sums. In canonical order, for i<=k each x-prefix yields a distinct nonzero residual, so K_i=2^i and all its classes have distinct children. For i=k+j, the nonzero residuals are indexed by the matching suffix of x, giving K_i=2^(k-j) and A_i=2^(k-j); the zero class is aliased. The sums are (2^(k+1)-1)+(2^k-2)=3*2^k-3. In interleaved order, at level 2j there are exactly zero and the remaining equality residual, with only the latter having distinct children, so A_(2j)=1. At level 2j+1 there are zero and two distinct conditioned equality residuals, each with distinct children, so A_(2j+1)=2. Thus A=3k. Every level has at least one class with distinct children, so t=2k. Substitution into the cited S0024 bound gives 2+3A+t: 2+9*2^k+2k-9 and 2+11k, respectively. No counterexample or gap found in this scoped statement.",
+  "review_of": "S0028",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796891379.9732995,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked all stated levels for k>=1, including k=1. In split order, prefixes through the a variables produce distinct nonempty residuals; after the a variables are fixed, residuals are zero or suffix point indicators, with the j=0 boundary having no zero class and j>=1 admitting it. At each pre-final level, precisely the nonzero point-indicator classes have distinct children, yielding the stated A counts and sum. In interleaved order, completed pairs yield equality on the remaining pairs and, once t>=1, zero; odd levels yield two distinct nonzero conditioned residuals and, once t>=1, zero. Their children give A_(2t)=1 and A_(2t+1)=2, including the final pair where EQ_0 is constant 1. Thus the level totals and 3A+t charges follow. The proof explicitly limits these order-dependent construction costs and notes EQ_k has polynomial-size general circuits, so no general lower-bound inference follows. No gap or counterexample found.",
+  "review_of": "S0029",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796891534.3726778,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "id": "S0031",
+  "proved_step": "statement_start: REPAIR of S0023 consequence. Let F:{0,1}^k\u00d7{0,1}^m\u2192{0,1} have supplied cofactor circuits F_a of sizes s_a, with counted NOT gates.\nstatement_end: The displayed bound may fail to certify polynomial size for large k, but implies no superpolynomial lower bound. No P-versus-NP conclusion follows.\nderivation: A binary mux tree computes F: place each supplied F_a at its leaf and use ((\u00acx)\u2227u)\u2228(x\u2227v) at each internal node. Induction on selector-prefix length proves each node computes its corresponding cofactor, so the root computes F. Each mux uses three gates, and sharing one NOT per selector gives size at most \u03a3_a s_a + 3(2^k\u22121) + k for k\u22651. This is an upper bound for one construction, not a lower bound on minimum circuit size. For example, F\u22610 has size zero for every k, though the displayed bound grows with k. Therefore a large bound only fails to certify a polynomial upper bound; it proves no superpolynomial lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
