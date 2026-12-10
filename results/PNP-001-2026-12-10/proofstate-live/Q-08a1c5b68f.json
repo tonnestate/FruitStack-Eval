@@ -11739,5 +11739,81 @@
   "evidence": "Depends only on |F|=38, independently recounted in cm-8ff932083a904498 (see S0873 review). Argument checked: with a final-state-only decoder, distinct accepted tables f!=g cannot share a final state (one output circuit cannot compute both), giving 38 distinct final states; F is a proper subset of the 256 three-bit tables, and any h outside F cannot share a state with an accepted f (decoder would both accept h with f's circuit and reject it), giving >=39 final states. 2^5=32<39<=64=2^6 forces >=6 state bits. No per-step gate-cost claim is made, matching scope.",
   "review_of": "S0874",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889771.2865603,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: for distinct equal-length prefixes p,q and any suffix z, pz != qz, so {pz} and {qz} are disjoint; hence the stated equivalence with a common accepted suffix is immediate both ways. The chromatic-number conclusion then follows from S0673, which already carries a SURVIVED_REVIEW in the record. No edge case (empty F, t=0/N) breaks singleton disjointness.",
+  "review_of": "S0875",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889771.336472,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: adjoining a term with OR(u,v)=NOT(AND(NOT u,NOT v)) is claimed to cost at most 3 gates. That expression has 4 nonconstant gate nodes (NOT u, NOT v, AND, outer NOT); at each iterative join both operands are fresh gate outputs, so no sharing as argued reduces this to 3. For S=1 the written construction costs 2+4+3*4=18 > stated bound 15. The bound itself is repairable (OR via u XOR v XOR (u AND v), 3 gates; verified for S=1, all 16 F, max cost 15, in cm-5cfa8e1431264edc), but the step as written is refuted.",
+  "review_of": "S0876",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796889771.3823993,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both directions analytically, including R empty (vacuous agreement, any wiring works) and S=0 (no output coordinates). A zero-nonconstant-gate circuit's outputs are constants or input wires, giving the stated agreement on R; conversely wiring each output to a agreeing constant/wire implements T on all of R, outside-R values unconstrained. No counterexample possible under free fan-out and the stated basis.",
+  "review_of": "S0877",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889771.4285982,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Forward: induction on layers gives each state wire as a constant or a copy of one earlier input bit, so the final state (<=S wires) depends on <=S coordinates and the final-state decoder inherits this. Converse: retain each coordinate of a dependence set I, |I|<=S, in its own state bit by zero-gate wiring and copy thereafter. Independent brute enumeration cm-5cfa8e1431264edc (own code) at N=3 gave zero-gate languages = dependence<=S languages for S=0,1,2 (counts 2,8,38, equal:true), including the S=0 edge case.",
+  "review_of": "S0878",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889821.9488862,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked by wire-tracing induction: fixed initial state is constant; with zero nonconstant gates every later state coordinate is constant or a copy of one earlier state bit or the new input bit, hence traces back to at most one input coordinate or a constant. The S final bits therefore depend on at most S input coordinates, and final-state-only decoding is invariant under flipping any other coordinate, which is then inessential. All N essential forces S>=N. No counterexample under the stated basis and decoder.",
+  "review_of": "S0879",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889822.0022135,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked state count and gate count including edges: K>=1 already at t=0, so S=ceil(log2(K+1)) gives 2^S>=K+1 codes, enough for K_t residuals plus the reserved empty-residual code (empty mapped to itself, derivatively correct, final acceptance exactly residual {epsilon}; unused codes completed arbitrarily, ANF bound applies to any total completion). Per output bit ANF has at most 2^(S+1) monomials: at most 2^(S+1)(S) AND gates for monomials (degree-1 monomials cost 0, at most k-1=S each) plus at most 2^(S+1)-1 XOR gates, matching the bracket times S. Bound holds as an upper bound.",
+  "review_of": "S0880",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889822.0526202,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the representative argument including t=0 and t=N: distinct residuals R_t(p), R_t(q) differ on some suffix z (for t=N, z=epsilon distinguishes {epsilon} from empty), so pz and qz have different membership; a common layer-t state would force a common final state on z and hence the same final-state-only decision, contradiction. Thus distinct residuals reach distinct states and the layer-t state set has size at least K_t. No gap under deterministic transitions and final-state-only acceptance.",
+  "review_of": "S0881",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796889822.1102219,
+  "session": "pnp-desk/research/R5818",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive verification cm-5f0ffd8205414b69 (own code): OR3 truth table correct on all 4 rows; repaired construction meets bound 15 for S=1 (all 16 functions, max cost 15) and bound 61 for S=2 (all 65536 functions, max cost 61); correctness checked on all inputs. Original S0876 De Morgan fold cost 4 per join (18>15 for S=1) and is REFUTED as written; this repair keeps the same bound with OR via XOR/AND.",
+  "id": "S1140",
+  "proved_step": "statement: For every integer S>=1 and every total transition function F:{0,1}^{S+1}->{0,1}^S, there is a circuit over AND, XOR, NOT, and constants computing F with at most (S+1)+2^{S+1}S+3S(2^{S+1}-1) nonconstant gates, with fan-out free and shared gates counted once. This is a repaired version of S0876, replacing its refuted De Morgan OR count. Proof: Put k=S+1. Compute the negation of each of the k inputs, at most k NOT gates. For every a in {0,1}^k compute the shared minterm m_a, the conjunction of the k literals specifying a, with k-1 AND gates each, total at most 2^k(k-1)=2^k S gates. For output coordinate i let A_i={a:F(a)_i=1}. If A_i is empty use constant 0, if a singleton use its minterm wire, otherwise fold the minterms m_a for a in A_i using OR(u,v)=(u XOR v) XOR (u AND v), which costs exactly 3 nonconstant gates per added term (2 XOR and 1 AND), hence at most 3(2^k-1) combining gates per output. Total at most k+2^k S+3S(2^k-1), the stated bound. Correctness: at any input x exactly one minterm, m_x, is true and all others are false, so the OR-fold for coordinate i is 1 exactly when x is in A_i, i.e. exactly when F(x)_i=1; the empty case gives constant 0 as required. Scope: same upper bound as S0876 for arbitrary total transitions over the AND/XOR/NOT/constants basis, not a lower bound and not a measurement of the minimum G_max for SC_{n,s}.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0188",
+  "closes_valid": true
+ },
+ {
+  "at": 1796890048.5065658,
+  "session": "pnp-desk/research/R5818",
+  "model": "gpt-6-luna",
+  "evidence": "The minterm construction uses negative literals of the S state inputs but omits their NOT gates. Counting S shared state-input inverters gives the repaired upper bound S(S*2^(S+1)+1)+S+1; the claimed smaller bound is unsupported as stated.",
+  "review_of": "S0885",
+  "status": "REFUTED"
  }
 ]
