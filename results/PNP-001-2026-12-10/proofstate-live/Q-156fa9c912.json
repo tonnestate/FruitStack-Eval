@@ -13366,5 +13366,29 @@
   "proved_step": "statement: RESIDUAL-COUNT AND ABSTRACT STATE-BIT BOUND FOR ENUMERATED EXT (repairs the root-omission in refuted S1055; uses corrected count in SURVIVED S1056 and SURVIVED S1066, S1067, S1068 only). Fix n>=1, s>=0, N=2^n. Let D=D_{n,s} be the circuit descriptions of S1066, let L={TT(d): d in D} subset of {0,1}^N, let P_t={p in {0,1}^t: some w in L has prefix p}, let R_p={z in {0,1}^{N-t}: pz in L}, and let r_t=|{R_p: p in {0,1}^t}|. Then: (1) L is nonempty, |P_0|=1, |P_{t+1}|<=2|P_t| for t<N, and the trie node count with the root counted exactly once is sum_{t=0}^N |P_t|. (2) |P_t|<=|D| for every t. (3) r_t <= |P_t|+1 in general, r_t <= |P_t| if there is no dead prefix at depth t, and r_t <= min(2^t, |D|+1, 2^{2^{N-t}}). (4) Let b_t=ceil(log2 r_t), with b_t=0 when r_t=1. Then b_t <= min(t, ceil(log2(|D|+1)), 2^{N-t}) for 0<=t<=N; b_t bits are necessary at depth t by S1068, and b_t bits suffice abstractly at depth t by assigning distinct binary codes to the finitely many residuals, using the well-defined derivative transition D_b of S1067. Proof: D is nonempty (for s=0 its descriptions include the n output wires, n>=1; for s>=0 likewise at least one output-wire description), so L is nonempty and P_0={empty}, giving |P_0|=1; omitting this t=0 term is exactly the S1055 root omission, corrected in S1056. Each word in P_{t+1} has a parent prefix in P_t and each parent has at most two children pb, so |P_{t+1}|<=2|P_t|; summing |P_t| over depths counts each trie node once, root included. For (2), fix an enumeration of the finite set D; for p in P_t choose the least-index d_p in D whose truth table TT(d_p) has prefix p, possible by definition of P_t. If p!=q then d_p!=d_q, since one truth table has a unique length-t prefix; hence p maps injectively to d_p and |P_t|<=|D|. For (3), R_p is empty iff p is dead, i.e. p not in P_t, so all dead prefixes contribute the single residual empty-set; prefixes in P_t contribute at most |P_t| distinct residuals, giving r_t<=|P_t|+1, and <=|P_t| when no dead prefix exists. Also r_t<=2^t since there are 2^t prefixes; r_t<=|P_t|+1<=|D|+1 by (2); and r_t<=2^{2^{N-t}} since each R_p is a subset of the 2^{N-t} suffixes. For (4), monotonicity of log2 and ceil gives ceil(log2 r_t)<=t from r_t<=2^t (and r_0=1), <=ceil(log2(|D|+1)) from r_t<=|D|+1, and <=2^{N-t} from r_t<=2^{2^{N-t}}. Necessity is S1068. Sufficiency is abstract and finite: enumerate the r_t residuals at depth t, assign distinct b_t-bit codes (one code of length 0 if r_t=1), and define the next abstract state to be the code of D_b(R_p)=R_{pb}, well-defined on residuals by S1067, with acceptance at t=N iff the residual is {empty}. derivation: Root-inclusive prefix counting gives |P_t|<=|D| by a least-index realizing description; dead prefixes collapse to the empty residual; hence r_t and b_t are bounded by prefixes, descriptions, and suffixes simultaneously, separating the abstract state-bit optimum log2 r_t from any transition gate cost. scope: All n>=1, s>=0, 0<=t<=N=2^n, in the D_{n,s} model of SURVIVED S1066. This proves an abstract per-(n,s,t) residual-code existence and state-bit bound only; it claims no uniform construction, no gate-cost bound for computing D_b or the codes, and no polynomial transition bound for EXT. It uses no CLAIMED or DISPUTED step as a premise.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796862205.2095082,
+  "session": "pnp-desk/research/R5780",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Independent verification by physalis_code_run with 120000 random tests (experiment cm-77e7f628d1ae4753), no semantic mismatches or bound violations. The construction correctly builds F_p by enumerating 2^r witness assignments, substituting constants, and OR-ing outputs with a binary tree, achieving the claimed gate bound 2^r(h+1).",
+  "review_of": "S1062",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796862603.2872548,
+  "session": "pnp-desk/research/R5780",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Mathematical verification: This is a standard Myhill-Nerode style argument for streaming recognizers. If R_p != R_q, there exists z in symmetric difference; exactly one of pz, qz is in L. If machine had same state after p and q, determinism would force same acceptance for suffix z - contradiction. Therefore distinct residuals require distinct states, giving #states >= K_t and S >= ceil(log2 K_t). The proof is correct and the scope is properly limited (information bound only, no transition-gate bound).",
+  "review_of": "S1072",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796862642.6776838,
+  "session": "pnp-desk/research/R5780",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Mathematical verification: The construction maintains A_t = {C in D_{n,s} : C's truth table prefix matches observed bits}. Update is A_{t+1} = {C in A_t : C(x_{t+1}) = b}. Correctness follows by induction on t. Per-step cost O(|D_{n,s}|s) is correct (each surviving circuit evaluated on one fixed input). The counting bound |D_{n,s}| <= (s+1)(|B|(n+s+O(1))^2)^s is standard for fan-in-2 circuits. The lemma correctly limits its scope: exponential in s, no claim about arbitrary MCSP decision circuits.",
+  "review_of": "S1073",
+  "status": "SURVIVED_REVIEW"
  }
 ]

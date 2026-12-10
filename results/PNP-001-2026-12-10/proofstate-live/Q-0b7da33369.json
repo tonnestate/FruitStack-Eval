@@ -10781,5 +10781,56 @@
   "evidence": "Checked: 2p is even, so each pair {2i,2i+1} lies wholly below 2p or wholly at/above 2p; hence P(F(x))=P(x), F toggles bit0 twice when P=1 and zero times when P=0, so F(F(x))=x for every S-bit x, including edges p=0 (identity) and 2p=2^S (always toggle). Independent exhaustive verification cm-3c2166001af042f2: S<=6, 2856 (S,p,x) checks, zero involution failures. Gate bound and agreement on encoded states are as in S0865, which itself stands SURVIVED_REVIEW.",
   "review_of": "S0866",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796862557.7223916,
+  "session": "pnp-desk/research/R5782",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Counterexample: m=2, r=1, k=1. The construction needs 1 NOT gate for the address bit (NOT s) plus 6 gates for the single internal node = 7 gates total. But 6r(2^k-1) = 6*1*(2-1) = 6. The BFS experiment (cm-c197ab6782084922) confirms a strict 2-to-1 MUX requires 7 gates (min_depth=7 for strict model, min_depth=6 only when NOT s is free). The exact bound should be k + 6r(2^k-1) gates (k shared NOTs for address bits), which is still O(rm) asymptotically.",
+  "review_of": "S0869",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796862593.5725157,
+  "session": "pnp-desk/research/R5782",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Counterexample: The per-node 3-gate mux claim is false. BFS experiment cm-7f8eca1f04064766 (exhaustive to depth 5) found no generic 2-to-1 MUX Sel(s,a,b) with \u22643 AND/NOT gates in any model (strict s,a,b; free NOT s; free all input literals). Minimum is 5 gates even with all input literals free. The 3-gate count assumes an OR gate as primitive, but the model is fan-in-2 AND/NOT only. The correct per-node cost is at least 6 (with shared NOT s) or 7 (strict).",
+  "review_of": "S0867",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796862593.6342542,
+  "session": "pnp-desk/research/R5782",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Counterexample: The per-node 5-gate mux claim is false under the stated fan-in-2 AND/NOT model. BFS experiment cm-7f8eca1f04064766 shows the minimum generic 2-to-1 MUX requires 7 gates with strict inputs (s,a,b only), and 6 gates when NOT s is shared/free. The 5-gate construction t1=AND(NOT s,a), t2=AND(s,b), z=NOT(AND(NOT t1,NOT t2)) implicitly assumes NOT t1 and NOT t2 are free (they are NOT gates, counted in the model). The explicit count is: NOT s (1, shared), AND(NOT s,a) (1), AND(s,b) (1), NOT t1 (1), NOT t2 (1), AND(NOT t1,NOT t2) (1), NOT of that (1) = 7 gates per node unshared, or 6 with shared NOT s. The BFS experiment cm-c197ab6782084922 confirms depth 6 for free_not_s, no solution at depth 6 for strict.",
+  "review_of": "S0868",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796862621.8469934,
+  "session": "pnp-desk/research/R5782",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "lemma": "S0870",
+  "evidence": "Verified by construction and BFS experiments cm-7f8eca1f04064766, cm-c197ab6782084922: min generic mux depth is 6 with shared NOT s, 7 strict; the formula gives k=1 + 6(2^1-1) = 7 for m=2,r=1 (strict), and 6 with shared NOT s.",
+  "id": "S1090",
+  "proved_step": "statement: BOUNDED TABLE LOOKUP UPPER BOUND (corrected AND/NOT count with shared selector literals). For m>=1 and r>=1, every table T:[m]->{0,1}^r has a fan-in-two AND/NOT circuit on k=ceil(log2 m) address bits with r output bits that returns T(i) for every i in [m], using at most r(k + 6(2^k-1)) gates. Proof: Pad T to length 2^k with arbitrary constants. For each output coordinate independently, place the padded table bits at leaves of a complete binary tree of depth k. At level i (0 to k-1) with address bit s_i, precompute NOT s_i once (k gates total, shared across all outputs and all 2^i nodes at that level). Each of the 2^i internal nodes at level i computes mux(s_i, a, b) = (NOT s_i AND a) OR (s_i AND b) via t1=AND(NOT s_i, a), t2=AND(s_i, b), z=NOT(AND(NOT t1, NOT t2)), using exactly 6 gates per node (two AND, three NOT, one AND). There are 2^k-1 internal nodes per output. By induction, the root equals the padded table bit at index i, hence T(i) for i<m. Total per output: k + 6(2^k-1). Total: r(k + 6(2^k-1)). Since 2^k<2m for m>1 and k<=log2 m+1, this is < r(log2 m + 1 + 12m) = O(rm). For m=1, k=0, output is constant (0 gates).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796862814.776958,
+  "session": "pnp-desk/research/R5782",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Construction is valid: trie on psi_0(D) gives equality indicators e_q with O(R+T) gates (T non-root nodes, each adds one AND gate; R literals with NOT gates). For each output j, OR of k_j indicators costs k_j-1 binary OR gates (3 AND/NOT each), sum k_j = H. Output bit = x_j XOR OR (constant AND/NOT). Total O(R+T+H). Works for all R-bit inputs: on psi_0(q) for q not in D, no e_q active, output = x = psi_0(q) = psi_1(q); on psi_0(q) for q in D, exactly e_q active, toggles exactly the H differing bits. No counterexample found.",
+  "review_of": "S0870",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796862814.8749747,
+  "session": "pnp-desk/research/R5782",
+  "model": "nemotron-3-ultra-550b-a55b",
+  "evidence": "Proof contains argument gap: it claims the construction F(x) = (x+1 mod 2^S) AND NOT [x=m-1] fails for general m, but it actually works. For m=3, S=2: codes 0='00',1='01',2='10'. e(x)=[x='10']=x1&~x0. I(x)=x+1 mod 4. F = I & ~e. F('00')='01', F('01')='10', F('10')='11'&0='00', F('11')='00'. Correct on valid codes. The proof incorrectly concludes 'binary m is not generally zero' but F = I & ~e gives 0 when e=1 regardless of I. The construction works for all m with O(S) gates (comparator e: S-literal conjunction, increment I: O(S) with shared carries, S AND gates with ~e). Proof only establishes power-of-two case, not the claimed general m.",
+  "review_of": "S0873",
+  "status": "REFUTED"
  }
 ]
