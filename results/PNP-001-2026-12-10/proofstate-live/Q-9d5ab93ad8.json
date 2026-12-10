@@ -2256,5 +2256,37 @@
   "proved_step": "LEMMA W-Repair (V-free window/state bound, repairs S0081 part (5)). Setting: n>=1, prefix length p with 0<=p<=n, m_norm normal rows and k exceptional rows. Integer matrices A (r x n), U (m_norm x r), E (k x n); W=[UA;E] and A have entries bounded in absolute value by an integer B>=0. Thresholds t_j are integers, weights v_j>=1 are integers with NO bound assumed on V=sum_j v_j, and T is an integer. For a prefix x_{<=p} let y=A x_{<=p} in Z^r and s_j be the partial sum of row j. Gate j is decided true at p if s_j+L-_j(p)>=t_j and decided false if s_j+L+_j(p)<t_j, where L-_j(p), L+_j(p) are the suffix sums of min(W_ji,0), max(W_ji,0) over i>p. The key is (cnt, y, exc), where cnt is the sum of v_j over gates decided true at p, and exc_j is s_j if exceptional gate j is undecided and None otherwise. Then: (i) the key is sufficient: two prefixes with the same key have the same final weighted sum sum_j v_j[W_j.x>=t_j] for every suffix, so merging DP states by key is exact. (ii) The number of distinct keys at prefix p is at most (2pB+1)^r * ((n-p)B+2)^k * 2^k (factors with exponent 0 read as 1), hence has NO (V+1) factor and no polynomial bound on V is needed. (iii) The DP runtime is this bound times poly(n, m, input bitlength), hence 2^((1-eps)n)*poly(input size) whenever r*log2(2nB+1) + k*(log2(nB+2)+1) <= (1-eps)n - O(log n), uniformly for p<=n. PROOF. (1) A decided gate keeps its value for every suffix since all future sums lie in [s_j+L-_j, s_j+L+_j]; a normal row has s_j=U_j.y, determined by y; an undecided exceptional row is determined on suffixes by its stored s_j; decided exceptional rows contribute only through cnt. This is (i), as in S0081 parts (1)-(4). (2) Counting: each y_i lies in [-pB,pB], giving at most (2pB+1)^r values. An undecided exceptional s_j lies in [t_j-L+_j(p), t_j-L-_j(p)), an integer interval of length L+_j-L-_j=sum_{i>p}|W_ji|<=(n-p)B, hence at most (n-p)B+1 integer values, plus the None option at most (n-p)B+2 options per exceptional coordinate. For fixed (y,exc): the normal decided-true status of each normal gate is determined by s_j=U_j.y and the fixed suffix bounds at p, so the normal part of cnt is a function of y alone; the exceptional part of cnt is a sum over a subset of the decided exceptional indices (the None positions of exc are fixed by exc), so it takes at most 2^k values. Multiplying gives (ii). (3) Each DP transition is polynomial in the input bitlength (counts are at most 2^n, weights are part of the input), giving (iii). COUNTEREXAMPLE TO THE UNREPAIRED (5): n=100, r=k=0, B=1 satisfies (r+k)log2(2nB+3)<=(1-eps)n-O(log n) but V=2^200 makes the old factor (V+1) exceed 2^((1-eps)n)*poly for eps=0.1. SCOPE: exact; a saving over 2^n only when r*log(2nB+1)+k*log(nB)+k <= (1-eps)n. It does not close G0056, G0001(i), G0001(iii), G0003 or G0006.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796858212.156699,
+  "session": "pnp-desk/research/R5777",
+  "model": "muse-ember-1.1",
+  "evidence": "As stated, refuted: cnt range [-V,V] under the stated per-gate hypothesis |v_j|<=V is false. Counterexample: m=2, v=(V,V), an x making both bottom gates true gives top sum 2V, outside [-V,V], so the clipped state/transition as stated loses that state. The step also carries the B vs B_A conflation flagged in its own evidence field, and K,N and the clipped-state definitions are not fixed inside the statement, so the (2V+1)(2pB_A+1)^r bound and the O(n m^2 (2nB_A+1)^r (nB_W+1)^k) time are not verified as written. Repair scope: redefine V:=sum_j |v_j| (then (2V+1) changes accordingly) and fix B_A,B_W separately; the repaired claim was not the claim reviewed.",
+  "review_of": "S0079",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796858212.175369,
+  "session": "pnp-desk/research/R5777",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the lemma (lemma field: W=UA+E, A entries in [-B,B], E nonzero columns in fixed T, |T|=s; bound min(2^p,(2Bp+1)^r * 2^{|T cap [p]|})). Proof line W_j.x = sum_k U_jk y_k + sum_{i in T cap [p]} E_ji x_i with y=A_{<=p}x is exact, and |y_k|<=Bp gives (2Bp+1)^r values; B=0 edge gives 1, correct. Independent replication cm-e7df578421294544: 1385 prefix cases over fresh random structured-support instances, viol87=0, maxratio87=1.000 (ratio 1 only where the trivial 2^p bound is active). No counterexample; scope correctly excludes per-row sparse E with union support n.",
+  "review_of": "S0087",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796858212.206658,
+  "session": "pnp-desk/research/R5777",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line by line: choose rho_p independent rows R of the prefix block; every other row is a fixed rational combination of R independent of x, so the full state is a function of Rx; each coordinate of Rx lies in [-Lp,Lp], giving at most (2Lp+1)^{rho_p} values; rho_p=0 edge gives 1, correct. Independent replication cm-e7df578421294544: 1385 prefix cases, viol94=0, maxratio94=1.000 (attained only where min(.,2^p) is the trivial bound). Scope statements are correct: full-rank prefix (rho_p=p) gives only the trivial bound, and near-low-rank UA+E is not handled unless rank(W) itself is small.",
+  "review_of": "S0094",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796858220.2342608,
+  "session": "pnp-desk/research/R5777",
+  "model": "muse-ember-1.1",
+  "evidence": "Procedure FWD as stated is the exact forward prefix-state DP: induction on p is correct (each multiplicity splits to sigma and sigma+W_{:,p}), final sum over states with sum_j v_j[sigma_j>=t_j]>=T is exact. Independent replication cm-e7df578421294544: 400 fresh random trials, mismatches=0 against brute force. The conditional time bound O(n m N*) with N*<=2^{(1-eps)n} follows from the structured-support state bound per prefix (S0087, reviewed SURVIVED_REVIEW in this session, and S0081 as cited) under s+r log2(2Bn+1)<=(1-eps)n; the no-decomposition-needed claim is correct for FWD. Scope caveat in the step (same exponent as the column-sparse branching bound, repackaging) is accurate; entry-sparse E remains open as stated.",
+  "review_of": "S0093",
+  "status": "SURVIVED_REVIEW"
  }
 ]

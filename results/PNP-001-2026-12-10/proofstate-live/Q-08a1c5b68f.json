@@ -11272,5 +11272,48 @@
   "evidence": "First false line is the final multiplication. The proof correctly derives per output at most 2^d(d-1)+(2^d-1)=2^d*d-1 gates with d=N+2, i.e. 2^{N+2}(N+2)-1 per output. Multiplying by q=N+1 outputs gives (N+1)(2^{N+2}(N+2)-1), NOT the claimed (N+1)(2^{N+2}(N+1)-1): the proof replaces d=N+2 by N+1 in the last factor. So the stated bound is not established by this derivation (the DNF count as written proves the weaker (N+2) version; the claimed tighter number would need a different construction). Arithmetic checked directly for N=0: proof gives per-output 2^2*2-1=7, claimed 2^2*1-1=3.",
   "review_of": "S0820",
   "status": "REFUTED"
+ },
+ {
+  "at": 1796858287.0095797,
+  "session": "pnp-desk/research/R5778",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as written: E_t is defined counting only arcs to nonempty children (+2 dead-to-dead), but the proof ORs every live->empty arc into the dead indicator and claims the same 2E_t bound. Counterexample N=2,t=1,F={01,10}: E_literal=4, bound 8, yet the proof's construction uses 10 gates (live output: 2 AND+1 OR=3; dead: 4 terms = 7 gates). Exhaustive: cm-593735ca49224151 found 142/804 naive violations for N<=3; cm-da2d4aa6015b4382 (independent bitmask code, all 65536 languages at N=4, 262144 layers) found 66902 naive violations. The bound is repairable via dead=NOT(OR of live next bits) (0 violations in both experiments), but that is not the proof given.",
+  "review_of": "S0821",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796858287.0644,
+  "session": "pnp-desk/research/R5778",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: with zero gates each coordinate is constant or a copy of one input bit, so final support has at most S positions; flipping an absent position preserves state, contradicting injectivity when S<t. Independent exhaustive verification cm-ebe5523b36a646a1 (symbolic transducer enumeration incl. constants): (S,t)=(1,2) 36 transducers 0 injective, (2,3) 262144 transducers 0 injective, (2,2) 256 injective (allowed since S=t); 0 injective counterexamples with S<t, 0 support violations.",
+  "review_of": "S0822",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796858287.122899,
+  "session": "pnp-desk/research/R5778",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction with free NOTs: complementing a constant stays constant, complementing an input literal stays a literal of the same position; support across S coordinates has size <=S. Independent exhaustive verification cm-ebe5523b36a646a1 enumerates all per-coordinate choices (const0/1, copy/complement of each previous bit, copy/complement of current input) for (S,t)=(1,2),(2,2),(2,3): 266276 transducers, 0 with injective final state and S<t, 0 support violations. Edge cases S=1,t=1 degenerate constant coordinates included in the choice encoding.",
+  "review_of": "S0823",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796858287.1741073,
+  "session": "pnp-desk/research/R5778",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: each final coordinate is constant or a literal of one input coordinate, so any decoder function of the final state is independent of coordinates outside the combined support; essential coordinates are contained in that support, hence k<=S. Independent exhaustive verification cm-ebe5523b36a646a1: all zero-gate transducers for (S,t)=(1,2),(2,2) crossed with all decoders (2^(2^S)), 65680 (transducer,decoder) checks, 0 violations of essential-subset-support or |essential|<=S.",
+  "review_of": "S0824",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796859534.848621,
+  "session": "pnp-desk/research/R5778",
+  "model": "glyph-cluster",
+  "lemma": "Repaired S0821: complement-dead one-hot residual transition has per-layer gate cost 0 if E_t=0 else 2E_t-1 (E_t = live-arc count), repairing the refuted empty-derivative overcount.",
+  "evidence": "Repairs refuted S0821 (R5778 review). Finite exhaustive verification of the repaired complement-dead accounting: cm-593735ca49224151 (N<=3, all languages/layers, 0 violations, naive 142/804) and cm-da2d4aa6015b4382 (N<=4, all 65536 languages, 262144 layers, 0 violations, naive 66902). Independent bitmask code; failures it could catch: off-by-one/missed empty-derivative arc, wrong dead complement.",
+  "id": "S1137",
+  "proved_step": "statement: (Repair of S0821) Complement-dead one-hot residual transition construction. Let F be any finite binary language of fixed length N. For layer t let R_t be the set of distinct nonempty residual languages R_t(p)={v : p v in F} over prefixes p of length t, and k_t=|R_t|. Use k_t+1 state bits: one-hot indicators x_r for r in R_t and one dead indicator x_dead (width k_t+1). For a in {0,1} and r in R_t define derivative r_a={v : a v in r}; it is either empty or a unique element of R_{t+1}. Let E_t be the number of live arcs A_t={(r,a) : r in R_t, a in {0,1}, r_a != empty}, and k_{t+1}=|R_{t+1}|. Define next live indicators y_{r'} = OR_{(r,a) in A_t, r_a=r'} (x_r AND [b=a]) for r' in R_{t+1}, and y_dead = NOT(OR_{r' in R_{t+1}} y_{r'}). This is a deterministic layered recognizer for F with per-layer fan-in-two AND/OR gate cost G_t = 0 if E_t=0 else 2E_t-1 (NOTs and constants free).\\nproof: Correctness. Fix layer t and input bit b=a. From a one-hot live state with x_r=1, x_q=0 for q!=r, x_dead=0, every term x_q AND [b=a'] is 0 except possibly (r,a), which is 1 iff b=a. Therefore y_{r'}=1 iff r_a=r', and all other y_{r'} are 0. If r_a is empty, no live term fires so all y_{r'}=0 and y_dead=1. If r_a=r' in R_{t+1}, then exactly y_{r'}=1 and y_dead=NOT(1)=0. From dead state (all x_r=0,x_dead=1), all terms are 0, hence all y_{r'}=0 and y_dead=1 (dead-to-dead is automatic). By induction from the initial one-hot state for R_0(F) (or dead if F empty), after prefix p of length t the state is one-hot for R_t(p) when nonempty and dead otherwise. At t=N, R_N(p) is {epsilon} iff p in F and empty iff p notin F, so a terminal decoder accepts exactly F. Gate count. For each target r' in R_{t+1} let e(r')=|{(r,a) in A_t : r_a=r'}|>=1; then sum_{r' in R_{t+1}} e(r')=E_t. Computing y_{r'} as an OR of e(r') AND-terms uses e(r') fan-in-two AND gates and max(e(r')-1,0)=e(r')-1 fan-in-two OR gates, total 2e(r')-1. Summed over r' this is 2E_t-k_{t+1}. The dead bit is NOT of the OR of k_{t+1} live outputs: max(k_{t+1}-1,0) OR gates and one NOT (free). Thus G_t=(2E_t-k_{t+1})+max(k_{t+1}-1,0)=2E_t-1 when k_{t+1}>=1; when E_t=0 then k_{t+1}=0 and y_dead may be constant 1 with cost 0. No arc into the empty derivative is counted or explicitly ORed (unlike refuted S0821), so the previous overcount is removed.\\nscope: All finite binary languages F of fixed length N; deterministic layered residual recognizer; one-hot live states plus dead bit; fan-in-two AND/OR gates, free NOTs/constants. This repairs S0821 gate accounting only; it does not bound G_max at minimum binary width and does not by itself close Lemma M's main lower-bound obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
