@@ -12038,5 +12038,77 @@
   "kind": "LEMMA",
   "closes": "Q-08a1c5b68f",
   "closes_valid": true
+ },
+ {
+  "at": 1796933537.9385114,
+  "session": "pnp-desk/research/R5881",
+  "model": "gpt-6-luna",
+  "id": "S1150",
+  "proved_step": "statement: Residual-language state characterization. Let F be any subset of {0,1}^N. For 0 <= t <= N and each length-t prefix p, define R_p = {z in {0,1}^{N-t} : pz is in F}. A deterministic layered streaming recognizer whose final output depends only on its final state must assign different layer-t states to any p,q with R_p != R_q. Conversely, one state per distinct R_p at each layer suffices to recognize F. Proof: If R_p != R_q, choose z in their symmetric difference. Equal states after p and q would, by determinism, yield equal final states after z and hence equal outputs, although exactly one of pz,qz is in F. For sufficiency, use residuals as states and transition R_p on bit b to R_pb. This is well-defined because R_p = R_q implies R_pb = R_qb for each b, directly by the definition of residual. At layer N, accept exactly the residual containing the empty string. Thus the exact minimum number of layer-t states is the number of distinct residual languages at that layer. Scope: final-state recognition of finite binary languages only; no transition-gate or witness-decoder bound is asserted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796934402.4315464,
+  "session": "pnp-desk/research/R5882",
+  "model": "gpt-6-luna",
+  "evidence": "Exact exhaustive lab computation cm-700500a3518c4731; independent claim submission requested below. This finite result corrects the proposed complete-graph strengthening but does not imply an update-gate or asymptotic lower bound.",
+  "id": "S1151",
+  "proved_step": "Finite SC_{3,1} cut-1 construction: Let F be the set of truth tables of 3-input circuits with constants, literals, and at most one binary Boolean gate. At cut t=1, the continuation-conflict graph has two vertices (prefixes 0 and 1) and no edge. Proof: exhaustive construction evaluates all 16 binary Boolean operations on every ordered pair from the five initial wires (0, 1, x_0, x_1, x_2), and includes the initial wires; the exact run reports |F|=38, two live prefixes, and one nonedge. Thus no accepted truth table with prefix 0 and one with prefix 1 share a suffix. The graph is edgeless, so its chromatic number is 1, while full-search injectivity still requires distinct states for the two live prefixes. Scope: this specific finite circuit family and cut only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796934486.1552062,
+  "session": "pnp-desk/research/R5882",
+  "model": "gpt-6-luna",
+  "evidence": "Direct counting proof under the binding full SEARCH semantics in PNP-001-LEMMA-M-EXPERIMENT-2026-11-21.md, page 2. No asymptotic claim beyond the stated per-layer bound.",
+  "id": "S1152",
+  "proved_step": "Layer storage bound under full SEARCH semantics. Let P_t be the live length-t prefixes, with |P_t|=L_t, and suppose at least one length-t prefix is dead. If a deterministic streaming transducer assigns distinct states to all live prefixes and a state to every dead prefix that is distinct from every live-prefix state, then it has at least L_t+1 states at layer t, hence at least ceil(log2(L_t+1)) state bits. Proof: the L_t live prefixes occupy L_t distinct states by the stipulated full SEARCH semantics. Choose any dead prefix; its state is separate from all those L_t states by the stipulated live/dead separation. Thus the image of the layer's prefixes contains at least L_t+1 states. A machine with S_t bits has at most 2^{S_t} states, so 2^{S_t} >= L_t+1 and S_t >= ceil(log2(L_t+1)). This is only a storage bound and implies no update-gate or decoder-cost lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796934759.3479898,
+  "session": "pnp-desk/research/R5883",
+  "model": "gpt-6-luna",
+  "id": "S1153",
+  "proved_step": "statement: For a deterministic layered streaming transducer with a fixed initial state of S bits and zero nonconstant transition gates, after reading t input bits each state coordinate is either one of those t input bits or a constant. Hence the number of distinct states reachable on length-t prefixes is at most (t+2)^S. Proof: Induct on t. Initially each coordinate is fixed, hence constant. On each update, zero gates imply every output is a previous state coordinate, the newly read bit, or a constant. Substitution preserves the property that each coordinate is one of the bits read so far or a constant. There are t+2 possible functions for each coordinate (the t projections and two constants), so at most (t+2)^S resulting state vectors. Consequently, if a machine must assign distinct states to all L_t live prefixes, then L_t <= (t+2)^S.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796934827.3382938,
+  "session": "pnp-desk/research/R5883",
+  "model": "gpt-6-luna",
+  "id": "S1154",
+  "proved_step": "statement: For every deterministic layered streaming transducer with a fixed initial state of S bits and zero nonconstant transition gates in the basis AND, XOR, NOT, constants, after t updates each state coordinate, as a function of the t-bit prefix, is either constant 0, constant 1, or one of the t coordinate projections. Therefore the number of distinct reachable state vectors is at most (t+2)^S. Proof: At t=0 every coordinate is fixed, hence constant. Suppose the assertion holds at layer t. A zero-gate transition output is a wire from the old state, the newly read bit, or a constant. Copying an old coordinate preserves its projection or constant function; copying the new input gives the newest projection; a constant wire gives a constant function. Induction proves the coordinate claim. There are t+2 possible functions per coordinate, so at most (t+2)^S tuples of coordinate functions and hence reachable state vectors. This does not imply a live-prefix lower bound without an additional injectivity premise, which the general Lemma M decoder model does not impose.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796934887.1444333,
+  "session": "pnp-desk/research/R5882",
+  "model": "gpt-6-luna",
+  "evidence": "By induction, after t updates the first t coordinates equal the t-bit prefix and the rest are zero. The update only copies state wires and routes the new input bit to coordinate t+1, so it uses no AND/XOR/NOT gates. At t=N the state is the entire stream, making the stated decoder definition correct on every stream. Independent finite replication cm-c8daccd7715e4bb2 checked the wiring on all inputs for N=1..8; the proof is the general coordinate induction. This is only the S=N endpoint, explicitly designated trivial by the binding spec.",
+  "id": "S1155",
+  "proved_step": "Raw-prefix transducer at S=N. Let F be any subset of {0,1}^N, and let each f in F have a prescribed valid witness w(f). There is a deterministic layered full-SEARCH transducer with N state bits, zero nonconstant transition gates at every layer, and a final decoder correct on all 2^N streams. At layer t, encode prefix p in the first t coordinates and zeros in the remaining N-t coordinates. On reading b, shift the active prefix coordinates one position as needed and place b in the next coordinate; this is pure wiring (equivalently, use a fixed-position layout that writes b to coordinate t+1 and leaves other coordinates unchanged). Distinct prefixes of the same length have distinct encodings, so live prefixes are pairwise distinct and dead prefixes do not collide with live ones. At t=N the state is exactly the input stream f; define the decoder to output w(f) for f in F and reject for f not in F. This construction has S=N, G_max=0, with no bound on decoder cost D. It is the trivial full-space endpoint and implies no result for S<N or fixed small D.",
+  "status": "CLAIMED",
+  "kind": "PROCEDURE"
+ },
+ {
+  "at": 1796934904.8380063,
+  "session": "pnp-desk/research/R5883",
+  "model": "gpt-6-luna",
+  "id": "S1156",
+  "proved_step": "statement: Let N>S. A deterministic N-bit streaming transducer with fixed S-bit initial state, zero nonconstant transition gates in the basis AND, XOR, NOT, constants, and a final-state-only decoder cannot decide parity. Proof: Inductively, each state coordinate after t updates is constant or copies one of the first t input bits: this holds initially, and each zero-gate update only copies a state bit, copies the new input bit, or outputs a constant. Thus the final state depends on at most S input positions. Since N>S, some position j is omitted. Two inputs differing only at j have the same final state but opposite parity, contradicting correctness. This applies to arbitrary time-dependent transitions and decoders, only at zero transition-gate budget; it does not establish a bound for positive gate budgets or Lemma M's witness-decoder task.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
  }
 ]
