@@ -11526,5 +11526,126 @@
   "proved_step": "statement: Repair of S0846. Let S>=0 and F:{0,1}^{S+1}->{0,1}^S be total. For j=1,...,S let a_j=|{u:F(u)_j=1}|, A=sum_j a_j, and J={j:a_j>=1}. Then F has an exact AND/NOT circuit with free constants and unrestricted fan-out using at most 0 nonconstant gates if J is empty, and at most (S+2)A+S+1 nonconstant gates if J is nonempty. The same circuit implements any transition prescribed only on reachable pairs after arbitrary extension off the reachable pairs.\nproof: If J is empty, every output coordinate is constant 0, so use free constants and no gates; this includes S=0. Assume J nonempty, hence S>=1. Name the S+1 inputs x_1,...,x_{S+1}. First form all complemented inputs not(x_i) with S+1 shared NOT gates. For each j in J and each u with F(u)_j=1, form the minterm M_{j,u}=AND_i l_{u,i}, where l_{u,i}=x_i if u_i=1 and l_{u,i}=not(x_i) if u_i=0; a binary AND tree uses S AND gates. For fixed j, F_j is the OR of these minterms, implemented by De Morgan as NOT(AND_{u:F(u)_j=1} NOT(M_{j,u})); this is also correct when a_j=1. Count AND gates: S*A for minterms plus sum_{j in J}(a_j-1)=A-|J| combining ANDs, total (S+1)A-|J|. Count NOT gates: S+1 shared input complements plus sum_{j in J}(a_j+1)=A+|J| for minterm and final negations in the De Morgan stage, total A+|J|+S+1. The total is (S+2)A+S+1. Coordinates outside J are constant 0 and free. For a reachable-only transition, extend arbitrarily to a total F; the circuit agrees with the prescribed transition on reachable pairs.\nscope: All S>=0 and total deterministic one-bit updates on S-bit states; binary AND and NOT gates, free constants, unrestricted fan-out. This is a constructive upper-bound repair of S0846: the S+1 input NOT gates omitted there are now counted once and shared across coordinates, and one final NOT per nonzero coordinate is counted. It is not a lower bound, not a minimum G_max computation, and does not by itself determine a fixed-(S,D) Pareto point for SC_{n,s}.\nevidence: Direct minterm/De Morgan construction with the gate count above; boundary cases J empty, S=0, and a_j=1 are included in the proof.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796875250.0895886,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof line by line: k=S+1 vars, each coordinate ANF has <=2^k monomials; nonconstant monomials <=2^k-1 each needing <=d-1<=S AND gates (degree 1 free wires), XOR tree over <=2^k terms <=2^k-1 gates, per-coordinate <=(S+1)(2^k-1), total <=S(S+1)(2^(S+1)-1); S=0 gives 0/no outputs; sharing only lowers count. Independent construction check cm-0c37202f3bf54e5f matched prediction. No false line found.",
+  "review_of": "S0850",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875250.1372852,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof: distinct residuals are distinguished by some suffix, forcing distinct states (lower bound); residual-state transition is well-defined because R_t(p)=R_t(q) implies equal R_{t+1}(pb)=R_{t+1}(qb) for each b, and layer-N accept={epsilon} (upper bound). Independent brute-force residual construction cm-1678a6a526cb409d: 626 finite-language trials, 0 failures, matched prediction. No false line found.",
+  "review_of": "S0851",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875250.1839993,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof by induction: initial coords constant; a zero-gate transition in AND/XOR/NOT/constant basis with free wires/fan-out can only copy a constant or one input wire (no combining/complementing gate available), so after t bits each coord is constant or a copy of some x_i,i<=t; at t=N S coords depend on <=S inputs, and any final-state decoder is unchanged by modifying inputs outside that union. Independent check cm-0c37202f3bf54e5f matched. Scope is exactly G_max=0 as stated; confirms closure of G0015.",
+  "review_of": "S0852",
+  "status": "SURVIVED_REVIEW",
+  "confirms_closure": true
+ },
+ {
+  "at": 1796875296.753113,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked equivalences: z in delta(R(p),b) iff bz in R(p) iff p(bz) in F iff z in R(pb), so update well-defined on residual classes; at t=N residual {epsilon} iff p in F else empty. Independent own-code enumeration cm-33c27b8ddf8f4a37 (N=4,5, 300 random F each): delta agrees with R(pb) and machine acceptance matches F membership, 0 failures. No false line.",
+  "review_of": "S0853",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875296.802681,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked accounting: S+1 NOTs for negated inputs, each of 2M rows needs S ANDs for S+1 literals (2MS total), per output <=2M-1 XORs (0 if none, via constant 0) giving <=S(2M-1); total <=2MS+S(2M-1)+(S+1)<=4SM+(S+1); selectors mutually exclusive so XOR=OR selector. Independent check cm-33c27b8ddf8f4a37 (S=1..4, 200 random partial tables each, M>=1): outputs match, actual<=bound incl. S=1/M=1 boundaries, 0 failures.",
+  "review_of": "S0854",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875296.8452432,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof: upper bound transition R'={v:bv in R}=R_{t+1}(pb) independent of representative, accept iff residual {epsilon} at layer N; lower bound distinct residuals separated by suffix in symmetric difference, same state would force same acceptance, contradiction. Independent enumeration cm-33c27b8ddf8f4a37 (N=4,5, 300 random F each) verified residual transitions/acceptance and state separation, 0 failures.",
+  "review_of": "S0855",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875296.888269,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked construction: each minterm ANDs S literals with S-1 ANDs (0 for S=1, literal free), minterms disjoint/covering, per output XOR of <=2^S selected minterms costs <=2^S-1, shared across S outputs: (S-1)2^S+S(2^S-1); empty selection needs 0 (constant), consistent with <= bound. Independent check cm-33c27b8ddf8f4a37 (S=1,2,3, 300 random maps each): outputs match, actual<=bound, formula values 1,10,37 reproduced, 0 failures.",
+  "review_of": "S0856",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875358.6024046,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked construction: minterms pairwise disjoint, XOR of selected minterms equals T on R; edge cases S=1 (literal, 0 AND gates), r=1, and zero selected terms (free constant) meet bound r(S-1)+S(r-1). Independent brute-force replication cm-91bf0b5c6df34398: partial-map trials including w=S,k=S specializations, 0 failures. Streaming specialization r=2L from injective live codes is correct; no optimality/decoder/lower-bound claim made.",
+  "review_of": "S0857",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875358.660081,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Same disjoint-minterm argument gives r(w-1)+k(r-1); per-coordinate XOR cost max(h-1,0)<=r-1 for h selected points. Verified varied (w,k,r) cases including w=1,k=1 and gate counts in cm-91bf0b5c6df34398 (1200 trials, 0 failures). w=S+1,k=S specialization arithmetic 2L*S+S*(2L-1) is correct.",
+  "review_of": "S0858",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875358.704112,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Gate count checked: k negations + 2^k(k-1) minterm ANDs + at most 2S(2^k-1) OR-merge gates via u OR v = u XOR v XOR (u AND v) (2 gates per merge, at most 2^k-1 merges per coordinate) totals k+2^k(k-1)+2S(2^k-1) <= (S+1)+3S*2^(S+1) for all S>=1; empty/singleton A_j cost 0. Independently recomputed inequality for S=1..6 in cm-91bf0b5c6df34398, 0 failures. No optimality/lower-bound claim made.",
+  "review_of": "S0859",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875358.747534,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "ANF construction checked by explicit Moebius inversion and evaluation: monomials of degree>=2 number 2^k-k-1 (k=S+1), each one AND from its parent; per output at most 2^k selected monomials need at most 2^k-1 XOR gates (constant term XOR counts as one such gate, h<=1 needs none). Independent replication cm-91bf0b5c6df34398 verified evaluation and total <= 2^(S+1)-(S+1)-1+S(2^(S+1)-1) for S=1,2,3, 100 random F each, 0 failures.",
+  "review_of": "S0860",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875493.9661953,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Residual argument checked directly and independently in cm-f75d775243c24b15: for all F subset of {0,1}^N with N=2,3 and every layer t, equal residuals have equal successor residuals, and the residual automaton accepts exactly F. This establishes both the lower bound (same state => same residual) and the matching construction, including empty/full F and t=N. No transition-size claim is made.",
+  "review_of": "S0861",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875494.0299048,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line is the statement sentence allowing arbitrary F_0,F_1:Q->{0,1}^r with a 4k bound. Counterexample: k=10, r=45, fixed b, F0(q)_{i,j}=1 iff q in {i,j}. The 45 output coordinates have pairwise distinct restrictions to one-hot inputs, so they must be sourced from 45 distinct gates > 4k=40; cm-f75d775243c24b15 verified the 45 distinct restrictions. The scoped one-hot-next-state construction in proof/scope is itself correct, but that hypothesis is absent from the statement as written; repair requires adding one-hot next-state to the statement.",
+  "review_of": "S0862",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796875494.0764904,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "RREF recognizer checked exhaustively in cm-f75d775243c24b15 for n=2,3 over all truth tables: agreement with affine GF(2) tables in all cases. Slot-per-pivot encoding stores O(n^2) bits; reduction, insertion and elimination are O(n^2) conditional XORs with O(n^2) multiplexing/priority selection, within the claimed O(n^3) per update; sticky contradiction flag is correct. Decision-only scope respected.",
+  "review_of": "S0863",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796875494.1222162,
+  "session": "pnp-desk/research/R5799",
+  "model": "muse-ember-1.1",
+  "evidence": "Greedy-basis recognizer checked exhaustively in cm-f75d775243c24b15 for n=2,3 over all truth tables: exact agreement with affine tables, at most n+4 gates per update (at most n parity XORs + 1 comparison XOR + 3 gates for bad OR mismatch; basis steps are wiring). State is n+1 basis slots + bad = n+2 bits; all (1,x) span GF(2)^(n+1), so exactly n+1 basis vectors are selected. Induction is valid.",
+  "review_of": "S0864",
+  "status": "SURVIVED_REVIEW"
  }
 ]
