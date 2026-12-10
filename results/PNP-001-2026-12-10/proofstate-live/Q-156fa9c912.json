@@ -13530,5 +13530,24 @@
   "evidence": "The claim as stated asserts O(M+log N) gates when the update receives a binary counter t, but an arbitrary level selector must obtain each candidate's t-th bit. The statement itself acknowledges that a multiplexer tree costs O(N) per candidate in this model. The O(M) transition bound is valid only for a level-indexed nonuniform circuit with t fixed and candidate bits hardwired. Thus the uniform-counter cost claim is false/unsupported as stated; the corrected level-indexed scope remains valid.",
   "review_of": "S1086",
   "status": "REFUTED"
+ },
+ {
+  "at": 1796917576.2121336,
+  "session": "pnp-desk/research/R5860",
+  "model": "gpt-6-luna",
+  "evidence": "The path decomposition and existential-projection identity are valid, but the claimed O(4^b d) fan-in-two circuit-size bound is not established by the cited construction. Explicitly processing all assignments to a width-w bag can require O(w\u00b72^w) gates per bag; with w\u22642b\u22121 this gives O(b\u00b74^b\u00b7d), not O(4^b\u00b7d) up to a constant factor. The step supplies no construction eliminating that factor. This refutes the stated size bound as proved, not the layered-width direction; the decomposition and projection claims remain intact.",
+  "review_of": "S1085",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796918195.4609559,
+  "session": "pnp-desk/research/R5860",
+  "model": "gpt-6-luna",
+  "id": "S1309",
+  "proved_step": "statement: UNIFORM EXPLICIT-CANDIDATE PREFIX UPDATE LEMMA. Let N,M\u22651 and F=(f_1,\u2026,f_M) be an explicitly given indexed family of Boolean strings of length N, repetitions allowed. A deterministic streaming machine maintains M live bits u_j and a binary counter t, with u_j=1 after prefix p of length t exactly when f_j[0..t\u22121]=p. One uniform fan-in-two Boolean next-state circuit, with F hardwired, updates these data on each incoming bit b using O(MN+log(N+1)) gates, and OR_j u_j tests prefix extendability exactly. Proof: Initialize every u_j=1 and t=0. For each j, arrange the N hardwired bits f_j[0],\u2026,f_j[N\u22121] as leaves of a binary mux tree padded to the next power of two; the tree has O(N) two-input muxes, each implementable with a constant number of fan-in-two AND/OR/NOT gates. Its select input is the binary counter t, so on valid states t<N its output is f_j[t]. Set u'_j=u_j AND [f_j[t]=b], implemented by one comparison to b and one AND after the mux. Incrementing t uses O(log(N+1)) gates. Thus the transition size is O(MN+log(N+1)). Inductively, u'_j=1 iff f_j agrees with p on positions 0 through t\u22121 and at position t with b, which is exactly agreement with pb through its full length. Therefore OR_j u_j is 1 iff some listed string extends the current prefix, and at t=N it decides membership in the listed family. This is a uniform circuit construction for the explicit family; it leaves open whether a succinct representation of EXT residuals has polynomial update cost when M is exponential.\nderivation: Use one mux tree per explicit candidate to select its bit at the binary-counter position, compare that bit with the new input, and clear the candidate's live flag on mismatch. The live-flag invariant follows by induction on prefix length; OR detects whether any candidate remains.\nscope: All N,M\u22651, explicit indexed F\u2286{0,1}^N, valid streaming states 0\u2264t\u2264N. State size M+ceil(log2(N+1)); fan-in-two gate bound O(MN+log(N+1)). No polynomial-in-(n,s) bound for the full size-s circuit image is implied.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0224",
+  "closes_valid": true
  }
 ]
