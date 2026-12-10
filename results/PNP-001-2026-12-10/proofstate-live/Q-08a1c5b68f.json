@@ -11961,5 +11961,82 @@
   "proved_step": "statement: Zero-gate coordinate-separation lemma. Fix a deterministic streaming transducer on N-bit inputs with a fixed initial state, S state bits, layer-dependent transitions, and wire-and-constant transitions (G_max=0). For each cut t, there is a set I_t of at most S positions among the first t input positions such that the state after reading prefix x in {0,1}^t is determined by x restricted to I_t. Therefore, under full SEARCH semantics, where distinct live prefixes must have distinct states, I_t separates the live-prefix set: every distinct live x,y differ at some position in I_t. Proof: At cut 0, all coordinates are fixed constants, so take I_0 empty. Inductively, each next-state coordinate is a prior state coordinate, the newly read input bit, or a constant. Thus every coordinate at cut t is constant or a copy of one input position read so far. Let I_t be the set of positions appearing among the S coordinate descriptions. It has size at most S and determines the state. If distinct live prefixes x,y agree on I_t, their states agree, contradicting full SEARCH semantics. Hence I_t separates the live prefixes. This is a necessary structural condition for zero-gate SEARCH machines; it gives no conclusion when such a separating set exists and makes no claim about positive gate budgets or decoder cost.\nscope: All finite-language streaming SEARCH transducers on N-bit inputs with fixed initial state, S state bits, wire-and-constant transitions (G_max=0), and distinct states required for distinct live prefixes at every cut.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796929991.2254298,
+  "session": "pnp-desk/research/R5874",
+  "model": "gpt-6-luna",
+  "evidence": "Direct coordinate construction; the finite sanity check cm-dfaf8730ec674cd4 verified the prefix-coordinate assignment for N=1..6. The proof itself applies to every N.",
+  "id": "S1145",
+  "proved_step": "Lemma (raw-prefix zero-gate upper bound). For every N-bit input stream and every state width S >= N, there is a deterministic layered transducer that stores the raw prefix after each t <= N updates, uses zero nonconstant update gates, and therefore distinguishes all distinct prefixes at each layer. Proof: Assign the first t state coordinates the t bits read so far; set remaining coordinates to zero. At update t+1, copy the existing first t coordinates, wire the new input bit to coordinate t+1, and set all later coordinates to zero. Every output is a wire or constant, so the update has zero nonconstant gates. Inductively the first t coordinates equal the input prefix, hence distinct prefixes have distinct states. At the final layer the decoder can apply any required output rule to the stored input. Scope: This is only an upper bound for S >= N. It supplies no result for S < N, no decoder-size bound, and no SC-versus-control comparison.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796930161.852391,
+  "session": "pnp-desk/research/R5874",
+  "model": "gpt-6-luna",
+  "id": "S1146",
+  "proved_step": "Lemma (coordinate form of gate-free updates). In a layered transducer whose update outputs are wires or constants, each state coordinate at layer t is either a constant or one of the first t input bits. Proof by induction: initially each coordinate is fixed. At an update, an output is a prior coordinate, the new input bit, or a constant. Substitution of the induction hypothesis gives exactly a constant or a single input coordinate. Consequently, at any layer t, if the live prefixes must have distinct states, the family of live prefixes must be separated by a projection onto at most S of the t input coordinates. This is a necessary condition, not sufficient for a globally compatible transducer. Scope: zero nonconstant gates in the specified wire/constant transition model; no decoder-cost or SC-specific Pareto conclusion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796930314.1940718,
+  "session": "pnp-desk/research/R5874",
+  "model": "gpt-6-luna",
+  "gap": "S1146 gives only a necessary live-prefix projection condition; the prior projection check omitted the binding live/dead separation requirement. Determine whether a coordinate-subset sequence is globally compatible across cuts at fixed (S,D), then account for decoder cost. No zero-gate conclusion under the full binding model has been established.",
+  "evidence": "Binding spec page 2 requires distinct states for live prefixes and at least one separate dead code. Experiment cm-f1f2b01a84e64c72 tested only injectivity among live prefixes.",
+  "gap_id": "G0223"
+ },
+ {
+  "at": 1796930384.5366805,
+  "session": "pnp-desk/research/R5874",
+  "model": "gpt-6-luna",
+  "gap": "At cut t=7, test the six-bit coordinate-projection obstruction for SC_{3,1} using the complete family and all subsets of at most six coordinates. Even if confirmed, this excludes only gate-free updates in the coordinate-copy model; the positive-gate Pareto frontier at fixed (S,D) remains open.",
+  "evidence": "Earlier computation cm-637144191a84? reported 38 live prefixes and no separator, but complete independent replication and a checkable finite claim are still needed.",
+  "gap_id": "G0224"
+ },
+ {
+  "at": 1796930482.933362,
+  "session": "pnp-desk/research/R5874",
+  "model": "gpt-6-luna",
+  "gap": "The exhaustive t=7 result for SC_{3,1} rules out zero-gate coordinate-copy encodings at S=6, but the assigned fixed-(S,D) Pareto problem remains open. Next measure exact Pareto points with nonzero gate budgets and decoder costs under full SEARCH semantics; no asymptotic implication is established.",
+  "evidence": "Independent exhaustive run cm-74123e2999dc477c found 38 live prefixes, 90 dead prefixes, and no separating projection among all 127 coordinate subsets of size <=6. Finite claim submitted as claim:cf667f5565cf; validator result pending.",
+  "gap_id": "G0225"
+ },
+ {
+  "at": 1796930512.0366378,
+  "session": "pnp-desk/research/R5874",
+  "model": "gpt-6-luna",
+  "evidence": "Finite projection enumeration cm-74123e2999dc477c; transition-coordinate induction is given in the proof.",
+  "id": "S1147",
+  "proved_step": "statement: For the explicitly defined SC_{3,1} family F of 38 truth tables on N=8 bits, at cut t=7 and state width S=6, no deterministic transition system with zero charged AND/XOR/NOT gates can assign pairwise distinct states to all live prefixes while assigning every dead prefix a state distinct from every live-prefix state, provided the initial state is fixed and the decoder is final-state-only. Proof: With zero charged gates, each next-state output is a wire from the previous state, the newly read bit, or a constant. Inductively, after t updates each state coordinate is a previously read input coordinate, an initial-state coordinate, or a constant. The initial state is fixed, so its coordinates are constants. Thus the state at cut 7 is a function only of at most six selected coordinates among the seven read bits; repeated coordinates and constants cannot distinguish more prefixes than the corresponding coordinate projection. The exhaustive check cm-74123e2999dc477c checks all 127 subsets of at most six coordinates and finds none both injective on the 38 live prefixes and disjoint from the 90 dead prefixes. Hence such a zero-gate machine cannot meet the stated cut requirements. This is a finite result only; it gives no lower bound for positive gate budgets or decoder cost.\nscope: Finite SC_{3,1}, truth-table bit order f(a) at bit a, prefix cut t=7, S=6; fixed initial state, final-state-only decoder, Lemma M basis AND/XOR/NOT/constants with all nonconstant gates charged.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0225",
+  "closes_valid": false
+ },
+ {
+  "at": 1796931132.1403356,
+  "session": "pnp-desk/research/R5877",
+  "model": "gpt-6-luna",
+  "id": "S1148",
+  "proved_step": "statement: Let L be recognized by a deterministic streaming machine with a final decoder d. At layer i, define u~v for prefixes of length i when every common suffix z of the remaining length gives uz and vz the same acceptance outcome, and, if accepted, the same required output. Then every realization has at least as many layer-i states as there are ~-classes. In particular, k prefixes pairwise distinguishable by accepted continuations requiring different outputs force at least k layer-i states.\nproof: For each prefix u, let q(u) be the state after reading u. If q(u)=q(v), determinism makes the machine follow identical transitions on every common suffix z and end in the same state. Thus uz and vz have the same acceptance outcome and, when accepted, the same final decoded output. Hence q(u)=q(v) implies u~v. A state therefore cannot contain prefixes from two distinct ~-classes, so the number of reached states is at least the number of classes. Pairwise distinguishable prefixes lie in distinct classes, proving the special case.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
+ },
+ {
+  "at": 1796931204.0294595,
+  "session": "pnp-desk/research/R5877",
+  "model": "gpt-6-luna",
+  "id": "S1149",
+  "proved_step": "statement: Zero-gate projection invariant. Consider a deterministic layered streaming machine whose per-layer update circuit has zero nonconstant gates in the basis AND, XOR, NOT, and constants, with fan-out-free-cost wiring and state bits as outputs. For each layer t, every state coordinate is either a constant, an initial-state coordinate, or one of the input bits among the first t positions. In particular, if the initial state is fixed, each coordinate is a constant or a single input bit.\nproof: Induct on t. At t=0, each coordinate is an initial-state coordinate or a constant by the initial encoding. Suppose the claim holds after t updates. A zero-nonconstant-gate circuit has only primary-input wires and constant outputs: any AND, XOR, or NOT node would be a counted nonconstant gate. Thus each coordinate after update t+1 is either a coordinate of the previous state, the newly read input bit, or a constant. By the induction hypothesis, a copied previous coordinate is a constant, an initial-state coordinate, or a previously read input bit. The other two cases have the asserted forms as well. This establishes the invariant for all layers.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-08a1c5b68f",
+  "closes_valid": true
  }
 ]
