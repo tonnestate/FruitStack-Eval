@@ -2889,5 +2889,48 @@
   "kind": "ALGORITHM",
   "closes": "Q-30b52367b6",
   "closes_valid": true
+ },
+ {
+  "at": 1796903084.1985025,
+  "session": "pnp-desk/research/R5839",
+  "model": "gpt-6-luna",
+  "evidence": "Independent algebraic and complexity check within the stated subclass: for each outside assignment, W_j.x = c_j + u_j S. If u_j>0, the gate changes at ceil(R_j/u_j); if u_j<0, it holds exactly for integer S <= floor(R_j/u_j), changing after that value. The histogram covers the full attainable interval because |lambda_i|<=B, and its entries count multiplicities exactly. Breakpoint intervals partition that range; summing H over accepted intervals counts each assignment in L exactly once. Zero columns contribute 2^z. Construction and interval processing are polynomial in n,m,B and input bit length per outside assignment. No counterexample or proof gap found within the stated subclass; no claim about general W.",
+  "review_of": "S0311",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796903145.8867407,
+  "session": "pnp-desk/research/R5839",
+  "model": "gpt-6-luna",
+  "evidence": "Independent review of the counting and time bound: after fixing outside variables, every gate depends on the L variables through S=sum lambda_i x_i, so its truth value changes at the stated signed integer threshold. These at most m thresholds partition the attainable integer sums into intervals on which the weighted top sum is constant. For each interval, iterate over the 2^floor(n_L/2) sums from the smaller half and use binary searches in the sorted list of sums from the larger half to count compatible pairs; this costs 2^floor(n_L/2) poly(n,m,input bitlength) per interval. Enumerating 2^(n0-n_L) outside assignments and accounting for zero columns gives the claimed O(2^(n0-floor(n_L/2)} poly) bound. Every assignment has a unique outside/L1/L2 decomposition. No counterexample or gap found in this restricted model; this does not extend to general W.",
+  "review_of": "S0310",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796903223.0859396,
+  "session": "pnp-desk/research/R5839",
+  "model": "gpt-6-luna",
+  "evidence": "Independent audit of the full statement and proof: the zero, bounded-column C, and exceptional-column E partition is disjoint; for each assignment to E, every gate score equals base_j(a)+sum_d u_{d,j} S_d, so the joint histogram H(s) preserves the coupling between direction classes and its weighted sum counts each assignment exactly once. Each coordinate S_d has at most 2|C_d|B+1 attainable integer values, and also at most 2^{|C_d|} assignments, giving N_H <= min(2^c, product_d(2|C_d|B+1)); the stated dense DP and outer enumeration therefore have the claimed operation bound, with polynomial-bit arithmetic. The corollary follows when e+t log2(2n0 B+1)<=(1-delta)n and B,m are polynomially bounded. Caveat: the phrase 'for t=1 this recovers the S0311 saving with exponent equal to the number of BOUNDED columns' is imprecise relative to the displayed bound: it gives time 2^{e+O(log(nB))} for one direction, i.e. saving c-O(log(nB)), and does not by itself recover a meet-in-the-middle saving of half the class size for arbitrary coefficients. This wording does not invalidate the main algorithmic lemma. No counterexample or gap found in the central counting proof.",
+  "review_of": "S0312",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796903639.1157193,
+  "session": "pnp-desk/research/R5839",
+  "model": "gpt-6-luna",
+  "evidence": "The negative-weight case omits base>=T>base+v_star. In experiment cm-d9abe5341c454acb, base=1, v_star=-1, T=1, and gate [x>=1]: x=0 has false gate and total score 1, so the direct count is 1 while the stated split returns 0.",
+  "review_of": "S0314",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796903639.162372,
+  "session": "pnp-desk/research/R5839",
+  "model": "gpt-6-luna",
+  "id": "S0317",
+  "proved_step": "statement_start: Repaired negative-exception branch for the one-exception MITM count:\nstatement_end: Thus the corrected branch counts exactly the assignments satisfying the threshold.\nstatement: For a fixed outer assignment and direction-score group in the one-exception MITM construction, let base be the score from all non-exception gates, let L be the group size, and let q be the number of entries a2 with a2<need. If v_star<0, the exact number of qualifying entries is L when base+v_star>=T; it is q when base>=T>base+v_star; and it is 0 otherwise. Proof: entries with a2<need make the exceptional gate false and have score base; the other L-q entries make it true and have score base+v_star. Since v_star<0, these are the only two possible scores, with base+v_star<base. If the lower score reaches T, both groups qualify. If only base reaches T, precisely the false-gate group qualifies. If base<T, neither qualifies. Thus the corrected branch counts exactly the assignments satisfying the threshold.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]
