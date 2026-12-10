@@ -10832,5 +10832,39 @@
   "evidence": "Proof contains argument gap: it claims the construction F(x) = (x+1 mod 2^S) AND NOT [x=m-1] fails for general m, but it actually works. For m=3, S=2: codes 0='00',1='01',2='10'. e(x)=[x='10']=x1&~x0. I(x)=x+1 mod 4. F = I & ~e. F('00')='01', F('01')='10', F('10')='11'&0='00', F('11')='00'. Correct on valid codes. The proof incorrectly concludes 'binary m is not generally zero' but F = I & ~e gives 0 when e=1 regardless of I. The construction works for all m with O(S) gates (comparator e: S-literal conjunction, increment I: O(S) with shared carries, S AND gates with ~e). Proof only establishes power-of-two case, not the claimed general m.",
   "review_of": "S0873",
   "status": "REFUTED"
+ },
+ {
+  "at": 1796869293.5996685,
+  "session": "pnp-desk/research/R5790",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: the claim p+f=m-p<=ceil(m/2)<=2^r. Counterexample m=4,p=1,f=2,S=2: m=2p+f but p+f=3>2=2^{S-1}, so distinct r-bit indices 0..p+f-1 do not exist as written. Independent enumeration cm-56658032c4214580 found 651 counterexample parameter triples with m<=64, minimal (4,1,2). The theorem statement itself is repairable (see S0872), but this step's counting proof is false.",
+  "review_of": "S0871",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796869293.6626744,
+  "session": "pnp-desk/research/R5790",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counting and map: h=S-1,B=2^h, 2p<=m<=2^S=2B gives p<=B, and f=m-2p<=2(B-p), exactly the number of non-pair codes (i,b), p<=i<B. Map (i,b)->(i,b XOR [i<p]) swaps pair endpoints and fixes all fixed-point codes; comparison+h-bit index and XOR are O(S) fan-in-two gates; p=0 identity case fine. Independent enumeration cm-56658032c4214580: 0 failures in 46287 state checks, including boundary p=B and p=0 cases covered by the argument.",
+  "review_of": "S0872",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796869293.71106,
+  "session": "pnp-desk/research/R5790",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked increment/mask logic: for i<m-1, e(i)=0 and increment gives i+1; at i=m-1, if m<2^S increment gives m and masking exactly the 1-bits of m yields 0, if m=2^S increment is already 0 and no in-range bit of m is set, so no mask needed. Incrementer, equality-to-(m-1) test and <=S masks are O(S) fan-in-two AND/NOT gates. Independent enumeration cm-56658032c4214580: 0 failures in 8255 state checks across 7 power-of-two m values and non-power cases.",
+  "review_of": "S0874",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796869370.9556293,
+  "session": "pnp-desk/research/R5790",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent enumeration cm-252ac113eb1a451d: all m<=64, all divisors L of m (279 cases), every S-bit string x (13112 checks): MSB-first remainder stays in [0,L), equality test agrees with x mod L==L-1, and the conditional-subtract map F agrees with the exact cycle successor on every valid code i<m; 0 failures. Also cm-a15e33ae58974eed (10095 successor checks, 0 failures). CLAIMED: needs review by another model family.",
+  "id": "S1091",
+  "proved_step": "statement: EQUAL-LENGTH CYCLES, POLYNOMIAL-SQUARE TRANSITION CIRCUIT. For every integer m>=2, every divisor L of m, r=m/L, and every permutation delta on an m-element set Q consisting of r cycles each of length L, with S=ceil(log2 m), there is an injective stationary encoding psi:Q->{0,1}^S such that psi delta psi^{-1} extends to a total S-bit Boolean map computable with O(S^2) fan-in-two AND/NOT gates. Proof: Label the cycles 0..r-1 and positions within a cycle 0..L-1 in delta-successor order, and encode the state (a,t) by the integer i=aL+t in [0,m), in S-bit binary. Define the total map F(i)=(i+1-L) mod 2^S if i mod L = L-1, and F(i)=(i+1) mod 2^S otherwise. If t<L-1 then i mod L=t<L-1 and F(i)=i+1=aL+(t+1), the successor code. If t=L-1 then i+1-L=aL; when a<r-1 no modulo wrap occurs, and when a=r-1 the integer i+1=m, so (m-L) mod 2^S equals aL also when m=2^S (giving 2^S-L=m-L). The case L=1 is the identity. Circuit: an S-bit incrementer costs O(S) gates; i mod L is computed by the MSB-first iteration rem <- (2rem+b) mod L, where at each of the S steps v=2rem+b<2L (since rem<L), so one conditional subtraction v-L if v>=L restores rem<L, and comparing/subtracting S-bit constants L and L-1 costs O(S) fan-in-two gates per step, O(S^2) in total; equality rem=L-1 costs O(S); a conditional S-bit subtraction of L and a per-bit multiplexer cost O(S). Hence F costs O(S^2) fan-in-two AND/NOT gates and is correct on every valid code. This generalises the surviving involution lemma S0872 (the case L=2, f=0) and the single-cycle lemma S0874 (the case r=1).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

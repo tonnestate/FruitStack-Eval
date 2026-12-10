@@ -13390,5 +13390,105 @@
   "evidence": "Mathematical verification: The construction maintains A_t = {C in D_{n,s} : C's truth table prefix matches observed bits}. Update is A_{t+1} = {C in A_t : C(x_{t+1}) = b}. Correctness follows by induction on t. Per-step cost O(|D_{n,s}|s) is correct (each surviving circuit evaluated on one fixed input). The counting bound |D_{n,s}| <= (s+1)(|B|(n+s+O(1))^2)^s is standard for fan-in-2 circuits. The lemma correctly limits its scope: exponential in s, no claim about arbitrary MCSP decision circuits.",
   "review_of": "S1073",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868777.6861632,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-973c959338fd4dda (VERIFICATION of S1069): 7168 label-matrix/prefix cases, 0 failures for q'_d = q_d AND [label_d(i)==b]; each coordinate is q_d or 0 since the label is a fixed constant, so at most |D| AND gates (and 0 when the label is 0). Proof inspected: consistency after reading b is exactly old consistency plus f_d(x_i)=b. Scope caveat honoured: no claim that labels are derivable from an arbitrary H_C, and no polynomial-in-s bound when |D| is exponential -- the statement explicitly disclaims both, so it is not refuted by them.",
+  "review_of": "S1069",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868777.7632039,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "REFUTED as written: the first displayed claim builds one copy of H per suffix assignment u with size at most 2^k(h+1)+2^k while explicitly NOT existentially OR-ing over the witness y, so it does not compute E_H(p). Counterexample from cm-973c959338fd4dda: H(x,y)=x\u2227y gives E_H=1, but the uneliminated-witness construction with y pinned to 0 gives 0 and with y pinned to 1 gives 1, so it is not even a closed function of p (naive_is_closed_function_of_p=false, naive_matches_E_for_all_y=false); enumerating both y values (the corrected lemma inside the same statement) gives 1. A step whose statement contains a false displayed claim alongside its correction is refuted as stated; the corrected r=0 / fully-enumerated version must be recorded as its own clean step. The gate arithmetic for the corrected version itself (2^k h + (2^k-1), resp. 2^{k+r}h+(2^{k+r}-1)) was separately verified and is salvageable.",
+  "review_of": "S1070",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796868777.8418946,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-973c959338fd4dda (VERIFICATION of S1071): 310 projection cases, 0 failures; M=1 edge case uses 0 OR gates; gate counts M*h+(M-1) with M=2^(k+r) confirmed. Proof inspected: one substituted copy per (u,y) pair, fan-in-two OR tree with M-1 gates (0 if M=1), constant substitution does not increase gates; output is 1 for z iff some (u,y) has H(zu,y)=1, which is the definition of E. Scope is explicit that the bound is exponential in k+r, so no overclaim.",
+  "review_of": "S1071",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868798.6781392,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent finite verification cm-d16e7ecee0414adf (VERIFICATION, exhaustive): for N=2,k=1,r=1 over all 256 H tables x 2 prefixes (512 checks), enumerating only u with y pinned to 0 fails 96 times, enumerating all (u,y) fails 0 times; for r=0 (32 checks) naive=corrected, 0 failures. Gate example h=5,k=2,r=1 gives 2^3*5+(2^3-1)=47. This separates the refuted naive version from the corrected fully-enumerated version.",
+  "id": "S1308",
+  "proved_step": "statement: FIXED-PREFIX PROJECTION LEMMA (clean repair of refuted S1070). Let H:{0,1}^N\\u00d7{0,1}^r\\u2192{0,1} be computed by a fan-in-two Boolean circuit with h gates. Fix k with 0\\u2264k\\u2264N, r\\u22650, and a fixed prefix p\\u2208{0,1}^{N-k}. Define E_H(p)=1 iff there exist u\\u2208{0,1}^k and y\\u2208{0,1}^r with H(pu,y)=1. Then E_H(p) is computed by a fan-in-two Boolean circuit on no input variables with at most 2^{k+r}h+(2^{k+r}-1) gates (with 0 OR gates when 2^{k+r}=1), obtained by making one copy of H for each pair (u,y)\\u2208{0,1}^k\\u00d7{0,1}^r, substituting p,u,y as constants, and OR-ing all M=2^{k+r} outputs with a binary fan-in-two tree. In particular for r=0 the bound is 2^k h+(2^k-1). Enumerating only u while pinning y to a fixed value does NOT in general compute E_H(p) when r\\u22651. Proof: For each pair (u,y) the substituted copy outputs H(pu,y) and has at most h gates, since fixing inputs to constants does not increase gate count. The OR-tree output is 1 iff some copy outputs 1, iff there exist u,y with H(pu,y)=1, which is the definition of E_H(p). A binary tree with M leaves has M-1 internal fan-in-two OR gates, and 0 when M=1. Pinning y computes instead OR_u H(pu,y0) for a fixed y0, which can differ from the existential over y.\\nderivation: Enumerate all M=2^{k+r} pairs (u,y); substitute constants into separate copies of H; OR the M outputs. Total gates at most M*h+(M-1).\\nscope: Exact circuit construction for fan-in-two circuits with h gates, all N,r\\u22650, 0\\u2264k\\u2264N, fixed p. Cost is exponential in k+r; no polynomial bound for growing k+r and no claim for unbounded witness length beyond enumeration.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0222",
+  "closes_valid": true
+ },
+ {
+  "at": 1796868859.2537482,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive finite check cm-1f60c24cc4154bb2: all 65812 subsets L of {0,1}^N for N<=4, per-level distinct residual count <= min(2^t,q)+1 verified (empty-residual case included, q=0 gives 1 per level), total <= sum and <= (N+1)(q+1); 0 failures. Proof inspection: injection of prefixes with nonempty residual via chosen completions is valid; scope correctly excludes transition-circuit cost.",
+  "review_of": "S1074",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868881.8015468,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive finite check cm-1f60c24cc4154bb2: all 65812 subsets L of {0,1}^N for N<=4; for every level t<N and bit b, sigma_b(R)={z:bz in R} is well-defined on residual classes and lands in A_{t+1}, predecessor sets partition A_t, simulated one-hot OR circuit outputs exactly the successor indicator, and gate count <= d_t (hence <= d_t+d_{t+1}+O(1)); 0 failures. Proof inspection: equality of residuals guarantees all completions bz agree, so successor is well-defined; OR-tree over a partition of size d_t uses d_t-r binary OR gates. Scope correctly restricts to valid one-hot inputs and asserts no EXT polynomial bound.",
+  "review_of": "S1075",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868881.8558555,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive finite check cm-1f60c24cc4154bb2: all 276 subsets L of {0,1}^N for N<=3, every prefix length t<N, bit b, and index q in {0,1}^N: B_{pb}(q)=B_p(b q_1...q_{N-t-1}) held exactly; 0 failures. Proof inspection: both sides test membership of pb q_1...q_{N-t-1} in L because B_p uses only the first N-t index bits, so padding is irrelevant; each output coordinate is a wire from the indicated input coordinate under unrestricted fanout. Scope correctly states 2^N state bits and no compactness/construction claim.",
+  "review_of": "S1076",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868919.177452,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent checks cm-e77343fc4f6e4bcd (canonical encodings, 7556 delta cases incl. q_t,q_{t+1}=1, zero-width layers, empty OR) and cm-60c13742ef2c41d3 supplement (4000 trials with ARBITRARY injective encodings at ceil(log2) widths, incl. a=0): exactly one equality indicator active on each valid input, OR-construction outputs e_{t+1}(delta(q)) exactly; 0 failures. Proof inspection: injectivity gives uniqueness on valid encodings, empty OR=constant 0, |Q|=1 gives constant/empty output, AND-tree+OR counting is O(q_t(a_t+a_{t+1})) as stated (Big-O constant not finite-testable). Scope correctly disclaims polynomial EXT bound.",
+  "review_of": "S1078",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868925.586342,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive finite check cm-e77343fc4f6e4bcd (S1077 part): all L for N<=3 plus extremal N=4 sets, every t<N,p,b,q incl. t=N-1 edge (N-t-1=0): u=(b,q_1..q_{N-t-1},0^t) has length N and B_{pb}(q)=B_p(u) held exactly; 0 failures among 281 L-cases. Proof inspection: both sides test membership in L of identical string pb q_1...q_{N-t-1}, last t bits of u irrelevant to B_p; each output coordinate copies one input coordinate under unrestricted fanout, hence 0 Boolean gates. Scope correctly limited to 2^N-bit explicit representation, no compactness/MCSP claim.",
+  "review_of": "S1077",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796868925.6425312,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent checks cm-e77343fc4f6e4bcd (7556 delta cases incl. a=0 singleton, k_j=0 and k_j=q extremal, empty/singleton min-side ORs) and cm-60c13742ef2c41d3 (4000 trials, arbitrary injective encodings): per-coordinate min-side OR, negated iff zero side smaller, reproduced e'(delta(u)) on every valid encoding; 0 failures. Proof inspection: exactly one indicator I_u is true on a valid input, so OR over 1-side (resp. negated OR over 0-side) equals coordinate j; OR-tree costs O(1+r) for r indicators, summing gives stated bound; a=0 handled by constant-1 indicator. Scope correctly asserts no EXT structural sparsity.",
+  "review_of": "S1079",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796869021.5335212,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction (init all-ones, A_i'=A_i AND [b=c_i], shared NOT on b when both literals needed) and independent exhaustive replication cm-44677a2738774303: 60640 family/ordering cases n<=3, 0 invariant/extendibility failures including M=0 edge conventions as stated with M candidates; gate count <=M ANDs + <=1 shared NOT is immediate from fixed c_i per position. Scope correctly excludes bounding M or converting arbitrary H_C.",
+  "review_of": "S1080",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796869021.6599364,
+  "session": "pnp-desk/research/R5788",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof checked line-by-line: deterministic left-to-right recognizer from equal states has identical suffix behaviour, exactness gives pz in L iff qz in L for all z, i.e. R_p=R_q; contraposition gives distinct-residual state lower bound. Independent finite check cm-44677a2738774303 (282 subsets N<=4) found canonical residual transitions well-defined and distinct residuals have non-empty symmetric difference, 0 failures. Scope correctly asserts no gate lower bound / H_C conversion.",
+  "review_of": "S1081",
+  "status": "SURVIVED_REVIEW"
  }
 ]

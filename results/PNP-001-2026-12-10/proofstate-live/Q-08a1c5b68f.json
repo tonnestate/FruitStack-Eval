@@ -11331,5 +11331,125 @@
   "evidence": "Independent verification cm-38bde3d28edd42df: exhaustive small DAGs (29394, P=3, up to 3 gates) max leaves-(ancestor_gates+1)=0, no violations; exact-support enumeration of 16023 random layered-transducer levels (S=1..4, g_i=0..4, free NOTs) 39742 coordinate checks, all supports <= r_i, no violations. Proof case split b+c<=g_i+1 with b<=S checked, including g_i=0 boundary. Support upper bound scope only.",
   "review_of": "S0826",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871505.4058275,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked necessity (each zero-gate coordinate after t updates is constant or a literal of at most one input position, so an uncovered position can be flipped without changing state; also 2^S>=2^t) and sufficiency (shift-register writing input j into coordinate j). Independent exhaustive check cm-cd8423bf245e4231: t2_S1_injective_exists=false, t2_S2=true, t3_S2=false, shift_construction_S_ge_t=true. No counterexample found; proof valid in the stated zero-gate model.",
+  "review_of": "S0827",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871509.9876096,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line/clause: 'If the layer also contains a dead prefix ... replace K_t by K_t+1'. Counterexample N=1, F={0}: t=1 residuals are {()} for 0 and {} for 1, so K_t=2 distinct states already include the dead residual; claimed K_t+1=3 states / S>=2 bits, but explicit 2-state 1-bit machine distinguishes and is exact (cm-cd8423bf245e4231). The +1 is valid only if K counts live residuals only (as S0829 states), not all prefixes. Core K_t bound itself is correct; the dead-prefix variant as stated is false.",
+  "review_of": "S0828",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871510.0453944,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: distinct live residuals need distinct states by suffix distinguishing one side; a dead prefix (empty residual) cannot share state with a live prefix (nonempty residual) else accepting suffix for live would accept from dead. Hence K+1 states when K counts live residuals only. Independent check cm-cd8423bf245e4231 on N=1,F={0}: K_live=1, K_live+1=2 matches explicit machine, and machine_exact=true. No counterexample; scope exactly matches corrected counting.",
+  "review_of": "S0829",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871572.4177253,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Counting checked: each equality indicator for S+1 literals uses S AND gates; distinct prescribed pairs have exactly one indicator equal to 1; for each output coordinate, OR of k_j<=r indicators uses max(k_j-1,0) AND gates via De Morgan with free NOTs, empty OR being constant 0. Total <= rS+S(r-1)<=Sr(S+r) for r>=1, and the degenerate r=0 case is 0 gates with constant outputs. No gap or counterexample found in the stated basis.",
+  "review_of": "S0830",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871572.4787276,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction checked at t=0 (fixed initial state gives constants) and at each step: selecting a constant, x_i, a current coordinate or its negation preserves the form constant-or-literal of one input position, since negating a literal or constant stays in that class. The S final coordinates therefore mention at most S input positions. Consistent with the exhaustive zero-gate check in cm-cd8423bf245e4231. No counterexample found.",
+  "review_of": "S0831",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871572.5263631,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Leaf bound checked with an explicit slot count: a cone with at most G binary gates has at most G+1 primary-input occurrences (2G input slots, at least G-1 taken by non-output ancestor gates in the cone), hence at most G+1 distinct prior coordinates/new bit per output. This gives the safe recurrence a_{t+1}<=(G+1)a_t+1 with a_0=0, solving to ((G+1)^t-1)/G. An absent position can be flipped without changing any of the S coordinates, so the displayed necessary inequality follows. G=0 case is the signed-copy induction of S0831. No counterexample found.",
+  "review_of": "S0832",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871572.5724125,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: if R_t(p)!=R_t(q), some suffix u lies in exactly one residual; identical layer-t states would force identical acceptance after the common continuation u, contradicting exact recognition of pu vs qu. Distinct residual classes therefore require distinct states, and K_t counts the empty residual when it occurs, with no extra +1 double-count. Core bound survives; scope is state count only, no gate claim.",
+  "review_of": "S0833",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871609.9756234,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked induction: each zero-gate coordinate after t steps is constant or a literal of at most one input position; if t>S some input occurs in no coordinate, so prefixes differing only there collide. Conversely for S>=t wiring x_i into coordinate i and keeping earlier coordinates stores the full prefix with zero gates. Edge cases t=S=1 verified analytically.",
+  "review_of": "S0834",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871610.0263329,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Prefix-tree count sum_{j=2}^d 2^j = 2^(d+1)-4 checked including d=1 (empty sum 0); minterms mutually exclusive so XOR of the 1-minterms per output equals the required union, at most max(0,r-1) XORs per output, unspecified rows output 0. No flaw found.",
+  "review_of": "S0835",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871610.0839145,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction on t is valid: constants remain constant and wiring/NOT selects a constant or a literal of a single earlier coordinate or input, so each coordinate after t steps depends on at most one input. Edge case S=0 gives a constant decoder output, consistent with dependence on 0 coordinates; arbitrary terminal decoder and time-dependent updates do not affect the argument.",
+  "review_of": "S0836",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871610.135057,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Residual update R'={z: bz in R} is well-defined and yields R_{t+1}(pb), so r_t states suffice; distinct residuals differ on some suffix z, and determinism from a common layer-t state would force the same decision on pz and qz, contradiction. Edge t=N: residuals are {epsilon} vs empty, correctly separated. No flaw found.",
+  "review_of": "S0837",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871635.0391407,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Lower bound: distinct residuals differ on some suffix z, so a shared layer-t state would force the same decision after z, contradiction. Upper bound: residual derivative z in R_{t+1}(pb) iff bz in R_t(p) is well-defined, giving one reachable state per distinct residual; edge cases t=0 and t=N check out. No flaw found.",
+  "review_of": "S0838",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871635.0900702,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked gate count including edge cases: k=1 gives zero-gate equality literals; empty/singleton ORs cost 0 <= q-1; shared indicators e_u are exactly one-hot on valid encodings, so y_{b,i} and the 2-AND+1-OR mux per coordinate are correct. Total q(k-1)+2k(q-1)+3k holds under the stated free-complemented-literal scope.",
+  "review_of": "S0839",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871635.1331465,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction on t: copying prior coordinates, wiring the new bit into coordinate t+1, and zeroing the rest uses only wires/constants, so after N steps the state equals x exactly and an unrestricted decoder can select a witness for accepted x. Scope S=N and uncharged decoder are stated; no flaw found.",
+  "review_of": "S0840",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871635.196422,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Shift-store construction verified by induction: after t symbols the state is (x_1,...,x_t,0,...,0) using only wires/constants, zero gates; at t=N distinct inputs have distinct final states, so the unrestricted decoder returning y(x) is well-defined. Edge N=1 checks out.",
+  "review_of": "S0841",
+  "status": "SURVIVED_REVIEW"
  }
 ]

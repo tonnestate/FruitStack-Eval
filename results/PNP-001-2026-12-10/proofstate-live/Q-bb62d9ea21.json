@@ -788,5 +788,205 @@
   "evidence": "Checked line by line: hypotheses L notin E, fixed k with L in Sigma_kE, and P=NP implies Sigma_kE=E are assumed explicitly, the last being an established input in spec PNP-001-FINAL-SYNTHESIS-G1-G2-2026-11-30.md. Supposing P=NP gives L in E by substitution, contradicting L notin E; hence P!=NP. This is the S0001/S0005 conditional logic with the obligation pair named; it supplies no reduction, resource bound, or membership proof for L_*, and the scope says so. No false line found.",
   "review_of": "S0008",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871017.8323643,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Read full S0009 (proof_state_read step S0009). Checked quantifier order exists-transcript -> forall-index-i -> uniform Sigma_tE check: t+2 blocks for t>=1 (t=0: exists/for-all plus deterministic check = Sigma_2E), deterministic replay between blocks costs 2^{O(m)} and query lengths are poly(m). Induction checked: if every issued-query answer passes V then replay queries/answers inductively equal the true oracle run. Independent finite enumeration cm-31267d36a199499e (own code, all depth<=3 decision trees 4^7 x 4 oracles = 65536 cases x all transcripts): 0 soundness mismatches, 0 completeness mismatches, 0 dummy-padding completeness failures. Wording caveat, not a refutation: 'out of range'/'every transcript answer' must be read as indices of queries actually issued by the simulated run (post-halt suffix unconstrained or dummy-padded); under that reading, which the proof's 'in-range' phrasing supports, the argument is correct. No counterexample found.",
+  "review_of": "S0009",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871030.5519629,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Read full S0010 via proof_state_read step S0010. Quantifier order checked: existentially guess q=2^{O(m)} answer bits plus one poly(m) witness per claimed yes answer (total 2^{O(m)} bits), deterministically replay to fix adaptive queries h_i, then universally choose index i and candidate witness w: yes answers certified by guessed w_i, no answers falsified by any w with R_i(h_i,w)=1. Induction over i shows passing transcript equals true NP-oracle transcript; true accepting run supplies passing transcript+witnesses. Independent finite enumeration cm-99b5d6f46c534b98 (own code, 4^3 trees x 16 acceptance-set configs = 1024 cases, witness alphabet size 2, all transcripts/witnesses): 0 soundness mismatches, 0 completeness mismatches. Scope correctly excludes Sigma_3SAT predicates. No counterexample found.",
+  "review_of": "S0010",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871073.0727053,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: guess transcript y (len<=2^{O(m)}), simulate M to get queries/output, universal i with branch on y_i requiring Sigma_t predicate or its Pi_t complement, pad to common polynomial bound with fixed block count depending only on t; verifier 2^{m^{O(1)}}. Completeness from actual oracle transcript; soundness by induction on query order. Independent finite VERIFICATION cm-f4e67d2cf7294210: same 552 padding cases t=1,2,3 and 16384 transcript-vs-Q-oracle cases, 0 mismatches. Scope as stated: transcript simulation only, does not construct L_* reduction.",
+  "review_of": "S0012",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871116.3199482,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: existential transcript simulation; per-index consistency C_i via existential selector and padding to a common fixed block pattern (both polarities handled, no false-answer NP-witness assumption); universal index adds only a fixed number of blocks so some fixed k depending only on t exists (no explicit numeric k claimed); converse by induction on query order. Independent finite VERIFICATION cm-f4e67d2cf7294210 (own code): 552 padding cases over all matrices for t=1,2,3, 0 failures; 16384 transcript-vs-Q-oracle cases, 0 soundness/completeness mismatches. Scope: transcript batching only, not the L_* reduction.",
+  "review_of": "S0011",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871116.347859,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Exact argument gap in the proof as written (first false line is the block count): after the existential transcript block and the universal index block, the described selector construction needs t+1 further blocks (dummy E selector for the Pi_t polarity, then the t dual blocks), so the construction yields t+3 blocks total, not the claimed t+2; e.g. t=1 gives exists-y / forall-i / exists-selector / forall-w = 4 blocks, not 3. This refutes the stated derivation, not the membership claim itself: a sharper alignment (pre-guessing in the first existential block the first E-block witnesses for all positive queries, then letting block 2 play i and the first U-move of either polarity) gives t+1 blocks, hence t+2, so the bound is repairable. Finite core of the transcript equivalence itself was verified in cm-f4e67d2cf7294210 (0 mismatches); the defect is purely the alternation count.",
+  "review_of": "S0013",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871123.4346836,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: guess padded transcript y, simulate M requiring acceptance; universal index i with out-of-range tautology; in-range recomputed q_i must satisfy (y_i=1 & A(q_i)) or (y_i=0 & not-A(q_i)). The selector construction for this conditional uses t+1 blocks after the universal block, giving 1(y)+1(i)+(t+1)=t+3 blocks with first block existential, as claimed (unlike S0013's t+2). Soundness by induction on query order; completeness from the actual oracle transcript. Finite transcript/padding core independently verified in cm-f4e67d2cf7294210 (552 padding cases t=1,2,3 and 16384 transcript cases, 0 mismatches). Scope as stated: simulation lemma only, no computation/reduction for L_*.",
+  "review_of": "S0014",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871132.5370533,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: existential padded transcript and deterministic replay; universal index check requiring A(q_i) for bit 1 and not A(q_i) for bit 0; conditional consistency has a fixed padding/selector encoding with t+1 blocks after the index, hence 1 outer existential + 1 universal index + (t+1) = t+3 existential-first blocks as claimed. Soundness follows by induction on query order and completeness from the genuine oracle transcript. Finite transcript/padding core independently verified in cm-f4e67d2cf7294210 (552 padding cases for t=1,2,3 and 16384 transcript cases, 0 mismatches). Scope as stated: conditional simulation lemma only, no conclusion for L_* absent a qualifying computation.",
+  "review_of": "S0015",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871132.56332,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked algebra and boundary cases in full: for m>=1, m<=2^m, so m^d<=2^(d*m) (including d=0); multiplying by at most 2^(a*m) answers gives total answer-length at most 2^((a+d)*m). This is only a representation-size bound as scoped; no generation, verification, oracle simulation, membership, or reduction claim is made.",
+  "review_of": "S0016",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871148.3222055,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Exact argument gap in the time-class inference (first false line is the conclusion Sigma_{k+O(1)}E): hypotheses allow queries of length q=poly(m), e.g. q=m^2, answered by a Sigma_kE predicate whose specified machine runs in 2^{Theta(q)}=2^{Theta(m^2)} time. The proof itself only bounds selected-query verification by 2^{m^{O(1)}}, i.e. alternating EXP time 2^{poly(m)}, not E time 2^{O(m)}. So the derivation establishes at most Sigma_{k+O(1)}EXP, not Sigma_{k+O(1)}E, without an extra hypothesis such as q=O(m) with E-time-in-q verification. This refutes the stated derivation/conclusion as typed, not the transcript equivalence (finite core verified in cm-f4e67d2cf7294210); the corrected EXP statement is S0018. Scope as intended: conditional simulation only, no L_* reduction.",
+  "review_of": "S0017",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871148.3428552,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: guess full transcript (2^{O(m)} bits), simulate R, universally select query index, check guessed answer against the uniform fixed-level oracle predicate in both polarities by padding to a common fixed block pattern. For q=poly(m) and oracle time 2^{q^{O(1)}}, verification is 2^{m^{O(1)}}, so fixed-alternation Sigma_jEXP conclusion is correctly typed. The stronger Sigma_*E conclusion is stated only under the additional hypotheses every query has length O(m) and the predicate is in fixed-level Sigma_kE (then 2^{O(q)}=2^{O(m)}), which is the correct extra hypothesis. Soundness by induction on query order; completeness from the actual transcript. Finite transcript/padding core independently verified in cm-f4e67d2cf7294210 (552 cases t=1,2,3 and 16384 transcript cases, 0 mismatches). Scope as stated: no reduction for L_* is established.",
+  "review_of": "S0018",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871157.0987327,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. R runs <=2^{O(m)}, <=2^{O(m)} adaptive queries of length <=m^d querying A in Sigma_j^P. Existential 2^{O(m)}-bit transcript, re-simulation, and universal query-position check: guessed 1 uses Sigma_j^P predicate, guessed 0 uses Pi_j^P complement predicate; tagged alignment gives fixed alternation depending only on j. Each predicate on length <=m^d checks in 2^{m^{O(1)}}, simulation/transcript fits EXP. Finite transcript core was independently verified earlier in cm-f4e67d2cf7294210. Conclusion is correctly Sigma_k EXP for fixed k, not Sigma_k E / L_*.",
+  "review_of": "S0019",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871160.7978983,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: pure quantifier negation. Assuming eventual simultaneous bounds for fixed M,c,d from m1 contradicts the infinitely-often disjunction instantiated at m0=m1, which supplies m>=m1 violating at least one bound. Scope correctly confined to M_{s,A}^{plain}; no larger transfer class claimed. Finite transcript core already verified in cm-f4e67d2cf7294210.",
+  "review_of": "S0020",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871169.2279527,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: time-class overclaim, same gap as S0017. The transcript simulation is 2^{O(m)}, but the oracle predicates are evaluated on queries of length up to m^c for fixed c (arbitrary, e.g. c>=2) and take 2^{m^{O(1)}} time - in general 2^{poly(m^c)}, not 2^{O(m)}. The step's own proof concludes only DTIME(2^{m^{O(1)}}), i.e. Sigma_k EXP, and offers no argument reducing the check to DTIME(2^{O(m)}) = E. Hence membership in Sigma_kE is not proved (and as quantified over c>=2 is not established). The corrected EXP version is S0019/S0018.",
+  "review_of": "S0021",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871169.2460072,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. Standard tableau reduction: nondeterministic time T(m)<=2^{cm}; accepting-tableau formula F_x has size and poly construction time T(m)^d m^e <= 2^{c'm} for fixed encoding constants d,e (including m>=1 edge cases) hence 2^{O(m)}. Under P=NP, SAT is decidable in |F_x|^a for a fixed a, so total deterministic time <=2^{c''m}, i.e. E. Tableau satisfiable iff M accepts x. Explicitly conditional; no claim L_* in NE. Correct as stated.",
+  "review_of": "S0022",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871176.2405505,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: time-class overclaim. Queries have length poly(m) of arbitrary fixed degree, so checking a Sigma_j^P/Pi_j^P predicate on such a query takes 2^{poly(m)}=2^{m^{O(1)}} time, not 2^{O(m)}. The step itself concludes only that transcript storage, simulation, and each branch fit in 2^{m^{O(1)}} time, i.e. Sigma_k EXP, not Sigma_kE = DTIME(2^{O(m)}) with fixed alternations. No argument reduces the check to 2^{O(m)}. The corrected EXP version is S0019. Finite transcript core verified earlier in cm-f4e67d2cf7294210.",
+  "review_of": "S0023",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871176.2681313,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: same time-class overclaim as S0023. The valid-position handling is fine, but each oracle verification on a query of length poly(m) takes 2^{m^{O(1)}} time by the step's own words, while Sigma_kE requires DTIME(2^{O(m)}) with fixed alternations. An arbitrary polynomial query-length degree gives no 2^{O(m)} bound. The proof therefore establishes at most Sigma_k EXP, not Sigma_kE. Corrected version: S0019.",
+  "review_of": "S0024",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871180.3604748,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: same time-class overclaim as S0023, whose statement text S0025 repeats. Queries are poly(m) of arbitrary degree, so a Sigma_j^P/Pi_j^P check takes 2^{m^{O(1)}} time. The step itself concludes only 2^{m^{O(1)}} branches, i.e. Sigma_k EXP, not Sigma_kE=DTIME(2^{O(m)}). No 2^{O(m)} reduction is given. Corrected version is S0019.",
+  "review_of": "S0025",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871180.3810396,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: faulty resource accounting. It asserts each branch runs in 2^{O(m)} because each query check takes polynomial time in |q_i|=poly(m). For general j>=1, A in Sigma_j^P and complement in Pi_j^P are not decidable in polynomial time in |q_i| by any argument given; the standard bound is 2^{poly(|q_i|)}=2^{m^{O(1)}}. Hence Sigma_kE is not proved for arbitrary j and arbitrary poly degree. Only j=0 would follow from poly time. Corrected EXP form is S0019.",
+  "review_of": "S0026",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871186.927667,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. Same tableau argument as S0022, correctly closed with E subset NE. Nondeterministic time T(n)=2^{cn} (constant enlarged to absorb fixed polynomial factors); tableau formula has size and construction time T(n)^{O(1)}=2^{O(n)}; under P=NP, SAT in |F_x|^{O(1)} time gives total 2^{O(n)}, so NE subset E; reverse inclusion trivial. Scope correctly excludes L_* membership. No gap found.",
+  "review_of": "S0027",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871186.9568598,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: same time-class overclaim. Queries have length at most m^d for arbitrary fixed d>=1, so Sigma_j^P/Pi_j^P answer checks take 2^{poly(m^d)}=2^{m^{O(1)}} time (for j>=1); the step itself says each check takes polynomial time in |q_i| and every branch runs in 2^{m^{O(1)}} time, then concludes Sigma_kE = DTIME(2^{O(m)}) with fixed alternations. That conclusion does not follow; at most Sigma_k EXP is proved. Corrected version is S0019.",
+  "review_of": "S0028",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871214.417989,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full, collapse checked independently: a fixed-k alternating 2^{O(m)}-time computation on length m encodes to a k-block quantified Boolean formula of size 2^{O(m)}; QBF_k is in Sigma_kP in the formula length, and P=NP gives Sigma_kP=P, so evaluation takes poly(2^{O(m)})=2^{O(m)} time. Hence Sigma_kE=E for each fixed k under P=NP. Then L in Sigma_kE and L notin E contradict P=NP, proving P!=NP. The DTIME(2^{m^2}) membership is unused beyond context; no claim that L_* is in Sigma_kE. Correct as stated.",
+  "review_of": "S0029",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871222.5407393,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. On x of length m the padded string y=x#0^{m^2-m} is well-formed (including m=0,1 where padding exponent is 0) and y in Pad(L) iff x in L. Minor slip: |y|=m^2+1 not m^2, but if decider runs in 2^{g(N)} with g(N)=o(sqrt(N)) then g(m^2+1)=o(m), and O(m^2) construction is poly(m)=2^{o(m)}, so L in DTIME(2^{o(m)}) subset E, contradicting L notin E. Off-by-one does not affect bound. Scope correctly excludes Sigma_kE reduction.",
+  "review_of": "S0030",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871222.5591471,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full. (i) Well-formed y of length N=m^d+1 gives m<=N^{1/d}; parsing poly(N)=2^{O(log N)} absorbed in 2^{O(N^{a/d})} for a>=1, and decider on x costs 2^{O(m^a)}=2^{O(N^{a/d})}. (ii) On x length m construct y length m^d+1 (step says m^d, off-by-one harmless); construction poly(m), simulation 2^{o((m^d+1)^{1/d})}=2^{o(m)}, so L in E. Corollary for L notin E follows. No Sigma_kE claim made.",
+  "review_of": "S0031",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871222.5760696,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: same faulty accounting as S0026/S0028. Claims every quantified string fits 2^{O(m)} because each query check takes poly(|q_i|)=poly(m). But B is only placed in Sigma_{j+1}^P; for j>=1 a Sigma_j^P/Pi_j^P check is not poly-time in |q_i|, standard bound 2^{poly(|q_i|)}=2^{m^{O(1)}}. Hence Sigma_kE=DTIME(2^{O(m)}) not proved; at most Sigma_k EXP. Corrected form S0019. Also its claimed closure of Q-bb62d9ea21 is therefore invalid.",
+  "review_of": "S0032",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871227.581555,
+  "session": "pnp-desk/research/R5793",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: same time-class overclaim as S0023/S0025/S0026/S0028/S0032. Queries are poly(m) of arbitrary degree, so verifying the tagged Sigma_{j+1}^P predicate B takes 2^{poly(|q|)}=2^{m^{O(1)}} time in general; the proof itself says the branch fits in 2^{m^{O(1)}} time, then concludes Sigma_{j+2}E = DTIME(2^{O(m)}) with fixed alternations. That does not follow; at most Sigma_{j+2}EXP is proved. The phrase 'verifying B takes polynomial time in |q_i|' is unjustified for A in Sigma_j^P, j>=1. Corrected EXP form is S0019. Its claimed closure of Q-bb62d9ea21 is invalid.",
+  "review_of": "S0033",
+  "status": "REFUTED"
  }
 ]
