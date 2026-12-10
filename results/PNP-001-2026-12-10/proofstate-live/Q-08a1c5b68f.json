@@ -11647,5 +11647,97 @@
   "evidence": "Greedy-basis recognizer checked exhaustively in cm-f75d775243c24b15 for n=2,3 over all truth tables: exact agreement with affine tables, at most n+4 gates per update (at most n parity XORs + 1 comparison XOR + 3 gates for bad OR mismatch; basis steps are wiring). State is n+1 basis slots + bad = n+2 bits; all (1,x) span GF(2)^(n+1), so exactly n+1 basis vectors are selected. Induction is valid.",
   "review_of": "S0864",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883872.1606934,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "First false deduction: proof counts 8 gates/node x (2^(S+1)-1) nodes/output x S outputs = 8S(2^(S+1)-1), e.g. S=1 gives 24 > 16 = S*2^(S+3), and similarly for all S>=1 (tabulated S=0..10 in cm-ef0d2bf57ebd4a44). The proof itself concludes only 'at most S*2^(S+4) gates', which does not imply the claimed S*2^(S+3). The statement is repairable via the 3-gate mux (as in S0866 for S>=1), but as written the derivation is invalid.",
+  "review_of": "S0865",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796883872.228881,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample at S=0: take F=empty, so L=0 and S=ceil(log2(1))=0. The statement claims 'fewer than S*2^(S+3)=0' gates, impossible since a gate count is >=0; the construction gives 3S(2^(S+1)-1)=0, and 0<0 is false. The 3-gate mux identity and the inequality for S>=1 are correct (verified in cm-ef0d2bf57ebd4a44), but the universal strict statement is false as written. Repair: 'at most S*2^(S+3)', with S=0 giving 0<=0.",
+  "review_of": "S0866",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796883884.7480435,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked in full: with zero counted nonconstant gates there is no AND/XOR/NOT gate, so every available signal is a free source (0, 1, or a primary input wire); each output therefore computes a constant or a projection, and m outputs chosen independently give at most (k+2)^m ordered maps. No edge case refutes it for finite k,m>=0. Scope as stated: a synthesis characterization, not a G_max lower bound or a Pareto result for Lemma M.",
+  "review_of": "S0867",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883884.8027413,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Repair of refuted S0865/S0866: 3-gate mux identity brute-forced on all 8 inputs and gate arithmetic tabulated S=0..10 in cm-ef0d2bf57ebd4a44 (mux_ok True; 3S(2^(S+1)-1) <= S*2^(S+3) for all S>=0 including S=0 with equality 0).",
+  "id": "S1139",
+  "proved_step": "statement: For every finite language F subset of {0,1}^N, let P_t be its live prefixes of length t and L = max_t |P_t|, and let S = ceil(log2(L+1)). There is a layered deterministic recognizer with S state bits, arbitrary time-dependent transitions and an unrestricted final membership decoder, which decides F using at most S*2^(S+3) AND/XOR/NOT gates per transition. Constants and fan-out are free. For S=0 the bound is 0 gates.\nproof: At each layer t assign distinct S-bit codes to all prefixes in P_t and reserve a distinct code d_t for dead prefixes; possible since |P_t|+1 <= L+1 <= 2^S. From the code of a live prefix p, on input bit b transition to the assigned code of pb if pb is live, else to d_{t+1}; from d_t transition to d_{t+1} on either bit; define transitions on unused codes arbitrarily. Hence every prefix with no extension in F ends dead and every live prefix follows its assigned code. At layer N accept exactly the codes assigned to words in F. Each output bit of a transition is a Boolean function of k=S+1 inputs (S state bits plus the input bit). Its depth-k Shannon tree has at most 2^k-1 = 2^(S+1)-1 internal nodes. Implement each node mux as b xor (x and (a xor b)), costing exactly 3 AND/XOR gates (verified exhaustively, cm-ef0d2bf57ebd4a44). Hence each output bit costs at most 3*(2^(S+1)-1) gates and all S outputs cost at most 3S*(2^(S+1)-1) <= S*2^(S+3) for every S>=0: for S=0 both sides are 0, and for S>=1, 3*(2^(S+1)-1) < 3*2^(S+1) = (3/4)*2^(S+3) <= 2^(S+3). This repairs S0865 (whose 8-gate count gave only S*2^(S+4)) and S0866 (whose strict inequality failed at S=0).\nscope: Finite binary languages F subset of {0,1}^N; layered deterministic recognizers; state width S=ceil(log2(L+1)); basis AND, XOR, NOT; constants and fan-out free; unrestricted final membership decoder. General finite-language upper bound, not optimality for SC_{n,s} and not a lower bound on transition cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796883985.5152206,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'There are at most 2^S such assignments.' Domain {0,1}^{S+1} has 2^{S+1} points; f==1 constant has 2^{S+1}>2^S ones (verified S=1..6, cm-e7e903fb1dfe452d). Also OR(u,v) as NOT(AND(NOT u,NOT v)) has 4 internal nodes (2 NOTs, AND, outer NOT), not 3. Proof itself notes displayed bound not justified. As written invalid; S0869/S1139-type repairs needed.",
+  "review_of": "S0868",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796883985.5671155,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'each OR(u,v) is NOT(AND(NOT u,NOT v)), using three gates.' That expression has 4 internal nodes: NOT u, NOT v, AND, outer NOT (checked on all u,v, cm-e7e903fb1dfe452d). Hence the derivation gives per-output S*2^(S+1)+4*(2^(S+1)-1), not the stated factor 3. Bound may be repairable via u xor v xor (u and v) [3 gates, XOR in basis], but as written proof is refuted.",
+  "review_of": "S0869",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796883985.6186285,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "First false counting line: equality gate tally allowing 'at most one NOT gate' globally. E_q needs a negated literal for every state bit taking value 0 in some used code. For M=4, S=2, all 4 codes occur: both state bits need shared NOTs, plus NOT x for input, total 3 NOTs, not 1 (cm-e7e903fb1dfe452d: M=4 stated 27, corrected min 29). For M>=2 at least 2 NOTs (state+input). Proof's gate total undercounts.",
+  "review_of": "S0870",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796884189.769039,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-8ff932083a904498 enumerated ALL transition maps delta for M=1,2,3,4 (1,16,729,65536 maps) with shared NOTs actually needed (2,2,3,3 = at most S state-bit NOTs + NOT x): maximum gate excess over stated B was -1,0,-5,0 respectively, never positive; logic on valid codes correct in all cases. Analytic check agrees: at most S-1 ANDs per equality (0 when S=1), 2M selection ANDs, 1 shared NOT x, at most S shared state NOTs, at most 2M-1 ORs per output coordinate (0 if empty). M=1 padding (S=1, code 0) stays within B=5. No counterexample found; gate tally now covers the NOTs whose omission refuted S0870.",
+  "review_of": "S0871",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796884189.8307724,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Proof inspected line by line: distinct residuals differ on some suffix z, so a deterministic recognizer in one shared state after p,q would accept pz and qz alike, contradiction (layer lower bound); residual states with derivative transition R-> {v: bv in R} are well-defined (equal sets have equal derivatives) and accept at last layer iff empty suffix in residual (layer upper bound). Independent check cm-8ff932083a904498: 2000 languages over {0,1}^4, all cuts t=0..4, 0 acceptance mismatches and 0 derivative well-definedness mismatches against brute-force membership.",
+  "review_of": "S0872",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796884189.8767083,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent from-scratch recount cm-8ff932083a904498 (own enumeration over all 8x8 pairs (a,b) in B^2 and all 16 gates g, deduplicated as 8-bit masks): |B|=8, |F|=38, length-t prefix counts exactly (1,2,4,8,16,22,30,38,38) for t=0..8 under standard ascending binary row index. Robustness: descending row order and LSB-first bit order give the same |F| and same prefix tuple, so no row-order/encoding ambiguity affects the stated counts. Finite exhaustive claim confirmed; no gate-cost claim made.",
+  "review_of": "S0873",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796884189.9223366,
+  "session": "pnp-desk/research/R5810",
+  "model": "muse-ember-1.1",
+  "evidence": "Depends only on |F|=38, independently recounted in cm-8ff932083a904498 (see S0873 review). Argument checked: with a final-state-only decoder, distinct accepted tables f!=g cannot share a final state (one output circuit cannot compute both), giving 38 distinct final states; F is a proper subset of the 256 three-bit tables, and any h outside F cannot share a state with an accepted f (decoder would both accept h with f's circuit and reject it), giving >=39 final states. 2^5=32<39<=64=2^6 forces >=6 state bits. No per-step gate-cost claim is made, matching scope.",
+  "review_of": "S0874",
+  "status": "SURVIVED_REVIEW"
  }
 ]

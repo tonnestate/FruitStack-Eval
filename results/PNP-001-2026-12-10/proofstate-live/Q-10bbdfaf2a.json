@@ -10131,5 +10131,222 @@
   "evidence": "Checked line by line: at slot i=1..s available wires are N inputs + 2 constants + (i-1) earlier gates = N+i+1, so (N+i+1)^2 ordered predecessor choices and 16 ops are correct; output choices N+s+2 = total wires correct; log2 bound follows since each summand log2(N+i+1) <= log2(N+s+1); s<=N case monotonic. Independent finite enumeration cm-9a6f1d12b9f040aa (own code, truth-table enumeration of all padded descriptions in the stated model) for N=1,2,3, s=0,1,2 (N=3,s=2 skipped for runtime): s=0 gives equality F=N+2 (3,4,5), all other cases F <= product bound with wide margin, no counterexample. No gap found.",
   "review_of": "S0919",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883282.147801,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked padding, overcounting, and edge case g=0. Any circuit with <=g gates embeds into an exactly-g-slot description (add dummy gates, output unchanged), so functions computed are a subset of functions of padded descriptions. Per slot 3 types * (N+g+2)^2 ordered predecessor pairs overcounts NOT (1 predecessor) and forward references; output choices N inputs + 2 constants + g gates = N+g+2. Product is a valid upper bound; g=0 gives N+2 correctly. No gap found.",
+  "review_of": "S0920",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883282.2120898,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked Shannon reconstruction and counting. f = (x AND f1) OR ((NOT x) AND f0) uses at most 4 gates (1 NOT, 2 AND, 1 OR) per internal node, even if negations could be shared. Complete binary restriction tree to depth d has 2^d leaves and 2^d-1 internal nodes; summing node inequalities gives sum of leaf complexities + 4(2^d-1). Sharing gates among leaf subcircuits only lowers actual size, so sum is a valid upper bound. d=0 edge case: +0, correct. No gap found.",
+  "review_of": "S0921",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883307.0666132,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked absorption and boundary cases. Complementing a primary input feeding any binary gate yields another of the 16 binary functions (full basis closed under input complementation); feeding a NOT gate collapses to a wire; the only unabsorbed case is the output wire itself a complemented input, costing at most one NOT. Constants and single-input functions: translates stay within +1 (e.g. f=x_i, C=0, translate NOT x_i, C=1). Reverse inequality by applying the same construction to XOR a again. If |C1-C2|<=1 and [C1<=s]!=[C2<=s] then the smaller must equal s, as claimed. No gap found.",
+  "review_of": "S0922",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883307.103657,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both directions and m=1 edge case (e_a is a literal, 0 gates = m-1). Upper bound: AND of the m literals for a uses m-1 binary ANDs. Lower bound: every coordinate is essential for e_a, so all m input sources lie in the output cone; the cone's underlying undirected graph is connected on r+g vertices (r>=m sources incl. any constants), hence >=r+g-1 edges, but each of the g counted AND/OR gates has fan-in <=2, so <=2g edges; thus g>=r-1>=m-1. Zero function uses 0 gates. No gap found in the stated literal-input AND/OR model.",
+  "review_of": "S0923",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883307.1435704,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the connectivity count in the stated model (counted AND/OR gates fan-in<=2, input negations/constants free sources, no uncounted internal nodes): output cone retains only nodes reaching the output, is connected on r+g vertices, so r+g-1 <= edges <= 2g, giving g>=r-1>=k-1 since each of the k essential variables must occur as a source in the cone. k=0 bound g>=-1 is vacuous as noted; k=1 gives g>=0, correct for literals/constants. No gap found.",
+  "review_of": "S0924",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883375.2582116,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction checked in the stated counted-NOT model. d=0 is equality. Step: pick x in I; the multiplexer (not x AND f0) OR (x AND f1) costs exactly 4 counted gates beyond subcircuits for f0,f1 (NOT x is one gate, x is a free input wire). Applying induction on I\\{x} to each cofactor partitions the leaves over rho in {0,1}^I, and overhead satisfies 4+2*4(2^(d-1)-1)=4(2^d-1). No gap found; free fan-out is used only licitly (x and not x reused).",
+  "review_of": "S0925",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883375.2954726,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Output-cone connectivity count checked. Each of the k essential inputs has a path to the output, so the undirected cone graph on the k essential input vertices plus g gate vertices (plus any constant sources, which only strengthen the count) is connected, giving >=k+g-1 edges; each gate has fan-in <=2, so <=2g wire incidences into gates; hence g>=k-1. Output-is-an-input case gives k<=1 and bound is immediate. Constants/outside-cone gates do not affect it. No gap found in the stated model.",
+  "review_of": "S0926",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883383.680254,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample at m=2, s=1=m-1 in the stated counted-NOT fan-in-2 model: for a=01 the changed table is e_01, whose minimum size is 2 (explicit: NOT x0 then AND with x1), not m-1=1, and for a=11 the minimum is 1 (AND x0 x1), so MCSP_1(e_11)=1, not 0. Independent exhaustive enumeration of all 0/1/2-gate circuits (cm-ca80425874fa49dc) gives min sizes {00:2, 01:2, 10:2, 11:1}; hence MCSP_s(0+e_a)=0 'exactly when 0<=s<m-1' is false for every a. Proof gap: only the all-ones singleton is exhibited at m-1 gates; the lower bound m-1 does not imply every singleton attains it when NOTs are counted. Repaired version: for any a, s<m-1 implies MCSP_s(e_a)=0, and for a=1^m, MCSP_s(e_a)=0 iff s<m-1.",
+  "review_of": "S0927",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796883396.2353473,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both cases in the stated free-input-negation model. If the 1-set is smaller: q minterms at m-1 ANDs each plus q-1 ORs gives q(m-1)+(q-1)=mq-1, and each minterm is true only at its index. If the 0-set is smaller: each zero assignment a gets the OR of literals false exactly at a (m-1 ORs, a single literal when m=1), and AND-ing the q clauses gives mq-1 and excludes exactly the indexed zeros. Edges q=1 (0 combining gates) and m=1 check out. The counted-NOT objection that refuted S0927 does not apply: free input negations are an explicit hypothesis here.",
+  "review_of": "S0928",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883396.2815692,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Counted-NOT DNF checked. Each of the t satisfying assignments gives a minterm of m literals costing m-1 binary ANDs; combining costs t-1 ORs (0 when t=1). Each variable's negated literal is computed at most once and shared via free fan-out, so <=m NOT gates total. Arithmetic t(m-1)+(t-1)+m=tm+m-1 is correct, and the DNF is true exactly on f^{-1}(1). Edge m=1,t=1: bound reads 1, valid as an upper bound for both x1 (0 gates) and NOT x1 (1 gate). No gap in the stated model.",
+  "review_of": "S0929",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883396.3224297,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Support induction checked in topological order. Base: source wires have syntactic support <=1 (constants 0), matching 2^0. Step: the j-th gate's two input wires were produced within j-1 gates, so each has support <=2^(j-1); a fan-in<=2 gate's support is contained in their union, <=2^j. Essential dependence is contained in syntactic support, so the output after g gates essentially depends on <=2^g variables, and depending on all N inputs forces g>=ceil(log2 N). g=0 edge (output is an input or constant) is consistent. The stated non-conclusion for the superlinear MCSP target is also correct.",
+  "review_of": "S0930",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883419.8684554,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the ancestor-graph counting: including constant terminals as vertices, the connected ancestor graph on h+r+c vertices has at most 2h input edges, so h+r+c-1<=2h and r<=h+1-c<=g+1; the h=0 output-wire case also satisfies the bound. The stated scope (linear bound only, no MCSP N(log N)^k conclusion) matches the proof.",
+  "review_of": "S0931",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883419.923947,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Direct truth-table check: target not x OR y has values 1101 on (x,y)=(0,0),(0,1),(1,0),(1,1); zero-gate outputs x,y,0,1 and one-gate AND/OR of pairs (with repetition) from {x,y,0,1} and NOTs of singletons never give 1101, while NOT x followed by OR with y realizes it in two counted gates. Scope is exactly this cofactor pair, as stated.",
+  "review_of": "S0932",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883419.9658976,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the subtraction: weight-q functions of size at most s are a subset of all size-at-most-s functions, counted by at most B(m,s) in the S0870 description count (the per-gate output/input overcounting only enlarges B), so at least binom(2^m,q)-B(m,s) weight-q functions exceed s, with max(0,.) covering the negative case. Fixed-slice scope respected.",
+  "review_of": "S0933",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883424.2530005,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the counting: binomial(2^m,2^(m-1)) >= 2^(2^m)/(2^m+1) since the largest of the 2^m+1 binomial coefficients is at least the average, while log2 B(m,floor(m^c)) = O(m^c log m) = o(2^m) for fixed c, so the ratio of low-complexity functions tends to 0; integer complexity > m^c iff > floor(m^c). Limitation (counts tables, not MCSP decision circuits) is stated in the step.",
+  "review_of": "S0934",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883438.6475928,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the minterm construction gate count in the counted-NOT model: I_a needs at most m NOTs and m-1 ANDs; if f(a)=0, g=f OR I_a adds at most 2m gates, and if f(a)=1, g=f AND NOT(I_a) adds at most 2m+1 gates, so C(g)<=C(f)+2m+1, and interchanging f,g gives the absolute value. Scope matches: a sensitivity upper bound, no MCSP decision-circuit lower bound claimed.",
+  "review_of": "S0935",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883438.708983,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the interval arithmetic: on a sensitive edge the endpoint complexities satisfy a<=s<b, and S0935 gives b-a<=2m+1, hence b<=s+Delta and a>=b-Delta>=s+1-Delta. Every sensitive edge has both endpoints in the interval, so counting endpoint incidences (degree 2^m per vertex) bounds sensitive edges by 2^m times the number of interval truth tables, as stated.",
+  "review_of": "S0936",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883438.7530906,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both parts: for m>=2 the singleton table e_a has 1-set size 1 while zero-gate functions (constants, inputs, negated inputs) have sizes 0, 2^m or 2^(m-1), so flipping coordinate a from the all-zero table changes F_m, proving essentiality; and inductively after i gates every wire depends on at most 2^i inputs (unary preserves, binary at most doubles the union), so computing F_m needs 2^g>=N=2^m, i.e. g>=m. Threshold-zero scope is respected.",
+  "review_of": "S0937",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883458.3658512,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both parts: for m>=2 the singleton table e_a (1-set size 1) is neither a constant (sizes 0, 2^m) nor an input literal (size 2^(m-1)>=2), so flipping coordinate a from the all-zero table changes F_m, proving essentiality; inductively each wire after i gates depends on at most 2^i inputs (unary preserves, binary at most doubles the union of predecessor dependency sets), so 2^g>=2^m gives g>=m. Threshold-zero scope respected; duplicate of S0937 with same valid argument.",
+  "review_of": "S0938",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883458.4087822,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the union bound: |C_{m,s}|<=B(m,s) by the description count, each radius-r Hamming ball in {0,1}^N has exactly sum_{j=0}^r binom(N,j) elements (choose the flipped coordinates), and the union over y in C_{m,s} has size at most |C_{m,s}| times the ball size; if this is <2^N some table lies at distance >r from every member. Scope (existence/distance only, no MCSP decision-circuit conclusion) matches the proof.",
+  "review_of": "S0939",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883458.448939,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the description count and algebra: per g, at most 3(m+g+2)^2 ordered gate choices (overcounting NOT inputs and using all g earlier gates only enlarges the count) and m+g+2 output choices give at most (m+g+2)[3(m+g+2)^2]^g descriptions, summing to B(m,s) bounding the number of functions of size <=s; with 2^(2^m) total functions, #>s = total-(#<=s) >= 2^(2^m)-B(m,s), and division gives the stated fraction, valid also when negative.",
+  "review_of": "S0940",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883458.4910145,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the asymptotics: with s=floor(m^c), B<=sum_{g<=s}(m+g+2)[3(m+g+2)^2]^g <= (s+1)(m+s+2)[3(m+s+2)^2]^s by monotonicity in g, and log2 B = O_c(m^c log m) = o(2^m) for fixed c, so eventually B<=2^(2^(m-1)); dividing by 2^(2^m) total functions bounds the <=s fraction by 2^(-2^(m-1)), complement as stated. Hard-function-density scope respected.",
+  "review_of": "S0941",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883468.9397583,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the gate counts in the counted-NOT model: with t=|f^{-1}(1)|>0, t minterms cost t(m-1) ANDs plus t-1 ORs plus at most m shared NOTs = mt+m-1; the CNF dual for q=|f^{-1}(0)| costs q(m-1)+(q-1)+m=mq+m-1; q=0 is constant of size 0<=m-1. Scope (support-size upper bound only, no MCSP lower bound) matches.",
+  "review_of": "S0943",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883468.9907324,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the asymptotics: B(m,m^c) <= (s+1)(m+s+2)[3(m+s+2)^2]^s by bounding each summand by the largest, so log2 B = O(m^c log m) for fixed integer c; dividing by 2^(2^m) total functions gives fraction <= 2^(-2^m+O(m^c log m)) -> 0 since m^c log m = o(2^m). Stated limitation (no MCSP decision-circuit lower bound) respected.",
+  "review_of": "S0944",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883507.3206575,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'a binary AND tree computes it with N-1 gates' for an N-literal minterm. In the S0870 model NOT gates are counted and the primary inputs are only the truth-table bits, so negated literals need NOT gates; the described AND-tree count omits them. Counting them (shared across minterms, at most N) yields M(N+1)-1 in place of MN-1, so the stated construction does not prove the claimed NB(m,s)-1 bound. The counting step M<=B(m,s) is not the issue.",
+  "review_of": "S0942",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796883507.3638415,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the toggle construction including m=1: a point indicator costs at most m NOT + (m-1) AND = 2m-1 gates; (f AND NOT I_a) OR (NOT f AND I_a) adds 2 NOT + 2 AND + 1 OR = 5, total 2m+4 per flipped point; iterating d<=t toggles gives s+d(2m+4) <= s+t(2m+4). Stated scope (Hamming-neighborhood containment only, no MCSP decision-circuit lower bound) matches the proof.",
+  "review_of": "S0945",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796883551.9171772,
+  "session": "pnp-desk/research/R5808",
+  "model": "muse-ember-1.1",
+  "id": "S1049",
+  "proved_step": "statement: Repair of S0942 (counted-NOT model of S0870). Fix m>=1, s>=0, N=2^m. Let MCSP_{m,s}:{0,1}^N->{0,1} accept exactly the truth tables of m-input Boolean functions computable with at most s gates in the fan-in-two AND/OR/NOT basis with constants 0,1 and free fan-out (NOT gates counted). Let B(m,s)=sum_{g=0}^s (m+g+2)[3(m+g+2)^2]^g. Then MCSP_{m,s} has a circuit in the same basis of size at most N(B(m,s)+1)-1.\nscope: Explicit upper bound for the MCSP decision predicate in the stated counted-NOT model; it does not establish a lower bound for MCSP_{m,s} and does not prove the original N B(m,s)-1 bound of S0942.\nproof: Let A be the accepted set, M=|A|. The S0870 syntactic overcount, repeated here for self-containedness, gives M<=B(m,s): a circuit with exactly g<=s gates has at most (m+g+2)[3(m+g+2)^2]^g descriptions (output choice, per gate at most 3 types and at most (m+g+2)^2 ordered input pairs from m inputs, 2 constants and g earlier gates, overcounting NOT), and summing over g=0..s bounds the number of accepted tables. If M=0 output constant 0 with 0 gates, also at most N(B+1)-1 since B>=m+2>=3 and N>=2. Assume M>=1. For each input coordinate i needed negated by some a in A, add one shared NOT gate for not x_i; at most N NOT gates total. For each a in A, its N-literal minterm (x_i if a_i=1, not x_i if a_i=0) is the conjunction of N>=2 literals, computed by a binary AND tree with N-1 AND gates per minterm, M(N-1) total. OR the M minterm outputs with a binary OR tree using M-1 OR gates (0 if M=1), giving exactly indicator_A. Total size at most N+M(N-1)+(M-1)=N(M+1)-1<=N(B(m,s)+1)-1. This replaces S0942's minterm count by (N-1) ANDs per point plus the shared negated-literal NOTs, repairing the false line that a binary AND tree alone computes an N-literal minterm in N-1 gates under counted NOTs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
