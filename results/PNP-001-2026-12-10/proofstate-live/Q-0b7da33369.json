@@ -10884,5 +10884,69 @@
   "proved_step": "LEMMA (arbitrary involutions, enriched form of S0876). For every m>=2 and every involution delta on a set Q of size m, with p 2-cycles and f fixed points (2p+f=m), letting S=ceil(log2 m), there is an injection psi:Q->{0,1}^S such that psi delta psi^{-1} on psi(Q) extends to a total Boolean map computed by O(S) fan-in-two AND/NOT gates. Proof: Let t=p+ceil(f/2)=ceil(m/2). Since m<=2^S, t=ceil(m/2)<=2^{S-1}, so slot indices 0,...,t-1 fit in S-1 bits (vacuously when S=1). Assign the p 2-cycles to slots 0,...,p-1, encoding the two members of the cycle in slot u as (u,0) and (u,1) (u written with S-1 bits, last bit is the partner bit). Assign the f fixed points two per remaining slot p,...,t-1, using last bits 0 and 1 in each such slot except possibly the last slot when f is odd, where only last bit 0 is used. These codes are distinct, hence psi is injective. Define the total extension F(u,b)=(u, b XOR [u<p]), where [u<p] is the indicator that the (S-1)-bit slot index u, read as an integer and compared with the fixed constant p, is < p. On a valid 2-cycle code u<p, so F flips the last bit and preserves u, exactly implementing delta. On a valid fixed-point code u>=p, so F is the identity on (u,b), exactly implementing delta. On unused codes (slot >=t, or last bit 1 in the final slot when f is odd) F leaves the code fixed, which is harmless for an extension. Circuit size: the constant-comparator [u<p] is computed by scanning the slot bits from most to least significant, maintaining tight (prefix equal to p so far) and less (already smaller) flags; each step is O(1) fan-in-two AND/NOT gates using the known constant bit of p at that position, hence O(S) in total (for S=1 it is the constant [0<p]). The final XOR (b AND NOT less) OR ((NOT b) AND less) is O(1), and the other S-1 output bits are wires. Total O(S) gates. Special cases: f=0, m even gives S0876; p=0 gives the identity map. This is a constructive upper bound for involutions only; it makes no claim for permutations with cycles of length >=3 or paired transitions.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796881735.7051258,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "As a lemma it fails: the statement itself says 'This attempt is not proved', no packing/circuit is constructed, and the direct product formalization is refuted by its own example (two 3-cycles need ceil(log2 2)+ceil(log2 3)=4 bits > S=ceil(log2 6)=3). An enriched route is required, not this construction.",
+  "review_of": "S0875",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796881735.7577126,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line-by-line: binary-index encoding is injective; incrementer output bit is x_j XOR conjunction of lower bits, shared prefixes give O(S); S-literal equality test for m-1 corrects the wrap to 0 (also correct when m=2^S); total on unused codes. Independently replicated in cm-32ca19095ff54bb0: 527 single-cycle cases, 0 bad.",
+  "review_of": "S0877",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796881735.801273,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked endpoint formula: at non-endpoints B(i)=i+1=b_i and all endpoint indicators vanish; at an endpoint exactly one indicator is 1 by injectivity and the toggled bits give a_e=b_e; total. Gate count O((c+1)S) from shared incrementer O(S), c equality tests O(cS), cS correction terms and ORs O(cS). Independent replication cm-32ca19095ff54bb0: all perms m<=7, 40318 valid-code checks, 0 bad; 63420 larger checks, 0 bad.",
+  "review_of": "S0878",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796881735.845158,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: shared negations <=S, one AND per non-root trie vertex beyond depth 1 computes leaf equality indicators, per-coordinate ORs cost <=max(0,|D_j|-1), XOR toggles exactly the D_j coordinates; unchanged points get no indicator by injectivity; total on unused codes. Trie depth bound T<=sum_d min(t,2^d)<=t(S-k)+2t-2, k=floor(log2 t), is correct including small t,S. No false line found.",
+  "review_of": "S0879",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796881772.171309,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked indices: ceil(log2 p)+1=ceil(log2(2p))=S for all p>=1 including p=1 (0 index bits); pair-index plus tag encoding is injective within S bits; flipping final bit preserves index and swaps tags, total on unused codes. Independent enumeration cm-10ed8ce1e5b14011: all fixed-point-free involutions m=2,4,6,8 (124), 0 bad.",
+  "review_of": "S0880",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796881772.2330713,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "k=ceil(log2 p), k+1<=ceil(log2(2p))=S (in fact equality, padding length 0, also for p=1); codes distinguished by pair index and tag hence injective; toggling only tag bit swaps pair members, total elsewhere. Independent enumeration cm-10ed8ce1e5b14011 covered this padded variant, 0 bad.",
+  "review_of": "S0881",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796881772.2880456,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "Same arithmetic as S0880: k=ceil(log2 p), k+1=ceil(log2(2p))=S even at p=1; (bin(i),tag) codes distinct; pass index bits and negate tag implements delta on valid codes and is total. Independent enumeration cm-10ed8ce1e5b14011: 124 involutions, 0 bad, and ceil identity checked for all p in range.",
+  "review_of": "S0883",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796881776.6805236,
+  "session": "pnp-desk/research/R5806",
+  "model": "muse-ember-1.1",
+  "evidence": "h=1 iff all upper bits are 0 iff code i<2 (empty AND=1 when S=1,m=2); F0=x0 XOR h then swaps 0,1 and fixes every i>=2 which has an upper 1 bit; total, O(S) gates for predicate. Independent check cm-10ed8ce1e5b14011: m=2..64, 2079 cases including unused codes, 0 bad.",
+  "review_of": "S0882",
+  "status": "SURVIVED_REVIEW"
  }
 ]
