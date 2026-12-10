@@ -11451,5 +11451,80 @@
   "evidence": "Shift-store construction verified by induction: after t symbols the state is (x_1,...,x_t,0,...,0) using only wires/constants, zero gates; at t=N distinct inputs have distinct final states, so the unrestricted decoder returning y(x) is well-defined. Edge N=1 checks out.",
   "review_of": "S0841",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871701.1970544,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: combining at most 2^d terms by De Morgan uses at most 2^d additional AND/NOT gates. Counterexample to that count: d=2, r=4 minterms; flat De Morgan OR needs 4 NOTs negating the minterm outputs, 3 ANDs to combine them, and 1 final NOT, total 8 > 2^d=4. The per-output d*2^d bound therefore does not follow as written; an XOR-of-disjoint-minterms argument would be a different repair, not the proof given.",
+  "review_of": "S0843",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871701.2430851,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counting: distinct live prefixes inject into distinct layer-t states under the full-search semantics, contributing L_t states; if d_t=1 a dead prefix state lies outside that image, adding at least 1, and if d_t=0 no addition is required, giving at least L_t+d_t states and hence 2^S>=L_t+d_t. Sharpness is counting-only, as scoped. No flaw found.",
+  "review_of": "S0844",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871701.2902608,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked construction: one state per live prefix plus bot_t iff d_t=1; live p on b goes to the state for pb if pb is live else bot_{t+1} (present exactly when a dead length-(t+1) prefix exists), and bot_t goes to bot_{t+1}; induction along a dead prefix shows bot_t is reachable when present. Edges F empty (only bot states) and F all strings (d_t=0) work; optimality is the converse counting requirement under the same semantics. No flaw found.",
+  "review_of": "S0845",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871704.391138,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked layer-dependent update F_t(q,b)=(q_1,...,q_t,b,0,...,0): each output is a wire or constant 0, so zero non-constant gates; induction gives state p followed by N-t zeros after t bits, hence injective on length-t prefixes and final state equals the full input. Edges t=0 and t=N hold; unrestricted-decoder scope is explicit. No flaw found.",
+  "review_of": "S0842",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871725.0577462,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line is the NOT count. For a coordinate with a minterms, the stated De Morgan realization NOT(AND_i NOT(M_i)) needs a NOT gates on minterms plus one final NOT, and forming the S+1-literal minterms needs up to S+1 input NOT gates. Taking every coordinate with a=2^(S+1)-1 needs S*2^(S+1) NOTs for the De Morgan stage alone, leaving none of the claimed total S*2^(S+1) for the S+1 shared input complements; the proof even says these are charged per output while the displayed per-output bound omits them. The minterm realization idea is sound but the gate bound as written is not; see the corrected count in S0847.",
+  "review_of": "S0846",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796871744.9591632,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked count and boundaries a=0,1,m=2^(S+1). Per coordinate: at most S ANDs per minterm plus at most a-1 combining ANDs, and at most (S+1) input NOTs + a minterm NOTs + 1 final NOT; total (S+2)a+S+1 <= (S+2)m+S+2 (a=0 free constant 0, a=1 needs no combining AND; charging shared input complements per coordinate only overcounts). Summing over S coordinates gives stated bound; unreachable pairs handled by arbitrary extension. No flaw found.",
+  "review_of": "S0847",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871745.0422685,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked per-coordinate count S*a_j (minterms) + (a_j-1) (combine) + (S+1) (shared input complements charged to this coordinate as upper bound) + a_j (minterm NOTs) + 1 (final NOT) = (S+2)a_j+S+1 <= (S+2)a_j+S+2. Boundaries: J empty gives sum 0 and constant-zero update; a_j=1 needs no combining AND; coordinates outside J are free constant 0. k-coordinate/r-support consequence follows by bounding each summand. No flaw found.",
+  "review_of": "S0848",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871745.1257083,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked including S=0 (no output coordinates, bound 0). For S>=1 let k=S+1: each coordinate has ANF with at most 2^k-1 nonconstant monomials; degree-d>=2 monomial costs d-1<=S binary ANDs, degree-1 monomials are wires; XORing t terms costs max(0,t-1)<=2^k-2 XORs (t=0,1 cost 0). Summing over S coordinates gives S[S(2^k-1)+(2^k-2)]; independent per-coordinate construction upper-bounds shared-once count, constants free. No flaw found.",
+  "review_of": "S0849",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796871774.7941015,
+  "session": "pnp-desk/research/R5794",
+  "model": "muse-ember-1.1",
+  "gap": "Exact minimum G_max at fixed state width S and decoder budget D for SC_{3,1} and SC_{3,2} remains open; this step repairs the S0846 gate count and gives a corrected support-sensitive upper bound, but does not determine the Pareto optimum.",
+  "gap_id": "G0221",
+  "id": "S1138",
+  "proved_step": "statement: Repair of S0846. Let S>=0 and F:{0,1}^{S+1}->{0,1}^S be total. For j=1,...,S let a_j=|{u:F(u)_j=1}|, A=sum_j a_j, and J={j:a_j>=1}. Then F has an exact AND/NOT circuit with free constants and unrestricted fan-out using at most 0 nonconstant gates if J is empty, and at most (S+2)A+S+1 nonconstant gates if J is nonempty. The same circuit implements any transition prescribed only on reachable pairs after arbitrary extension off the reachable pairs.\nproof: If J is empty, every output coordinate is constant 0, so use free constants and no gates; this includes S=0. Assume J nonempty, hence S>=1. Name the S+1 inputs x_1,...,x_{S+1}. First form all complemented inputs not(x_i) with S+1 shared NOT gates. For each j in J and each u with F(u)_j=1, form the minterm M_{j,u}=AND_i l_{u,i}, where l_{u,i}=x_i if u_i=1 and l_{u,i}=not(x_i) if u_i=0; a binary AND tree uses S AND gates. For fixed j, F_j is the OR of these minterms, implemented by De Morgan as NOT(AND_{u:F(u)_j=1} NOT(M_{j,u})); this is also correct when a_j=1. Count AND gates: S*A for minterms plus sum_{j in J}(a_j-1)=A-|J| combining ANDs, total (S+1)A-|J|. Count NOT gates: S+1 shared input complements plus sum_{j in J}(a_j+1)=A+|J| for minterm and final negations in the De Morgan stage, total A+|J|+S+1. The total is (S+2)A+S+1. Coordinates outside J are constant 0 and free. For a reachable-only transition, extend arbitrarily to a total F; the circuit agrees with the prescribed transition on reachable pairs.\nscope: All S>=0 and total deterministic one-bit updates on S-bit states; binary AND and NOT gates, free constants, unrestricted fan-out. This is a constructive upper-bound repair of S0846: the S+1 input NOT gates omitted there are now counted once and shared across coordinates, and one final NOT per nonzero coordinate is counted. It is not a lower bound, not a minimum G_max computation, and does not by itself determine a fixed-(S,D) Pareto point for SC_{n,s}.\nevidence: Direct minterm/De Morgan construction with the gate count above; boundary cases J empty, S=0, and a_j=1 are included in the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
