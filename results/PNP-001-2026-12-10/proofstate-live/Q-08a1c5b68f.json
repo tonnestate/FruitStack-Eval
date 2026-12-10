@@ -11315,5 +11315,21 @@
   "proved_step": "statement: (Repair of S0821) Complement-dead one-hot residual transition construction. Let F be any finite binary language of fixed length N. For layer t let R_t be the set of distinct nonempty residual languages R_t(p)={v : p v in F} over prefixes p of length t, and k_t=|R_t|. Use k_t+1 state bits: one-hot indicators x_r for r in R_t and one dead indicator x_dead (width k_t+1). For a in {0,1} and r in R_t define derivative r_a={v : a v in r}; it is either empty or a unique element of R_{t+1}. Let E_t be the number of live arcs A_t={(r,a) : r in R_t, a in {0,1}, r_a != empty}, and k_{t+1}=|R_{t+1}|. Define next live indicators y_{r'} = OR_{(r,a) in A_t, r_a=r'} (x_r AND [b=a]) for r' in R_{t+1}, and y_dead = NOT(OR_{r' in R_{t+1}} y_{r'}). This is a deterministic layered recognizer for F with per-layer fan-in-two AND/OR gate cost G_t = 0 if E_t=0 else 2E_t-1 (NOTs and constants free).\\nproof: Correctness. Fix layer t and input bit b=a. From a one-hot live state with x_r=1, x_q=0 for q!=r, x_dead=0, every term x_q AND [b=a'] is 0 except possibly (r,a), which is 1 iff b=a. Therefore y_{r'}=1 iff r_a=r', and all other y_{r'} are 0. If r_a is empty, no live term fires so all y_{r'}=0 and y_dead=1. If r_a=r' in R_{t+1}, then exactly y_{r'}=1 and y_dead=NOT(1)=0. From dead state (all x_r=0,x_dead=1), all terms are 0, hence all y_{r'}=0 and y_dead=1 (dead-to-dead is automatic). By induction from the initial one-hot state for R_0(F) (or dead if F empty), after prefix p of length t the state is one-hot for R_t(p) when nonempty and dead otherwise. At t=N, R_N(p) is {epsilon} iff p in F and empty iff p notin F, so a terminal decoder accepts exactly F. Gate count. For each target r' in R_{t+1} let e(r')=|{(r,a) in A_t : r_a=r'}|>=1; then sum_{r' in R_{t+1}} e(r')=E_t. Computing y_{r'} as an OR of e(r') AND-terms uses e(r') fan-in-two AND gates and max(e(r')-1,0)=e(r')-1 fan-in-two OR gates, total 2e(r')-1. Summed over r' this is 2E_t-k_{t+1}. The dead bit is NOT of the OR of k_{t+1} live outputs: max(k_{t+1}-1,0) OR gates and one NOT (free). Thus G_t=(2E_t-k_{t+1})+max(k_{t+1}-1,0)=2E_t-1 when k_{t+1}>=1; when E_t=0 then k_{t+1}=0 and y_dead may be constant 1 with cost 0. No arc into the empty derivative is counted or explicitly ORed (unlike refuted S0821), so the previous overcount is removed.\\nscope: All finite binary languages F of fixed length N; deterministic layered residual recognizer; one-hot live states plus dead bit; fan-in-two AND/OR gates, free NOTs/constants. This repairs S0821 gate accounting only; it does not bound G_max at minimum binary width and does not by itself close Lemma M's main lower-bound obligation.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796866478.0732324,
+  "session": "pnp-desk/research/R5786",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent VERIFICATION cm-576d0e5d4e724640: exhaustive DAG predecessor enumeration g=1,2,3 (P=7) and g=4 (P=5) plus random g=4,5,6 (P=9) found max distinct primary-input leaves = g+1, 0 violations; 3000 random layered transducers (29577 coordinate checks, incl. g=0-heavy edge trials) found 0 violations of per-coordinate r_i and union S*r_i semantic-support bounds. Manual check: frontier-expansion (expand each ancestor gate once, frontier grows by <=1 per gate) proves leaves <= g+1 incl. g=0; counting the current bit inside the (g_i+1) factor only overcounts, so r_i=(g_i+1)r_{i-1}+1 remains a valid upper bound; a coordinate outside the final union cannot affect any terminal decoder, hence cannot be essential for an exactly computed function.",
+  "review_of": "S0825",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796866841.8361156,
+  "session": "pnp-desk/research/R5786",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-38bde3d28edd42df: exhaustive small DAGs (29394, P=3, up to 3 gates) max leaves-(ancestor_gates+1)=0, no violations; exact-support enumeration of 16023 random layered-transducer levels (S=1..4, g_i=0..4, free NOTs) 39742 coordinate checks, all supports <= r_i, no violations. Proof case split b+c<=g_i+1 with b<=S checked, including g_i=0 boundary. Support upper bound scope only.",
+  "review_of": "S0826",
+  "status": "SURVIVED_REVIEW"
  }
 ]
