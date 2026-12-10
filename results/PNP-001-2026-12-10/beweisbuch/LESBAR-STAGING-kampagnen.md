@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 22139 entries from 6879 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 22149 entries from 6883 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - There may exist a non-relativizing reduction for the designated L_* that runs in 2^{O(m)} time and makes at most 2^{O(m)} adaptive queries of polynomial(m) length to a fixed Sigma_j^P oracle. Such a reduction would place L_* in Sigma_k E for fixed k by the ada
   - For the EXT_{n,s} verifier obtained by existentially quantifying a size-≤s circuit description, the useful transition cost is controlled by the number d_p of distinct residual verifier functions across descriptions, but no subexponential-in-description-length 
   - For a permutation on m states with d distinct cycle lengths ell_i, grouping cycles of each common length into consecutive integer blocks gives a transition extension of fan-in-two size O(d log m + log m * sum_i log(ell_i+1)).
   - For every finite nonempty F subset {0,1}^N and every depth t, the number of distinct nonempty suffix residuals R_p={u:pu in F} over prefixes p of length t is at most min(2^t,|F|).
   - For a permutation whose cycles all have a common length ell, the consecutive-interval encoding yields a total fan-in-two AND/NOT transition circuit of size O(log(m) log(ell+1)).
   - For a single permutation on m states, grouping cycles by length and using modular endpoint tests gives an injective S=ceil(log2 m)-bit encoding with transition circuit size O(dS+S sum_i log(ell_i+1)), hence O(sqrt(m) log^2 m).
-  - The grouped-cycle encoding yields a total fan-in-two AND/NOT circuit of O(dS + S∑ᵢlog(ℓᵢ+1)) gates for every permutation with distinct cycle lengths ℓᵢ, and therefore O(√m log²m).
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -43,7 +43,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> EXHAUSTED: TURN_LIMIT
+  - None -> None
 NUMERICAL EVIDENCE on file: 3731 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-5aeb170a6e [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-12-06, SINGLE MISSION): Prove P = NP from the existing PNP-001 research data. Step 1 RECONSTRUCTION: trace through the research graph (pnp-research-graph tools) and the theory corpus which establishe
