@@ -4,7 +4,7 @@
 - at: 1796952377.3794937
 - mission: agent/pnp-desk/research/R5920:gpt-6-luna@default
 - hash: `a8c9e20b31ce49e4adf4710f6dbda45750a3c98f0a7ef28416402aba6b69e0dd` (prev `137c286bb1e3bb0fdd6999fefc410365f83322318f41f688efad4cea41f831bd`)
-- graph nodes: none
+- graph nodes: PB:a8c9e20b31ce49e4adf4710f6dbda45750a3c98f0a7ef28416402aba6b69e0dd
 - verification status: as stated in the text below and in reviews/; the export assigns none.
 
 ## Statement / proof text (verbatim)
