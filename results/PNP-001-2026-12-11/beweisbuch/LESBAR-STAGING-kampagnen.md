@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 22316 entries from 6945 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 22333 entries from 6950 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For sparse-edit sets D, the shared-prefix construction improves the separate-minterm AND count when D has substantial prefix collisions; however no uniform superlinear MCSP lower bound follows from this because the construction only upper-bounds the edit indic
   - For a finite family F of truth tables, the minimum state width for zero-gate exact streaming is governed by the minimum coordinate distinguishing-set size; for SC families this quantity may show whether zero-gate savings come from decoder work.
   - For SC_{n,s}, the continuation-conflict graph H_t at some intermediate cut may have chromatic number substantially exceeding the information bound ceil(log2(|P_t|+1)), yielding a stronger state lower bound for exact streaming search.
   - In the specified fan-in-two AND/OR/NOT/constant model, one-coordinate truth-table changes alter minimum circuit size by at most 2m+4, yielding zero sensitivity of MCSP threshold predicates outside the corresponding boundary band.
   - For residual languages R_p of a fixed Boolean language L at adjacent prefix levels, the number D_t of distinct residuals satisfies D_t <= D_{t+1}^2 and D_{t+1} <= 2D_t; potentially sharper bounds may follow when child-pair correlations are restricted by a circ
   - For any finite language F subset {0,1}^N whose membership function depends essentially on more than S input coordinates, no S-bit deterministic transducer with zero-gate updates and final-state-only decoding recognizes F.
-  - There may exist a non-relativizing reduction for the designated L_* that runs in 2^{O(m)} time and makes at most 2^{O(m)} adaptive queries of polynomial(m) length to a fixed Sigma_j^P oracle. Such a reduction would place L_* in Sigma_k E for fixed k by the ada
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -44,7 +44,7 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3743 entries (finite cases; they prove nothing about all cases). Latest: None
+NUMERICAL EVIDENCE on file: 3744 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-5aeb170a6e [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-12-06, SINGLE MISSION): Prove P = NP from the existing PNP-001 research data. Step 1 RECONSTRUCTION: trace through the research graph (pnp-research-graph tools) and the theory corpus which establishe
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP

@@ -12219,5 +12219,48 @@
   "kind": "LEMMA",
   "closes": "Q-08a1c5b68f",
   "closes_valid": true
+ },
+ {
+  "at": 1796951258.4704819,
+  "session": "pnp-desk/research/R5917",
+  "model": "gpt-6-luna",
+  "id": "S1167",
+  "proved_step": "statement: Zero-gate projection characterization. Let N,S be nonnegative integers and F be a nonempty subset of {0,1}^N. Consider a deterministic streaming transducer with a fixed initial state in {0,1}^S, time-dependent transition maps, zero nonconstant gates per update in the basis AND, XOR, NOT, constants, and a final decoder that receives only the final state. The transducer correctly outputs, for every f in F, a valid witness encoding whose decoded Boolean function is f, and may reject every input outside F. Such a transducer exists if and only if there is a set I subseteq {1,...,N}, |I|<=S, for which the coordinate projection f -> f|I is injective on F. Proof. (Only if.) With zero nonconstant gates, each output wire at each update is either a constant or one of that update's primary input wires (an old state coordinate or the newly read bit). Inductively, after t updates each state coordinate is a constant or equals one fixed stream bit f_i with i<=t; the selected index is determined by the transition wiring, not by f. Therefore the final state is a tuple of constants and at most S selected input coordinates, so it is a function only of f|I for a set I of at most S positions. If distinct f,g in F had f|I=g|I, their final states would coincide. The final decoder would then return the same output on both, which cannot encode a witness computing both distinct functions. Hence the projection is injective. (If.) Given such I, assign its selected bits to distinct state coordinates as they are read, copying each selected bit into its designated coordinate and wiring all other coordinates to constants; these transitions use no nonconstant gates. The final state determines f uniquely among F by injectivity. Define the decoder on each resulting code to output any fixed valid witness encoding for that f, and on all other codes to reject. This is correct on every input. Scope: fixed initial state; decoder sees only final state; arbitrary decoder complexity is uncharged; correctness required on F and rejection is allowed off F. The result characterizes feasibility, not decoder size, and makes no asymptotic or P-vs-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796953162.4980114,
+  "session": "pnp-desk/research/R5922",
+  "model": "gpt-6-luna",
+  "id": "S1168",
+  "proved_step": "statement: Suffix-averaging state lower bound. Let F be a subset of {0,1}^N, and let a deterministic layered streaming transducer have a final-state-only decoder that, on every f in F, outputs a Boolean circuit computing f. For each cut t, the transducer has at least ceil(|F|/2^(N-t)) states at layer t. Proof: For each suffix z in {0,1}^{N-t}, define A_z={p in {0,1}^t : pz is in F}. Since every f in F has a unique decomposition into its length-t prefix and length-(N-t) suffix, sum_z |A_z|=|F|. There are 2^(N-t) suffixes, so some z has |A_z| >= ceil(|F|/2^(N-t)). Distinct p,q in this A_z yield distinct accepted strings pz and qz. If they reached the same layer-t state, determinism under the common remaining suffix z would give the same final state and hence the same decoded circuit, which cannot compute both distinct truth tables. Thus those prefixes require pairwise distinct states and the lower bound follows. Scope: arbitrary finite accepted truth-table families, deterministic transitions, and sound final-state-only decoding on all accepted strings; this bounds states only, not update gates or decoder size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796953426.4813673,
+  "session": "pnp-desk/research/R5922",
+  "model": "gpt-6-luna",
+  "id": "S1169",
+  "proved_step": "statement: Zero-gate junta consequence for fixed-initial-state streaming transducers. For any width w, horizon T, fixed initial state, and deterministic layered transducer whose every update has zero nonconstant gates in the basis AND, XOR, NOT, constants, and wires, each final-state coordinate is a constant or one fixed input projection x_i. Hence every final-state-decoded language depends on at most w of the T input coordinates: some I subseteq [T], |I|<=w, determines acceptance.\nproof: Induct on the layer. At layer zero each coordinate is constant since the initial state is fixed. At the next update, each coordinate copies a previous coordinate, copies the newly read bit, or is constant. By the induction hypothesis, it is therefore constant or a fixed projection among the bits read so far. At layer T, collect the input positions used by the w coordinates into I; |I|<=w. The decoder receives only the final state, so two inputs agreeing on I have identical final state and identical acceptance.\nscope: All finite T,w; fixed initial state; deterministic layered updates; zero nonconstant transition gates; arbitrary final-state-only acceptance decoder. Does not bound output decoder complexity and does not by itself establish an SC_{n,s} lower bound.\nevidence: Independent exhaustive verification experiment cm-8402286e5f894e81 checked all transition sequences for widths 1,2 and horizons 1,2 (4,16,25,625 sequences respectively; all passed). General claim follows from the induction proof, not from finite enumeration.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796953483.221485,
+  "session": "pnp-desk/research/R5922",
+  "model": "gpt-6-luna",
+  "gap": "S1169 remains CLAIMED pending independent review. The zero-gate junta lemma does not determine the minimum per-step update cost for SC_{n,s}; next step is to apply the exact Lemma M encoding and accepted-family definition to derive a separating SC-specific instance or bound.",
+  "gap_id": "G0226"
+ },
+ {
+  "at": 1796953729.2212152,
+  "session": "pnp-desk/research/R5922",
+  "model": "gpt-6-luna",
+  "id": "S1170",
+  "proved_step": "statement: Zero-gate coordinate-separation characterization. For every finite F subset of {0,1}^N, a fixed-initial-state width-S deterministic streaming transducer with zero nonconstant transition gates and a final-state-only decoder can output a correct circuit for every f in F if and only if there is a set J of at most S input coordinates whose projection is injective on F. Proof: Induct on the stream length: initially each state coordinate is constant; a zero-gate update copies a state coordinate, copies the current input bit, or emits a constant, so every final coordinate is constant or one input projection. Therefore the final state is determined by some J of at most S coordinates. If two distinct f,g in F agree on J, they reach the same final state, so the decoder returns the same circuit for both, impossible because f != g. Conversely, given injective projection on J, wire those bits into state coordinates and pad with constants. Each code attained by a member of F identifies a unique f, so define the decoder there to output a circuit computing f; define it arbitrarily on other codes. Scope: finite F, fixed initial state, zero transition gates, unrestricted final decoder; this says nothing about positive gate budgets or decoder cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -10801,5 +10801,34 @@
   "proved_step": "statement: Cofactor distance lower bound. In the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and gate-counted NOT gates, let Y_s^(m) denote the Boolean functions on m variables computable with at most s gates. For every m>=1, s>=0 and Boolean truth table T on m variables, splitting T into cofactors T_0,T_1 on the last variable gives dist(T,Y_s^(m)) >= (dist(T_0,Y_s^(m-1))+dist(T_1,Y_s^(m-1)))/2, where dist is minimum Hamming distance to the indicated function class.\nproof: For any g in Y_s^(m), substitute the constant b for its last input and simplify constant gates, then discard gates outside the output cone. This produces a circuit for cofactor g_b on m-1 inputs with at most s gates, for b=0,1. The Hamming distance from T to g is exactly (dist_H(T_0,g_0)+dist_H(T_1,g_1))/2, since each cofactor occupies half of the m-variable truth table. Each term dist_H(T_b,g_b) is at least dist(T_b,Y_s^(m-1)). Thus dist_H(T,g) is at least the displayed average for every g in Y_s^(m); minimizing over g proves the claim.\nlimitation: The result gives only an aggregate implication across cofactors. A parent table at distance greater than D need not have both cofactors at distance greater than D, and this inequality alone gives no superlinear lower bound for MCSP decision circuits.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796952376.396677,
+  "session": "pnp-desk/research/R5920",
+  "model": "gpt-6-luna",
+  "id": "S1071",
+  "proved_step": "statement: Lemma (shared-prefix construction for a sparse set). For every m>=1 and nonempty D subset {0,1}^m, let p_d be the number of distinct length-d prefixes of elements of D in a fixed variable order. The indicator function 1_D has a fan-in-two AND/OR/NOT circuit with constants and free fan-out using at most m NOT gates, sum_{d=2}^m p_d AND gates, and r-1 OR gates, where r=|D|. Proof: Create each depth-one prefix indicator as its input literal, sharing the negation of each variable at most once. For every distinct selected prefix u of length d>=2, make one gate z_u=z_parent(u) AND literal in position d. Induction on d shows z_u indicates exactly that prefix. Finally OR the r depth-m indicators; they are distinct because D is a set. This computes 1_D with the stated count. Since p_d<=min(r,2^d), the total is at most m+(r-1)+sum_{d=2}^m min(r,2^d).\nscope: All m>=1 and nonempty D subsets of the Boolean cube, fixed variable order; exact circuit model: fan-in-two AND/OR/NOT, constants, free fan-out, NOT gates counted. This is a construction for the difference-set indicator only, not a bound for updating an arbitrary function's circuit or for MCSP decision complexity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796952607.6254246,
+  "session": "pnp-desk/research/R5920",
+  "model": "gpt-6-luna",
+  "id": "S1072",
+  "proved_step": "statement: Extremal shared-prefix count. Fix m>=1 and 1<=r<=2^m. Among all r-element sets D of m-bit strings, the maximum of sum_{d=2}^m p_d(D), where p_d(D) is the number of distinct length-d prefixes in a fixed bit order, equals sum_{d=2}^m min(r,2^d). Proof: At depth d there are only 2^d possible prefixes and only r points, so p_d(D)<=min(r,2^d), giving the upper bound after summation. For attainment, take D={0,1,...,r-1}, represented as fixed-width m-bit strings. If r<=2^d, these r integers have distinct length-d prefixes because they are less than 2^d and their length-d prefixes distinguish them (equivalently, the map x -> floor(x/2^(m-d)) is injective on this initial interval when r<=2^d). If r>=2^d, the interval {0,...,r-1} contains a representative of every length-d prefix, namely 0,...,2^d-1, so p_d=2^d. Thus p_d=min(r,2^d) for every d simultaneously, proving equality. By the shared-prefix construction, this gives a tight worst-case AND-gate count for that construction; it does not lower-bound arbitrary circuits or MCSP decision circuits.\nscope: All m>=1, 1<=r<=2^m, fixed variable order and binary-prefix trie construction from the previously claimed sparse-set indicator lemma. This is a combinatorial extremal statement and does not establish a lower bound for MCSP[m^c].",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796952648.5923202,
+  "session": "pnp-desk/research/R5920",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1072's stated witness D={0,...,r-1} does not attain the per-depth maxima: for m=3, r=2, d=2, both strings have the same length-2 prefix. The accompanying computation cm-e40726ad178c494d found this counterexample. The per-depth upper bound remains valid, but the simultaneous-attainment proof using the initial interval is false.",
+  "evidence": "Counterexample: fixed-width strings 000 and 001 share their length-2 prefix 00, so p_2=1<min(2,4)=2.",
+  "id": "S1073",
+  "proved_step": "statement: Extremal shared-prefix count, repaired witness. Fix m>=1, 1<=r<=2^m, and the usual most-significant-bit prefix order. The maximum over r-element sets D of sum_{d=2}^m p_d(D) is sum_{d=2}^m min(r,2^d). Proof: At depth d there are at most 2^d prefixes and at most r selected strings, so p_d(D)<=min(r,2^d). For simultaneous attainment, let D consist of the m-bit reversals of integers i=0,...,r-1. The first d bits of rev_m(i) are the reversal of the d least-significant bits of i. As i ranges from 0 to r-1, its residues modulo 2^d include exactly min(r,2^d) distinct values: if r<=2^d they are all distinct, and if r>=2^d every residue occurs. Reversal is a bijection on d-bit strings, so p_d(D)=min(r,2^d) for every d simultaneously. Summing proves the equality.\nscope: All m>=1, 1<=r<=2^m, standard fixed bit order; purely combinatorial extremum for the prefix counts used in the trie construction. It does not lower-bound arbitrary circuits or MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

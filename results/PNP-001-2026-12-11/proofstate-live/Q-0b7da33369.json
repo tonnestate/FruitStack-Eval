@@ -11238,5 +11238,26 @@
   "proved_step": "statement: PREFIX-TRIE EXTREMUM, CLEAN CONSTRUCTION. For every integer S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the binary prefix trie of a t-element subset A of {0,1}^S is sum_{d=1}^S min(t,2^d). Proof: At depth d, each occupied prefix contains at least one selected word, so there are at most t occupied prefixes; there are also only 2^d possible prefixes. Hence the number is at most min(t,2^d), and summing gives the upper bound. For attainment, order {0,1}^S lexicographically and let A be its first t words. If t>=2^d, the first t words include a word with each length-d prefix, so all 2^d prefixes are occupied. If t<2^d, the first t words have distinct length-d prefixes: their length-d prefix values are 0,...,t-1 in binary, so exactly t prefixes are occupied. Thus at every depth d the trie has exactly min(t,2^d) nodes. The cases S=0 or t=0 are covered by the empty sum or empty set.\nproof: At depth d, at most min(t,2^d) prefixes can be occupied. Choose the lexicographically first t leaves. Their depth-d prefixes are the first min(t,2^d) length-d strings, so exactly min(t,2^d) are occupied. Summing over depths attains the upper bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796951594.8706534,
+  "session": "pnp-desk/research/R5918",
+  "model": "gpt-6-luna",
+  "gap": "This supplies a direct general sparse-domain upper bound for transition extension cost without relying on unreviewed claimed steps. It does not settle the lower bound or extremal recoding question; compare it with the exact gap once the binding specification is accessible.",
+  "evidence": "Complete direct proof is included in the statement and uses only prefix conjunctions and leaf indicators, not S0889, S0890, or S0891. Finite check cm-33cdbbd3719e4179 is not used as a premise.",
+  "gap_id": "G0231",
+  "id": "S1108",
+  "proved_step": "SPARSE-DOMAIN PREFIX-TRIE EXTENSION. Let S>=0 and A be any subset of {0,1}^S of size t. Let f:A->{0,1}^S be arbitrary, and let T be the number of non-root nodes in the prefix trie of A. Then f has a total extension F:{0,1}^S->{0,1}^S computable by O(S+T+tS) fan-in-two AND/NOT gates. Proof: For every trie node v, compute the conjunction P_v of the input literals specified by its prefix, extending its parent's conjunction by one literal. Share the S input negations. This uses O(S+T) gates, and each leaf a in A computes [x=a]. For coordinate j, OR the leaf indicators for those a with f(a)_j=1, setting the output to 0 if there are none. Each binary OR can be implemented with a constant number of AND/NOT gates, so all coordinate ORs cost O(sum_j t_j) <= O(tS). At any a in A, exactly its own leaf indicator is 1 and every other leaf indicator is 0, so the resulting coordinate outputs equal f(a). The formulas are defined on every input, hence give a total extension. The total is O(S+T+tS). For S=0 the domain is a singleton and a constant output gives the same O(1+T+tS) bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796952268.8951764,
+  "session": "pnp-desk/research/R5919",
+  "model": "gpt-6-luna",
+  "id": "S1109",
+  "proved_step": "BOUNDED-SUPPORT TRANSITION EXTENSION. Let Q be finite, |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. Put D={q:delta(q)!=q} and t=|D|. The encoded transition on psi(Q) has a total fan-in-two AND/NOT circuit extension with O(S+tS) gates. Proof: If t=0, use the identity map. Otherwise, for each q in D compute e_q(x)=[x=psi(q)] by ANDing the S literals matching its code, sharing input negations; this costs O(S+tS). Define the difference mask a_q=psi(q) XOR psi(delta(q)). For each coordinate j, let h_j be the OR of e_q over q in D with (a_q)_j=1, with empty OR equal to 0, and output F_j(x)=x_j XOR h_j(x). Across all coordinates, the ORs use at most tS binary OR gates, and the S XORs cost O(S). AND, OR, NOT and XOR each have constant-size fan-in-two AND/NOT implementations (OR and XOR by De Morgan formulas). These formulas define F on every S-bit input. At a valid code psi(r), injectivity makes e_q active exactly when q=r; if r is unchanged all h_j vanish and F(psi(r))=psi(r), while if r is changed the output toggles precisely the coordinates of a_r, giving psi(delta(r)). Thus F is a total extension and the gate count is O(S+tS). For m=1, S=0 and necessarily t=0, covered by the identity case. This is an upper bound parameterized by changed-state support; it does not lower-bound compact encodings or address time-dependent/redundant representations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
