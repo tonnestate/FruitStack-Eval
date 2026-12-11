@@ -12325,5 +12325,81 @@
   "proved_step": "statement: For any fan-in-two Boolean circuit with G nonconstant gates, each output depends on at most max(1,2G) primary input variables. Proof: consider the sub-DAG of gates that can reach the output. It has at most G gates and therefore at most 2G incoming gate-input wires. Every essential primary input must label at least one such wire, so there are at most 2G distinct essential inputs. If G=0, the output is a primary-input wire or constant and has support at most 1. Scope: a single output only; no SC-specific update-cost or decoder bound is implied.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796961729.699295,
+  "session": "pnp-desk/research/R5938",
+  "model": "gpt-6-luna",
+  "evidence": "The earlier 3-gate example has support 4=G+1 and is not a counterexample; the revised proof uses connectedness and the fan-in edge count.",
+  "id": "S1177",
+  "proved_step": "statement: For a fan-in-two Boolean circuit with G gates, one output depends on at most G+1 primary inputs. Proof: If the output is a primary-input wire or constant, its support is at most 1. Otherwise, let the output's ancestor DAG contain g<=G gates and r distinct primary-input sources. Its underlying graph is connected, so it has at least g+r-1 distinct edges. Each edge is a gate-input connection, and there are at most 2g such connections. Thus g+r-1<=2g, so r<=g+1<=G+1. Every essential input must be an ancestor source. Scope: one output only; no SC-specific update-cost bound follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796961760.9923933,
+  "session": "pnp-desk/research/R5939",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked k=S+1 inputs (S state bits plus new bit); arbitrary extension preserves reachable residuals; shared literal negations counted once; k=1 and empty/full one-sets do not exceed bound; arithmetic (k-1)2^k+3(2^k-1)=(k+2)2^k-3 verified. No false line found.",
+  "review_of": "S0889",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796961761.059864,
+  "session": "pnp-desk/research/R5939",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked layer t: injectivity on L_t live prefixes and dead-code exclusion force L_t (+1 when dead exists); explicit distinct abstract codes give the stated layer-local upper bound. The stated absence of cross-layer/Gmax claims is scope, not a gap.",
+  "review_of": "S0890",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796961761.112003,
+  "session": "pnp-desk/research/R5939",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked G=0: with no AND/XOR/NOT gate each output is a wire from prior-state/new-bit inputs or a constant; induction by substituting copied prior coordinates preserves initial-state/previous-input/constant classification. No existence or decoder claim is made.",
+  "review_of": "S0891",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796961761.1656153,
+  "session": "pnp-desk/research/R5939",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked edge witness suffix z: equal layer-t states plus deterministic suffix imply equal final state and decoder output, contradicting soundness for distinct pz and qz. Hence layer states properly color H_t; a complete graph requires |P_t| states. Stated scope limits hold.",
+  "review_of": "S0892",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796961931.9862187,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1177: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The accepted Lean theorem proves only the arithmetic consequence of assumed ancestor-graph bounds. It does not define fan-in-two Boolean circuits or prove that their ancestor graphs satisfy t (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796962040.6300755,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1176: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The accepted Lean theorem proves a cardinality bound only for a support set assumed to satisfy wire-inclusion and empty-circuit conditions. It does not define semantic essential inputs of a B (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796962196.5584748,
+  "session": "pnp-desk/research/R5939",
+  "model": "gpt-6-luna",
+  "id": "S1178",
+  "proved_step": "statement: For every integer S>=0 and every Boolean function f:{0,1}^{S+1}->{0,1}, there is a fan-in-2 AND/OR/NOT circuit computing f with at most (S+1)2^(S+1)+S gates, counting NOT gates and allowing constants at zero cost. Consequently, any S-bit layered transducer update with one input bit, whose S next-state coordinates are arbitrary Boolean functions of the S state bits and the input bit, has a circuit with at most S((S+1)2^(S+1)+S) gates, by synthesizing each coordinate separately. Proof: Set k=S+1, so k>=1. For each of the at most 2^k satisfying assignments a of f, form the minterm that is 1 exactly at a: use at most k NOT gates total to supply complemented input literals, and k-1 binary AND gates per minterm (if k=1, each minterm is just one literal and requires zero AND gates). OR the nonempty list of minterms using at most 2^k-1 binary OR gates. If there are no satisfying assignments, output constant 0 and use zero gates. In all cases the total is at most k + 2^k(k-1) + (2^k-1) = k2^k+k-1. Substituting k=S+1 gives (S+1)2^(S+1)+S. Repeating this construction for each coordinate gives the update bound; shared gates are not needed, and allowing sharing can only reduce the count. The case S=0 is included: then k=1 and every one-bit Boolean function has a circuit of at most 2 gates under this bound.\nscope: All S>=0, one Boolean input per update, S next-state bits, fan-in-2 AND/OR plus NOT gates, constants free; bound counts each coordinate separately and is not an asymptotic lower bound.\nevidence: Corrected independent finite VERIFICATION requested as cm- experiment: exhaustive enumeration of all functions on k=S+1 inputs for S=0,1,2, checking DNF semantics and the gate bound. The proof is the explicit DNF construction above; finite enumeration is a sanity check only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-46cebdbccc",
+  "closes_valid": true
+ },
+ {
+  "at": 1796963091.3476245,
+  "session": "pnp-desk/research/R5941",
+  "model": "gpt-6-luna",
+  "id": "S1179",
+  "proved_step": "statement: For t>=2 and any u in {0,1}^t, let P={0,1}^t\\\\{u}. Every coordinate subset I whose projection is injective on P has |I|=t. Consequently, in the zero-nonconstant-gate wire-and-constant model with fixed initial state, any S-bit state encoding injective on P at cut t requires S>=t.\nproof: If I omits coordinate j, choose k!=j and form two strings p,q that agree everywhere except j, with their common values on all coordinates other than j chosen to differ from u at coordinate k. Then neither p nor q equals u, so p,q belong to P; yet their projections to I are equal, contradicting injectivity. Thus every coordinate must belong to I, so |I|=t. In the stated update model, after t updates each state coordinate is either constant or copies one input coordinate, by induction over updates. At most S distinct input coordinates can therefore be represented; injectivity on P and the first assertion imply S>=t.\nscope: Finite one-cut boundary families P={0,1}^t minus one word, t>=2; fixed-initial-state, one-bit-per-layer transducers using only constants/free wires, with injective live-prefix encoding at that cut. This gives no positive-gate lower bound and no bound for other families.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
  }
 ]

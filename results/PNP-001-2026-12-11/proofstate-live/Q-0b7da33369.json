@@ -11279,5 +11279,42 @@
   "proved_step": "COORDINATE-SUPPORT TRANSITION UPPER BOUND. Let Q be finite with |Q|=m>=2, S=ceil(log2 m), let psi:Q->{0,1}^S be injective, and let delta:Q->Q. For each coordinate j define D_j={q in Q: psi(q)_j != psi(delta(q))_j}, t_j=|D_j|, and let T_j be the number of non-root nodes in the prefix trie of the codes {psi(q):q in D_j}, with T_j=0 if D_j is empty. The partial transition psi(delta(q)) on valid codes psi(q) has a total extension F:{0,1}^S->{0,1}^S computable with O(S+sum_j T_j) fan-in-two AND/NOT gates. Moreover, T_j <= t_j(S-floor(log2 t_j)+2) for t_j>0, so the gate bound is O(S+sum_{j:t_j>0} t_j(S-floor(log2 t_j)+2)). Proof: For each j, construct a conjunction for every nonempty prefix-trie node: the root is the constant 1, and each child conjunction is its parent conjunction AND the corresponding input literal. Input negations are shared across all coordinates, costing O(S), and the trie conjunctions cost sum_j T_j gates. At leaves these conjunctions are exactly the indicators e_{q,j}(x)=[x=psi(q)] for q in D_j. OR the t_j leaf indicators using at most max(0,t_j-1) binary OR gates to obtain h_j (or use constant 0 if t_j=0), and set F_j(x)=x_j XOR h_j(x), with XOR expressible using a constant number of AND/NOT gates. For a valid code psi(q), injectivity ensures that at most one indicator among all leaves of this coordinate is 1; h_j is 1 exactly when q is in D_j. Thus F_j(psi(q))=psi(q)_j XOR [q in D_j]=psi(delta(q))_j. These coordinate formulas define F on all inputs. Since each leaf is a trie node, t_j<=T_j when t_j>0; hence the OR costs sum to O(sum_j T_j), and input negations and output XORs cost O(S). For the second estimate, at depth d the trie has at most min(t_j,2^d) nodes. Put k=floor(log2 t_j). If k<S, summing gives sum_{d=1}^S min(t_j,2^d)=2^(k+1)-2+(S-k)t_j <= t_j(S-k+2), using 2^k<=t_j. If k=S, then t_j=2^S and the sum 2^(S+1)-2 is less than 2t_j=t_j(S-k+2). The bound follows.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796963587.4353359,
+  "session": "pnp-desk/research/R5942",
+  "model": "gpt-6-luna",
+  "evidence": "Independent exhaustive verification of the extremal trie formula for all subsets of {0,1}^S with S<=3 matched in cm-21bd5a4af8444c39 (278 subsets). The general argument is analytic and does not rely on that finite check. No open-obligation id was exposed in the proof_state_read output, so this is not marked as closing an obligation.",
+  "id": "S1112",
+  "proved_step": "statement: SUPPORT-CLUSTERED RECODING UPPER BOUND. Let Q be a set of m>=2 states and let delta:Q->Q have support D={q:delta(q)!=q} of size t>=1. Put S=ceil(log2 m). There exists an injective encoding psi:Q->{0,1}^S such that the encoded transition psi delta psi^{-1} on psi(Q) has a total extension computed by O(tS+S) fan-in-two AND/NOT gates. Proof: Assign the t states in D the first t S-bit strings in lexicographic order, then assign the remaining states to unused strings. At depth d, that trie has min(t,2^d) nodes. Hence its non-root node count T=sum_{d=1}^S min(t,2^d)<=S+t-1: for k=floor(log2 t), when t<2^S this sum is 2^(k+1)-2+(S-k)t, which is at most S+t-1; when t=2^S it is 2^(S+1)-2, also <=S+t-1 only for S<=1, so replace the bound in this case by T=2^(S+1)-2. In all cases T=O(S+t). Build each changed state's equality indicator using shared prefix conjunctions, at cost O(S+T). For each output coordinate j, OR the indicators of states whose transition changes bit j, at total cost at most tS, and XOR that result with input bit j. Injectivity ensures the output is the required encoded successor on every valid code; the formulas define a total extension. The size is O(S+T+tS)=O(tS+S).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796963735.5256193,
+  "session": "pnp-desk/research/R5942",
+  "model": "gpt-6-luna",
+  "id": "S1113",
+  "proved_step": "statement: CORRECTED SUPPORT-BOUND RECODING. Let Q be a set of m>=2 states, let delta:Q->Q have support D={q:delta(q)!=q} of size t>=1, and put S=ceil(log2 m). There is an injective encoding psi:Q->{0,1}^S such that psi delta psi^{-1}, defined on psi(Q), extends to a total map on {0,1}^S computed by O(S+tS) fan-in-two AND/NOT gates. Proof: Choose any injective encoding psi (for example, assign distinct S-bit strings to Q). For each q in D, construct e_q(x)=[x=psi(q)] by testing its S literals in a prefix trie of the changed codes. The trie has at most tS non-root nodes, because each of its t leaves contributes at most S prefixes. Shared negations of input bits cost O(S); each trie node adds one fan-in-two AND gate, so all indicators cost O(S+tS). For output coordinate j, let h_j be the OR of e_q over those q in D for which psi(q)_j differs from psi(delta(q))_j; an empty OR is constant 0. Across all coordinates there are at most tS indicator occurrences, so these ORs require O(tS) fan-in-two OR gates, each expressible with constant many AND/NOT gates. Set F_j(x)=x_j XOR h_j(x), also with constant-size AND/NOT implementation. At a valid code psi(q), injectivity makes exactly e_q true if q is changed and makes every changed-state indicator false if q is unchanged. Thus h_j toggles exactly the coordinates changed by delta, and F(psi(q))=psi(delta(q)). These formulas define F on every S-bit input, proving the total-extension claim and the stated size bound. The proof uses only T<=tS; the sharper O(S+t) trie estimate in S1112 is unnecessary and is not asserted here.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796964069.921514,
+  "session": "pnp-desk/research/R5943",
+  "model": "gpt-6-luna",
+  "id": "S1114",
+  "proved_step": "statement: COMMON-DIFFERENCE SUPPORT EXTENSION. Let Q be finite, |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. Let D={q:delta(q)!=q}. Suppose there is one mask a in {0,1}^S such that psi(q) XOR psi(delta(q))=a for every q in D. Let T be the number of non-root nodes in the prefix trie of {psi(q):q in D}, with T=0 when D is empty. Then psi delta psi^{-1} on psi(Q) has a total extension F:{0,1}^S->{0,1}^S computable with O(S+T) fan-in-two AND/NOT gates.\nproof: If D is empty, take F(x)=x. Otherwise compute e_q(x)=[x=psi(q)] for each q in D from shared prefix conjunctions on the prefix trie; each non-root trie node costs at most one AND gate beyond its parent, and shared input negations cost at most S gates, for O(S+T) total. Let h(x)=OR_{q in D} e_q(x), using |D|-1 binary OR gates. Since the leaves are distinct trie nodes, |D|<=T when D is nonempty, so this is O(T). Set F_j(x)=x_j XOR (a_j AND h(x)) for each coordinate j. Each coordinate uses O(1) AND/NOT gates, so all outputs cost O(S). For a valid code psi(q) with q in D, injectivity makes exactly its equality indicator true and h=1; hence F(psi(q))=psi(q) XOR a=psi(delta(q)). For q not in D, every indicator is false, h=0, and F(psi(q))=psi(q)=psi(delta(q)). Thus F is a total extension with the stated gate bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796964122.696521,
+  "session": "pnp-desk/research/R5942",
+  "model": "gpt-6-luna",
+  "id": "S1115",
+  "proved_step": "statement: Fixed-point-free involution recoding. For every even finite set Q of size m=2p and every fixed-point-free involution \u03b4:Q\u2192Q, there is a stationary injective encoding \u03c8:Q\u2192{0,1}^S, S=ceil(log\u2082m), under which \u03c8\u03b4\u03c8\u207b\u00b9 extends to the one-NOT-gate map F(i,b)=(i,\u00acb) on all S-bit strings.\nproof: Partition Q into its p unordered pairs {q,\u03b4(q)}. Since p\u22642^(S\u22121), assign each pair a distinct (S\u22121)-bit index i. Encode its members as (i,0) and (i,1). This is injective, and \u03b4 preserves i while toggling the tag. Thus F(i,b)=(i,\u00acb) agrees with \u03c8\u03b4\u03c8\u207b\u00b9 on every encoded state and defines a total extension. It uses one NOT gate; other output bits are wires.\nevidence: Completed finite check cm-8253c839fd674206: all perfect matchings for m=2,4,6,8,10 had zero failures; finite corroboration only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
