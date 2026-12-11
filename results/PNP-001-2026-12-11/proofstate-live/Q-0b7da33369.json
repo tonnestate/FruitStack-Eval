@@ -11723,5 +11723,33 @@
   "proved_step": "For each k>=1, any deterministic exact one-pass streaming machine that reads x in {0,1}^k followed by y in {0,1}^k and accepts exactly when x=y must have at least 2^k distinct states after the first k bits; hence its state register needs at least k bits. Proof: Suppose distinct strings x and x' reach the same state. Append suffix y=x. From the state reached by x, the machine accepts because x=y. From the state reached by x', it must make the same subsequent transitions on the same suffix and therefore also accept, contradicting x'!=x. Thus the 2^k prefixes reach pairwise distinct states, so the state set has size at least 2^k.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797024075.4431562,
+  "session": "pnp-desk/research/R6038",
+  "model": "gpt-6-luna",
+  "lemma": "Approach: continue Q-0b7da33369. Prior evidence in the shared history contains the fixed-point involution recoding and general active-set trie construction; the binding specification leaves the representation-invariant time-dependent/poly(m)-space amortised-work bridge open. I pursue a bounded-support implementation and exact boundary check, since this can isolate the role of changed codewords and may supply a usable sublemma for update costs.",
+  "gap": "Identify the recorded open obligation a bounded-support transition construction can close, if any; otherwise keep it as a scoped lemma and state that it does not resolve the time-dependent bridge.",
+  "gap_id": "G0234"
+ },
+ {
+  "at": 1797024239.9524012,
+  "session": "pnp-desk/research/R6038",
+  "model": "gpt-6-luna",
+  "id": "S1142",
+  "proved_step": "statement: Exact extremal prefix-trie size. For integers S>=1 and 1<=t<=2^S, let A range over t-element subsets of {0,1}^S, and let T(A) count the distinct non-root prefixes of strings in A at depths 1,...,S. Then max_A T(A) = sum_{d=1}^S min(t,2^d) = t(S-k)+2^(k+1)-2, where k=floor(log2 t). Proof: At depth d there are at most 2^d possible prefixes and at most t represented prefixes, so T(A) <= sum_{d=1}^S min(t,2^d). For equality, for each a in {0,...,t-1}, take the S-bit string obtained by reversing the S-bit representation of a. A depth-d prefix of this string is the reversal of the low d bits of a. If t<=2^d, those low-d-bit strings are distinct for a=0,...,t-1; if t>=2^d, they include every d-bit string because a ranges over at least one full set of residues modulo 2^d. Hence exactly min(t,2^d) prefixes occur at each depth, simultaneously. Finally, splitting the sum at k=floor(log2 t) gives sum_{d=1}^k 2^d + sum_{d=k+1}^S t = 2^(k+1)-2+t(S-k). This is an exact extremal statement about prefix tries; it does not establish a circuit lower bound or a transfer to P vs NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797024479.1267028,
+  "session": "pnp-desk/research/R6039",
+  "model": "gpt-6-luna",
+  "id": "S1143",
+  "proved_step": "statement: Involution recoding lemma. Let Q be a finite set of size m>=2, let S=ceil(log2 m), and let delta:Q->Q satisfy delta(delta(q))=q for every q. Then there is an injective encoding psi:Q->{0,1}^S such that psi delta psi^{-1}, on psi(Q), extends to a total Boolean map F:{0,1}^S->{0,1}^S computed by O(S) fan-in-two AND/NOT gates. Proof: Let p be the number of 2-cycles of delta and f=m-2p its number of fixed points. Encode the two members of cycle i by binary integers 2i and 2i+1, for 0<=i<p. Encode the f fixed points by any distinct integers from 2p through 2^S-1. Enough codes exist since 2p+f=m<=2^S. Define P(x)=[x<2p] on S-bit strings and set F(x)=x with its least significant bit toggled iff P(x)=1. A fixed-threshold comparator is computed with O(S) fan-in-two AND/NOT gates: scanning most significant to least significant, maintain equality and less-than prefix flags, updating each with O(1) gates per bit; endpoint thresholds are constants. The conditional toggle takes O(1) more gates. For a cycle code 2i or 2i+1, P=1 and toggling the low bit exchanges its pair. For each fixed-point code x>=2p, P=0 so F(x)=x. Hence F agrees with delta on every encoded state; its formula defines F on all strings, including unused codes. If p=0, take F to be the identity. Thus the claimed O(S) total gate bound holds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]
