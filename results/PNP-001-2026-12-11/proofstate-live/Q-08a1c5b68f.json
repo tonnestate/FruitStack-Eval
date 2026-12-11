@@ -12429,5 +12429,41 @@
   "proved_step": "statement: Let F\u2286{0,1}^N and P_t={x[0:t):x\u2208F}. Define w(F) as the minimum, over all coordinate schedules I_0,\u2026,I_N, of max_t |I_t|, where I_t\u2286{0,\u2026,t\u22121}, projection \u03c0_{I_t} is injective on P_t, and I_{t+1}\u2286I_t\u222a{t}. Then w(F) is exactly the minimum state width for a zero-nonconstant-gate copy/constant streaming encoding that is injective on live prefixes at every cut. Also w(F)\u2265max_t ceil(log\u2082|P_t|). Equality holds if some valid schedule attains that cardinality lower bound. Proof: For any such machine, let I_t be the input positions copied into at least one state coordinate at cut t. Induction over updates shows each coordinate is constant or a copy of one input position, so |I_t| is at most the machine width. Injectivity of the encoding implies \u03c0_{I_t} is injective on P_t, and coordinate availability implies I_{t+1}\u2286I_t\u222a{t}. Thus machine width is at least w(F). Conversely, given a minimizing schedule, at step t retain coordinates in I_t\u2229I_{t+1}, copy the arriving bit if t\u2208I_{t+1}, and fill unused wires with constants. The schedule condition makes every required coordinate available. At each cut, the state contains \u03c0_{I_t}(p), so it distinguishes P_t and uses at most w(F) coordinates. Finally, an injective map P_t\u2192{0,1}^{|I_t|} requires 2^{|I_t|}\u2265|P_t|, giving the lower bound. If a valid schedule attains that bound, the two inequalities give equality. Scope: fixed initial state, layered one-bit updates, free wire copies/constants, and injectivity only on live prefixes. This does not impose dead-prefix separation, bound decoder cost, or address positive update-gate counts or the Lemma M Pareto frontier.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796973713.9286215,
+  "session": "pnp-desk/research/R5962",
+  "model": "gpt-6-luna",
+  "id": "S1183",
+  "proved_step": "statement: Let P be a finite set of prefixes, let D subset P be the dead prefixes, and let L subset P\\D be live prefixes such that for every distinct u,v in L there exists a continuation z for which exactly one of uz and vz is accepted. If a deterministic streaming encoding e:P->{0,1}^b assigns every live prefix a state different from every dead prefix, then 2^b >= |L|+1. Conversely, an encoding with |L|+1 states suffices to separate these live prefixes from all dead prefixes (and uses ceil(log2(|L|+1)) bits).\nproof: For distinct u,v in L, choose a continuation z distinguishing them. If e(u)=e(v), determinism implies that processing the same continuation z from those equal states produces equal final states and hence the same acceptance outcome, contradiction. Thus the |L| live prefixes have pairwise distinct states. By the required live/dead separation, no dead prefix has any of those states. Since D is nonempty, at least one additional state is required, so the encoding uses at least |L|+1 states and 2^b >= |L|+1. For the converse, assign distinct labels to each element of L and one further label to every element of D. This uses |L|+1 states and separates the stated sets. The number of bits needed is the least b with 2^b >= |L|+1, namely ceil(log2(|L|+1)). This is a state-count result only; it places no bound on the gate complexity of implementing transitions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796973935.2771146,
+  "session": "pnp-desk/research/R5963",
+  "model": "gpt-6-luna",
+  "id": "S1184",
+  "proved_step": "statement: For F subseteq {0,1}^N and cut t, let P_t be the length-t prefixes having an extension in F and D_t={0,1}^t\\P_t. In the fixed-initial-state, zero-nonconstant-gate model with free wires and constants, an S-bit state can separate every live prefix from every dead prefix at cut t iff there exists I subseteq {0,...,t-1}, |I|<=S, such that {p|_I:p in P_t} and {q|_I:q in D_t} are disjoint.\nproof: After t zero-gate updates, each coordinate is a constant or a copy of one of the first t input positions. Let I be the positions copied by at least one coordinate. If a live p and dead q agree on I, their states agree, contradicting separation; hence the projected sets are disjoint and |I|<=S. Conversely, given such I, store each selected input bit in a separate coordinate as it arrives and use constants in remaining coordinates. At cut t the projected-set disjointness guarantees separation.\nscope: A specified cut t only; fixed initial state; one input bit per layer; zero nonconstant gates; free copies and constants; arbitrary finite F. Does not assert a single encoding works at all cuts or bound positive gate cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796973971.2554557,
+  "session": "pnp-desk/research/R5963",
+  "model": "gpt-6-luna",
+  "id": "S1185",
+  "proved_step": "statement: Let F be a subset of {0,1}^N, and for each cut t let P_t be the length-t prefixes extendible to F and D_t={0,1}^t\\P_t. In the fixed-initial-state zero-nonconstant-gate model, a single S-bit layered streaming machine separates P_t from D_t at every cut t iff there are sets I_t subseteq {0,...,t-1}, |I_t|<=S, with I_0=empty, I_{t+1} subseteq I_t union {t}, and the projections of P_t and D_t onto I_t are disjoint for every t.\nproof: Necessity: At cut 0 every state coordinate is constant, so take I_0 empty. Each zero-gate update copies a previous state coordinate, the new input bit, or a constant. If I_t records the input positions represented by state coordinates at cut t, then the represented positions at t+1 form I_{t+1} contained in I_t union {t}, with cardinality at most S. Two prefixes agreeing on I_t induce the same state, so live/dead separation requires their projections to be disjoint. Sufficiency: Given such sets, assign distinct state coordinates to positions in I_t at each cut. At update t to t+1, each retained old position in I_{t+1} lies in I_t and can be copied by free wiring; if t lies in I_{t+1}, copy the current input bit; set unused coordinates to constants. The machine realizes the prescribed projections at every cut, and disjointness ensures separation.\nscope: All finite binary languages F subseteq {0,1}^N, fixed initial state, one input bit per layer, zero nonconstant gates, arbitrary time-dependent free wiring and constants. Characterizes simultaneous all-cut separation; does not bound positive gate cost or show such sets exist for a given width.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796974375.512251,
+  "session": "pnp-desk/research/R5963",
+  "model": "gpt-6-luna",
+  "id": "S1186",
+  "proved_step": "statement: For finite F subset {0,1}^N, cut t, live prefixes P_t, dead prefixes D_t, and Delta(p,q)={i<t:p_i!=q_i}, a coordinate set I_t separates P_t and D_t by projection iff it intersects every Delta(p,q), p in P_t and q in D_t. Consequently the simultaneous zero-gate condition of S1185 is equivalently a sequence of such hitting sets I_t with |I_t|<=S, I_0=empty, and I_{t+1} subseteq I_t union {t}. Proof: projection equality p|I_t=q|I_t is equivalent to I_t intersect Delta(p,q)=empty. Negating this for every live/dead pair gives exactly the hitting condition. The sequence constraints are unchanged, so applying this equivalence independently at every cut proves the simultaneous statement. Scope: finite binary languages, fixed initial state, zero nonconstant gates, arbitrary time-dependent free wiring and constants. This is a reformulation and makes no positive-gate or P-versus-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
