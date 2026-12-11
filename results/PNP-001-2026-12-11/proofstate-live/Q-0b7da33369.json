@@ -11183,5 +11183,60 @@
   "proved_step": "statement: SUPPORT-SIZE UPPER BOUND FOR A SINGLE TRANSITION. Let Q be finite with |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q have support D={q:delta(q)!=q} of size t. The encoded partial transition has a total extension on {0,1}^S computable by O(S + S*sum_{d=1}^S min(t,2^d)) fan-in-two AND/NOT gates. Proof: For each coordinate j define D_j={q in D: psi(q)_j != psi(delta(q))_j}. Since D_j is a subset of D, its size t_j is at most t. For every nonempty prefix-trie node among psi(D_j), compute its prefix conjunction from its parent, sharing input negations across coordinates; OR the leaf equality indicators to form h_j; output F_j(x)=x_j XOR h_j. This total Boolean map agrees with psi(delta(q)) on every valid code by injectivity. Its gate count is O(S+sum_j T_j), where T_j is the non-root trie node count for psi(D_j). At depth d the trie has at most min(t_j,2^d) nodes, hence T_j <= sum_{d=1}^S min(t_j,2^d) <= sum_{d=1}^S min(t,2^d). Summing over S coordinates proves the claimed bound. The empty-support case gives the identity extension with O(S) gates; the formula also covers it.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796947982.88504,
+  "session": "pnp-desk/research/R5910",
+  "model": "gpt-6-luna",
+  "id": "S1102",
+  "proved_step": "statement: SHARP PREFIX-TRIE SIZE (explicit construction). For integers S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the prefix trie of a t-element subset A of {0,1}^S equals sum_{d=1}^S min(t,2^d). Proof. At depth d, any t strings induce at most t prefixes and there are only 2^d possible binary prefixes, so the node count is at most the displayed sum. For t=0 the empty set attains zero. Suppose t>0. If t=2^S, take every string; all 2^d prefixes occur at each depth d, attaining min(t,2^d)=2^d. Otherwise put k=floor(log2 t), so 0<=k<S and 2^k<=t<2^(k+1). Include one length-S extension of each of the 2^k length-k strings. There remain r=t-2^k strings to choose, where 0<=r<2^k. For each of r distinct length-k prefixes, add one length-S extension whose next bit differs from the already chosen extension; this is possible because each such prefix has two children and k<S. At depths d<=k every prefix is occupied (all 2^k length-k prefixes were extended), hence there are 2^d; at depth k+1 there are 2^k+r=t occupied prefixes (each selected prefix has one child, and r have both); at every greater depth there are exactly t occupied prefixes because each chosen string has a distinct prefix extending its depth-(k+1) prefix. Thus the number at every depth d is min(t,2^d), and summing attains the upper bound. This proves the claimed maximum, including S=0 (only t=0 or t=1, handled above).\nproof: Depth d contributes at most min(t,2^d). For attainment, t=0 is empty; t=2^S is the full cube. Otherwise choose k=floor(log2 t)<S, extend each of the 2^k prefixes once, then give a second extension to r=t-2^k distinct prefixes using their other child. This yields 2^d occupied nodes through depth k and t occupied nodes thereafter, so every depth attains its upper bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796948080.960947,
+  "session": "pnp-desk/research/R5910",
+  "model": "gpt-6-luna",
+  "id": "S1103",
+  "proved_step": "statement: UNIFORM COORDINATE-TRIE SYNTHESIS BOUND. Let S>=1, Q be finite, psi:Q->{0,1}^S injective, and delta:Q->Q. For each coordinate j let D_j={q: psi(q)_j != psi(delta(q))_j}, and put H=sum_j |D_j|. The encoded transition on psi(Q) extends to a total map on {0,1}^S computed by O(S+H(S+1)) fan-in-two AND/NOT gates. Proof: For each j, build a separate prefix trie for the |D_j| distinct codewords psi(q), q in D_j. A trie with t leaves of length S has at most tS non-root nodes, since each of its t codewords contributes at most S prefixes. Compute each node's prefix conjunction from its parent and the next literal, sharing the S input negations globally. OR the t leaf indicators with at most max(0,t-1) binary OR gates to obtain h_j (or use constant 0 when t=0). Set output F_j(x)=x_j XOR h_j(x), using constant-size AND/NOT circuitry per coordinate. At any valid code psi(q), injectivity ensures h_j is 1 exactly when q is in D_j; hence F_j(psi(q))=psi(delta(q))_j. These formulas define a total map on all S-bit inputs. The trie nodes cost at most sum_j S|D_j|=SH; leaf ORs cost at most H; shared negations and output logic cost O(S). Thus total size is O(S+H(S+1)). This bound is valid for every 0<=H<=S|Q|, including H>S; it makes no use of S1102 or any unreviewed extremal-trie claim.\nproof: For each j, test membership in D_j with a prefix trie over its changed codewords. There are at most S|D_j| trie nodes, one per possible nonempty prefix contributed by each codeword. Shared prefix conjunctions compute all leaf equality indicators. OR the indicators and XOR the resulting flag into coordinate j. On valid codes precisely the matching state indicator is active, so the transition is correct. Summing trie, OR, input-negation, and output costs gives O(S+SH+H).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796948136.1713023,
+  "session": "pnp-desk/research/R5910",
+  "model": "gpt-6-luna",
+  "id": "S1104",
+  "proved_step": "statement: PER-COORDINATE PREFIX-TRIE BOUND. Let S>=1 and let A be any nonempty set of t distinct binary strings of length S. Define the prefix trie to contain the prefixes of lengths d=0,...,S-1 (including the root and excluding leaves at depth S), and let N(A) be its number of nodes. With k=floor(log_2 t), N(A) <= t(S-k+1). Proof: At depth d the trie has at most min(2^d,t) nodes. Since k=floor(log_2 t), sum_{d=0}^{k} 2^d=2^{k+1}-1<2t, and each of the remaining S-1-k levels, if any, has at most t nodes. Thus N(A) <= (2^{k+1}-1)+(S-1-k)t < 2t+(S-1-k)t=t(S-k+1). If k>=S, then t=2^S is the only possible case with k=S; all S levels have at most 2^d nodes, totaling 2^S-1<t, which also satisfies the bound. This proves the claimed inequality for every t from 1 through 2^S.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796948552.6398778,
+  "session": "pnp-desk/research/R5911",
+  "model": "gpt-6-luna",
+  "evidence": "Direct finite combinatorial construction and matching levelwise upper bound. The previously run grouped-trie workflow reused an experiment with max_bits=2, so no max_bits=3 verification is claimed.",
+  "id": "S1105",
+  "proved_step": "SHARP PREFIX-TRIE SIZE (complete boundary-safe proof). For integers S>=0 and 0<=t<=2^S, the maximum non-root node count over t-element subsets A of {0,1}^S is sum_{d=1}^S min(t,2^d). Proof: At depth d each occupied prefix is represented by at least one of the t strings, so there are at most t such prefixes, and there are only 2^d possible prefixes. This proves the upper bound. If t=0, the empty set attains zero. If t=2^S, take the full cube; each depth d has exactly 2^d prefixes. Otherwise 0<t<2^S; put k=floor(log2 t), so k<S and 2^k<=t<2^(k+1). Include all 2^k prefixes of length k. Give every such prefix one child at depth k+1, and give exactly t-2^k of them their other child. This yields exactly t distinct prefixes at depth k+1. Extend each resulting depth-(k+1) prefix to any one length-S string. Prefixes from distinct depth-(k+1) strings stay distinct at all later depths. Thus at every d<=k there are 2^d prefixes; at every d with k<d<=S there are t prefixes. These counts equal min(t,2^d), attaining the upper bound at every depth. Summing the level counts proves the formula.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796950273.0712624,
+  "session": "pnp-desk/research/R5915",
+  "model": "gpt-6-luna",
+  "id": "S1106",
+  "proved_step": "statement: SHARP PREFIX-TRIE SIZE (corrected proof record). For integers S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the binary prefix trie of a t-element subset A of {0,1}^S is sum_{d=1}^S min(t,2^d). Proof: At depth d the trie has at most t nodes because each node contains at least one selected word, and at most 2^d nodes because there are 2^d possible prefixes. For attainability when t>0, put k=floor(log2 t). At depths d<=k choose all 2^d prefixes, which is possible by selecting descendants. At depth k+1, the 2^k parents each have two children; choose t-k' children where in fact t-2^k parents get both children and the other parents get one child, giving exactly t occupied prefixes. This also handles t=2^S with k=S: then every word is selected and all depths have 2^d nodes. Extend each chosen depth-(k+1) prefix to a distinct length-S word, one per selected prefix, by choosing any descendant; since distinct prefixes are disjoint, descendants remain distinct. Then every depth d>k has exactly t occupied prefixes. For t=1, k=0 and the construction chooses one child at depth 1 and follows it to depth S. For t=0 the empty set gives zero. Thus the upper bound is attained at every depth, and summing yields the formula.\nproof: At each depth d, any t selected leaves induce at most min(t,2^d) prefixes. To attain all these bounds simultaneously, let k=floor(log2 t). Fill all prefixes through depth k, then allocate exactly t depth-(k+1) prefixes by giving one child to each of 2^k parents and a second child to t-2^k parents. Select one distinct length-S descendant beneath each of those t prefixes. These leaves yield all 2^d prefixes for d<=k and exactly t prefixes at every deeper level. Edge cases t=0 and t=2^S are immediate. Therefore the maximum is the stated sum.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796950354.2152162,
+  "session": "pnp-desk/research/R5915",
+  "model": "gpt-6-luna",
+  "id": "S1107",
+  "proved_step": "statement: PREFIX-TRIE EXTREMUM, CLEAN CONSTRUCTION. For every integer S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the binary prefix trie of a t-element subset A of {0,1}^S is sum_{d=1}^S min(t,2^d). Proof: At depth d, each occupied prefix contains at least one selected word, so there are at most t occupied prefixes; there are also only 2^d possible prefixes. Hence the number is at most min(t,2^d), and summing gives the upper bound. For attainment, order {0,1}^S lexicographically and let A be its first t words. If t>=2^d, the first t words include a word with each length-d prefix, so all 2^d prefixes are occupied. If t<2^d, the first t words have distinct length-d prefixes: their length-d prefix values are 0,...,t-1 in binary, so exactly t prefixes are occupied. Thus at every depth d the trie has exactly min(t,2^d) nodes. The cases S=0 or t=0 are covered by the empty sum or empty set.\nproof: At depth d, at most min(t,2^d) prefixes can be occupied. Choose the lexicographically first t leaves. Their depth-d prefixes are the first min(t,2^d) length-d strings, so exactly min(t,2^d) are occupied. Summing over depths attains the upper bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
