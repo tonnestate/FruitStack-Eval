@@ -12727,5 +12727,33 @@
   "proved_step": "statement: Zero-gate layered recognizer criterion. Let F be a finite binary language of fixed length N and fix a state width S. At each layer t, choose an injective code c_t for the live prefixes, with codes for dead prefixes disjoint from the live codes. On reachable pairs (c_t(p),b), the layer transition can be implemented with zero nonconstant gates over direct wires and constants if and only if every output coordinate j has one of the forms 0, 1, (c_t(p))_i for some i in [S], uniformly for all live p and b, where the required value is (c_{t+1}(pb))_j when pb is live and is any prescribed dead-state code bit when pb is dead.\nproof: For necessity, a zero-gate output wire can only be a constant or one of the S primary input wires: there are no gate outputs available. Thus each output coordinate restricted to reachable pairs must equal a constant or a source coordinate. For sufficiency, for each output coordinate select the constant or source coordinate that agrees on every reachable pair, and connect that wire directly to the output. Fan-out is free, so all coordinates are implemented simultaneously with no gates. Behavior on unreachable pairs is immaterial. Applying this independently at each layer yields the stated layered criterion.\nscope: Finite fixed-length binary languages, arbitrary N and state width S, arbitrary choices of injective live-prefix codes and disjoint dead codes; basis is direct wires, constants, and counted nonconstant gates. This is a characterization of the G_max=0 case only; it gives no positive lower bound or asymptotic conclusion.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797016624.0399904,
+  "session": "pnp-desk/research/R6026",
+  "model": "gpt-6-luna",
+  "lemma": "For any finite binary language F subseteq {0,1}^N and 0<=t<N, define R_t(p)={z in {0,1}^{N-t}: pz in F}. For each bit b, the successor residual is R_{t+1}(pb)={v in {0,1}^{N-t-1}: bv in R_t(p)}. Therefore the number of distinct live residual states at layer t is exactly the number of distinct residual sets R_t(p); if any length-t prefix is dead, a machine that must distinguish live prefixes from at least one dead prefix requires at least |P_t|+1 state codes. Proof: the residual identity follows by expanding membership and associativity of concatenation. Distinct residual sets cannot be represented by one state in an exact recognizer, since a suffix in their symmetric difference distinguishes acceptance. Every live prefix has a nonempty residual, while a dead prefix has empty residual, so the empty residual code is distinct from every live residual code. This is a state-count bound only, with no bound on update gates or decoder complexity.",
+  "id": "S1202",
+  "proved_step": "statement: Let F be a finite binary language of length N, and let P_t be its set of live prefixes of length t. Define R_t(p) as the set of length N-t suffixes completing p to a word in F. Distinct residual sets at layer t require distinct states in every exact deterministic streaming recognizer; if at least one dead length-t prefix exists and the recognizer must separate dead from live prefixes, then it requires at least |P_t|+1 states. Indeed, any two distinct residual sets differ on a suffix, which distinguishes their future acceptance behavior, and the empty residual of a dead prefix differs from every nonempty residual of a live prefix. The residual successor under bit b is obtained by restricting each residual word to those beginning in b and deleting that first bit. This is a state-count theorem; it gives no update-gate or decoder lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797016687.6967137,
+  "session": "pnp-desk/research/R6026",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive proof is included in the statement: residual distinguishability gives the per-layer lower bound, and layer-specific injective labels plus the section transition attain the maximum. Finite independent verification requested for all 256 length-3 languages; result pending. The theorem does not address the assigned G_max measurement.",
+  "id": "S1203",
+  "proved_step": "statement: Let F be any finite binary language of fixed length N. At layer t, let r_t be the number of distinct residual sets R_t(p)={z: pz\u2208F} over all length-t prefixes p, including the empty residual if a dead prefix exists. In a layered deterministic streaming recognizer whose transition may depend on t, the minimum uniform state width is exactly S*=ceil(log2(max_{0\u2264t\u2264N} r_t)). Necessity: distinct residuals have suffixes distinguishing their acceptance behavior, so each layer requires at least r_t state codes. Sufficiency: at each layer injectively assign its residual classes to r_t codes in {0,1}^{S*}; on input b, map a class R to the code assigned at layer t+1 to its section D_b(R)={v:bv\u2208R}; this is well-defined because equal residuals have equal sections. At layer N, accept exactly the codes whose residual contains the empty string. Thus the construction recognizes F and uses S* bits. This is a state-width theorem only; it makes no bound on update gates or decoder complexity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797016737.6380868,
+  "session": "pnp-desk/research/R6026",
+  "model": "gpt-6-luna",
+  "gap": "The assigned Lemma M objective remains open: determine the exact Pareto frontier (S,G_max,D) at fixed S<N and D for the specified SC and control families. The residual-width theorem constrains S but gives no update-gate or decoder bound.",
+  "evidence": "Binding spec requires fixed-(S,D) Pareto measurements; prior gate-synthesis attempts timed out or did not match the full model.",
+  "gap_id": "G0231"
  }
 ]
