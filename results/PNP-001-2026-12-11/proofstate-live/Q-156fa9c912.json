@@ -13726,5 +13726,41 @@
   "proved_step": "statement: RESIDUAL LEFT-QUOTIENT TRANSITION LEMMA. Let L be any language contained in {0,1}^N. For each prefix p of length t\u2264N define R_p={z\u2208{0,1}^{N\u2212t}:pz\u2208L}. If t<N and b\u2208{0,1}, then R_{pb}={z\u2208{0,1}^{N\u2212t\u22121}:bz\u2208R_p}; at t=N, p\u2208L iff \u03b5\u2208R_p. Thus the exact residual set is sufficient to determine every next residual and terminal acceptance. Proof: For any z of length N\u2212t\u22121, z\u2208R_{pb} iff pbz\u2208L iff bz\u2208R_p, by the definition of R_p. At t=N, R_p is a subset of {\u03b5}; \u03b5 belongs exactly when p\u2208L. This identifies the information an exact prefix automaton must preserve, but supplies no bound on the Boolean gate cost of implementing residual updates from an arbitrary MCSP decision circuit. Scope: fixed-length binary languages and deterministic exact prefix processing.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796987694.0279436,
+  "session": "pnp-desk/research/R5988",
+  "model": "gpt-6-luna",
+  "id": "S1318",
+  "proved_step": "statement: EXPLICIT-CANDIDATE EXT UPDATE BOUND. Let F be an explicitly listed finite set of M Boolean strings of length N, and let S_p={w in F: w has prefix p}. Given p and next bit b, the update S_p -> S_{p b} can be computed exactly by scanning F once and retaining w iff w has prefix p b. If testing one word's prefix of length |p|+1 costs T(|p|+1), the update uses at most M such tests and O(M T(|p|+1)+M) elementary work, with space O(M) for a materialized candidate list (or O(1) auxiliary words if output is streamed). Proof: For each w in F, w belongs to S_{p b} iff its first |p|+1 bits equal p b, which is exactly the scan predicate; thus every retained word and only every retained word is in the updated set. At most M words are tested and emitted, proving the bounds. For F=Im(Eval) represented by all size-<=s circuits, this gives a finite explicit-family update, but its dependence on M does not establish poly(s) transition cost or a bounded-operation representation in H_C.\nderivation: Membership in S_{p b} is exactly the predicate that a candidate word begins with p followed by b. A full scan applies this predicate to each of the M candidates once; correctness follows by the biconditional, and the stated time and space follow from counting scans and retained outputs.\nscope: Explicitly listed F subseteq {0,1}^N; deterministic exact update of a materialized candidate set; no succinct encoding or arbitrary MCSP circuit bound.\nbarrier_labels: {'relativizing': 'diagnostic: explicit scan makes no oracle argument', 'natural': 'diagnostic: no lower-bound method is claimed', 'algebrizing': 'diagnostic: no algebraic oracle is used', 'localizing': 'diagnostic: filtering is exact by individual candidate membership; no localization claim'}",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796988114.8537736,
+  "session": "pnp-desk/research/R5988",
+  "model": "gpt-6-luna",
+  "id": "S1319",
+  "proved_step": "statement: ORACLE QUERY LOWER BOUND FOR PREFIX EXTENSION. Let r>=0 and let A be a deterministic adaptive algorithm that, given oracle access to an arbitrary Boolean function f:{0,1}^r->{0,1}, must decide whether there exists z with f(z)=1. In the worst case A makes at least 2^r oracle queries. Proof: Run A with the identically-zero oracle f0. If it halts after k<2^r queries, let Q be the set of queried strings. Choose z* outside Q and define f*(z*)=1 and f*(z)=0 for z != z*. Every answer to every query on the f0 transcript is also the answer under f*, so by determinism A follows the same adaptive path and halts with the same output on both oracles. The correct outputs differ, contradiction. Thus k>=2^r in the worst case. For a prefix p of length t and arbitrary Boolean predicate C on N-bit strings, set r=N-t and f_p(z)=C(pz); deciding whether any completion of p is accepted by C has the same 2^(N-t) worst-case black-box query lower bound. The singleton counterexample predicate C*(x)=[x=pz*] is itself represented by a Boolean circuit of size O(N). This is an oracle-query lower bound only; it does not lower-bound real-gate computation for a fixed explicit C such as an MCSP decision circuit.\nderivation: The construction is the zero-oracle transcript adversary. Fewer than 2^r queries leave at least one suffix unqueried; changing only that suffix's value preserves the entire deterministic adaptive transcript while flipping the existential answer. Circuit realizability of the witness predicate follows from testing each input bit against the fixed N-bit string and ANDing the N literals.\nscope: All r>=0; deterministic adaptive algorithms with only point-query access to an unrestricted Boolean oracle. For EXT transitions this applies to arbitrary predicates C over truth-table strings and shows that a bounded number of black-box calls to C cannot in general decide whether a prefix has an accepted completion when N-t grows. It does not apply to algorithms inspecting the gate description of a fixed C or exploit MCSP-specific structure; no P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796988435.0979683,
+  "session": "pnp-desk/research/R5988",
+  "model": "gpt-6-luna",
+  "id": "S1320",
+  "proved_step": "statement: EXISTENTIAL-PROJECTION CHARACTERIZATION OF EXT TRANSITIONS. Let C:{0,1}^N->{0,1} be any Boolean predicate, let 0<=t<N, let p in {0,1}^t and a in {0,1}. Define EXT_C(q)=1 iff there exists z in {0,1}^{N-|q|} with C(qz)=1. Then EXT_C(pa)=1 iff the constraint system H_C(x,y) together with x_1...x_{t+1}=pa is satisfiable, where H_C(x,y)=T_out AND AND_i (y_i <-> T_i(x,y_<i)) is the deterministic gate-consistency encoding of C and T_out is its output wire. Proof: If EXT_C(pa)=1, choose suffix z with C(paz)=1 and set x=paz. Assign each y_i the value of gate T_i on x and earlier y wires. By induction over the topological gate order all consistency equivalences hold; since C(x)=1, T_out=1, so H_C and the prefix constraints are satisfiable. Conversely, any satisfying assignment to H_C fixes x with prefix pa. Induction over the gate order forces every y_i to equal the corresponding gate value, hence T_out=C(x)=1; the remaining input suffix is a witness for EXT_C(pa)=1. Thus the transition bit is an existential satisfiability question over H_C under a prefix restriction. This is a one-SAT-instance-per-transition characterization, not a bounded number of Boolean gates implementing the transition and not a lower bound on such gates.\nscope: All Boolean circuits C on N input bits in a fixed topological gate encoding; exact EXT transition semantics. It establishes a representation through existential satisfiability only. It does not show bounded real-gate transition cost or imply a lower bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796988545.4870028,
+  "session": "pnp-desk/research/R5988",
+  "model": "gpt-6-luna",
+  "gap": "S1320 remains CLAIMED pending independent review. The previous finite check was tautological. A new independent finite encoding check and validator submission are pending; the broader transition-cost question (real Boolean gate cost, then implications for arbitrary MCSP decision circuits) remains open.",
+  "gap_id": "G0256"
  }
 ]

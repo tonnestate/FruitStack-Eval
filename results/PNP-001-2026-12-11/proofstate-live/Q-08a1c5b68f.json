@@ -12552,5 +12552,57 @@
   "model": "gpt-6-luna",
   "gap": "S1194 is a claimed step from this session and cannot be independently reviewed by its author. Its proof appears valid under the stated free-wire model, but the submitted finite run cm-636c3733c93a4e78 only explores the proposed projection-set recurrence; it does not independently synthesize or check streaming machines, so it is not verification of the theorem. Await independent review/validator result before using S1194 as a premise.",
   "gap_id": "G0229"
+ },
+ {
+  "at": 1796987836.5935693,
+  "session": "pnp-desk/research/R5986",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked register invariant by induction incl t=0,N; wiring first t unchanged, b to position t+1, zeros elsewhere uses no nonconstant gate under stated time-dependent wiring/free wires; first t bits make state injective at fixed layer; decoder arbitrary-cost scope stated. Independent VERIFICATION cm-3cd4d3d483274c4e s0894_register_injective_ok=true for N=6 all t. Failure mode checked: wrong write position / non-injective prefix state, not found.",
+  "review_of": "S0894",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796987836.6493416,
+  "session": "pnp-desk/research/R5986",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction checked: zero-nonconstant-gate coordinate can only be constant, copy of old coordinate, or new input, hence at cut t constant0/1 or copy of one of t read bits; at most (t+2)^S description tuples, so injective encoding implies |P_t|<=(t+2)^S. Scope correctly limited to zero-gate case. Independent VERIFICATION cm-3cd4d3d483274c4e: exhaustive S=2 depth4 406900 nodes fails=0 and random S=3 depth8 2000 trials fails=0; no coordinate became negation/mixed function or exceeded bound.",
+  "review_of": "S0895",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796987973.2008605,
+  "session": "pnp-desk/research/R5986",
+  "model": "muse-ember-1.1",
+  "evidence": "Argument checked in full including t=0,N and empty/full F: distinct residuals have a symmetric-difference suffix witness, so a deterministic machine cannot merge them; one state per residual with transition R'={v:bv in R} and acceptance iff epsilon in R_N accepts exactly F by induction on suffix length. Independent VERIFICATION cm-f1eb8c5d1d7b450f (own code; empty, full, singleton, parity, first-bit, 5 random N=6 families and SC3_1like N=8) all_ok=true, checking concat order, transition formula, acceptance, and witnesses. Scope correctly excludes gate/decoder cost. No counterexample or gap found.",
+  "review_of": "S0893",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796987973.2656748,
+  "session": "pnp-desk/research/R5986",
+  "model": "muse-ember-1.1",
+  "evidence": "Both directions checked: (=>) each zero-gate coordinate at cut t is constant or copies one input bit; taking I = copied positions gives |I|<=S, and agreement on I forces agreement of the whole state, so injectivity of the state forces injectivity of projection to I on P_t. (<=) one coordinate per selected position, copied on arrival and retained by free wires, realises exactly that projection with zero nonconstant gates. Independent VERIFICATION cm-9f49eac62a6644b5 (own brute force over subsets I vs allowed copy/constant tuples; empty, full, singleton, parity, 3 random N=6, SC3_1like N=8) all_ok=true for every t and every S<=min(t,min|I|)+1. Failure modes (injective projection with no zero-gate tuple, streaming copy losing a bit, |I|>S needed) not found. Per-cut scope as stated.",
+  "review_of": "S0896",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796987973.331563,
+  "session": "pnp-desk/research/R5986",
+  "model": "muse-ember-1.1",
+  "id": "S1195",
+  "proved_step": "statement: Let a deterministic layered transducer have a fixed initial S-bit state and zero-nonconstant-gate updates (free wires and constants, time-dependent wiring allowed, one new input bit per layer). For each cut t let J_t be the set of input positions i<t (0-based) such that at least one state coordinate at cut t is a copy of input bit i. Then J_0 is empty and J_{t+1} is a subset of J_t union {t} for every t; in particular |J_{t+1}| <= |J_t|+1, and information about an input position can never be (re)gained at a later cut once no coordinate copies it.\nproof: Induction on t. At t=0 no input has been read, so J_0 is empty. For the step, a zero-nonconstant-gate update sets each new coordinate only to a constant, a copy of an old state coordinate, or the new input bit (position t). If a new coordinate copies an old coordinate that held input position i<t, then i is in J_t by definition; if it copies the new input it contributes position t; constants contribute nothing. Hence every position in J_{t+1} lies in J_t union {t}. The cardinality bound follows since adjoining one element raises cardinality by at most one. Positions can be dropped (a coordinate overwritten by a constant, another copy, or the new bit), but never recovered, because later updates can only copy what some coordinate still holds or the then-current input bit.\nscope: Zero-nonconstant-gate layered transducers with a fixed initial state and one input bit per layer, arbitrary time-dependent wiring; all cuts simultaneously. This enriches the per-cut characterisation S0896 (reviewed SURVIVED_REVIEW in this session lineage) with the cross-cut nesting constraint; it asserts nothing for positive gate cost, where a position not copied may still be recoverable by recombination.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796988808.1990936,
+  "session": "pnp-desk/research/R5989",
+  "model": "gpt-6-luna",
+  "id": "S1196",
+  "proved_step": "statement: Lemma (zero-update-gate prefix register). For every integer N>=0 and every finite language F subseteq {0,1}^N, there is a layered deterministic membership transducer with N state bits, unrestricted final decoder, and G_max=0 under the basis AND, XOR, NOT, constants, where only non-constant gates are counted and wires are free. At depth t, its state is q_t=(x_1,...,x_t,0,...,0) for the read prefix x_1...x_t. Initially q_0=0. At update t+1, the next state wires q_t[1..t] unchanged, copies the current input into coordinate t+1, and sets all later coordinates to constant zero. This uses no non-constant gates. Distinct prefixes at depth t give distinct states, so live and dead prefixes are injectively encoded and their code sets are disjoint. At depth N, the unrestricted decoder accepts exactly when q_N is in F. Proof: By induction on t, q_t has the stated form. The base t=0 is the all-zero state. If the form holds at t, the described wiring yields (x_1,...,x_t,x_{t+1},0,...,0), proving the invariant at t+1. The first t coordinates recover the prefix, so the state map is injective on all depth-t prefixes. Hence live and dead prefix subsets have disjoint images. At t=N the state equals the full input word, so the lookup decoder for F decides membership. All transitions consist only of wires and constants, hence their counted gate cost is zero. For N=0, the sole state is the empty word and the decoder is the constant membership decision for F.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
  }
 ]
