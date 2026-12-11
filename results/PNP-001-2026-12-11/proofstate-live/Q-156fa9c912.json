@@ -13661,5 +13661,41 @@
   "evidence": "At each depth, live prefixes inject into the finite description set by choosing a realizing description; all dead prefixes share the empty residual. Thus the residual-count bounds follow, including the suffix-subset bound. The bit bounds follow by taking ceilings of logarithms, and assigning codes to the finite residual set gives abstract transitions by the derivative identity. This does not give a uniform encoding or efficient transition circuit.",
   "review_of": "S1307",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796978970.842975,
+  "session": "pnp-desk/research/R5972",
+  "model": "gpt-6-luna",
+  "id": "S1311",
+  "proved_step": "statement: EXPLICIT BINARY-TRIE TRANSITION CIRCUIT LEMMA. Let F be a nonempty explicitly listed set of M distinct words in {0,1}^N, and let T be its prefix trie, with V nodes and E edges. Add a dead state. Encode each trie node and the dead state by one-hot bits. There is a deterministic one-bit transition circuit of O(V+E) fan-in-2 Boolean gates that, on the one-hot current-state encoding and input bit, outputs the one-hot next state; acceptance is a single output bit indicating that the current node is a length-N leaf. Proof: For each trie edge e from u to v labeled b, form the term q_u AND [x=b], where q_u is the one-hot bit for u. For each node v, its next-state bit is the OR of the terms belonging to edges entering v; because a trie node has one parent, there is at most one such term. The dead-state next bit is the OR of the dead-state bit and all terms for missing outgoing edges. Equivalently, since each node has at most one outgoing edge per label, the missing-edge terms are q_u AND [x=b] for each missing label b. Each edge and missing label contributes O(1) gates, and there are at most 2V missing labels; thus transition size is O(V+E). The initial state is the root. A length-N input is accepted exactly when its run ends at a trie leaf, which is equivalent to membership in F. Since V<=1+MN and E<=MN, this gives O(MN) gates for explicitly enumerated F. It does not give a polynomial-in-description-size circuit when F is succinctly specified and M is exponential.\nderivation: Construct the one-hot transition outputs from the trie\u2019s labeled edges and missing labels. The unique-parent property bounds each live next-state output by one edge term; the dead output aggregates missing transitions and its self-loop. Counting edges and at most two missing labels per node gives O(V+E) gates. The trie recognizes exactly F by construction.\nscope: Explicitly listed finite binary word family F subset {0,1}^N; deterministic one-pass recognition with one-hot state and fan-in-2 AND/OR/NOT gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796979254.3587406,
+  "session": "pnp-desk/research/R5972",
+  "model": "gpt-6-luna",
+  "id": "S1312",
+  "proved_step": "statement: BOUNDED ADAPTIVE PREDICATE-CIRCUIT UNROLLING. Let H:{0,1}^r -> {0,1} be computed by a Boolean circuit of g gates. Suppose a deterministic computation on input u in {0,1}^n makes at most q adaptive queries to H, each query string of length r, and otherwise is implemented by a Boolean circuit of at most a gates when the q answer bits are supplied as additional inputs (including the wiring that computes each query string from u and preceding answers). Then its output is computed by an ordinary Boolean circuit of at most a+qg gates. Proof: Order the oracle calls by time. Build the ordinary-work circuit and, for call i, insert a fresh copy of the g-gate circuit for H on the query wires computed from u and the earlier answer wires. Feed its output to the work circuit as answer bit i. Since call i depends only on u and earlier answers, induction on i shows the copied circuit returns exactly the answer of the original oracle computation at every call. The final output therefore agrees on every u. The q copies use qg gates and the ordinary work uses at most a, giving the bound. If calls have circuits H_i of sizes g_i, the same proof gives a+sum_i g_i. This charges bounded adaptive oracle access in real gates once the ordinary query-generation and control circuit is included; it does not bound q or a for the EXT transition algorithm.\nderivation: Topologically unroll the deterministic computation by replacing each oracle call with its own copy of H and wiring the query bits and returned answer in temporal order. Induction over calls preserves the transcript, and gate counts add.\nscope: All Boolean predicates H with fixed query length and deterministic computations whose query-generation/control/output logic has a Boolean circuit of stated size a; no claim that EXT transitions meet polynomial or bounded q,a.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796979584.8037708,
+  "session": "pnp-desk/research/R5972",
+  "model": "gpt-6-luna",
+  "id": "S1313",
+  "proved_step": "statement: EXPLICIT AUTOMATON TRANSITION-TABLE COMPILATION. Let A=(Q,\u03a3,\u03b4,q0,F) be a deterministic total finite automaton with |Q|=q\u22651 and |\u03a3|=a\u22651, where states and symbols are explicitly indexed and \u03b4 is explicitly given. With a one-hot q-bit state encoding and a one-hot a-bit symbol encoding, the next-state function has a fan-in-2 Boolean circuit of at most O(aq) gates. Proof: For each pair (u,\u03c3)\u2208Q\u00d7\u03a3, form the conjunction of the one-hot state bit for u and the one-hot symbol bit for \u03c3. For each destination v, OR together the terms for pairs satisfying \u03b4(u,\u03c3)=v. Across all destinations, each of the aq pairs contributes to exactly one OR; binary OR trees use at most aq terms plus O(q) gates. The output is one-hot and equals the encoding of \u03b4(u,\u03c3), since exactly one input pair is active and \u03b4 is total and deterministic. The start-state encoding is the one-hot vector for q0; acceptance is the OR of the state bits indexed by F. Thus explicit transition-table recognition has a correct circuit implementation with O(aq) transition gates, plus O(q) acceptance gates. This is an upper bound for explicit automata only; it gives no polynomial-in-description-size circuit bound for EXT\u2019s succinct transition rule.\nderivation: Enumerate the aq input state/symbol pairs, activate exactly one pair under valid one-hot inputs, and route that term to its unique \u03b4-destination. The total number of terms is aq; a binary OR tree per destination adds at most aq gates in aggregate. The construction therefore computes \u03b4 exactly with O(aq) gates.\nscope: Finite deterministic total automata with explicit state and transition tables, one-hot state and alphabet encodings, fan-in-2 AND/OR/NOT circuits. No succinct EXT bound or P versus NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796979639.9686205,
+  "session": "pnp-desk/research/R5972",
+  "model": "gpt-6-luna",
+  "id": "S1314",
+  "proved_step": "statement: EXT ONE-BIT EXTENSION CHARACTERIZATION. Fix n,s and let Eval_{n,s} map valid descriptions of Boolean circuits of size at most s on n inputs to length-N=2^n truth tables, under a fixed padding convention. For any prefix p in {0,1}^t with t<N and bit b, EXT_{n,s}(pb)=1 iff there exist a valid description w and z in {0,1}^{N-t-1} such that Eval_{n,s}(w)=pbz. Proof: EXT_{n,s}(pb)=1 means pb is a prefix of some y in Im(Eval_{n,s}). By definition of the image, y=Eval_{n,s}(w) for a valid w. Since y has length N and begins with pb, its remaining coordinates form a suffix z of length N-t-1, so Eval_{n,s}(w)=pbz. Conversely, any such w,z witnesses that pb is a prefix of a table in the image. Thus the exact next-state value for input b at prefix p is this existential completion predicate. This is a predicate identity only: it supplies no algorithm or gate bound for computing it from an arbitrary MCSP decision circuit C or bounded calls to H_C.\nderivation: Unpack membership of pb in the set of length-(t+1) prefixes of Im(Eval); an image member is Eval(w), and its remaining coordinates are a suffix z. Both directions follow directly.\nscope: All n,s, t<2^n under a fixed valid circuit-description and padding convention; no complexity claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
