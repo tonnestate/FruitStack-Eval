@@ -1,21 +1,5 @@
 # Research director alerts (newest last; generated, append-only source: desk/alerts.jsonl)
 
-## 2026-12-09T08:07:17+0100  STAGNATION  `STAGNATION:OWNER-MISSION-2026120907`
-- finding: lane OWNER-MISSION: no proof step, verification, refutation or connection in 8 sessions (6 h)
-- significance: lane output is approach descriptions / numerical records only
-- affected: OWNER-MISSION
-- proofbook ids: []
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 71c7dd0440, seq 21987)
-- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
-
-## 2026-12-09T09:09:19+0100  STAGNATION  `STAGNATION:OWNER-MISSION-2026120908`
-- finding: lane OWNER-MISSION: no proof step, verification, refutation or connection in 12 sessions (6 h)
-- significance: lane output is approach descriptions / numerical records only
-- affected: OWNER-MISSION
-- proofbook ids: []
-- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 050e04747e, seq 21989)
-- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
-
 ## 2026-12-09T10:00:46+0100  STAGNATION  `STAGNATION:OWNER-MISSION-2026120909`
 - finding: lane OWNER-MISSION: no proof step, verification, refutation or connection in 11 sessions (6 h)
 - significance: lane output is approach descriptions / numerical records only
@@ -1598,4 +1582,20 @@
 - affected: PS-BRIDGE
 - proofbook ids: []
 - github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 7720a4f1c4, seq 22325)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-11T04:05:59+0100  STAGNATION  `STAGNATION:PS-BACKWARD-2026121103`
+- finding: lane PS-BACKWARD: no proof step, verification, refutation or connection in 7 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: PS-BACKWARD
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 6263029009, seq 22345)
+- autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
+
+## 2026-12-11T04:05:59+0100  STAGNATION  `STAGNATION:PS-BRIDGE-2026121103`
+- finding: lane PS-BRIDGE: no proof step, verification, refutation or connection in 7 sessions (6 h)
+- significance: lane output is approach descriptions / numerical records only
+- affected: PS-BRIDGE
+- proofbook ids: []
+- github: https://github.com/tonnestate/FruitStack-Eval/tree/cc/pnp001-research-graph-export-20261127/results/PNP-001-research-graph-export (commit 6263029009, seq 22345)
 - autonomous action: REVIEW share rebalanced; the lane's repeated heads are demoted
