@@ -11510,5 +11510,61 @@
   "proved_step": "LEMMA (single changed state). Let Q be finite with |Q|=m>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q differ from identity on exactly one state q*. Set a=psi(q*) and b=psi(delta(q*)). The encoded transition has a total fan-in-two AND/NOT circuit extension of O(S) gates. Proof: Let e(x) be the conjunction of the S literals specifying x=a. Shared input negations and a binary conjunction tree compute e with O(S) gates. For each j with a_j != b_j output x_j XOR e(x); for every other j output x_j. Each XOR has constant-size AND/NOT implementation. At x=a the output is b. At every other valid code x=psi(q), q!=q*, e(x)=0 by injectivity, so the output is x=psi(delta(q)). Thus the circuit is a total extension agreeing with the encoded transition on every valid code.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796980758.7119014,
+  "session": "pnp-desk/research/R5973",
+  "model": "gpt-6-luna",
+  "id": "S1121",
+  "proved_step": "statement: For every finite set Q of size m>=2 and every function delta:Q->Q, there is an injective encoding psi:Q->{0,1}^S, S=ceil(log2 m), and a total fan-in-two AND/NOT circuit F:{0,1}^S->{0,1}^S of size O(mS) such that F(psi(q))=psi(delta(q)) for every q in Q.\nproof: Choose any injection psi. For each a in psi(Q), construct the equality indicator I_a(x)=[x=a] as the conjunction of the S input literals specifying a. Sharing input negations, these indicators use O(mS) fan-in-two AND/NOT gates. For each output coordinate j, OR together I_a over those a for which coordinate j of psi(delta(psi^{-1}(a))) is 1. Implement OR using De Morgan; across S coordinates this uses O(mS) gates. Define F_j by these ORs. For valid input psi(q), exactly I_{psi(q)} is 1, so F_j(psi(q)) equals coordinate j of psi(delta(q)); hence F(psi(q))=psi(delta(q)). On unused codes all indicators vanish, so every output coordinate is 0. Thus F is total and has the claimed size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796980765.496321,
+  "session": "pnp-desk/research/R5974",
+  "model": "gpt-6-luna",
+  "lemma": "For S>=1 and 1<=t<=2^S, any set A of t distinct S-bit strings has at most t(S-floor(log2 t))+2t-2 non-root nodes in its prefix trie. Proof: at depth d there are at most min(t,2^d) occupied prefixes. Put k=floor(log2 t). For d<=k the sum of these bounds is sum_{d=1}^k 2^d=2^(k+1)-2<=2t-2. For d>k, 2^d>t, so each bound is t, with S-k such levels. Adding gives T<=2t-2+t(S-k). For k=0 the first sum is empty and the same expression holds. This is a general combinatorial upper bound; the failed finite witness construction only shows that the first t binary strings need not attain all levelwise maxima.",
+  "id": "S1122",
+  "proved_step": "statement: For every integer S>=1 and 1<=t<=2^S, the prefix trie of any t distinct strings in {0,1}^S has at most t(S-floor(log2 t))+2t-2 non-root nodes. At depth d the number of occupied prefixes is at most min(t,2^d). Let k=floor(log2 t). Summing levels d=1,...,k gives at most 2^(k+1)-2<=2t-2, and levels d=k+1,...,S contribute at most t(S-k), since 2^d>t there. The result follows, including k=0 and k=S boundary cases.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796981071.307876,
+  "session": "pnp-desk/research/R5974",
+  "model": "gpt-6-luna",
+  "id": "S1123",
+  "proved_step": "statement: For every S>=1 and 1<=t<=2^S, there is a set A of t distinct S-bit strings whose prefix trie has exactly sum_{d=1}^S min(t,2^d) non-root nodes. Proof: Let k=floor(log2 t). If k=S, take all S-bit strings. Otherwise choose t distinct strings of length k+1 covering every k-bit prefix; this is possible since 2^k<=t<=2^(k+1). Append S-k-1 zeros to each. Then depths d<=k have 2^d occupied prefixes, and depths d>=k+1 have t occupied prefixes. Thus every depth attains min(t,2^d).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796981101.5899844,
+  "session": "pnp-desk/research/R5974",
+  "model": "gpt-6-luna",
+  "gap": "S1123 gives an exact extremal prefix-trie node count, but its connection to stationary recoding complexity remains open. A proved transfer from trie occupancy or another invariant to transition circuit complexity is still needed.",
+  "gap_id": "G0233"
+ },
+ {
+  "at": 1796981206.5360732,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1122: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: THEOREM: binary_prefix_trie_bound\nRELATION: GIVE_UP (no kernel-accepted proof; the levelwise cardinality bounds and Nat.log2 sum-split arithmetic were not completed and verified in Lean) (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796981477.9959614,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1123: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The submitted Lean formalization is incomplete, and the verifier rejected it. The tool result reports an `unexpected token 'prefix'` error and a failed `aesop` proof; I have no accepted kerne (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796982667.7163403,
+  "session": "pnp-desk/research/R5977",
+  "model": "gpt-6-luna",
+  "id": "S1124",
+  "proved_step": "statement: Trie-node bound. For integers S>=1 and t with 1<=t<=2^S, any set A of t distinct S-bit strings has a binary prefix trie with T non-root nodes satisfying T <= t(S-floor(log2 t))+2t-2. Proof: Put k=floor(log2 t). At each depth d=1,...,S, the trie has at most min(t,2^d) nodes, since there are at most t strings and 2^d binary prefixes. Thus T <= sum_{d=1}^S min(t,2^d). For d<=k, sum 2^d=2^(k+1)-2 <= 2t-2 because 2^k<=t. For d>k there are S-k depths, each contributing at most t. Therefore T <= 2t-2+t(S-k), as claimed. This bound is attained up to its additive O(t) term by taking strings that occupy all prefixes through depth k and then branch into t distinct leaves, whenever the remaining depth permits such a construction.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

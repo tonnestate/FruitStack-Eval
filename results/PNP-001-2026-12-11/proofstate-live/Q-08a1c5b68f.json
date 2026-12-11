@@ -12476,5 +12476,56 @@
   "proved_step": "statement: Let F be a finite subset of {0,1}^N and let S be a nonnegative integer. Suppose there is a fixed set I\u2286{0,\u2026,N\u22121}, |I|\u2264S, such that for every cut t\u2208{0,\u2026,N}, projection onto I\u2229{0,\u2026,t\u22121} is injective on P_t={f[0:t): f\u2208F}. Then one deterministic layered S-bit transducer, using only free wires and constants at every update, encodes P_t injectively at every cut t.\nproof: Assign one state coordinate to each position i\u2208I, with unused coordinates fixed to 0. Initially all coordinates are 0. At update t\u2192t+1, if t\u2208I, wire the new input bit into coordinate i=t; otherwise preserve every assigned coordinate by a wire. This uses no nonconstant gates. By induction, after reading a prefix p of length t, coordinate i contains p_i for each i\u2208I with i<t, while coordinates for i\u2265t remain 0. Thus the state determines p restricted to I\u2229{0,\u2026,t\u22121}. By the assumed injectivity, distinct prefixes in P_t have distinct states. The same fixed coordinate assignment and update rule works at every cut.\nscope: This proves coherent all-cuts live-prefix injectivity under the stated common-coordinate projection condition. It does not assert that such an I exists for a given family, separate dead prefixes, compute a final decoder, or bound decoder size D; therefore it is only a sufficient condition for this restricted zero-gate encoding and does not establish a Lemma M Pareto point.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796981372.6566594,
+  "session": "pnp-desk/research/R5975",
+  "model": "gpt-6-luna",
+  "id": "S1188",
+  "proved_step": "statement: Let F be a finite subset of {0,1}^N, let R_t be the set of distinct nonempty residual languages after length-t prefixes, and let S=ceil(log2(max_{0<=t<=N}|R_t|+1)). There is a layered deterministic membership machine with S state bits and at most 3S(2^(S+1)-1) AND/XOR gates per update. Proof: At each layer assign distinct S-bit codes to its nonempty residuals and to one empty residual. For a live residual r and next input b, its successor residual is r_b={z: bz in r}; this is well-defined from r and b. The empty residual maps to itself. For unused state codes define arbitrary outputs. Thus each output coordinate of each layer's transition is a Boolean function of k=S+1 inputs (the old code and b). Any such function has a Shannon decision tree: recursively write f(x_1,...,x_k)=f_0(x_2,...,x_k) XOR (x_1 AND (f_0 XOR f_1)), where f_i is the restriction x_1=i. By induction the two subfunctions each use at most T(k-1) gates, and the displayed combination uses at most two XOR gates and one AND gate, so T(0)=0 and T(k)<=2T(k-1)+3, hence T(k)<=3(2^k-1). Implement each of the S output coordinates separately, giving at most 3S(2^(S+1)-1) gates; shared gates can only lower this count. After N bits, accept exactly when the residual contains epsilon; an unrestricted final decoder can implement this lookup. Scope: finite binary membership languages, time-dependent transition circuits, S-bit state, AND/XOR basis with constants and free fan-out; an explicit upper bound only, with no claim of optimality or Lemma M lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
+ },
+ {
+  "at": 1796982506.987137,
+  "session": "pnp-desk/research/R5978",
+  "model": "gpt-6-luna",
+  "id": "S1189",
+  "proved_step": "statement: Let F\u2286{0,1}^N and P_t be its length-t prefixes. In the zero-nonconstant-gate copy/constant model with S state bits and fixed initial state, a single layered transducer is injective on every P_t if and only if there are sets I_t\u2286{0,\u2026,t\u22121}, |I_t|\u2264S, such that (i) projection p\u21a6p|_{I_t} is injective on P_t for every t, and (ii) I_{t+1}\u2286I_t\u222a{t} for every t<N.\nproof: Necessity: At cut t each state coordinate is either constant or copies one input position i<t, by induction over updates. Let I_t be the set of positions represented by at least one coordinate. Then |I_t|\u2264S. If two P_t prefixes agree on I_t, every state coordinate agrees, so injectivity of the state map forces the prefixes equal. A position represented at cut t+1 is either copied from a coordinate at cut t or is the newly read bit at position t; hence I_{t+1}\u2286I_t\u222a{t}. Sufficiency: At cut t store the bits at positions in I_t in distinct state coordinates, filling unused coordinates with constants. When moving to t+1, every retained position in I_{t+1}\u2229I_t is wired from its existing coordinate, and the only possible new position is t, wired directly from the current input. The inclusion condition guarantees no other bit is needed. Thus these are legal zero-gate updates, and injectivity follows from condition (i).\nscope: Finite F\u2286{0,1}^N; fixed initial S-bit state; one input bit per layer; all update coordinates are constants or free copies of old state/current input; injectivity on live prefixes P_t at every cut. This characterizes zero-gate live-prefix encodings only; it imposes no dead-prefix separation and says nothing about positive gate cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796982955.703652,
+  "session": "pnp-desk/research/R5978",
+  "model": "gpt-6-luna",
+  "gap": "Open: determine whether pointwise per-cut coordinate projections can always be selected compatibly, or find the smallest counterexample. The fixed-coordinate sufficient condition does not settle that question.",
+  "gap_id": "G0228",
+  "id": "S1190",
+  "proved_step": "Let F be a subset of {0,1}^N and let P_t be its length-t prefixes. Suppose one set I\u2286{0,...,N\u22121}, |I|\u2264S, has the property that for every t, projection onto I\u2229{0,...,t\u22121} is injective on P_t. Then there is a single layered deterministic streaming encoder with S state bits, zero nonconstant update gates, and an injective encoding of P_t at every cut. Proof: Allocate one state bit to each i\u2208I and keep unused bits zero. At cut t, the bit for i<t stores the input bit at position i, while bits for i\u2265t are zero. Upon reading position t, each output coordinate copies its old value, copies the new input if i=t, or is zero, so the update uses no nonconstant gate. Induction proves the register invariant, and the hypothesis implies the encoding is injective on P_t. Scope: arbitrary finite F, with injectivity only on live prefixes; this is sufficient, not a converse to the per-cut criterion, and says nothing about dead-prefix separation or decoder cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796983051.165848,
+  "session": "pnp-desk/research/R5978",
+  "model": "gpt-6-luna",
+  "id": "S1191",
+  "proved_step": "There is a finite family for which every cut admits a separating coordinate set of size at most 2, but no single coordinate set of size at most 2 separates all cuts. Let N=3, scan coordinates in order 0,1,2, and let F={001,010,100,101}, with coordinate 0 the first scanned (equivalently, prefixes are low-order bits). At cut 0 the empty set separates the singleton empty prefix. At cut 1 the set {0} separates the prefixes 0 and 1. At cut 2 the prefixes are 00,01,10, so {0,1} separates them. At cut 3, the set {0,2} gives four distinct projections on F: 01,00,10,11. Yet any fixed set I working at cut 2 must contain both coordinates 0 and 1: omitting either merges two of 00,01,10. Therefore I={0,1} if |I|<=2; at cut 3 this set merges 001 and 101. No fixed I works. This is the smallest possible N for such a failure: for N<=2, the set of all N coordinates has size <=2 and separates every distinct prefix at every cut. This refutes the proposed pointwise-to-fixed-coordinate implication and repairs the earlier sufficient-condition approach by retaining it only as a sufficient condition, not a consequence of pointwise feasibility.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0228",
+  "closes_valid": false
+ },
+ {
+  "at": 1796983290.274586,
+  "session": "pnp-desk/research/R5979",
+  "model": "gpt-6-luna",
+  "id": "S1192",
+  "proved_step": "statement: Let F\u2286{0,1}^N and P_t be its length-t prefixes. In a fixed-initial-state S-bit layered transducer whose updates use only constants and free copies of state bits or the current input bit, let I_t be the input positions represented in the state at cut t. Then I_t\u2286I_{t+1}, |I_t|\u2264S, and the state is injective on P_t iff projection onto I_t is injective on P_t. Conversely, every nested sequence I_0\u2286...\u2286I_N with |I_t|\u2264S and injective projections on P_t is realizable by such a transducer. Proof: Induction on t shows each state coordinate is constant or copies one previously read input bit. Thus prefixes agreeing on I_t have identical states; injectivity of state implies injectivity of projection. Each represented bit can be retained by forwarding its coordinate, so I_t\u2286I_{t+1}; at most S distinct bits can occupy S coordinates. Conversely, retain coordinates for bits in I_t and, when I_{t+1} adds a position, copy the arriving input bit into a free coordinate. Nestedness and |I_{t+1}|\u2264S guarantee space; fill unused coordinates with constants. The state then contains the selected projection and is injective on P_t. Scope: live-prefix injectivity under wire-only updates; no claim about dead-prefix separation, decoder cost, or positive gate counts.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
