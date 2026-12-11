@@ -11658,5 +11658,51 @@
   "proved_step": "statement: Binary trie node bound. Let S>=1 and let A be a set of t distinct strings in {0,1}^S, with t>=1. Let T be the number of non-root nodes in the prefix trie of A. Then T <= t(S-floor(log2 t))+2t-2. Proof: At depth d, the trie has at most min(t,2^d) nodes, so T <= sum_{d=1}^S min(t,2^d). Put k=floor(log2 t), so 2^k<=t<2^(k+1). The terms through depth k sum to 2^(k+1)-2 <= 2t-2; the remaining S-k terms are each at most t. Thus T <= 2t-2+(S-k)t, as claimed. This also covers k=0, where the initial sum is empty. The bound is exact when t is a power of two and the selected strings occupy all prefixes through depth log2(t), with every deeper level having t trie nodes.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797014217.2248592,
+  "session": "pnp-desk/research/R6022",
+  "model": "gpt-6-luna",
+  "id": "S1135",
+  "proved_step": "statement: Explicit involution extension bound. For every fixed-point-free involution \u03b4 on a set Q of size m=2p\u22652, put S=ceil(log2 m). There is an injective encoding \u03c8:Q\u2192{0,1}^S and a total fan-in-two AND/NOT circuit F on S bits with F(\u03c8(q))=\u03c8(\u03b4(q)) for every q\u2208Q, using at most 5S+6 gates. Proof: enumerate the p two-cycles and encode their two elements by the S-bit binary strings for 2i and 2i+1, 0\u2264i<p. This is injective because 2p=m\u22642^S. Let T=2p, and define P(x)=1 iff the unsigned integer represented by x is <T. For each input bit, include its negation (at most S NOT gates). Scan bits from most significant downward. Maintain equality E and less-than L, initialized E=1,L=0. At a bit x_i with constant threshold bit t_i, set E'=E\u2227x_i if t_i=1, otherwise E'=E\u2227\u00acx_i. If t_i=1 set L'=L\u2228(E\u2227\u00acx_i), else L'=L. Each bit uses at most three additional AND/NOT gates for E', the conditional term and De Morgan OR; thus P=L after at most 3S further gates (the looser 4S accounting also suffices). Finally output bits x_j unchanged for j>0 and output x_0 XOR P at bit 0; XOR is realizable with at most 5 AND/NOT gates using the already available complements and De Morgan laws. Total \u22645S+5, hence \u22645S+6. On code 2i or 2i+1, P=1, so toggling the low bit swaps precisely the two cycle codes. F is total on all S-bit strings; behavior on unused codes is immaterial. This is a constructive upper bound for fixed-point-free involutions only and gives no amortized or lower-bound bridge.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797014340.864933,
+  "session": "pnp-desk/research/R6022",
+  "model": "gpt-6-luna",
+  "id": "S1136",
+  "proved_step": "statement: Corrected threshold-comparator lemma. For every integer S>=1 and threshold t with 0<=t<=2^S, the total Boolean function LT_t(x)=[x<t] on S-bit inputs has a fan-in-two AND/NOT circuit with O(S) gates. Proof: If t=0, output constant 0; if t=2^S, output constant 1. Otherwise 1<=t<2^S and t has an S-bit binary expansion. Scan input and threshold bits from most significant to least significant, maintaining E for equality of processed prefixes and L for the input prefix being smaller. Initialize E=1,L=0. At a bit with constant threshold bit b and input bit x_i, set E'=E AND [x_i=b] and L'=L OR (E AND b AND NOT x_i). Since b is constant, each update takes a constant number of fan-in-two AND/NOT gates; OR is implemented by De Morgan and input negations are shared across the scan. By induction the flags have the stated meanings, so the final L equals [x<t]. This gives O(S) gates, with a total circuit on all S-bit inputs. The endpoint t=2^S must be handled separately because truncating its binary representation to S bits changes it to zero.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797014499.2256954,
+  "session": "pnp-desk/research/R6022",
+  "model": "gpt-6-luna",
+  "id": "S1137",
+  "proved_step": "statement: Binary lookup extension for arbitrary transitions. Let m>=2, S=ceil(log2 m), Q={q_0,...,q_{m-1}}, and let delta:Q->Q be any map. Encode q_i by the S-bit binary representation of i. There is a total fan-in-two AND/NOT circuit F on S bits such that F(psi(q))=psi(delta(q)) for every q in Q, using O(m log m) gates. Proof: Let U={0,1}^S and define g:U->{0,1}^S by g(psi(q_i))=psi(delta(q_i)) and g(x)=0^S on unused codes. For each x in U, construct its minterm indicator M_x=[input=x] by ANDing its S input literals; input negations are shared across all codes. This uses at most S NOT gates and (S-1)2^S fan-in-two AND gates. For each output coordinate j, OR the indicators M_x over those x with g(x)_j=1, using at most 2^S-1 fan-in-two OR operations; implement each OR with AND/NOT gates by De Morgan, sharing the required input negations. These output formulas compute g on every code, hence extend delta on encoded states. The total is O(S 2^S) gates. Since m<=2^S<2m for m>=2, this is O(m log m). This is a constructive upper bound for stationary injective binary encodings; it provides no lower bound or result for time-varying or redundant encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797014541.9209282,
+  "session": "pnp-desk/research/R6022",
+  "model": "gpt-6-luna",
+  "id": "S1138",
+  "proved_step": "statement: Direct changed-state transition circuit. Let |Q|=m>=2, S=ceil(log2 m), and let psi:Q->{0,1}^S be any fixed injective encoding. For delta:Q->Q, put D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). There is a total fan-in-two AND/NOT circuit F on S bits extending psi delta psi^{-1} on psi(Q), of size O(S+tS+H). Proof: Share the S input literals and their negations. For each q in D, form I_q(x)=[x=psi(q)] by an AND of its S literals, costing O(S) gates per q and O(S+tS) overall. For each coordinate j, define A_j={q in D: psi(q)_j != psi(delta(q))_j} and output F_j(x)=x_j XOR (OR_{q in A_j} I_q(x)); an empty OR is 0. Fan-in-two OR and XOR have constant-size AND/NOT implementations per input, so all coordinate logic costs O(S+sum_j |A_j|)=O(S+H). On an encoded q in D, exactly I_q is active, so precisely the coordinates that differ between psi(q) and psi(delta(q)) toggle. On an encoded q outside D all indicators vanish, so the output is psi(q). These formulas define a total circuit on every S-bit input. This is a sparse-support upper bound only; it proves no lower bound or result for time-varying or redundant encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797014870.73233,
+  "session": "pnp-desk/research/R6022",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction and case proof: the equality indicator is true exactly at the unique moved-state code; the output toggles precisely the differing coordinates there and is identity elsewhere. This is a general proof for the stated support-at-most-one case, not a finite check.",
+  "id": "S1139",
+  "proved_step": "Single-moved-state extension lemma. Let Q be a finite set with |Q|=m>=2, S=ceil(log2 m), and let \u03c8:Q\u2192{0,1}^S be injective. If \u03b4:Q\u2192Q fixes every state except possibly one q, then \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 on \u03c8(Q) has a total fan-in-two AND/NOT circuit extension of size O(S). Proof: If \u03b4 fixes all states, use the identity map. Otherwise put a=\u03c8(q), b=\u03c8(\u03b4(q)), and let I(x) be the conjunction of the S literals specifying x=a. This equality indicator costs at most S\u22121 fan-in-two AND gates, with input negations shared. For each coordinate j where a_j\u2260b_j, output x_j XOR I(x); for every other coordinate output x_j. Each such XOR has constant fan-in-two AND/NOT cost because XOR can be expressed using a constant-size circuit over this complete basis. On x=a, I=1 and the output is b. On every other S-bit input, I=0 and the output is x. Thus the extension is total and agrees with the encoded transition on every valid code, with O(S) gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
