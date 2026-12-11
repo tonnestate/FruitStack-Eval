@@ -12262,5 +12262,41 @@
   "proved_step": "statement: Zero-gate coordinate-separation characterization. For every finite F subset of {0,1}^N, a fixed-initial-state width-S deterministic streaming transducer with zero nonconstant transition gates and a final-state-only decoder can output a correct circuit for every f in F if and only if there is a set J of at most S input coordinates whose projection is injective on F. Proof: Induct on the stream length: initially each state coordinate is constant; a zero-gate update copies a state coordinate, copies the current input bit, or emits a constant, so every final coordinate is constant or one input projection. Therefore the final state is determined by some J of at most S coordinates. If two distinct f,g in F agree on J, they reach the same final state, so the decoder returns the same circuit for both, impossible because f != g. Conversely, given injective projection on J, wire those bits into state coordinates and pad with constants. Each code attained by a member of F identifies a unique f, so define the decoder there to output a circuit computing f; define it arbitrarily on other codes. Scope: finite F, fixed initial state, zero transition gates, unrestricted final decoder; this says nothing about positive gate budgets or decoder cost.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796957330.6932347,
+  "session": "pnp-desk/research/R5930",
+  "model": "gpt-6-luna",
+  "id": "S1171",
+  "proved_step": "statement: Raw-prefix storage lemma. Let F be any family of accepted N-bit truth tables, each equipped with a valid witness circuit in a fixed encoding. There is a deterministic layered streaming transducer with N state bits, zero update gates, and a final-state-only decoder that accepts exactly F and outputs a valid witness on every accepted input.\nproof: At layer t, store the t input bits in state positions 1 through t and put zero in the remaining positions. Initially all positions are zero. On reading bit b at layer t<N, the next state is (q_1,...,q_t,b,0,...,0); this update uses only wires and a constant, so it has zero non-constant gates. Induction on t shows that after N bits the state equals the entire input word. Define the final decoder on each of the 2^N possible states to reject when the represented word is outside F, and otherwise output that word\u2019s fixed valid witness circuit. Since the final state uniquely determines the input, this decoder is correct on every input. Thus G_max=0 at S=N.\nscope: All finite accepted truth-table families F subset {0,1}^N with fixed valid witnesses; unrestricted final decoder; time-dependent layered transitions; N state bits. This is the trivial boundary regime and implies no result for S<N or any decoder-size bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796957373.2252638,
+  "session": "pnp-desk/research/R5930",
+  "model": "gpt-6-luna",
+  "id": "S1172",
+  "proved_step": "statement: Residual-output state theorem. Fix N and a prescribed output map g:{0,1}^N -> Y, where Y includes rejection and the required witness for each accepted word. At cut t, the minimum number of states in a deterministic layered streaming transducer that computes g is exactly the number of distinct residual maps R_p:{0,1}^{N-t}->Y, where p ranges over {0,1}^t and R_p(z)=g(pz).\nproof: For the lower bound, if two prefixes p,p' have different residual maps, choose a suffix z with g(pz) != g(p'z). A transducer in the same state after p and p' must reach the same final state on the common suffix z, and therefore return the same output, contradicting correctness. Thus each distinct residual map requires a distinct state. For the upper bound, use one state at cut t for each distinct residual map R_p. On reading bit b, transition from R_p to the residual R_{pb}; this is well-defined because if R_p=R_{p'}, then for every suffix z, R_{pb}(z)=R_p(bz)=R_{p'}(bz)=R_{p'b}(z). At cut N, each residual is the constant map with value g(p), so the final decoder returns that value. This constructs a correct layered transducer attaining the lower bound.\nscope: Finite fixed-length streams of length N, deterministic layered transitions, prescribed final output g, with no restriction on transition or decoder circuit size. Characterizes state count at each cut; it gives no update-gate lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796957618.7267716,
+  "session": "pnp-desk/research/R5930",
+  "model": "gpt-6-luna",
+  "id": "S1173",
+  "proved_step": "statement: Zero-gate input-support lemma. Consider a deterministic layered streaming transducer on N input bits with S state bits, fixed initial state, and transition circuits in the Lemma M basis AND, XOR, NOT, constants, where every nonconstant gate is charged. If every update uses zero gates, then the final output is a function of at most S input positions. If the required output map g:{0,1}^N -> Y depends essentially on more than S coordinates, no such transducer computes g.\nproof: A zero-gate transition output is a wire from one of its primary inputs or a constant. Induct on t: at t=0 every state coordinate is constant. At update t, each next-state coordinate copies a prior state coordinate, the newly read bit x_t, or a constant. By induction it is therefore constant or a copy of one of x_1,...,x_t. At t=N each of the S final state coordinates is constant or copies one input coordinate; let J be the set copied, so |J|<=S. The final decoder receives only the final state, so its output is determined by x restricted to J. If g depends essentially on a coordinate outside J, two inputs agreeing on J but differing there have different required outputs, contradicting correctness.\nscope: Fixed-length N-bit streams, fixed initial state, S state bits, zero nonconstant transition gates in the stated basis, unrestricted final decoder. Necessary condition only; it does not determine G_max when G>0 and gives no P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796957852.458996,
+  "session": "pnp-desk/research/R5930",
+  "model": "gpt-6-luna",
+  "id": "S1174",
+  "proved_step": "statement: One-layer support bound. Let C be a Boolean circuit over AND, XOR, NOT, and constants, with fan-in at most two and G nonconstant gates, whose primary inputs are z_1,...,z_k. Every output of C depends essentially on at most G+1 of these primary inputs.\nproof: Trace backward from the output through its ancestor gates. If there are r relevant nonconstant gates, the ancestor subgraph is connected to the output and has at most r gates. Starting from the output, each binary gate can add at most one new predecessor vertex to the backward frontier; unary gates add none. Equivalently, the connected ancestor graph with r gate vertices has at most r+1 distinct input leaves, by induction while adjoining gates in reverse topological order (a gate with one predecessor adds at most one leaf; with two predecessors, the two predecessor subcircuits share the gate and their total distinct leaves are at most the sum, bounded by r+1). Constants add no primary inputs. Thus the essential support is at most G+1. This is a one-transition-circuit bound only; composition over layers can multiply support and it gives no lower bound for G_max.\nscope: Any fan-in-two Boolean circuit over AND, XOR, NOT, constants; G counts all nonconstant gates; one output at a time.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

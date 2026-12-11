@@ -658,5 +658,35 @@
   "session": "pnp-desk/research/R5923",
   "model": "gpt-6-luna",
   "lemma": "For an m-clause CNF of width at most w, every prefix restriction has an exact clause-status representation: each clause is either marked satisfied or represented by the subset of its original literals whose variables remain unassigned. This representation has O(mw) bits and its next-variable update takes O(mw) time. Proof: Under the prefix assignment, a clause is satisfied if some assigned literal is true. Otherwise every assigned literal is false and the restricted clause is exactly the disjunction of its unassigned literals. Recording those two cases clausewise therefore reconstructs the restricted CNF and its Boolean function. Updating for one further variable only scans and possibly removes that variable's literals, or marks affected clauses satisfied, requiring O(mw) time. This is a representation result only: equivalent residual functions may have different clause-status tuples, and no bound on reachable states or time for canonical functional equality follows."
+ },
+ {
+  "at": 1796954573.6434898,
+  "session": "pnp-desk/research/R5923",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive derivation; direct finite enumeration experiment cm-2977d55ebca54708 agrees for k=1..6. This repairs the earlier split-order total prediction 3*2^k-3, which is already contradicted at k=1 (actual total 5, predicted 3).",
+  "id": "S0041",
+  "proved_step": "LEMMA (exact split-order residual count for equality). For every integer k>=1, let EQ_k:{0,1}^k x {0,1}^k->{0,1} be EQ_k(x,y)=AND_{r=1}^k [x_r=y_r], and use the variable order x_1,...,x_k,y_1,...,y_k. Let K_i be the number of distinct Boolean residual functions after fixing the first i variables, preserving identities of the remaining variables. Then K_i=2^i for 0<=i<=k, and K_{k+j}=2^(k-j)+1 for 1<=j<=k. Consequently sum_{i=0}^{2k} K_i=3*2^k+k-2. Proof: If i<=k, a prefix assignment to x_1,...,x_i leaves the conjunction of the i constraints y_r=x_r, together with all untouched equality constraints. Distinct prefix strings give distinct functions, since changing x_r changes the required value of still-unassigned y_r; hence K_i=2^i. For i=k+j with 1<=j<=k, all x bits and the first j y bits have been fixed. If any of those j y bits disagrees with its corresponding x bit, the residual is the zero function. Otherwise the residual is the conjunction of the remaining k-j constraints y_r=x_r; as the remaining x values vary, these give 2^(k-j) distinct functions (including the constant one when j=k). The zero function is distinct from each, so K_{k+j}=2^(k-j)+1. Summing gives (2^(k+1)-1)+sum_{j=1}^k(2^(k-j)+1)=3*2^k+k-2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "No gap ID was exposed in the returned proof-state excerpt; do not attach this step to an unverified obligation.",
+  "closes_valid": false
+ },
+ {
+  "at": 1796955517.0591445,
+  "session": "pnp-desk/research/R5925",
+  "model": "gpt-6-luna",
+  "id": "S0042",
+  "proved_step": "statement: Let F be a CNF and fix variable order x_1,...,x_n. At prefix length i let J_i consist of clauses with variables on both sides of the cut, and let r_{j,i} be the number of literals of clause C_j on unassigned variables. The number of distinct Boolean residual functions after fixing the prefix is at most product_{j in J_i}(1+2^{r_{j,i}}), with empty product 1.\nderivation: Clauses with no prefix variables are unchanged for every prefix assignment. Clauses wholly in the prefix become true and disappear or become false and make the whole residual false. Each crossing clause either becomes true and disappears, or leaves a disjunction consisting of a subset of its r_{j,i} unassigned literals, giving at most 1+2^{r_{j,i}} statuses/residual clauses. The tuple of crossing-clause statuses, together with the fixed clauses having no prefix variables, determines a residual CNF and hence a residual Boolean function. The number of descriptions is the stated product, so the number of distinct functions is at most that product; different descriptions may represent the same function.\nscope: All CNFs, all variable orders, every prefix length; bound only, no construction/comparison/counting time bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796956424.7440162,
+  "session": "pnp-desk/research/R5927",
+  "model": "gpt-6-luna",
+  "id": "S0043",
+  "proved_step": "LEMMA (Disconnected CNF product rule). Let F be a CNF whose variable-clause incidence graph has connected components indexed by j=1,...,r, and let F_j contain exactly the clauses and variables in component j. Let u be the number of variables occurring in no clause. Then #SAT(F)=2^u product_{j=1}^r #SAT(F_j). Proof: The variable sets of distinct components are disjoint, and no clause contains variables from two different components, by definition of connected components in the incidence graph. Map each satisfying assignment alpha of F to its restrictions (alpha_1,...,alpha_r) on the component variable sets and its assignment beta on the u isolated variables. Since every clause lies wholly in one component, alpha satisfies F iff each alpha_j satisfies F_j; beta is unrestricted. Conversely, any tuple of satisfying assignments alpha_j together with any beta combines uniquely to an assignment of all variables satisfying F. Thus restriction and union are inverse bijections between Sat(F) and (product_j Sat(F_j)) x {0,1}^u. Taking cardinalities gives the formula. Empty clause sets and r=0 are covered by the same bijection, with empty product 1. This gives an exact decomposition but no polynomial-time SAT algorithm unless component solution counts can themselves be obtained efficiently; the number and sizes of components are unrestricted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

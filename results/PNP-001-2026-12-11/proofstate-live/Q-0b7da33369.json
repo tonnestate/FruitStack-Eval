@@ -11259,5 +11259,25 @@
   "proved_step": "BOUNDED-SUPPORT TRANSITION EXTENSION. Let Q be finite, |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. Put D={q:delta(q)!=q} and t=|D|. The encoded transition on psi(Q) has a total fan-in-two AND/NOT circuit extension with O(S+tS) gates. Proof: If t=0, use the identity map. Otherwise, for each q in D compute e_q(x)=[x=psi(q)] by ANDing the S literals matching its code, sharing input negations; this costs O(S+tS). Define the difference mask a_q=psi(q) XOR psi(delta(q)). For each coordinate j, let h_j be the OR of e_q over q in D with (a_q)_j=1, with empty OR equal to 0, and output F_j(x)=x_j XOR h_j(x). Across all coordinates, the ORs use at most tS binary OR gates, and the S XORs cost O(S). AND, OR, NOT and XOR each have constant-size fan-in-two AND/NOT implementations (OR and XOR by De Morgan formulas). These formulas define F on every S-bit input. At a valid code psi(r), injectivity makes e_q active exactly when q=r; if r is unchanged all h_j vanish and F(psi(r))=psi(r), while if r is changed the output toggles precisely the coordinates of a_r, giving psi(delta(r)). Thus F is a total extension and the gate count is O(S+tS). For m=1, S=0 and necessarily t=0, covered by the identity case. This is an upper bound parameterized by changed-state support; it does not lower-bound compact encodings or address time-dependent/redundant representations.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796955435.531649,
+  "session": "pnp-desk/research/R5926",
+  "model": "gpt-6-luna",
+  "evidence": "Direct combinatorial proof from prefix counting and a geometric sum; no computational result or unreviewed circuit step is used.",
+  "id": "S1110",
+  "proved_step": "SUPPORT-SENSITIVE PREFIX-TRIE UPPER BOUND. Let S>=1 and let A be a t-element subset of {0,1}^S, where 1<=t<=2^S. If T(A) is the number of non-root nodes in its prefix trie, then T(A)=sum_{d=1}^S a_d, where a_d is the number of distinct length-d prefixes of members of A, and T(A)<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t)+2). Consequently, for any family A_1,...,A_S of subsets with t_j=|A_j|, the sum of trie node counts satisfies sum_j T(A_j)<=sum_{j:t_j>0} t_j(S-floor(log2 t_j)+2). Proof: At depth d, each member of A contributes one prefix, so a_d<=t; there are only 2^d binary strings of length d, so a_d<=2^d. Summing gives the first inequality. Put k=floor(log2 t). If k<S, then sum_{d=1}^S min(t,2^d)=sum_{d=1}^k 2^d+(S-k)t=2^(k+1)-2+(S-k)t. Since 2^k<=t, this is at most 2t-2+(S-k)t<=t(S-k+2). If k=S, then t=2^S and the sum equals sum_{d=1}^S 2^d=2^(S+1)-2<2t=t(S-k+2). Applying the bound separately to each nonempty A_j and using T(empty)=0 proves the consequence. The estimate is support-sensitive; it does not assert that any circuit implementing a transition has this size.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796955682.8930037,
+  "session": "pnp-desk/research/R5926",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof from injectivity, prefix conjunctions, and depth-wise prefix counting. No finite experiment is used; no unreviewed circuit lemma is assumed.",
+  "id": "S1111",
+  "proved_step": "COORDINATE-SUPPORT TRANSITION UPPER BOUND. Let Q be finite with |Q|=m>=2, S=ceil(log2 m), let psi:Q->{0,1}^S be injective, and let delta:Q->Q. For each coordinate j define D_j={q in Q: psi(q)_j != psi(delta(q))_j}, t_j=|D_j|, and let T_j be the number of non-root nodes in the prefix trie of the codes {psi(q):q in D_j}, with T_j=0 if D_j is empty. The partial transition psi(delta(q)) on valid codes psi(q) has a total extension F:{0,1}^S->{0,1}^S computable with O(S+sum_j T_j) fan-in-two AND/NOT gates. Moreover, T_j <= t_j(S-floor(log2 t_j)+2) for t_j>0, so the gate bound is O(S+sum_{j:t_j>0} t_j(S-floor(log2 t_j)+2)). Proof: For each j, construct a conjunction for every nonempty prefix-trie node: the root is the constant 1, and each child conjunction is its parent conjunction AND the corresponding input literal. Input negations are shared across all coordinates, costing O(S), and the trie conjunctions cost sum_j T_j gates. At leaves these conjunctions are exactly the indicators e_{q,j}(x)=[x=psi(q)] for q in D_j. OR the t_j leaf indicators using at most max(0,t_j-1) binary OR gates to obtain h_j (or use constant 0 if t_j=0), and set F_j(x)=x_j XOR h_j(x), with XOR expressible using a constant number of AND/NOT gates. For a valid code psi(q), injectivity ensures that at most one indicator among all leaves of this coordinate is 1; h_j is 1 exactly when q is in D_j. Thus F_j(psi(q))=psi(q)_j XOR [q in D_j]=psi(delta(q))_j. These coordinate formulas define F on all inputs. Since each leaf is a trie node, t_j<=T_j when t_j>0; hence the OR costs sum to O(sum_j T_j), and input negations and output XORs cost O(S). For the second estimate, at depth d the trie has at most min(t_j,2^d) nodes. Put k=floor(log2 t_j). If k<S, summing gives sum_{d=1}^S min(t_j,2^d)=2^(k+1)-2+(S-k)t_j <= t_j(S-k+2), using 2^k<=t_j. If k=S, then t_j=2^S and the sum 2^(S+1)-2 is less than 2t_j=t_j(S-k+2). The bound follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
