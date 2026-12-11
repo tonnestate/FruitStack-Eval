@@ -706,5 +706,70 @@
   "proved_step": "statement: Let F be a CNF with n variables, m clauses, and L literal occurrences. Let X be a supplied vertex cover of size k in the primal graph of F, and let Y be the remaining variables. The exact number #SAT(F) can be computed in O(2^k(n+m+L)) arithmetic operations on integers of at most n+1 bits, hence in O(2^k\u00b7poly(n+m+L)) bit operations. For each assignment \u03b1 to X, simplify every clause. If a clause becomes false, set the branch count to zero. Otherwise every unsatisfied clause contains literals of at most one variable y in Y, by the vertex-cover property. It therefore restricts only y; intersect these restrictions to obtain an allowed set A_y\u2286{0,1} for each y. The number of extensions of \u03b1 is exactly \u220f_{y\u2208Y}|A_y|, with an empty allowed set giving zero. Sum these branch counts over \u03b1. The branches partition all assignments, so the sum is #SAT(F). This gives an exact counting procedure for the supplied-cover subclass, but no polynomial-time bound for unrestricted CNF.\nderivation: Fix \u03b1 on X. A clause satisfied by \u03b1 imposes no condition on Y. Any other clause cannot contain two distinct variables of Y: such a pair would be an edge of the primal graph with neither endpoint in the vertex cover X. Thus each remaining clause is false or depends on a single y\u2208Y, even if it contains repeated or opposite literals of y. A false clause yields zero extensions. Otherwise, for each y, intersect the truth-value sets allowed by all residual clauses involving y; variables absent from residual clauses have A_y={0,1}. Since no residual clause couples two variables of Y, choices for distinct y are independent, and the number of extensions is the product of |A_y|. Every full assignment has exactly one restriction \u03b1 to X, so summing the extension counts over all 2^k choices counts every satisfying assignment exactly once. Each branch scans the input and processes at most L literal occurrences; products and sums involve integers at most 2^n, with O(n) bit length. This proves the claimed bound.",
   "status": "CLAIMED",
   "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796967086.6527314,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "id": "S0046",
+  "proved_step": "statement: Lemma (CNF with supplied vertex cover). Let F be a CNF with n variables, m clauses, total literal encoding length L, and let X be a supplied vertex cover of size k in the primal graph (two variables adjacent if they occur together in a clause). Then SAT(F) and #SAT(F) can be computed in O(2^k(n+m+L)) operations, with #SAT using integers of at most n+1 bits.\nderivation: Let I=V\\\\X. Since X is a vertex cover, I is independent in the primal graph, so no clause contains two distinct variables of I. Enumerate each assignment a in {0,1}^X. For each clause C, inspect its literals on X. If any is true, discard C from the residual; if none is true, then because at most one variable of I occurs in C, its residual is either false (reject a) or one literal on one variable y in I. Accumulate for each y the resulting requirements y=0 or y=1. If both values are required, reject a. Otherwise let u(a) be the number of variables in I with no requirement. This assignment contributes 2^{u(a)} satisfying extensions. Sum these contributions over all non-rejected a; the sum is exactly #SAT because each full assignment has a unique restriction to X and each accepted restriction has precisely 2^{u(a)} extensions. SAT is equivalent to the sum being positive. Processing each assignment costs O(n+m+L), giving O(2^k(n+m+L)); counters have at most n+1 bits since the final count is at most 2^n.\nscope: Requires a supplied primal-graph vertex cover X; the runtime is exponential in k and therefore gives no polynomial-time algorithm for unrestricted CNF or P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796967171.957075,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "gap": "G-OBL-W-C-R5949",
+  "gap_id": "G0003",
+  "id": "S0047",
+  "proved_step": "statement: Lemma (exact #SAT from a supplied primal tree decomposition). Let F be a CNF with n variables and m clauses, and let (T,(B_u)) be a supplied tree decomposition of its primal graph of width t. Root T. Assign each clause to one bag containing all variables in its scope. For each node u, let V_u be the variables occurring in bags in the subtree rooted at u and let S_u=B_u\u2229B_parent(u) (empty at the root). Define a_u(\u03c3) for each assignment \u03c3:S_u\u2192{0,1} as the number of assignments to V_u\\S_u that extend \u03c3 and satisfy every clause assigned to a bag in that subtree. Compute these values bottom-up by enumerating each assignment \u03c4 to B_u consistent with \u03c3, checking the clauses assigned at u, and multiplying the child table entries indexed by \u03c4 restricted to each child separator; sum over such \u03c4. Then the root table yields #SAT(F). The arithmetic operation count is O((n+m)2^{t+1}) up to polynomial factors for table indexing and clause evaluation; integers have at most n+1 bits. Consequently, supplied decompositions of width t=O(log n) give polynomial-time exact #SAT. Proof: Every clause scope is a clique in the primal graph, and every clique is contained in some bag of a tree decomposition, so the stipulated clause assignment exists. The running-intersection property implies that variables shared between a child subtree and its complement lie in the child separator; hence, conditioned on the bag assignment \u03c4, assignments in distinct child subtrees are independent and their counts multiply. Every satisfying assignment induces exactly one assignment \u03c4 to B_u at each node, so summing over \u03c4 counts it exactly once. Induction from leaves proves each table entry counts precisely the satisfying extensions in its subtree. At the root, the separator is empty and all variables and clauses are included, giving #SAT(F). There are at most 2^{t+1} assignments per bag; each clause is checked once at its assigned bag and each edge/table combination incurs at most a polynomial factor in n,m. Scope: this is a parameterized algorithm requiring a supplied tree decomposition; its exponential dependence on t gives no algorithm for unrestricted CNF and does not establish polynomial-size transition-closed compression there.\nderivation: See the complete constructive induction and separator factorization in the statement.\nscope: Exact #SAT for CNF with a supplied primal tree decomposition of width t; polynomial time when t=O(log n). This does not close the arbitrary-CNF version of the gap; it supplies a restricted structured case only.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G-OBL-W-C-R5949",
+  "closes_valid": false
+ },
+ {
+  "at": 1796967312.89578,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "gap": "G-OBL-W-C-R5949",
+  "gap_id": "G0004",
+  "id": "S0048",
+  "proved_step": "statement: Corrected runtime lemma (supplied decomposition size). Let F be a CNF with n variables, L literal occurrences, and a supplied valid primal tree decomposition (T,(B_u)) of width t with B bags. Assign each clause to a bag containing its scope. The separator-assignment dynamic program of S0047 computes #SAT(F) exactly using O((B+L)2^{t+1}) table and clause operations, plus polynomial bit cost for integers of at most n+1 bits. In particular it is polynomial time if the supplied decomposition has polynomial encoding size and t=O(log n). Proof: At each bag enumerate at most 2^{t+1} assignments. For each, check the clauses assigned there and combine child table values for their induced separator assignments. Across all bags, each clause is checked once per relevant bag assignment and each decomposition edge is processed per bag assignment, giving O((B+L)2^{t+1}) such operations up to polynomial indexing overhead; all counts are bounded by 2^n. Exactness follows from the subtree induction and separator factorization in S0047. This correction includes B, which cannot be bounded by n+L for an unrestricted supplied decomposition unless its encoding is assumed normalized or polynomial-sized. Scope remains restricted to CNFs supplied with a valid decomposition.\nderivation: Repair S0047's omitted decomposition-size parameter: charge work to each of B bags and its assigned clauses/literals; count bit lengths separately. The recurrence's correctness proof is inherited from S0047's separator-conditioned induction.\nscope: Exact #SAT for CNFs with supplied valid primal decompositions; runtime parameterized by bag count B, literal occurrences L, and width t. Polynomial time under B+L polynomial and t=O(log n). Does not close unrestricted-CNF obligation.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G-OBL-W-C-R5949",
+  "closes_valid": false
+ },
+ {
+  "at": 1796967360.737393,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "gap": "G-OBL-W-C-R5949",
+  "gap_id": "G0005",
+  "id": "S0049",
+  "proved_step": "statement: Lemma (factorization across a separator in a supplied tree decomposition). Let F be a CNF whose clauses are assigned to bags of a rooted tree decomposition (T,(B_u)) of its primal graph, and fix a node u with children v_1,...,v_d. Let A_i be the variables occurring in the subtree rooted at v_i but not in B_u, and let S_i=B_{v_i}\u2229B_u. Then the sets A_i are pairwise disjoint, no clause contains variables from both A_i and A_j for i\u2260j, and every clause containing a variable of A_i is assigned within the subtree rooted at v_i. Consequently, for any fixed assignment \u03c4 to B_u, the number of satisfying extensions into the union of the child subtrees equals the product over i of the numbers of satisfying extensions into A_i consistent with \u03c4|S_i, considering clauses assigned in each child subtree. Proof: If a variable occurs in the subtree of v_i and outside it, the running-intersection property forces it to occur in B_{v_i} and hence S_i. Thus a variable in A_i occurs nowhere outside that child subtree. This proves pairwise disjointness and that a clause containing a variable of A_i cannot involve a variable exclusive to another child subtree. Because each clause's variables form a clique in the primal graph, they are contained in a bag. If a clause containing x\u2208A_i were assigned outside the child subtree, its assigned bag would contain x outside that subtree, contradicting x's definition. So conditioned on \u03c4, child extension choices and their assigned clauses are independent, and their counts multiply. For zero children the product is 1.\nderivation: The running-intersection property makes variables outside each child separator private to that child. Clause scopes are cliques and are covered by bags, so clauses touching private variables are local to the same child. The private variable sets are disjoint; after fixing the parent bag assignment, satisfying extensions therefore combine by multiplication.\nscope: A local correctness lemma for the standard bottom-up #SAT dynamic program on a supplied tree decomposition. It does not imply a narrow decomposition exists for arbitrary CNF and does not resolve P versus NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G-OBL-W-C-R5949",
+  "closes_valid": false
+ },
+ {
+  "at": 1796967996.542432,
+  "session": "pnp-desk/research/R5951",
+  "model": "gpt-6-luna",
+  "evidence": "The statement is explicitly limited to k=1,...,6 and identifies experiment cm-8fc0039d01db4f25 as its brute-force check. The reported totals are consistent with direct residual-function counting: under the split order, the count at each level sums to 3\u00b72^k\u22123; under the interleaved order, the two nontrivial equality states recur across k selector pairs, giving total 3k. This review supports only the finite claim; it establishes no general-k result.",
+  "review_of": "S0030",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796967996.559632,
+  "session": "pnp-desk/research/R5951",
+  "model": "gpt-6-luna",
+  "id": "S0050",
+  "proved_step": "LEMMA (counting disjoint-clause CNF). Let F be a CNF on n Boolean variables whose clauses are nonempty, contain no repeated variable, contain no variable in both signs, and have pairwise disjoint variable sets. Let the clause widths be w_1,...,w_m, and let u be the number of variables absent from all clauses. Then #SAT(F)=2^u \u220f_{j=1}^m (2^{w_j}\u22121), and this value is computable in time polynomial in the encoded input length. Proof: For each clause C_j, its w_j distinct variables admit exactly 2^{w_j} assignments. Because C_j is non-tautological, exactly one assignment falsifies every literal of C_j, so exactly 2^{w_j}\u22121 satisfy it. The variable sets of different clauses are disjoint, hence choices satisfying the clauses are independent: the number of assignments to variables appearing in clauses is the product of those per-clause counts. Each of the u absent variables is unrestricted and contributes a factor 2, yielding the formula. For the algorithm, scan the input to identify clause widths and used variables, then multiply the m nonnegative integers 2^{w_j}\u22121 and shift left by u bits. Each factor has at most w_j+1 bits, and the final answer has at most n+1 bits because it counts assignments to n variables. Standard binary multiplication of these polynomial-bit integers takes polynomial time. This gives an explicit construction and evaluation procedure for the stated disjoint-variable subclass; it does not bound residual construction for general CNF.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
  }
 ]
