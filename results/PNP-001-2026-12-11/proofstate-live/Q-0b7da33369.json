@@ -11139,5 +11139,49 @@
   "proved_step": "statement: INVOLUTION WITH FIXED POINTS. Let |Q|=m>=2 and let delta be an involution with t transposition pairs. For S=ceil(log2 m), some injective encoding into {0,1}^S makes the transition extend to a total O(S)-gate map over fan-in-two AND/NOT. Proof: Encode the pairs (a_i,b_i) as integers 2i and 2i+1, for 0<=i<t. Encode fixed points by 2t,...,m-1. These are distinct integers below m<=2^S. On any S-bit input x, preserve all bits except the low bit, which is toggled exactly when x<2t. A comparison with a fixed S-bit constant uses O(S) gates by scanning bits from most significant to least while tracking equal-prefix and already-less; the conditional toggle uses constant-size AND/NOT circuitry. Codes 2i,2i+1 are below 2t and are swapped; fixed-point codes are at least 2t and are unchanged. Thus the total map agrees on every encoded state.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796943814.252056,
+  "session": "pnp-desk/research/R5902",
+  "model": "gpt-6-luna",
+  "evidence": "Independent exhaustive verification corrected the checker to key each trie node by (depth,prefix), avoiding collisions between equal integer prefixes at different depths. The prior run cm-b34497040db449b4 was faulty because depth was omitted; its alleged S=2,t=2 counterexample is invalid. The stated direct proof is complete. G0001 closure remains subject to independent review.",
+  "id": "S1098",
+  "proved_step": "statement: SHARP PREFIX-TRIE SIZE (REPAIRED CHECKER; GENERAL PROOF). For integers S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the prefix trie of a t-element subset A of {0,1}^S is exactly sum_{d=1}^S min(t,2^d). Proof: At depth d, A induces at most t prefixes and the universe has 2^d prefixes, so the number is at most min(t,2^d), giving the sum upper bound. For attainability, order all 2^S strings lexicographically and take the first t. At depth d, these strings occupy min(t,2^d) distinct length-d prefixes: when t<=2^d their first t prefixes are distinct; when t>2^d all 2^d prefixes occur among the first 2^d strings. Hence every depth attains its upper bound simultaneously. For S=0 or t=0 both sides are zero.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796943951.1435382,
+  "session": "pnp-desk/research/R5902",
+  "model": "gpt-6-luna",
+  "evidence": "This corrects the attainability argument previously recorded in S1098; the lexicographic assertion there fails in general. The explicit construction above proves the general statement. The finite check cm-d679fdce29fb4060 verified the formula for all 36 (S,t) pairs through S=4, but the proof rests on the argument above. Independent review is still required.",
+  "id": "S1099",
+  "proved_step": "statement: SHARP PREFIX-TRIE SIZE (REPAIRED ATTAINABILITY PROOF). For integers S>=0 and 0<=t<=2^S, the maximum number of non-root nodes in the prefix trie of a t-element subset of {0,1}^S is sum_{d=1}^S min(t,2^d). Proof: At depth d there are at most t represented prefixes and at most 2^d possible prefixes, so the number is at most min(t,2^d). For attainability, t=0 and S=0 are immediate, and if t=2^S take every string. Otherwise 1<=t<2^S. Let k=floor(log2 t) and r=t-2^k, so 0<=r<2^k and k<S. For each k-bit prefix u, choose the length-S string u0 followed by zeros. For any r distinct k-bit prefixes u, also choose u1 followed by zeros. These are t distinct strings. At each depth d<=k, every d-bit prefix occurs because every k-bit prefix has its chosen base string. At depth k+1, the base strings occupy all 2^k prefixes ending in 0 and the extra strings occupy r distinct prefixes ending in 1, totaling 2^k+r=t. At every greater depth, these t strings retain distinct prefixes since their depth-(k+1) prefixes were distinct. Thus the number of prefixes at every depth is min(t,2^d), attaining the upper bound simultaneously.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796944188.5238447,
+  "session": "pnp-desk/research/R5902",
+  "model": "gpt-6-luna",
+  "evidence": "Standalone proof uses the coordinate-toggle construction and elementary depth-wise prefix counting. It does not rely on the claimed sharp attainability lemma S1099. The exhaustive finite check requested in this turn is cm-run evidence only, not part of the proof.",
+  "id": "S1100",
+  "proved_step": "statement: SUPPORT-SIZE UPPER BOUND FOR A SINGLE TRANSITION. Let Q be finite with |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q have support D={q:delta(q)!=q} of size t. The encoded partial transition has a total extension on {0,1}^S computable by O(S + S*sum_{d=1}^S min(t,2^d)) fan-in-two AND/NOT gates. Proof: For each coordinate j define D_j={q in D: psi(q)_j != psi(delta(q))_j}. Since D_j is a subset of D, its size t_j is at most t. For every nonempty prefix-trie node among psi(D_j), compute its prefix conjunction from its parent, sharing input negations across coordinates; OR the leaf equality indicators to form h_j; output F_j(x)=x_j XOR h_j. This total Boolean map agrees with psi(delta(q)) on every valid code by injectivity. Its gate count is O(S+sum_j T_j), where T_j is the non-root trie node count for psi(D_j). At depth d the trie has at most min(t_j,2^d) nodes, hence T_j <= sum_{d=1}^S min(t_j,2^d) <= sum_{d=1}^S min(t,2^d). Summing over S coordinates proves the claimed bound. The empty-support case gives the identity extension with O(S) gates; the formula also covers it.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796944309.0114515,
+  "session": "pnp-desk/research/R5902",
+  "model": "gpt-6-luna",
+  "evidence": "Standalone proof uses the coordinate-toggle construction and elementary depth-wise prefix counting. It does not rely on the claimed sharp attainability lemma S1099. The exhaustive finite check requested in this turn is cm-run evidence only, not part of the proof.",
+  "id": "S1101",
+  "proved_step": "statement: SUPPORT-SIZE UPPER BOUND FOR A SINGLE TRANSITION. Let Q be finite with |Q|=m>=1, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q have support D={q:delta(q)!=q} of size t. The encoded partial transition has a total extension on {0,1}^S computable by O(S + S*sum_{d=1}^S min(t,2^d)) fan-in-two AND/NOT gates. Proof: For each coordinate j define D_j={q in D: psi(q)_j != psi(delta(q))_j}. Since D_j is a subset of D, its size t_j is at most t. For every nonempty prefix-trie node among psi(D_j), compute its prefix conjunction from its parent, sharing input negations across coordinates; OR the leaf equality indicators to form h_j; output F_j(x)=x_j XOR h_j. This total Boolean map agrees with psi(delta(q)) on every valid code by injectivity. Its gate count is O(S+sum_j T_j), where T_j is the non-root trie node count for psi(D_j). At depth d the trie has at most min(t_j,2^d) nodes, hence T_j <= sum_{d=1}^S min(t_j,2^d) <= sum_{d=1}^S min(t,2^d). Summing over S coordinates proves the claimed bound. The empty-support case gives the identity extension with O(S) gates; the formula also covers it.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

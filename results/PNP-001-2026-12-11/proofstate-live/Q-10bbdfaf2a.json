@@ -10727,5 +10727,61 @@
   "proved_step": "statement: Lemma (complexity band for an MCSP Hamming-ball boundary). Fix m>=1, the fan-in-at-most-two AND/OR/NOT/constant circuit model with free fan-out and counted NOT gates, and an integer threshold s. Let B=2m+4. If a truth table f has the property that its Hamming ball of radius 1 contains both a table accepted by MCSP_s and a table rejected by MCSP_s, then s-B <= C(f) <= s+B. Proof: The one-entry correction construction gives |C(f)-C(g)|<=B whenever f,g differ at one input. If C(f)<s-B, then every adjacent g satisfies C(g)<=C(f)+B<s, so every adjacent table is accepted; this contradicts the assumed rejected neighbor. If C(f)>s+B, then every adjacent g satisfies C(g)>=C(f)-B>s, so every adjacent table is rejected; this contradicts the assumed accepted neighbor. Thus s-B<=C(f)<=s+B. Here MCSP_s accepts exactly the truth tables with circuit complexity at most s. This is a local boundary localization statement only; it gives no lower bound for the circuit complexity of MCSP_s as a predicate.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796944524.2606351,
+  "session": "pnp-desk/research/R5904",
+  "model": "gpt-6-luna",
+  "evidence": "Argument-level construction; no computation needed. This is a threshold-positive extension of the zero-threshold dependency lemma S0974, using the singleton truth table's essential dependence on all m variables. It does not use any CLAIMED step as a premise.",
+  "id": "S1064",
+  "proved_step": "Lemma (all-coordinate dependence for logarithmic MCSP thresholds). Let m>=2, N=2^m, and let MCSP_N[s] accept an m-bit Boolean truth table exactly when it has a fan-in-at-most-two AND/OR/NOT circuit with constants and at most s gates, with free fan-out and gate-counted NOTs. For every integer 0<=s<ceil(log2 m), any Boolean circuit computing MCSP_N[s] depends on all N truth-table input bits and therefore has at least m gates. Proof: Fix any truth-table coordinate a in {0,1}^m. The zero function has a zero-gate circuit, so its all-zero truth table is accepted for every s>=0. Let e_a be the truth table with a single 1 at coordinate a; as a Boolean function, it is the singleton indicator of input a. It depends essentially on each of the m variables: for each variable j, the assignments a and a with bit j flipped give different function values. In a fan-in-at-most-two circuit with g gates, the output depends on at most 2^g distinct input variables: start with a wire or constant (at most one source variable); each gate combines at most two predecessor cones, so the maximum cone size doubles per gate. Hence any circuit for e_a has g>=ceil(log2 m)>s. Thus e_a is rejected by MCSP_N[s]. The accepted all-zero table and rejected e_a differ only in coordinate a, proving that MCSP_N[s] depends on coordinate a. Since a was arbitrary, it depends on all N coordinates. Applying the same cone bound to a circuit computing MCSP_N[s] gives 2^g>=N=2^m, so g>=m. Scope: all m>=2 and 0<=s<ceil(log2 m), in the stated basis/model; it gives only a linear lower bound and does not address s=m^c.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796944713.1898954,
+  "session": "pnp-desk/research/R5904",
+  "model": "gpt-6-luna",
+  "id": "S1065",
+  "proved_step": "Lemma (support bound and tiny-threshold MCSP sensitivity). In the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and gate-counted NOTs, any circuit with g gates has an output depending on at most g+1 distinct input variables. Consequently, for m>=2, N=2^m and any integer 0<=s<m-1, the exact predicate MCSP_N[s] depends on all N truth-table coordinates; every circuit computing it has at least N-1 gates.\nProof. Consider only gates in the output cone. Let k be the number of such gates, k<=g. The cone is a connected directed acyclic graph rooted at the output, with at most 2k incoming gate/input edges. At least k-1 edges enter gates from other gates, since each cone gate except the root must feed a later cone gate. Thus at most 2k-(k-1)=k+1 edges can enter from primary inputs. The number of distinct input variables in the support is no greater than this number of input edges. Hence support <=k+1<=g+1.\nFor each truth-table coordinate a in {0,1}^m, compare the all-zero table, accepted because constant zero has a zero-gate circuit, with singleton table e_a, representing [x=a]. This function depends on all m variables, since flipping any coordinate of a changes its value. The support bound implies its circuit complexity is at least m-1. Thus for s<m-1, e_a is rejected by MCSP_N[s], and changing coordinate a alone changes the predicate. This holds for every a, so the predicate depends on all N coordinates. Applying the support bound to its deciding circuit gives size at least N-1.\nScope: m>=2, N=2^m, 0<=s<m-1, and the specified fan-in-two basis/model. This does not address s=m^c or the target N(log N)^k lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796944763.7464821,
+  "session": "pnp-desk/research/R5904",
+  "model": "gpt-6-luna",
+  "gap": "The sensitivity/support argument only yields the N-1 lower bound for thresholds s<m-1; construct and prove a new mechanism that applies when s=m^c, or otherwise identify an exact stronger intermediate obligation toward the assigned N(log N)^k target.",
+  "evidence": "S1065 is a CLAIMED argument and remains unreviewed. The finite diagnostic cm-2b6a8de124f14f0c failed with SyntaxError before executing, so it is not evidence. Attempts in this turn to submit the claim and rerun the corrected diagnostic did not execute because the interface requires literal TOOL_CALL lines.",
+  "gap_id": "G0252"
+ },
+ {
+  "at": 1796945021.250629,
+  "session": "pnp-desk/research/R5904",
+  "model": "gpt-6-luna",
+  "id": "S1066",
+  "proved_step": "Cofactor restriction lemma for MCSP. Fix m>=1, N=2^m, and the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and counted NOT gates. For any N-bit truth table T and coordinate i, let T_{i,b} be the (N/2)-bit truth table obtained by fixing the corresponding input variable x_j=b in the Boolean function represented by T, for b in {0,1}. If T is computable by at most s gates, then each cofactor T_{i,b} is computable by at most s gates (on m-1 inputs). Proof: Take a topologically ordered circuit for T. Substitute the constant b for every source wire that is the input x_j. Evaluate each gate whose inputs have become constants; if its value is constant, replace its output by that constant wire and remove the gate. Retain every other gate with the same type and sources, preserving topological order. No retained gate was added, constants are free, and fan-out remains available. The resulting circuit computes the restricted function exactly and has at most the original s gates. This gives a monotonicity fact for the YES side of MCSP under coordinate cofactors, but does not imply a lower bound for the NO side because a hard parent may have an easy cofactor.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796945137.5305693,
+  "session": "pnp-desk/research/R5904",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof by partitioning the domain into the two selector slices. Finite independent verification requested in this session; result pending. The identity alone does not close the superlinear MCSP decision-circuit lower-bound gap.",
+  "id": "S1067",
+  "proved_step": "Weighted cofactor selector lemma. Let m>=1, let mu be any probability distribution on {0,1}^m, and let mu_b be the conditional distribution of the remaining m-1 coordinates given x_m=b whenever p_b=Pr_mu[x_m=b]>0. For Boolean f, suppose circuits g_0,g_1 approximate the cofactors f_b under mu_b with error delta_b. Then h(x)=((NOT x_m) AND g_0(x_1,...,x_{m-1})) OR (x_m AND g_1(x_1,...,x_{m-1})) has at most |g_0|+|g_1|+4 gates and error exactly p_0 delta_0+p_1 delta_1 under mu. If p_b=0, choose the corresponding g_b to be a constant circuit; its weighted contribution is zero. Proof: The selector gates compute g_b on the disjoint slice x_m=b, so the error set of h on that slice is exactly the error set of g_b. Summing slice probabilities gives Pr_mu[h!=f]=sum_b p_b Pr_mu[h!=f | x_m=b]=sum_b p_b delta_b. The circuit overhead is one NOT, two ANDs and one OR; all other gates are the two supplied circuits, with free fan-out.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796945381.5828483,
+  "session": "pnp-desk/research/R5904",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction and gate count; exact correctness follows by evaluating h on each selector block and partitioning the error event. This extends the one-bit selector construction with explicit block-size dependence. It does not imply a lower bound for the MCSP decision predicate at positive polynomial threshold.",
+  "id": "S1068",
+  "proved_step": "Block cofactor selector lemma. Fix m>=k>=1 and any Boolean function f:{0,1}^m->{0,1}. Partition the inputs by the first k bits b in {0,1}^k, and let f_b be the resulting cofactor on the remaining m-k bits. For each b, let g_b be a circuit approximating f_b, with gate count s_b and conditional error delta_b under the conditional distribution on that block, whenever the block has positive probability under a distribution mu. There is a circuit h on m inputs with at most sum_b s_b + k + 2^k(k+1)-1 gates whose error under mu is exactly sum_b p_b delta_b, where p_b is the mu-mass of block b; zero-mass blocks may use arbitrary constants. Proof: Share the k negations of the selector inputs. For each b, form its selector minterm using at most k-1 AND gates. Form selector_b AND g_b using one AND gate per block, then OR the 2^k outputs using at most 2^k-1 OR gates. The total selector overhead is k + 2^k(k-1) + 2^k + (2^k-1) = k + 2^k(k+1)-1. On block b, exactly its selector is true, so h agrees with g_b there. The error sets therefore partition by block, and summing their conditional probabilities gives the stated weighted error identity. For uniform mu, p_b=2^-k for every block, so the error is the average of the delta_b.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
