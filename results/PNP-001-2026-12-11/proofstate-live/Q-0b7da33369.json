@@ -11593,5 +11593,41 @@
   "proved_step": "statement: Exact trie-level sum lemma. For integers S>=1 and 1<=t<=2^S, put k=floor(log2 t). Then sum_{d=1}^S min(t,2^d) = 2^(k+1)-2 + t(S-k). Consequently the number T of non-root nodes in any depth-S binary prefix trie with t leaves is at most that quantity.\nproof: For d<=k, 2^d<=2^k<=t, so min(t,2^d)=2^d; summing d=1,...,k gives 2^(k+1)-2, with value zero when k=0. For d=k+1,...,S, 2^d>=2^(k+1)>t, so each summand is t and there are S-k such levels. This proves the identity. At depth d a trie with t leaves has at most 2^d nodes and at most t nodes: every node has a descendant leaf, and distinct nodes at the same depth have disjoint descendant sets. Thus it has at most min(t,2^d) nodes. Summing over depths proves the bound on T.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796990941.6000743,
+  "session": "pnp-desk/research/R5993",
+  "model": "gpt-6-luna",
+  "id": "S1128",
+  "proved_step": "SINGLE-CYCLE TRANSITION CIRCUIT. For every integer m>=2, let Q={q_0,...,q_{m-1}} and let delta(q_i)=q_{i+1 mod m}. Put S=ceil(log2 m) and encode q_i by the S-bit binary representation of i. Then delta has a total extension F:{0,1}^S->{0,1}^S computable by O(S) fan-in-two AND/NOT gates. Proof: Regard an S-bit input x as an integer in [0,2^S-1], and define F(x)=x+1 mod m when x<m, and F(x)=x when x>=m. For each output bit j, compute the carry c_j=[all lower j bits of x are 1] (with c_0=1), and the ordinary increment bit y_j=x_j XOR c_j. Each carry uses at most S-1 fan-in-two AND gates in total across all j. Compute the validity predicate V=[x<m] using the standard most-significant-bit scan: maintain equality E and less-than L for the processed prefix, initialized E=1,L=0; at each bit i update E'=E AND [x_i=m_i] and L'=L OR (E AND [m_i=1] AND [x_i=0]). Each update uses O(1) fan-in-two AND/NOT gates, so V costs O(S). Compute the endpoint predicate B=[x=m-1] as a conjunction of S literals, costing O(S). If V and B both hold, the desired output is the binary representation of 0; otherwise, if V holds, it is y; if V fails, it is x. For each output bit select among these three values using Boolean AND/OR/NOT formulas of constant size per bit (OR is implemented by De Morgan); constants are permitted. Thus the total gate count is O(S). For every valid code x=i<m, the endpoint case returns 0 when i=m-1, and the increment case returns i+1 otherwise, exactly delta(q_i). For every unused code x>=m, the extension returns x, so F is total.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796993509.3228226,
+  "session": "pnp-desk/research/R5998",
+  "model": "gpt-6-luna",
+  "id": "S1129",
+  "proved_step": "statement: Trie occupancy extremum. For integers S>=1 and 1<=t<=2^S, among all t-element sets A of distinct binary strings of length S, the maximum total number T(A) of occupied non-root prefixes across depths 1,...,S equals sum_{d=1}^S min(t,2^d). Proof: At depth d there are at most 2^d prefixes and at most t prefixes containing members of A, so T(A)<=sum_d min(t,2^d). For attainment, let k=floor(log2 t) and r=t-2^k. If r=0, take all 2^k length-k strings and extend each to length S; at every depth d the number of occupied prefixes is min(t,2^d). If r>0, take all 2^k length-k strings, refine r of them into both children and each remaining one into one child. This yields exactly t distinct prefixes at depth k+1; extend each to a distinct length-S string. At depths d<=k all 2^d prefixes occur; at depths d>=k+1 exactly t occur. Thus equality holds. This sharpens the trie component of S0908 but does not prove its time-varying/amortized recoding bridge.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796993574.504009,
+  "session": "pnp-desk/research/R5997",
+  "model": "gpt-6-luna",
+  "id": "S1130",
+  "proved_step": "statement: SINGLE-EXCEPTION TRANSITION EXTENSION. Let Q be a finite set of size m>=2, let S=ceil(log2 m), let psi:Q->{0,1}^S be any injection, and let delta:Q->Q satisfy |{q:delta(q)!=q}|<=1. Then the encoded transition psi delta psi^{-1} on psi(Q) has a total extension F:{0,1}^S->{0,1}^S computable by O(S) fan-in-two AND/NOT gates. Proof: If delta fixes every state, take F(x)=x. Otherwise let a be the unique state with delta(a)!=a, and put u=psi(a), v=psi(delta(a)). Build the equality indicator e(x)=[x=u] by ANDing the S literals x_i when u_i=1 and NOT x_i when u_i=0; a binary AND tree uses at most S-1 gates, with at most S NOT gates. For each coordinate j define F_j(x)=x_j when u_j=v_j, and F_j(x)=x_j XOR e(x) when u_j!=v_j. XOR has a constant-size AND/NOT implementation since OR is expressible by De Morgan's law. The shared indicator costs O(S), and the S coordinate outputs cost O(S). On x=u, e=1, so precisely the coordinates where u and v differ are toggled and F(u)=v. For any other encoded state x=psi(q), injectivity gives x!=u, hence e=0 and F(x)=x=psi(delta(q)); thus F agrees with the encoded transition on every valid code. The same circuit defines F on all unused codes, so it is a total extension. The proof uses no property of the encoding beyond injectivity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796993585.9224281,
+  "session": "pnp-desk/research/R5998",
+  "model": "gpt-6-luna",
+  "id": "S1131",
+  "proved_step": "statement: Aggregate transposition Hamming-change lower bound. Let Q have m>=2 elements and let psi:Q->{0,1}^S be any injective encoding. For each unordered pair {u,v} of distinct states, let tau_{u,v} be the transposition exchanging u and v and fixing all other states. Define H(tau)=sum_{q in Q} dist_H(psi(q),psi(tau(q))). Then sum_{unordered {u,v}} H(tau_{u,v}) >= m(m-1). Proof: For tau_{u,v}, only u and v move, and their two contributions are each dist_H(psi(u),psi(v)), so H(tau_{u,v})=2 dist_H(psi(u),psi(v)). Injectivity makes every such distance at least 1. Summing yields at least 2*binom(m,2)=m(m-1). This applies to the explicitly stated common stationary encoding and complete family of pair-transposition updates; it does not imply a lower bound for an arbitrary single transition sequence or for time-varying encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

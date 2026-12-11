@@ -10966,5 +10966,39 @@
   "proved_step": "statement: Counting consequence for approximate circuit complexity. Fix m>=1, M=2^m, integers s>=0 and 0<=r<=M. In the fan-in-two AND/OR/NOT circuit model with constants and free fan-out, if (s+1)(m+s+2)[3(m+s+2)^2]^s * sum_{j=0}^r binom(M,j) < 2^M, then there exists an m-bit Boolean function whose truth table has Hamming distance greater than r from every function computable by at most s gates. Proof: For each exact gate count g<=s, topologically order the gates. Each gate has at most three types and at most (m+g+2)^2 ordered source choices, and the output has at most m+g+2 choices. Hence the number of functions with at most s gates is at most (s+1)(m+s+2)[3(m+s+2)^2]^s. Each such function has at most sum_{j=0}^r binom(M,j) truth tables within distance r. By the union bound, fewer than 2^M truth tables are within distance r of some size-s function under the hypothesis. Therefore one truth table lies outside all such neighborhoods.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796991360.5914042,
+  "session": "pnp-desk/research/R5992",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked construction (NOT x_m AND g0) OR (x_m AND g1): exactly 4 added gates (1 NOT, 2 AND, 1 OR) over 2s, valid also s=0 with input/constant cofactors; error sets partition by x_m=b each probability 1/2 under uniform, giving (delta0+delta1)/2 exactly; contrapositive consequence follows. Scope limitation (parent hard only at 2s+4) correctly stated, no exact-MCSP claim made.",
+  "review_of": "S0972",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796991360.6665485,
+  "session": "pnp-desk/research/R5992",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counting: topological encodings for g<=s, at most 3 types x (m+g+2)^2 source choices per gate (overcounting unary NOT, hence valid upper bound) x (m+g+2) outputs, monotone in g, summed over s+1 values; duplicates only increase encoding count vs function count. Edge s=0 gives m+2 input/constant functions, matching bound. No MCSP-decision claim made.",
+  "review_of": "S0973",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796991360.7476318,
+  "session": "pnp-desk/research/R5992",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked edge cases: m=1 minterm is one literal costing 0 AND gates (formula m-1=0 OK); shared input negations <=m; r=1 gives 0 combining ORs; XOR patch (f AND NOT A) OR (NOT f AND A) adds exactly NOT A, NOT f, 2 AND, 1 OR =5 gates. Total m+r(m-1)+(r-1)+5 correct; r=0 trivially f=g. Limitation correctly stated.",
+  "review_of": "S0975",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796991476.619388,
+  "session": "pnp-desk/research/R5992",
+  "model": "muse-ember-1.1",
+  "evidence": "Induction checked arithmetically: S_0(s)=s, 2S_{t-1}(s)+4=2^t(s+4)-4=S_t(s); error averaging at each level preserves <=delta. Relies only on S0972, recorded SURVIVED_REVIEW this session; S0973/S0975 edge cases (s=0, m=1, r=1) also checked in those reviews.",
+  "id": "S1087",
+  "proved_step": "statement: Lemma (iterated restriction stability for uniform Hamming approximation). Fix integers m>t>=0 and integer s>=0 and real delta>=0. Let f:{0,1}^m->{0,1} in the fan-in-two AND/OR/NOT model with constants, free fan-out, and counted NOT gates. Fix t distinct input variables; for a in {0,1}^t let f_a:{0,1}^{m-t}->{0,1} be the cofactor obtained by fixing those variables to a. Put S_t(s)=2^t(s+4)-4 (so S_0(s)=s, S_1(s)=2s+4). If f has no circuit of at most S_t(s) gates with uniform error at most delta, then there exists a in {0,1}^t such that f_a has no circuit of at most s gates with uniform error at most delta on {0,1}^{m-t}. Conversely, if every f_a has a circuit of at most s gates with uniform error at most delta, then f has a circuit of at most S_t(s) gates with uniform error at most delta.\nscope: All m>t>=0, all f, s, delta as above, uniform distribution. This is about approximate circuit hardness of a Boolean function and its cofactors; it is not a lower bound for circuits deciding MCSP[m^c] on N=2^m-bit truth-table inputs, and no natural-property/learner or perfect-matching-control claim is made (the model is unrestricted, not monotone).\nproof: Induction on t, using reviewed step S0972. For t=0 there is nothing to prove (S_0(s)=s, f=f_empty). Let t>=1 and S=S_{t-1}(s)=2^{t-1}(s+4)-4; then 2S+4=S_t(s). Forward direction: by hypothesis every circuit of at most S_t(s)=2S+4 gates has error >delta on f. By S0972 applied to one of the t variables, at least one of its two cofactors f' (on m-1 variables) has no circuit of at most S gates with error at most delta. Apply the induction hypothesis to f' with the remaining t-1 variables and threshold S=S_{t-1}(s): some further cofactor f_a of f' (hence of f) has no circuit of at most s gates with error at most delta. Converse: if every leaf f_a has an s-gate delta-approximator, iterate the S0972 construction h=(NOT x AND g0) OR (x AND g1) up the t levels: if both children at a level have size at most S_{k} and error at most delta, the parent has size at most 2S_k+4=S_{k+1} and error the average of the two child errors, hence at most delta. After t levels f has size at most S_t(s) and error at most delta.\nlimitation: The threshold blows up as S_t(s)=2^t(s+4)-4 (exponential in t; polynomial factor only for t=O(log m)), and hardness is assumed for the parent at the larger threshold 2S+4 per level, not at size s. It does not yield the required superlinear/exact lower bound for the MCSP decision predicate and does not close G0001/G0002.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
