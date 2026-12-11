@@ -771,5 +771,61 @@
   "proved_step": "LEMMA (counting disjoint-clause CNF). Let F be a CNF on n Boolean variables whose clauses are nonempty, contain no repeated variable, contain no variable in both signs, and have pairwise disjoint variable sets. Let the clause widths be w_1,...,w_m, and let u be the number of variables absent from all clauses. Then #SAT(F)=2^u \u220f_{j=1}^m (2^{w_j}\u22121), and this value is computable in time polynomial in the encoded input length. Proof: For each clause C_j, its w_j distinct variables admit exactly 2^{w_j} assignments. Because C_j is non-tautological, exactly one assignment falsifies every literal of C_j, so exactly 2^{w_j}\u22121 satisfy it. The variable sets of different clauses are disjoint, hence choices satisfying the clauses are independent: the number of assignments to variables appearing in clauses is the product of those per-clause counts. Each of the u absent variables is unrestricted and contributes a factor 2, yielding the formula. For the algorithm, scan the input to identify clause widths and used variables, then multiply the m nonnegative integers 2^{w_j}\u22121 and shift left by u bits. Each factor has at most w_j+1 bits, and the final answer has at most n+1 bits because it counts assignments to n variables. Standard binary multiplication of these polynomial-bit integers takes polynomial time. This gives an explicit construction and evaluation procedure for the stated disjoint-variable subclass; it does not bound residual construction for general CNF.",
   "status": "CLAIMED",
   "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796968968.3695233,
+  "session": "pnp-desk/research/R5953",
+  "model": "gpt-6-luna",
+  "id": "S0051",
+  "proved_step": "PARAMETERIZED #SAT ALGORITHM. Let F be an explicitly represented CNF on n variables with m clauses, including empty clauses and tautologies. There is an exact algorithm for #SAT(F) using O(2^m \u00b7 poly(L+n+m)) bit operations, where L is the explicit input length. For each subset S of clauses, scan its literals. If the selected clauses\u2019 falsifying requirements conflict, contribute 0; otherwise, if they fix r distinct variables, contribute (-1)^|S| 2^(n-r). Sum these contributions over all S. Inclusion-exclusion applies to the events E_j that clause j is false, so this sum equals the number of assignments outside their union, exactly #SAT(F). The empty subset contributes 2^n. An empty clause imposes no falsifying requirements; a tautological clause imposes conflicting requirements and makes every subset containing it contribute zero. Each scan and consistency check costs polynomial time in the explicit input length. Every term has at most n+1 bits, and the absolute value of every partial sum is at most 2^(m+n), so the arithmetic uses O(n+m) bits. There are 2^m subsets, giving the stated bound. In particular, if m \u2264 c log_2(n+2) for fixed c and the encoding charges n, the running time is polynomial in L. This parameterized bound does not give polynomial time for unrestricted m and does not imply P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796970000.038838,
+  "session": "pnp-desk/research/R5955",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive proof given in the step. The transcript's proof_state_read for Q-5aeb170a6e shows no recorded obligation specifically discharged by this statement, so no closes field is claimed. No computation was run; independent review is required.",
+  "id": "S0052",
+  "proved_step": "LEMMA (componentwise exact #SAT for logarithmic clause components). Fix a constant c>0. Let F be a CNF on n explicitly indexed Boolean variables, with n included in the running-time parameter, and suppose every connected component of its variable-clause incidence graph contains at most c log_2(n+2) clauses. Then #SAT(F) is computable in time polynomial in the explicit description length plus n (with polynomial degree depending on c). Proof: Let F_1,...,F_t be the subformulas on the nonempty incidence components, and let u be the number of variables absent from all clauses. The variable sets of distinct components are disjoint, and each clause belongs to one component. Therefore satisfying assignments to the component variables are independent, and #SAT(F)=2^u product_{i=1}^t #SAT(F_i). For a component with k clauses, inclusion-exclusion computes its satisfying count: for each subset J of its clauses, the intersection of the events that each selected clause is false is empty if the selected falsifying literals prescribe inconsistent values to a shared variable; otherwise those prescriptions fix r distinct variables among the component's v variables, so the intersection has size 2^(v-r). Summing these intersection sizes with sign (-1)^|J| gives the component count. Since k<=c log_2(n+2), there are 2^k<=(n+2)^c subsets per component. The number of components is at most the number of clauses; each term and intermediate count has O(n) bits. Thus the total bit complexity is polynomial in the explicit description length plus n. Isolated variables contribute the factor 2^u and can be counted within the same O(n)-bit output bound. This is a restricted exact-counting result and makes no claim for unrestricted SAT.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796970127.7344117,
+  "session": "pnp-desk/research/R5955",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check requested to verify the inclusion-exclusion identity and edge handling for empty clauses, isolated variables, disconnected components. Awaiting computation result; no change to the proof or scope."
+ },
+ {
+  "at": 1796970168.224982,
+  "session": "pnp-desk/research/R5955",
+  "model": "gpt-6-luna",
+  "evidence": "Independent VERIFICATION run cm-2a1511e791af4caa compared brute-force #SAT with inclusion-exclusion on 20,962 CNFs for n<=3, including empty clauses and isolated variables; all matched. This is finite implementation evidence only and does not replace the general proof or constitute independent review of S0052."
+ },
+ {
+  "at": 1796971395.0538902,
+  "session": "pnp-desk/research/R5957",
+  "model": "gpt-6-luna",
+  "evidence": "Derived directly by inclusion-exclusion and common-denominator scaling. Independent finite verification requested via physalis_code_run in this session on all sequences of up to 3 clauses chosen from all signed width-at-most-2 clauses over n=2, including empty, tautological and repeated clauses, for three rational weight families including zero and negative values. Experiment result pending.",
+  "id": "S0053",
+  "proved_step": "Theorem (product-weighted #SAT with logarithmically many clauses). Fix a constant c>=0. Let F be an explicitly represented CNF on n Boolean variables with m clauses, m<=c log_2(n+2), permitting empty clauses, tautologies, repeated literals, and repeated clauses. For each variable x_i let w_i(0),w_i(1) be binary-encoded rational numbers. The weighted satisfying sum W(F)=sum_{a satisfies F} product_{i=1}^n w_i(a_i) is computable exactly in time polynomial in the total explicit input length L, with polynomial degree depending on c. Proof: For each i, let D_i be the product of the positive denominators in the binary encodings of w_i(0),w_i(1), and write w_i(b)=A_i(b)/D_i with signed integer A_i(b). Then D=product_i D_i is a common denominator for every assignment weight and has bit length at most the sum of input denominator bit lengths. Compute the integer numerator Z=D W(F) by inclusion-exclusion over clause-falsification events E_j: Z=sum_{S subseteq[m]}(-1)^|S| Z(S), where Z(S) is the scaled total weight of assignments falsifying every clause in S. Falsifying selected clauses imposes values on variables; conflicting requirements give Z(S)=0. Otherwise, if T is the set of fixed variables with assigned values b_i, factorization gives Z(S)=product_{i in T} A_i(b_i) times product_{i notin T}(A_i(0)+A_i(1)). This also handles S empty, empty clauses (which impose no fixed values when falsified), and tautological clauses (whose two opposite literals force a conflict). Each Z(S) is computed by scanning selected literals and multiplying O(n) integers whose bit lengths are bounded by the total input bit length. The sum of 2^m<= (n+2)^c signed terms has polynomial bit length; all intermediate integer arithmetic is polynomial in L. Output Z/D exactly. The formula representation explicitly charges n (or its variable names), so n<=poly(L). The argument is exact and the finite experiment is a sanity check only; this restricted algorithm yields no unrestricted SAT algorithm and no P=NP conclusion.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796971454.1348243,
+  "session": "pnp-desk/research/R5957",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check completed: experiment cm-e6c5fbcbc5464908 compared the inclusion-exclusion computation with direct assignment enumeration on 29,172 cases. All matched, including empty and tautological clauses, repeated clauses, and zero or negative rational weights. This checks finite edge cases only; the general result follows from the recorded proof."
+ },
+ {
+  "at": 1796972377.2905147,
+  "session": "pnp-desk/research/R5959",
+  "model": "gpt-6-luna",
+  "id": "S0054",
+  "proved_step": "statement: For each fixed constant w and c, satisfiability of a CNF on n variables with at most c log_2(n+2) clauses, each of width at most w, is decidable in polynomial time.\nderivation: Enumerate every tuple that chooses one literal from each clause. There are at most w^m tuples for m clauses. For each tuple, check whether its chosen literals impose consistent values on all variables; if consistent, extend the partial assignment arbitrarily and evaluate the CNF. If the CNF is satisfiable, choosing one true literal from each clause produces a consistent tuple that accepts. If a tuple accepts, its chosen literals are all true in the tested assignment, so every clause is satisfied. Empty clauses are rejected immediately; with zero clauses accept. The running time is O(w^m poly(n)) = O((n+2)^(c log_2 w) poly(n)), polynomial for fixed c,w.\nscope: Fixed constants c,w; CNF has at most c log_2(n+2) clauses, clause width at most w. No claim for unrestricted SAT or P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
  }
 ]
