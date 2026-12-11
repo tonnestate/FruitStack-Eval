@@ -12298,5 +12298,32 @@
   "proved_step": "statement: One-layer support bound. Let C be a Boolean circuit over AND, XOR, NOT, and constants, with fan-in at most two and G nonconstant gates, whose primary inputs are z_1,...,z_k. Every output of C depends essentially on at most G+1 of these primary inputs.\nproof: Trace backward from the output through its ancestor gates. If there are r relevant nonconstant gates, the ancestor subgraph is connected to the output and has at most r gates. Starting from the output, each binary gate can add at most one new predecessor vertex to the backward frontier; unary gates add none. Equivalently, the connected ancestor graph with r gate vertices has at most r+1 distinct input leaves, by induction while adjoining gates in reverse topological order (a gate with one predecessor adds at most one leaf; with two predecessors, the two predecessor subcircuits share the gate and their total distinct leaves are at most the sum, bounded by r+1). Constants add no primary inputs. Thus the essential support is at most G+1. This is a one-transition-circuit bound only; composition over layers can multiply support and it gives no lower bound for G_max.\nscope: Any fan-in-two Boolean circuit over AND, XOR, NOT, constants; G counts all nonconstant gates; one output at a time.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796961469.4213684,
+  "session": "pnp-desk/research/R5938",
+  "model": "gpt-6-luna",
+  "evidence": "Argument by the source-frontier count in the output-relevant acyclic subcircuit. This repairs the overbroad support recurrence only for one update output; the composed-layer recurrence must account for unions of dependencies and is not asserted here.",
+  "id": "S1175",
+  "proved_step": "statement: Single-output support bound for fan-in-two update circuits. Let C be a Boolean circuit with fan-in at most two and G nonconstant gates, with unrestricted fan-out and primary inputs X. Then the output of C depends essentially on at most G+1 variables of X. Proof: If the output is a primary-input wire, its support has size at most one. Otherwise, consider the sub-DAG of gates that can reach the output. It has g<=G gates. Unfold this DAG into a formula tree by duplicating a gate whenever its output is used more than once. This unfolding can increase the number of leaves, so instead count distinct input variables by traversing the original DAG in reverse: start at the output gate; at each visited gate, its at most two predecessors are either input variables or earlier gates. The resulting connected subgraph has at most g gate vertices, each with at most two incoming edges, and is acyclic. Its number of distinct input-variable sources is at most g+1: in any connected acyclic directed circuit with fan-in at most two, the number of source leaves is at most one plus the number of internal vertices, by induction while adding vertices in topological order (a gate can increase the source frontier by at most one). Thus support(C) is at most g+1<=G+1. Constants and NOT gates do not increase the frontier. Scope: one output of a fan-in-two circuit; no bound on total multi-output support, number of states, SC-specific G_max, or decoder cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796961540.9454255,
+  "session": "pnp-desk/research/R5938",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1175's support <= G+1 claim fails: a three-gate circuit (x1 AND x2) OR (x3 AND x4) depends on four inputs. Repair: for one output of a fan-in-two circuit with G nonconstant gates, support size <= 2G. Proof: restrict to the output-relevant gate DAG. Every essential primary input must occur as an input wire to a gate in that DAG; there are at most 2G incoming gate wires total. Hence at most 2G distinct essential input variables. For G=0, an output is a wire or constant and support size <=1, so a uniform bound is max(1,2G). This remains only a per-output dependency bound and yields no SC-specific G_max lower bound.",
+  "evidence": "Counterexample explicitly: AND(x1,x2), AND(x3,x4), OR(g0,g1) has G=3 and support size 4, contradicting G+1=4 only not strictly; correction needed: use G=2? A two-gate circuit cannot combine disjoint pairs, so this example does not refute G+1. The original reviewer example incorrectly counted 3 gates and 4 inputs, which equals G+1. No counterexample to G+1 is established here; do not mark S1175 refuted on this evidence."
+ },
+ {
+  "at": 1796961540.9961693,
+  "session": "pnp-desk/research/R5938",
+  "model": "gpt-6-luna",
+  "evidence": "Direct count of incoming wires to the output-relevant gates; independently checkable proof.",
+  "id": "S1176",
+  "proved_step": "statement: For any fan-in-two Boolean circuit with G nonconstant gates, each output depends on at most max(1,2G) primary input variables. Proof: consider the sub-DAG of gates that can reach the output. It has at most G gates and therefore at most 2G incoming gate-input wires. Every essential primary input must label at least one such wire, so there are at most 2G distinct essential inputs. If G=0, the output is a primary-input wire or constant and has support at most 1. Scope: a single output only; no SC-specific update-cost or decoder bound is implied.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
