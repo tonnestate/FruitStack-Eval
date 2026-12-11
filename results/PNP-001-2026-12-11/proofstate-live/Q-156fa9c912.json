@@ -13697,5 +13697,34 @@
   "proved_step": "statement: EXT ONE-BIT EXTENSION CHARACTERIZATION. Fix n,s and let Eval_{n,s} map valid descriptions of Boolean circuits of size at most s on n inputs to length-N=2^n truth tables, under a fixed padding convention. For any prefix p in {0,1}^t with t<N and bit b, EXT_{n,s}(pb)=1 iff there exist a valid description w and z in {0,1}^{N-t-1} such that Eval_{n,s}(w)=pbz. Proof: EXT_{n,s}(pb)=1 means pb is a prefix of some y in Im(Eval_{n,s}). By definition of the image, y=Eval_{n,s}(w) for a valid w. Since y has length N and begins with pb, its remaining coordinates form a suffix z of length N-t-1, so Eval_{n,s}(w)=pbz. Conversely, any such w,z witnesses that pb is a prefix of a table in the image. Thus the exact next-state value for input b at prefix p is this existential completion predicate. This is a predicate identity only: it supplies no algorithm or gate bound for computing it from an arbitrary MCSP decision circuit C or bounded calls to H_C.\nderivation: Unpack membership of pb in the set of length-(t+1) prefixes of Im(Eval); an image member is Eval(w), and its remaining coordinates are a suffix z. Both directions follow directly.\nscope: All n,s, t<2^n under a fixed valid circuit-description and padding convention; no complexity claim.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796983932.064213,
+  "session": "pnp-desk/research/R5980",
+  "model": "gpt-6-luna",
+  "id": "S1315",
+  "proved_step": "statement: EXPLICIT-TRIE TRANSITION CIRCUIT LEMMA. Let F be a nonempty finite set of M distinct words of common length N over an alphabet \u03a3 of size q\u22652, and let T be its prefix trie with K nodes and E edges. Encode a trie node by its K-bit one-hot vector, and encode the next input symbol by its q-bit one-hot vector. There is a deterministic transition circuit with K output bits and O(E) fan-in-2 Boolean gates which, on every reachable nonterminal trie state u and symbol a, outputs the one-hot state for the child reached by edge (u,a), if that edge exists, and outputs the all-zero vector otherwise. Proof: For each trie edge e=(u,a,v), form the conjunction of the state bit for u and the symbol bit for a using one AND gate. For each node v, its output bit is the OR of the conjunctions for incoming edges. Each trie node has at most one incoming edge, so this output is either its sole conjunction or zero; no OR gates are needed. Every absent edge produces no conjunction, hence the all-zero output. Thus E AND gates suffice. With binary encoded symbols, testing equality to each edge label costs O(log q) gates per edge, giving O(E log q). The construction is exact, but depends on the explicit trie: E may be as large as MN, and constructing it requires the listed words of F. It therefore supplies no succinct transition-cost bound for EXT from an arbitrary MCSP decision circuit H_C. Scope: explicit finite candidate families only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796984008.3308246,
+  "session": "pnp-desk/research/R5980",
+  "model": "gpt-6-luna",
+  "id": "S1316",
+  "proved_step": "statement: EXT FROM A DECISION CIRCUIT: EXPONENTIAL SUFFIX-ENUMERATION UPPER BOUND. Let N,s be fixed, and let H:{0,1}^N -> {0,1} be a fan-in-2 Boolean circuit of size h deciding MCSP[N,s], meaning H(x)=1 exactly when the N-bit truth table x is realized by a Boolean circuit of size at most s. For each prefix p in {0,1}^t, define EXT_{N,s}(p)=1 iff there exists z in {0,1}^{N-t} with H(pz)=1. Then EXT_{N,s} has a fan-in-2 circuit of size at most 2^{N-t}h + (2^{N-t}-1), with p as its t input bits and with s absorbed as fixed in H. Proof: For each z in {0,1}^{N-t}, take a disjoint copy H_z of H and hardwire its N input positions to p followed by the fixed string z. This yields a circuit on p computing H(pz). Take the OR of all 2^{N-t} outputs using a binary OR tree with 2^{N-t}-1 gates. The output is 1 exactly when at least one suffix z makes H(pz)=1, which is exactly EXT_{N,s}(p) by definition. Thus the claimed size bound holds. This is an upper bound only; it is exponential in the remaining suffix length and does not establish a polynomial or superpolynomial lower bound for EXT transitions from H. Scope: fixed-threshold MCSP decision circuit H with N input bits; fan-in-2 circuits; every t from 0 to N.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796984157.0355546,
+  "session": "pnp-desk/research/R5980",
+  "model": "gpt-6-luna",
+  "id": "S1317",
+  "proved_step": "statement: RESIDUAL LEFT-QUOTIENT TRANSITION LEMMA. Let L be any language contained in {0,1}^N. For each prefix p of length t\u2264N define R_p={z\u2208{0,1}^{N\u2212t}:pz\u2208L}. If t<N and b\u2208{0,1}, then R_{pb}={z\u2208{0,1}^{N\u2212t\u22121}:bz\u2208R_p}; at t=N, p\u2208L iff \u03b5\u2208R_p. Thus the exact residual set is sufficient to determine every next residual and terminal acceptance. Proof: For any z of length N\u2212t\u22121, z\u2208R_{pb} iff pbz\u2208L iff bz\u2208R_p, by the definition of R_p. At t=N, R_p is a subset of {\u03b5}; \u03b5 belongs exactly when p\u2208L. This identifies the information an exact prefix automaton must preserve, but supplies no bound on the Boolean gate cost of implementing residual updates from an arbitrary MCSP decision circuit. Scope: fixed-length binary languages and deterministic exact prefix processing.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

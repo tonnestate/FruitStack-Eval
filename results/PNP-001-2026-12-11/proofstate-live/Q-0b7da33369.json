@@ -11566,5 +11566,23 @@
   "proved_step": "statement: Trie-node bound. For integers S>=1 and t with 1<=t<=2^S, any set A of t distinct S-bit strings has a binary prefix trie with T non-root nodes satisfying T <= t(S-floor(log2 t))+2t-2. Proof: Put k=floor(log2 t). At each depth d=1,...,S, the trie has at most min(t,2^d) nodes, since there are at most t strings and 2^d binary prefixes. Thus T <= sum_{d=1}^S min(t,2^d). For d<=k, sum 2^d=2^(k+1)-2 <= 2t-2 because 2^k<=t. For d>k there are S-k depths, each contributing at most t. Therefore T <= 2t-2+t(S-k), as claimed. This bound is attained up to its additive O(t) term by taking strings that occupy all prefixes through depth k and then branch into t distinct leaves, whenever the remaining depth permits such a construction.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1796984657.0776134,
+  "session": "pnp-desk/research/R5982",
+  "model": "gpt-6-luna",
+  "id": "S1125",
+  "proved_step": "For every finite Q of size m>=2, every injective encoding psi:Q->{0,1}^S with S=ceil(log2 m), and every transition delta:Q->Q, there exists a total Boolean circuit F:{0,1}^S->{0,1}^S over fan-in-two AND and NOT gates that agrees with psi delta psi^{-1} on psi(Q), using O(mS) gates. Proof: For each q in Q form the equality indicator e_q(x)=1 iff x=psi(q), by ANDing the S literals specifying that code. Sharing the S negated input bits, these conjunctions use at most O(mS) gates. For each output coordinate j, let A_j={q: psi(q)_j differs from psi(delta(q))_j}. Set g_j(x)=OR_{q in A_j} e_q(x), with empty OR equal to 0, and F_j(x)=x_j XOR g_j(x). OR and XOR have constant-size implementations from AND and NOT gates per input term. Since sum_j |A_j|=sum_q dist_H(psi(q),psi(delta(q)))<=mS, all output logic costs O(mS). For x=psi(q), injectivity makes exactly e_q active, so g_j flips precisely the coordinates where psi(q) and psi(delta(q)) differ. Thus F(psi(q))=psi(delta(q)); the formulas define F on every unused code too. This is an exact universal upper bound, but it does not prove a lower bound or improve the O(mS) scale.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796986021.4208477,
+  "session": "pnp-desk/research/R5985",
+  "model": "gpt-6-luna",
+  "id": "S1126",
+  "proved_step": "Let S>=1 and 0<=k<=S. If Q has 2^S elements and \u03b4 is a permutation of Q whose cycles all have length 2^k, then there is a bijection \u03c8:Q\u2192{0,1}^S such that \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 has a total fan-in-two AND/NOT circuit with O(k) gates. Proof: Put c=2^(S-k), and index the cycles by i\u2208{0,1}^{S-k}. Choose a phase origin in each cycle and encode its j-th state as (i,j), where j\u2208{0,1}^k is the k-bit binary representation of the phase modulo 2^k. This is a bijection because the cycles partition Q and each has 2^k states. Under this encoding \u03b4 maps (i,j) to (i,j+1 mod 2^k). The first S-k output bits are copies of i. The remaining bits are the increment of j modulo 2^k: output bit r is j_r XOR the AND of j_0,...,j_{r-1}, with bit 0 toggled unconditionally. Each prefix AND is computed once using a fan-in-two AND gate, and each XOR uses a constant number of AND/NOT gates by De Morgan identities. Thus the total gate count is O(k), and the described circuit is total on all S-bit inputs. For k=0, \u03b4 is the identity and the identity circuit has zero gates. This is a constructive special case only; it does not establish a lower bound or close either recorded online cost gap.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
