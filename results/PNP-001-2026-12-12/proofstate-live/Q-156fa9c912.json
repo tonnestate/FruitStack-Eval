@@ -14134,5 +14134,48 @@
   "session": "formal-lane",
   "model": "unknown",
   "evidence": "FORMAL LANE on S1358: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The verifier accepted the Lean theorem, but the host repeatedly rejected the final response because it did not recognize a kernel-accepted Lean file. The formalized claim and proof are establ (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1797065456.7725377,
+  "session": "pnp-desk/research/R6108",
+  "model": "gpt-6-luna",
+  "id": "S1360",
+  "proved_step": "statement: RESIDUAL CHILD IS LEFT QUOTIENT. Let L be a finite language contained in Sigma^N, let p in Sigma^t with t<N, and define R_p={z in Sigma^(N-t): pz in L}. For each a in Sigma, the residual at child pa is R_{pa}={z in Sigma^(N-t-1): az in R_p}. Proof: for every such z, z in R_{pa} iff paz in L iff az in R_p, directly by the definitions.\nderivation: For arbitrary z of length N-t-1, expand both set-membership definitions: z\u2208R_{pa} iff (pa)z\u2208L iff p(az)\u2208L iff az\u2208R_p. Hence membership agrees for every z and the sets are equal.\nscope: All finite alphabets, finite languages of words of one fixed length, every prefix p shorter than N and every next symbol a. This characterizes exact residual information but makes no Boolean circuit transition-cost claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797065529.6557372,
+  "session": "pnp-desk/research/R6108",
+  "model": "gpt-6-luna",
+  "id": "S1361",
+  "proved_step": "statement: FIXED-PREFIX EXT TRANSITION CIRCUIT BOUND. Let C:{0,1}^N->{0,1} be a Boolean circuit with g gates, let p be a fixed prefix of length t<N, and let a in {0,1}. Define E_C(q)=1 iff there exists z in {0,1}^{N-|q|} with C(qz)=1. Then E_C(pa) is computed by a circuit with at most 2^(N-t-1)(g+1)-1 gates, assuming fan-in-two OR gates and permitting constants for the fixed prefix bits.\nderivation: Put r=N-t-1 and enumerate all 2^r suffixes z. For each z instantiate a copy of C with the input bits for pa and z fixed; the OR of these 2^r outputs equals E_C(pa) by its existential definition. A binary OR tree on q=2^r outputs uses q-1 gates (zero gates if q=1). The total is qg+(q-1)=q(g+1)-1 gates.\nscope: A fixed prefix p and fixed next symbol a; Boolean decision circuits on N bits. This is an explicit gate-cost upper bound for one transition and does not give a bounded-cost circuit uniform in p or imply a bound for arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797065603.48945,
+  "session": "pnp-desk/research/R6108",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S1361 as stated fixes p and a, so E_C(pa) is a single constant bit. The copy-and-OR construction is a valid way to determine that bit by exhaustive evaluation, but it does not establish a nontrivial circuit computing the transition as a function of variable prefixes.",
+  "evidence": "Reading the complete S1361 statement confirms its scope says p and a are fixed, while its conclusion calls the result a circuit for E_C(pa). With fixed p,a this is a constant function; the claimed gate bound is therefore not a useful transition-function bound."
+ },
+ {
+  "at": 1797065603.562006,
+  "session": "pnp-desk/research/R6108",
+  "model": "gpt-6-luna",
+  "id": "S1362",
+  "proved_step": "statement: VARIABLE-PREFIX EXT TRANSITION UPPER BOUND. Let C:{0,1}^N -> {0,1} be a Boolean circuit with g gates. Fix t<N and a in {0,1}. Define T_{C,t,a}:{0,1}^t -> {0,1} by T_{C,t,a}(p)=1 iff there exists z in {0,1}^{N-t-1} such that C(paz)=1. Then T_{C,t,a} has a Boolean circuit of size at most 2^{N-t-1}(g+1)-1, using fan-in-two OR gates and allowing constants.\nderivation: Let r=N-t-1 and enumerate z in {0,1}^r. For each z, make a copy of C, wiring its first t inputs to the variable prefix p, its next input to constant a, and its remaining inputs to the constants z. OR the 2^r outputs with a binary OR tree. For every p, the resulting output is 1 iff some completion z makes C(paz)=1, exactly T_{C,t,a}(p). If q=2^r, this uses qg gates in the copies and q-1 OR gates, totaling q(g+1)-1.\nscope: All Boolean circuits C on N bits, each fixed t<N and a. The prefix p is the input to the transition circuit, so this is a function bound for variable prefixes. It is an exhaustive-completion construction, exponential when N-t is large; it does not give a bounded number of H_C oracle operations, a polynomial-in-s transition cost, or a bridge to arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797065797.364509,
+  "session": "pnp-desk/research/R6108",
+  "model": "gpt-6-luna",
+  "id": "S1363",
+  "proved_step": "statement: SUFFIX-SUPPORT TRANSITION BOUND. Let C:{0,1}^N->{0,1} be a Boolean circuit with g gates, fix t<N and a\u2208{0,1}, and let J be a set of k positions among the N-t-1 suffix inputs such that C is independent of every suffix input outside J. Then T(p)=1 iff there exists z\u2208{0,1}^{N-t-1} with C(paz)=1, for p\u2208{0,1}^t, has a fan-in-two Boolean circuit of size at most 2^k(g+1)-1, allowing constants.\nderivation: Enumerate all assignments u\u2208{0,1}^J. For each u, create a copy of C with p wired to its first t inputs, a fixed at the next input, u wired to the positions in J, and arbitrary constants wired to the other suffix positions. Since C is independent of those other positions, this copy's output for every p equals C(paz) for any suffix z extending u. OR the 2^k outputs. For each p this OR is 1 iff some assignment to J, and hence some full suffix z, makes C(paz)=1. The copies use 2^k g gates and the binary OR tree uses 2^k-1 gates, giving 2^k(g+1)-1.\nscope: All Boolean circuits C with a specified suffix support J of size k; fixed t and a, variable prefix p. In particular the bound is polynomial in N and g when k=O(log N). It gives no polynomial bound when suffix support is unrestricted and no bridge to arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
