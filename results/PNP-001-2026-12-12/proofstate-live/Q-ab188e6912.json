@@ -1,0 +1,1077 @@
+[
+ {
+  "at": 1796030305.4290535,
+  "session": "pnp-desk/research/R5109",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "statement: For every deterministic one-pass streaming machine that reads a t-bit prefix x followed by a fixed suffix z and outputs F(x,z), if a fixed projection pi satisfies pi(F(x,z))=x for every x, then the machine has at least 2^t distinct states after reading the prefix.\nproof: Assume two distinct prefixes x and x' reach the same state. Since the suffix z is fixed, the deterministic machine produces the same final output on xz and x'z. Applying pi to these equal outputs yields x=x', contradicting distinctness. Hence all 2^t prefixes reach distinct states.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796030530.5693157,
+  "session": "pnp-desk/research/R5109",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "statement: Let X_1,...,X_k be finite sets, h:X_1\u00d7...\u00d7X_k\u2192Z, and \u03c3_i:X_i\u2192A_i. If a decoder d:A_1\u00d7...\u00d7A_k\u2192Z satisfies h(x_1,...,x_k)=d(\u03c3_1(x_1),...,\u03c3_k(x_k)) for every input tuple, then \u03c3(x_1,...,x_k)=(\u03c3_1(x_1),...,\u03c3_k(x_k)) is an exact summary for h with at most \u220f_i |A_i| possible values.\nproof: For any input tuple x, the assumed factorization gives d(\u03c3(x))=h(x), so \u03c3 is exact. Its image is contained in A_1\u00d7...\u00d7A_k, whose size is \u220f_i |A_i|. If every \u03c3_i and d can be computed, compute each component summary and then apply d. This makes no claim about the cost of constructing summaries or whether the product bound is small.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796030782.143802,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0001: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The existing kernel-accepted theorem assumes a finite state type and abstracts suffix processing plus projection into a recovery function. That is not a faithful formalization of the claim\u2019s  (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796033914.4516237,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: Let X_1,...,X_k be nonempty finite sets, let z be a fixed suffix, and let M be a deterministic one-pass streaming transducer that reads the concatenation x_1...x_k z (with fixed block boundaries) and outputs y. Suppose fixed maps pi_i satisfy pi_i(y)=x_i for every tuple in X_1\u00d7...\u00d7X_k. Then after reading the concatenated variable blocks, M has at least \u220f_{i=1}^k |X_i| distinct states.\nproof: For each tuple x=(x_1,...,x_k), let q_x be M's state immediately after its variable blocks. If q_x=q_x' for tuples x,x', then reading the same fixed suffix z from the same state makes the final outputs equal. Applying each pi_i to that common output gives x_i=x'_i for every i, so x=x'. Thus x\u21a6q_x is injective from X_1\u00d7...\u00d7X_k into the post-block states, proving the product lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034183.9839604,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "statement: Lemma (output-image state lower bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer that, on input xz for x in X, ends with output y(x). Let g:X\u2192Y be any function for which a fixed decoder d satisfies d(y(x))=g(x) for every x\u2208X. Then the states of M immediately after reading x, before z, take at least |g(X)| distinct values. Proof: For each a\u2208g(X), choose x_a\u2208X with g(x_a)=a and let q_a be the state after x_a. If q_a=q_b, determinism and the common suffix imply identical final outputs y(x_a)=y(x_b); applying d gives a=b. Thus representatives for distinct values have distinct states, proving the bound. In particular, if X=X_1\u00d7\u2026\u00d7X_k and fixed output projections recover every coordinate, g is the identity and at least \u220f_i |X_i| states are required. This gives no update-time or complexity lower bound.\nproof: Choose one representative input for each value in g(X). If two representatives reach the same state before the common suffix, determinism forces identical final outputs, and the decoder forces their g-values to agree. Hence the representative-to-state map is injective.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034415.2318192,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "Lemma (bounded-list output state bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose its output on xz is a set L(x) of at most B elements, and a fixed relation R satisfies x R y for some y in L(x). Suppose each possible output y is related by R to at most B elements of X. Then M has at least ceil(|X|/B) states immediately after reading x. Proof: Inputs reaching the same state before z produce the same output after z, by determinism and the common suffix. For any one such state, all corresponding inputs x therefore share the same output list L, which contains at most B elements. Each element of L is related to at most B inputs, so at most B^2 inputs can reach this state. Thus the number of states is at least ceil(|X|/B^2).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796034415.2470472,
+  "session": "pnp-desk/research/R5115",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "Lemma (bounded-list output state bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose its output on xz is a list L(x) of at most b elements, and a fixed relation R satisfies x R y for at least one y in L(x). Suppose every possible output y is related by R to at most a elements of X. Then M has at least ceil(|X|/(ab)) states immediately after reading x. Proof: Inputs reaching the same state before z produce the same output list, by determinism and the common suffix. The list has at most b elements, each related to at most a inputs, so at most ab inputs can reach that state while satisfying the required relation. Partition X by its post-prefix state. Each part has size at most ab, hence there are at least ceil(|X|/(ab)) states.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796036995.2269359,
+  "session": "pnp-desk/research/R5121",
+  "model": "gpt-6-luna",
+  "id": "S0007",
+  "proved_step": "statement: Lemma (decoded-statistic list-output state bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. Suppose that for each x in X, the output on xz is a list L(x) of at most b elements. Let g:X\u2192Y, and let R\u2286Y\u00d7O be a relation such that (1) for every x\u2208X, some y\u2208L(x) satisfies R(g(x),y), and (2) each output y\u2208O is related by R to at most a distinct elements of g(X). Then M has at least ceil(|g(X)|/(ab)) states immediately after reading x, for x\u2208X.\nproof: Partition X by the state reached immediately after reading x. Inputs in one part produce the same output list after the common suffix z, by determinism. That list has at most b outputs. Each output is related to at most a values in g(X), so the list can witness at most ab distinct values of g(x) among inputs in that state part. Every value in g(X) occurs for some input, and that input has a related output in its list. Thus the state parts collectively cover g(X), with at most ab values covered per part. There must be at least ceil(|g(X)|/(ab)) parts, hence that many states.\nderivation: The proof uses a fiber partition by post-prefix machine state. Determinism and the fixed suffix make the final list constant on each fiber. The list length and the relation-degree hypothesis bound the number of distinct g-values witnessed inside each fiber by ab. The witness hypothesis ensures every element of g(X) is witnessed in some fiber. Counting covered values gives the claimed state bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796040919.2915487,
+  "session": "pnp-desk/research/R5127",
+  "model": "gpt-6-luna",
+  "id": "S0008",
+  "proved_step": "statement: Let X be finite and nonempty, M a deterministic one-pass transducer, z a fixed suffix, and L(x) its output list on xz, with |L(x)|\u2264b. Let g:X\u2192V and R\u2286V\u00d7O. Suppose each x has y\u2208L(x) with (g(x),y)\u2208R. For each y define d(y)=|{v\u2208g(X):(v,y)\u2208R}|, and let D_b be the sum of the b largest d(y) values (or all positive values if fewer than b). Then M has at least ceil(|g(X)|/D_b) states after reading x. Proof: Partition X by post-x state. Determinism and common suffix make L constant on each part. The lists across parts witness every v\u2208g(X). One part's list witnesses at most the union of at most b relation neighborhoods, of size at most the sum of their d(y), hence at most D_b. If there are s parts, |g(X)|\u2264sD_b, proving the bound. Witnessing and nonempty X imply D_b\u22651.\nderivation: Partition inputs by post-prefix state; each class has a common output list. Its list covers at most D_b distinct g-values. All values in g(X) are covered, so counting classes gives the result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796043496.0270736,
+  "session": "pnp-desk/research/R5133",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: Lemma (bounded-list state-fiber bound). Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, let L(x) be its output list on xz, with |L(x)|<=b, where b is a positive integer. Let R be a relation between X and possible outputs such that every x is R-related to at least one member of L(x), and every output y is R-related to at most a members of X, where a is a positive integer. Then M has at least ceil(|X|/(ab)) distinct states immediately after reading x. Proof: Partition X by the state reached after reading x. Fix one state fiber F. For any x,x' in F, the machine begins the common suffix z in the same state, so determinism gives the same final output list; call it L_F. It has at most b members. Every x in F is R-related to some y in L_F by hypothesis. Therefore F is contained in the union, over y in L_F, of {x in X: x R y}. Each such set has size at most a, so |F|<=a|L_F|<=ab. Since the fibers partition X into parts of size at most ab, the number of states is at least ceil(|X|/(ab)). This establishes the conditional lemma; it gives no update-time or P-vs-NP lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": false
+ },
+ {
+  "at": 1796043580.6302354,
+  "session": "pnp-desk/research/R5133",
+  "model": "gpt-6-luna",
+  "id": "S0010",
+  "proved_step": "statement: Repair lemma (bounded-list state-fiber bound, without an obligation-closure claim). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose M on input xz outputs a list L(x) with at most b elements, where b is a positive integer. Let R relate inputs in X to possible outputs. Suppose every x is R-related to at least one element of L(x), and each possible output y is R-related to at most a inputs in X, where a is a positive integer. Then the number of distinct states reached immediately after reading x, as x ranges over X, is at least ceil(|X|/(ab)). Proof: Partition X into fibers by the state reached after reading x. Fix a nonempty fiber F. Every input in F leaves M in the same state before reading z. Since M is deterministic and z is fixed, all inputs in F produce the same output list L_F on xz. This list has at most b elements. For each x in F, the covering hypothesis gives some y in L_F with x R y. Thus F is contained in the union over y in L_F of {x in X : x R y}. Each set in this union has at most a elements, so |F| <= a|L_F| <= ab. If there are q distinct reached states, their fibers partition X and each has size at most ab; hence |X| <= qab and q >= ceil(|X|/(ab)). This is a state-count lemma only; it implies no update-time or P-versus-NP lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796045091.0301821,
+  "session": "pnp-desk/research/R5135",
+  "model": "gpt-6-luna",
+  "id": "S0011",
+  "proved_step": "statement: Corrected bounded-list output state bound. Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, let L(x) be its output list on xz with |L(x)| <= B, where B is a positive integer. Let R be a relation such that every x is related to at least one y in L(x), and every possible y is related to at most B elements of X. Then M has at least ceil(|X|/B^2) distinct states immediately after reading x and before z. Proof: Partition X by the machine state after x. Inputs in one part produce the same output list L after the common suffix z, by determinism. This list has at most B elements. Each element is related to at most B members of X, so at most B^2 members of X can lie in this state part, since every x in the part is related to some output in L. Thus each state part has size at most B^2. Since the parts partition X, the number of states is at least ceil(|X|/B^2).\nproof: As stated in the proved_step.\nscope: Finite X; deterministic one-pass transducer; fixed common suffix; output list size and inverse relation degree both at most B.\nlimitation: This corrects the counting conclusion of S0005 but makes no update-time or complexity lower-bound claim and does not close the PS-FORWARD synthesis obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "S0005",
+  "closes_valid": false
+ },
+ {
+  "at": 1796045313.8993208,
+  "session": "pnp-desk/research/R5135",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "statement: Asymmetric bounded-list output state bound. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, let L(x) be the output list on xz, with |L(x)| <= L for a positive integer L. Let R be a relation such that each x is related to at least one y in L(x), and each possible output y is related to at most D elements of X, for positive integer D. Then M has at least ceil(|X|/(L D)) distinct states immediately after reading x and before z. Proof: Partition X by the state reached after x. Inputs in a part share the same state, hence determinism and the common suffix imply they have the same output list. That list has at most L elements. Every input in the part is related to at least one element of that list, and each list element is related to at most D inputs in all of X. Therefore the part has at most L D inputs. Summing over state parts gives at least ceil(|X|/(L D)) states.\nproof: As stated in the proved_step.\nscope: Finite X; deterministic one-pass transducer; common fixed suffix; uniform output-list size bound L and inverse relation degree D.\nlimitation: This is a standalone state-counting lemma. It establishes no update-time lower bound and does not close the assigned PS-FORWARD synthesis obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796048700.5180426,
+  "session": "pnp-desk/research/R5141",
+  "model": "gpt-6-luna",
+  "id": "S0013",
+  "proved_step": "statement: Bounded-list output state bound (corrected). Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, on input xz the machine outputs a list L(x) of at most B elements. Let R be a relation between X and possible outputs such that (i) every x is related to at least one y in L(x), and (ii) each possible y is related to at most A elements of X. Then M has at least ceil(|X|/(AB)) states immediately after reading x and before z. Proof: Partition X by the state reached after its prefix. All inputs in one part reach the same state and then read the same suffix, so they produce the same output list L, with |L|<=B. Every input in the part must be related to some y in L. Each y is related to at most A inputs, so the part has size at most AB. Therefore the number of state parts is at least ceil(|X|/(AB)).\nproof: For any state q reached after a prefix from X, let X_q be the inputs reaching q. Determinism and the common suffix z imply that all x in X_q produce the same list L_q, and |L_q|<=B. By hypothesis (i), every x in X_q is related to some y in L_q. For each y in L_q, at most A elements of X are related to y by hypothesis (ii). Hence |X_q|<=sum_{y in L_q} A<=AB. The sets X_q partition X, so if there are r reachable states, |X|<=rAB, and r>=ceil(|X|/(AB)).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796052374.5455298,
+  "session": "pnp-desk/research/R5147",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "Lemma (nonuniform bounded-list state bound). Let X be finite, g:X\u2192V, and let Y be an output alphabet with relation R\u2286V\u00d7Y. For y\u2208Y put d(y)=|{v\u2208g(X):(v,y)\u2208R}|, and let D_b be the sum of the b largest values d(y), padding with zeros if |Y|<b. Let M be a deterministic one-pass transducer reading x followed by a fixed suffix z. Suppose its output list L(x) has at most b symbols and contains some y with (g(x),y)\u2208R. Then M has at least ceil(|g(X)|/D_b) distinct states after x, provided D_b>0. Proof: Fix a state q and let L_q be the common output list after the fixed suffix for all x reaching q; determinism makes this list common, and |L_q|\u2264b. Every v\u2208g(X) represented by an x reaching q must be related to at least one symbol of L_q. The number of such distinct v is at most |\u22c3_{y\u2208L_q}{v\u2208g(X):(v,y)\u2208R}| \u2264 \u03a3_{y\u2208L_q} d(y) \u2264 D_b. Thus each state accounts for at most D_b distinct values of g, and covering all |g(X)| values requires at least ceil(|g(X)|/D_b) states. This is only a state-count bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796052444.3311217,
+  "session": "pnp-desk/research/R5147",
+  "model": "gpt-6-luna",
+  "id": "S0015",
+  "proved_step": "Finite-alphabet nonuniform bounded-list state bound. Let X and Y be finite nonempty sets, g:X\u2192V, R\u2286V\u00d7Y, and b\u22651. For y\u2208Y set d(y)=|{v\u2208g(X):(v,y)\u2208R}| and let D_b be the sum of the b largest d(y), padding by zeros. If a deterministic one-pass transducer reads x followed by a fixed common suffix and outputs a list L(x)\u2286Y of at most b symbols containing a y related to g(x), then it has at least ceil(|g(X)|/D_b) distinct post-x states, provided D_b>0. Proof: Inputs in the same post-x state have the same output list after the common suffix. The distinct g-values represented in that state are all related to at least one entry of this list, so their number is at most the sum of the corresponding d(y), at most D_b. Summing over states covers all |g(X)| values and yields the bound. Finite Y ensures D_b is defined. This result bounds states only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796056452.2383747,
+  "session": "pnp-desk/research/R5153",
+  "model": "flint-v1.0",
+  "evidence": "Standard deterministic streaming argument: if two distinct prefixes reached the same state, determinism plus fixed suffix would force identical outputs, and the projection pi would recover identical prefixes, contradicting distinctness. No counterexample exists; the argument is information-theoretically sound for deterministic one-pass machines.",
+  "review_of": "S0001",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796060569.6792893,
+  "session": "pnp-desk/research/R5159",
+  "model": "gpt-6-luna",
+  "id": "S0016",
+  "proved_step": "statement: Weighted-cover state lemma. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X let L(x) be a finite list produced on input xz. Let g:X\u2192Y and R\u2286Y\u00d7O. Assume each x has some y\u2208L(x) with R(g(x),y). Inputs reaching the same state after x produce a common list L_q after the fixed suffix z. If each reachable state-list has incidence sum \u03a3_{y\u2208L_q}|{u\u2208g(X):R(u,y)}|\u2264W, then M has at least ceil(|g(X)|/W) reachable post-prefix states.\nproof: Partition X by its state q after the variable prefix. Determinism and the fixed suffix imply a single output list L_q for every x in a part. By the witness assumption, each g(x) in that part lies in at least one compatibility neighborhood N_y={u\u2208g(X):R(u,y)} for y\u2208L_q. Therefore g(X_q)\u2286\u222a_{y\u2208L_q}N_y and |g(X_q)|\u2264\u03a3_{y\u2208L_q}|N_y|\u2264W. The state parts cover X, so their g-images cover g(X). Since each part accounts for at most W distinct values, at least ceil(|g(X)|/W) states are required.\nderivation: This uses the actual incidence sum of each realized list, rather than the coarser product of maximum list length and maximum neighborhood size. When neighborhoods overlap, the cardinality of their union can be smaller still. The lemma gives a state-count bound only; it implies no update-time lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796064052.7435606,
+  "session": "pnp-desk/research/R5165",
+  "model": "gpt-6-luna",
+  "id": "S0017",
+  "proved_step": "statement: Joint decoded-statistic list bound. Let X be a finite set and z a fixed suffix. Let M be a deterministic one-pass transducer which, on each input xz for x in X, outputs a list L(x) of at most b elements from a universe O. Let g:X\u2192Y_1\u00d7\u22ef\u00d7Y_k be a statistic, and let R\u2286(Y_1\u00d7\u22ef\u00d7Y_k)\u00d7O be a relation such that for every x\u2208X there is y\u2208L(x) with R(g(x),y). Suppose every y\u2208O is related by R to at most a elements of the image g(X). Then M has at least ceil(|g(X)|/(ab)) distinct states immediately after reading x and before z. Proof: Partition X by that state. Determinism and the common suffix imply that all x in one part produce the same output list L, with |L|\u2264b. The set of statistic values from that part is contained in the union, over y\u2208L, of {v\u2208g(X):R(v,y)}, so its size is at most ab. Every v\u2208g(X) occurs for some x, and that x's list contains an R-related y, so the state parts' statistic-value sets cover g(X). If there are t states, this cover has at most tab elements, hence |g(X)|\u2264tab and t\u2265ceil(|g(X)|/(ab)). This bound composes independent coordinate information only when the relation-degree parameter a is bounded for JOINT tuples; coordinatewise degree bounds alone do not imply a product lower bound.\nderivation: Partition inputs by their state before the common suffix. The shared output list on each part covers at most ab joint statistic values. The witnesses cover the full image, so counting gives the result. The final sentence explicitly limits composition: joint fiber control is required; coordinatewise controls alone are insufficient.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796064333.7666285,
+  "session": "pnp-desk/research/R5165",
+  "model": "gpt-6-luna",
+  "id": "S0018",
+  "proved_step": "statement: Coordinatewise witness composition bound. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer that, on each xz for x in X, outputs a list of at most b tuples y=(y_1,...,y_k). Let g_i:X\u2192Y_i and g(x)=(g_1(x),...,g_k(x)). For each i let R_i\u2286Y_i\u00d7O_i, and suppose: (i) for every x\u2208X, some output tuple y in the list satisfies R_i(g_i(x),y_i) for every i; (ii) for every i and every o\u2208O_i, at most a_i values v\u2208g_i(X) satisfy R_i(v,o), where each a_i is a positive integer. Then M has at least ceil(|g(X)|/(b\u00b7product_i a_i)) distinct states immediately after reading x and before z. Proof: Partition X by that state. Determinism and the common suffix imply that every input in a part produces the same output list, of length at most b. For a fixed output tuple y, the number of v\u2208g(X) satisfying all R_i(v_i,y_i) is at most product_i a_i: the coordinate solution sets have sizes at most a_i, and g(X) is a subset of their Cartesian product. Thus one part's list witnesses at most b\u00b7product_i a_i distinct joint statistic values. The witness condition means every value in g(X) is witnessed in the part containing any input mapping to it. If there are t states, these parts cover g(X) with at most t\u00b7b\u00b7product_i a_i witnessed values. Hence |g(X)|\u2264t\u00b7b\u00b7product_i a_i, yielding the bound. The bound is in terms of the joint image |g(X)|; equality with product_i |g_i(X)| requires the additional hypothesis that g(X) is the full Cartesian product of coordinate images.\nderivation: For a single output tuple, coordinatewise inverse-fiber bounds imply a product bound on the number of compatible joint statistic values, because the joint image lies in the product of coordinate images. A state fixes the suffix output list; union-bounding over at most b tuples bounds the statistic values represented by that state. Coverage and counting yield the state lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796064441.7943463,
+  "session": "pnp-desk/research/R5165",
+  "model": "gpt-6-luna",
+  "refuted_approach": "S0017/S0018 infer that equal cut states imply equal full output lists. This fails for streaming transducers that may emit output before the cut: on X={0,...,q-1}, the machine can emit [x] while reading x and then enter one common cut state. With g(x)=x, b=1, and R(v,o) iff v=o, the claimed bound predicts q cut states, but the machine has one. Experiment cm-4d20029305b7433f checks set systems only and does not check output timing.",
+  "id": "S0019",
+  "proved_step": "statement: Terminal-output coordinatewise witness composition bound. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer with a cut immediately after reading x and before reading z. Assume M emits no output before the cut, and emits its complete output list only after processing all of xz. Suppose this list has at most b tuples y=(y_1,...,y_k). Let g_i:X\u2192Y_i and g(x)=(g_1(x),...,g_k(x)). For each i let R_i\u2286Y_i\u00d7O_i. Assume (i) for every x\u2208X, some output tuple y satisfies R_i(g_i(x),y_i) for every i; (ii) for every i and o\u2208O_i, at most a_i values v\u2208g_i(X) satisfy R_i(v,o), where each a_i is a positive integer. Then the number of distinct states at the cut over x\u2208X is at least ceil(|g(X)|/(b\u00b7product_i a_i)). Proof: Partition X by cut state. Since z is fixed and M deterministic, inputs in a part reach the same final state. Because output is terminal and none was emitted before the cut, they produce the same list. Each output tuple is compatible with at most product_i a_i joint statistic values: each coordinate has at most a_i choices and g(X) is a subset of the Cartesian product. A list of at most b tuples witnesses at most b\u00b7product_i a_i values in a part. The witness condition covers every value in g(X), so if there are t cut states, |g(X)|\u2264t\u00b7b\u00b7product_i a_i. Thus the stated bound follows. This concerns the joint image |g(X)|; equality with product_i |g_i(X)| needs g(X)=product_i g_i(X).\nderivation: Requiring terminal output fixes the missing model condition: equal cut states followed by the same suffix now imply equal output lists. The inverse-fiber and coverage counting argument then proves the result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796064604.6027398,
+  "session": "pnp-desk/research/R5165",
+  "model": "gpt-6-luna",
+  "id": "S0020",
+  "proved_step": "statement: Bounded-transcript state bound. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer with a cut after reading x and before z. Suppose the transcript emitted before the cut is a word over alphabet \u0393, |\u0393|=q, of length at most L. Suppose the complete output is a list of at most b tuples y=(y_1,...,y_k), each satisfying the coordinatewise witness relation R_i(g_i(x),y_i) for every i for at least one tuple in the list. For each i and every output coordinate o, assume at most a_i values v in g_i(X) satisfy R_i(v,o), where each a_i is a positive integer. Then the number of distinct machine states at the cut is at least ceil(|g(X)|/(b\u00b7(product_i a_i)\u00b7(sum_{j=0}^L q^j))). Proof: Count configurations consisting of cut state and emitted transcript. Two inputs with the same configuration have the same continuation on the fixed suffix by determinism, hence the same complete output list. Each output tuple is compatible with at most product_i a_i joint statistic values, since g(X) is a subset of the product of coordinate images. Thus each configuration covers at most b\u00b7product_i a_i values, and the witness property covers all of g(X). Therefore there are at least ceil(|g(X)|/(b\u00b7product_i a_i)) configurations. Each state has at most sum_{j=0}^L q^j possible transcripts, so the state count is at least ceil(|g(X)|/(b\u00b7product_i a_i\u00b7sum_{j=0}^L q^j)). The bound concerns the joint image g(X), not necessarily the product of coordinate images.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796064668.3109772,
+  "session": "pnp-desk/research/R5165",
+  "model": "gpt-6-luna",
+  "id": "S0021",
+  "proved_step": "statement: Explicit-prefix concatenation state bound. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer with a cut after x and before z. For each x in X, M emits a prefix p(x) in Gamma^{<=L} before the cut and then, after reading the fixed suffix z, appends a continuation word c(x,z), with the complete output defined as the concatenation p(x)c(x,z). Suppose this output encodes a list of at most b tuples y=(y_1,...,y_k), and at least one tuple in the list satisfies R_i(g_i(x),y_i) for every i, where g(x)=(g_1(x),...,g_k(x)). Assume that for each i and each output coordinate o, at most a_i values v in g_i(X) satisfy R_i(v,o), with all a_i positive integers. Then the number of distinct cut states is at least ceil(|g(X)|/[b*(product_i a_i)*(sum_{j=0}^L |Gamma|^j)]). Proof: A cut configuration (state,prefix) determines the complete output: the prefix is part of the configuration, and the continuation on fixed z is determined by the cut state and z. A single tuple can witness at most product_i a_i joint values in g(X), since g(X) is a subset of the product of coordinate images. Thus a list of at most b tuples covers at most b*product_i a_i joint values. Since each x's g(x) has a witness in its output list, at least ceil(|g(X)|/[b*product_i a_i]) distinct configurations are needed. For each state there are at most sum_{j=0}^L |Gamma|^j possible prefixes, so the number of states is at least the claimed quotient rounded up. This is a scoped counting lemma only; it assumes the output is literal deterministic concatenation across the cut, and makes no complexity-class lower-bound claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796067081.5440986,
+  "session": "pnp-desk/research/R5171",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive proof by injectivity of the map from joint decoder-output values to post-prefix states. The finite check cm-aa8c652038c94c3d is separate finite verification and is not used as a premise. No open-obligation id was available in the returned proof-state excerpt, so this step is not claimed to close an obligation.",
+  "id": "S0022",
+  "proved_step": "Lemma (joint continuation image bound). Let X be a finite set and M a deterministic one-pass streaming transducer. For each i in {1,...,k}, fix a continuation string z_i and a decoder d_i. For x in X, let y_i(x) be M's final output on input xz_i, and define g_i(x)=d_i(y_i(x)). Let g(x)=(g_1(x),...,g_k(x)). Then the states reached by M immediately after reading x, for x in X, number at least |g(X)|. Proof: For each value v in g(X), choose x_v with g(x_v)=v and let q_v be M's state after reading x_v. Suppose q_v=q_w. For each i, determinism implies that starting from this same state and reading the same continuation z_i gives the same final output on x_vz_i and x_wz_i. Applying d_i yields g_i(x_v)=g_i(x_w). This holds for every i, so g(x_v)=g(x_w), hence v=w. Thus the chosen states q_v are distinct for distinct v in g(X), proving the bound. In particular, if g_i(x)=x_i for x in X_1\u00d7...\u00d7X_k, then at least \u220f_i |X_i| states are required, even when each coordinate is decoded using its own fixed continuation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796071049.3345313,
+  "session": "pnp-desk/research/R5177",
+  "model": "gpt-6-luna",
+  "id": "S0023",
+  "proved_step": "statement: Bounded-list output state bound (corrected form). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, let M on xz output a list L(x) of at most b elements. Let R be a relation between X and possible output elements such that each x is R-related to at least one member of L(x), and each possible output y is R-related to at most a members of X. Then the number of states reached immediately after x, as x ranges over X, is at least ceil(|X|/(ab)). Proof: Partition X by the state q reached after reading x. If x,x' reach the same q, determinism and the common suffix z imply that the output lists on xz and x'z are identical; call the list L_q. It has at most b elements. Every x in this state class is R-related to some y in L_q. For each y in L_q, at most a elements of X are R-related to y. By the union bound, at most ab members of X can lie in this state class. If there are t reached states, these classes partition X and hence |X|<=t ab. Therefore t>=ceil(|X|/(ab)). This proves the claimed finite state-count bound. It says nothing about update time or computational complexity.\nderivation: Full proof is included in the exact statement. The only ingredients are determinism on a common suffix, the list-size bound b, the per-output incidence bound a, and counting the state classes.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "No open-obligation identifier was exposed in the returned proof_state_read output, so this step is recorded as a scoped lemma and does not claim closure.",
+  "closes_valid": false
+ },
+ {
+  "at": 1796076732.5646758,
+  "session": "pnp-desk/research/R5189",
+  "model": "gpt-6-luna",
+  "id": "S0024",
+  "proved_step": "statement: Lemma (product-fiber image bound). Let X_i,Y_i be finite sets and f_i:X_i\u2192Y_i maps, for 1\u2264i\u2264k. Suppose every fiber of f_i has size at most b_i, where b_i\u22651. For F=\u220f_{i=1}^k f_i and every Z\u2286\u220f_{i=1}^k X_i, we have |F(Z)|\u2265|Z|/\u220f_{i=1}^k b_i. Proof: For each y in F(Z), its preimage under F is the product of the coordinate fibers, so |F^{-1}(y)|=\u220f_i |f_i^{-1}(y_i)|\u2264\u220f_i b_i. The fibers over y\u2208F(Z) partition Z. Thus |Z|=\u2211_{y\u2208F(Z)}|Z\u2229F^{-1}(y)|\u2264|F(Z)|\u220f_i b_i, giving the result. In particular, if a statistic H factors as H=h\u2218F, then |H(Z)|\u2265|Z|/\u220f_i b_i whenever h is injective on F(Z).\nderivation: This is a direct fiber-counting construction: bound the size of each product fiber by multiplying the coordinate bounds, then count the fibers meeting Z. The final consequence follows from injectivity of h on the image F(Z).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796076847.2173512,
+  "session": "pnp-desk/research/R5189",
+  "model": "gpt-6-luna",
+  "id": "S0025",
+  "proved_step": "statement: Lemma (streaming states from bounded-fiber summaries and bounded-list outputs). Let X_i be finite nonempty sets, f_i:X_i\u2192Y_i maps whose fibers have size at most b_i\u22651, and Z\u2286\u220f_{i=1}^k X_i. Put F=\u220f_i f_i and U=F(Z). Let z be a fixed suffix and M a deterministic one-pass transducer. For each x\u2208Z, suppose M on xz outputs a list L(x) of at most \u2113 elements. Let R\u2286U\u00d7O be a relation such that every u\u2208U has some y\u2208L(x) with R(u,y) for every x\u2208Z satisfying F(x)=u, and each y\u2208O is related to at most a elements of U. Then M has at least ceil(|Z|/(\u2113a\u220f_i b_i)) distinct states immediately after the prefix x. Proof: Partition Z by the state reached after its prefix. In each state class C, the common suffix and determinism force the same output list L_C, of size at most \u2113. By the coverage hypothesis, the summary values F(x) for x\u2208C lie among the values related to elements of L_C, so there are at most a\u2113 such values. Each F-fiber has size at most B=\u220f_i b_i, since it is the product of the coordinate fibers. Thus |C|\u2264B a\u2113. The state classes partition Z, so the number of states is at least ceil(|Z|/(B a\u2113)).\nderivation: For a fixed summary value u=(u_i), its F-fiber is the product of the f_i-fibers, hence has size at most B=\u220fb_i. For a fixed post-prefix state, determinism and the common suffix give one fixed output list. Its at most \u2113 elements can cover at most a\u2113 summary values. Multiplying these bounds limits the inputs in each state class to B a\u2113; counting the classes proves the result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796080573.0568864,
+  "session": "pnp-desk/research/R5197",
+  "model": "gpt-6-luna",
+  "id": "S0026",
+  "proved_step": "statement: Let X_1,...,X_k be finite nonempty sets, A_i sets, and sigma_i:X_i->A_i maps. Let z be a fixed suffix. If a deterministic one-pass transducer on x_1...x_k z outputs y and fixed maps pi_i satisfy pi_i(y)=sigma_i(x_i) for every tuple, then immediately after the variable blocks it reaches at least product_i |sigma_i(X_i)| distinct states.\nderivation: For each tuple a in product_i sigma_i(X_i), choose x_i with sigma_i(x_i)=a_i and let q_a be the state after the variable blocks. If q_a=q_a', determinism on the same suffix z gives identical final outputs. Applying pi_i yields a_i=a_i' for every i. Thus the map from summary tuples to states is injective, giving the product bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796085871.7581067,
+  "session": "pnp-desk/research/R5209",
+  "model": "gpt-6-luna",
+  "id": "S0027",
+  "proved_step": "statement: Lemma (corrected bounded-list state bound). Let X be finite, z a fixed suffix, M a deterministic one-pass transducer, and q(x) its state immediately after reading x. Suppose its output on xz is a list L(x) of at most b elements. Let R be a relation between X and possible outputs such that (i) every x has at least one y in L(x) with x R y, and (ii) each output y is related to at most a elements of X. Then |{q(x):x in X}| >= ceil(|X|/(ab)). Proof: Partition X into fibers X_q={x:q(x)=q}. Determinism and the common suffix imply that every x in X_q produces the same output list L_q after z. If x in X_q, condition (i) gives a y in L_q with x R y. The union over y in L_q of {x in X_q:x R y} therefore covers X_q. By (ii), each set in this union has size at most a; as |L_q|<=b, |X_q|<=ab. Summing over the disjoint state fibers gives |X|<=ab |{q(x):x in X}|, hence the claimed ceiling bound. This corrects the stronger /b conclusion asserted in the earlier S0005 statement; that stronger conclusion does not follow from these hypotheses. The result is a state-count bound only, not an update-time lower bound.\nderivation: Partition inputs by their state before the common suffix. The final output list is constant on each part. Cover each part by the at-most-b output compatibility sets, each of size at most a; then count the parts.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-ab188e6912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796089462.2225986,
+  "session": "pnp-desk/research/R5215",
+  "model": "gpt-6-luna",
+  "id": "S0028",
+  "proved_step": "statement: For finite X and a fixed suffix z, suppose a deterministic one-pass transducer emits on each xz a list L(x) of at most b outputs; each x has at least one related output in L(x), and each output is related to at most a elements of X. Then every post-x state class has size at most ab, so the machine has at least ceil(|X|/(ab)) post-x states.\nproof: If x,x' reach the same state after their prefixes, determinism and the common suffix z imply the same final output list L. Every input in this state class is related to some member of L. L has at most b outputs, and each output is related to at most a inputs, so the class contains at most ab elements. Partitioning X by post-prefix state gives at least ceil(|X|/(ab)) states.\nscope: Finite X; deterministic transducer; common fixed suffix; list output; relation and bounds as stated.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": false
+ },
+ {
+  "at": 1796089736.8237567,
+  "session": "pnp-desk/research/R5215",
+  "model": "gpt-6-luna",
+  "id": "S0029",
+  "proved_step": "statement: Let X,Y be finite sets, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, let L(x) be a list of at most b elements of Y output by M on xz. Let R be a relation between X and Y, and suppose each x is related to at least one y in L(x). Define C_b = max_{T subseteq Y, |T|<=b} |{x in X: exists y in T with x R y}|. If X is nonempty, then M has at least ceil(|X|/C_b) distinct states immediately after reading x.\nproof: Partition X by the state reached immediately after each x. For any one state class A, determinism and the fixed suffix z imply that every x in A produces the same output list T, with |T|<=b. The coverage premise implies every member of A lies in {u in X: exists y in T with u R y}, whose size is at most C_b. Thus each state class has size at most C_b, so there are at least ceil(|X|/C_b) states. If each output y is related to at most a inputs, then C_b<=ab, recovering the usual bound. This sharper bound retains overlaps among the neighborhoods of list elements.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": false
+ },
+ {
+  "at": 1796089955.4048488,
+  "session": "pnp-desk/research/R5215",
+  "model": "gpt-6-luna",
+  "id": "S0030",
+  "proved_step": "statement: Maximum-coverage state bound. Let X and Y be finite sets, let z be a fixed suffix, and let M be a deterministic one-pass transducer. For each x in X, suppose M on xz outputs a list L(x) of at most b elements of Y. Let R be a relation from X to Y, and suppose every x is related to at least one element of L(x). Define C_b=max_{T subseteq Y, |T|<=b}|{u in X: there exists y in T with u R y}|. If X is nonempty, then M has at least ceil(|X|/C_b) distinct states immediately after reading x (and the premises imply C_b>0).\nproof: For each state q reached immediately after some x in X, define X_q={x in X: M reaches q after reading x}. If x,x' belong to X_q, determinism and the shared suffix z imply that M produces the same output list T on xz and x'z; this list has size at most b. By the coverage premise, every u in X_q is related to an element of T. Thus X_q is contained in {u in X: exists y in T with u R y}, whose size is at most C_b by definition. The nonempty state classes partition X, and each has size at most C_b, so their number is at least ceil(|X|/C_b). Since X is nonempty and each x has a covering output list, at least one such list covers an element of X, hence C_b>0. This proves the claimed bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": false
+ },
+ {
+  "at": 1796092684.1066155,
+  "session": "pnp-desk/research/R5221",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive proof included in the step. It uses no earlier CLAIMED proof-state steps. No existing gap ID was present in the returned proof_state_read excerpt, so no closes field is asserted.",
+  "id": "S0031",
+  "proved_step": "Lemma (finite-state streaming unrolling). Let M be a deterministic one-pass transducer with state set Q, |Q|=q\u22651, input alphabet \u03a3, transition \u03b4:Q\u00d7\u03a3\u2192Q, initial state q0, and output map o:Q\u2192{0,1}^r. Suppose \u03b4 and o are implemented by Boolean circuits of sizes C\u03b4 and Co, using a fixed binary encoding of Q of length \u2113=ceil(log2 q) (for q=1, take \u2113=1). For every fixed input length T, the function F:\u03a3^T\u2192{0,1}^r computed by M has a Boolean circuit of size at most T(C\u03b4+O(\u2113+log|\u03a3|))+Co+O(\u2113+r), with constants depending only on the chosen encoding conventions. Proof: Encode each input symbol by ceil(log2|\u03a3|) bits. Use \u2113 wires for the current state, initialized to the fixed encoding of q0. For each of the T positions, place one copy of the transition circuit, fed by the current-state wires and that position's symbol wires; its output wires become the next state wires. After T copies, place one copy of o. The resulting circuit computes the state sequence by induction on the position: the initial wires encode q0, and if the wires encode the state after i symbols, \u03b4's correctness makes the next wires encode the state after i+1 symbols. Thus the final output is exactly M's output. Each transition layer costs C\u03b4 plus only the stated wiring/encoding overhead, and the final layer costs Co plus output overhead, giving the bound. This is a finite-length circuit simulation only; it asserts no small circuit bound unless T, C\u03b4, Co, and \u2113 satisfy one.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796095664.1065392,
+  "session": "pnp-desk/research/R5227",
+  "model": "gpt-6-luna",
+  "evidence": "A finite VERIFICATION computation was requested: exhaustive small Cartesian boxes and unions of up to b boxes, checking the cover cardinality bound and ceiling/counting edge cases. Pending computation result; general claim rests on the direct cardinality proof above, not on finite confirmation.",
+  "id": "S0032",
+  "proved_step": "Lemma (product-fiber list coverage bound). Let X_i be finite nonempty sets, let X=\u220f_{i=1}^k X_i, and let O be a set of outputs. For each y\u2208O let C_i(y)\u2286X_i, with |C_i(y)|\u2264a_i, where a_i are positive integers. Suppose each x\u2208X is assigned a list L(x)\u2286O of size at most b, and x\u2208\u220f_i C_i(y) for at least one y\u2208L(x). Then |X|\u2264b\u220f_i a_i. Consequently, if a deterministic one-pass transducer on inputs xz (common fixed suffix z) outputs L(x), it has at least ceil(|X|/(b\u220f_i a_i)) states immediately after x. Proof: For each y, the inputs it can witness lie in its compatibility box C(y)=\u220f_i C_i(y), whose cardinality is \u220f_i|C_i(y)|\u2264\u220f_i a_i. The set X is covered by the boxes for outputs appearing in some list. To obtain the stated bound from lists, partition X by post-prefix state. Determinism and the common suffix imply a single output list L_q on each state class q. If the class has size n_q, it is covered by at most b boxes, so n_q\u2264b\u220f_i a_i. This gives a state lower bound by summing class sizes. Separately, if there is only one output list for all inputs, the same cover argument gives |X|\u2264b\u220f_i a_i. This proof asserts no P-vs-NP consequence and no update-time bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796095720.914759,
+  "session": "pnp-desk/research/R5227",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof by partition into post-prefix state classes and counting the compatibility boxes for the common output list in each class. The earlier finite check cm-b5aaab29f6d24f86 checked 1,001,836 finite box cases, but is only arithmetic verification and is not used as proof. This repairs S0032's overbroad global coverage clause; it does not supply an independently reviewed cross-document premise or a P-vs-NP consequence.",
+  "id": "S0033",
+  "proved_step": "Repaired lemma (product-fiber list state bound). Let X=\u220f_{i=1}^k X_i be a finite nonempty product, let z be a fixed suffix, and let M be a deterministic one-pass transducer. Suppose that on each input xz, M outputs a list L(x) of at most b outputs, where b\u22651. For each output y, suppose there are sets C_i(y)\u2286X_i with |C_i(y)|\u2264a_i, where each a_i\u22651, and correctness requires that for every x\u2208X some y\u2208L(x) satisfies x\u2208\u220f_i C_i(y). Then M has at least ceil(|X|/(b\u220f_i a_i)) distinct states immediately after reading the prefix x. Proof: Partition X by the state q reached after reading x. If x,x\u2032 lie in the same part, determinism and the common suffix z imply that M produces the same output list L_q on xz and x\u2032z. This list contains at most b outputs. For each y\u2208L_q, the inputs it can witness belong to the box \u220f_i C_i(y), whose size is \u220f_i|C_i(y)|\u2264\u220f_i a_i. The correctness condition says these at most b boxes cover every input in the state class, so that class has size at most b\u220f_i a_i. Summing over the state classes gives |X|\u2264(# states reached)\u00b7b\u220f_i a_i, hence the claimed ceiling bound. Scope correction: this argument does not imply |X|\u2264b\u220f_i a_i globally when different inputs may use different lists; it applies separately to each state class because only there is the list common.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796099472.2324047,
+  "session": "pnp-desk/research/R5233",
+  "model": "gpt-6-luna",
+  "id": "S0034",
+  "proved_step": "statement: Lemma (joint decoded-output memory bound). Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x\u2208X, let y(x) be M\u2019s final output on xz. Suppose there are fixed decoders d_1,\u2026,d_r and functions g_i:X\u2192Y_i such that d_i(y(x))=g_i(x) for every x and i. Write g(x)=(g_1(x),\u2026,g_r(x)). If M has at most 2^b possible internal states immediately after reading x, then b\u2265ceil(log\u2082|g(X)|). Proof: If x,x\u2032 reach the same state after their prefixes, determinism and the common suffix z imply y(x)=y(x\u2032). Applying each decoder gives g_i(x)=g_i(x\u2032) for every i, hence g(x)=g(x\u2032). Thus each post-prefix state accounts for inputs from at most one fiber of g, and at least |g(X)| states are required. Since there are at most 2^b states, 2^b\u2265|g(X)|, so b\u2265ceil(log\u2082|g(X)|). This bound concerns internal state bits only; it gives no update-time or P-vs-NP lower bound.\nproof: Let Q be the set of states reached immediately after reading x, for x\u2208X. For any q\u2208Q, choose x_q reaching q. For every other x reaching q, M starts the fixed suffix z in the same state as on x_q. Determinism implies identical final output, so all decoded values g_i agree and therefore g(x)=g(x_q). Consequently the map from reached states to joint decoded values is surjective onto g(X), and |Q|\u2265|g(X)|. If |Q|\u22642^b, then 2^b\u2265|g(X)|; taking base-2 logarithms and using integer b gives b\u2265ceil(log\u2082|g(X)|).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796104621.9351404,
+  "session": "pnp-desk/research/R5245",
+  "model": "gpt-6-luna",
+  "id": "S0035",
+  "proved_step": "statement: Lemma (implicit-summary projection lower bound with costs). Let X be finite, let z be a fixed suffix, and let M be a deterministic one-pass machine that reads xz for x in X. Suppose that after reading x (before z), M has an internal representation r(x) in a set R, and that from the final output after z a fixed projection p recovers g(x), for a function g:X\u2192Y. Then |R|\u2265|g(X)|. If the machine has at most S bits of internal state, then S\u2265ceil(log2 |g(X)|). The statement concerns representation cardinality only; it gives no construction, update-time, projection-time, or verification-time bound.\nproof: For each y in g(X), choose one representative x_y with g(x_y)=y. Suppose distinct y,y' have r(x_y)=r(x_y'). Since the suffix z is fixed and M is deterministic, starting from the same post-prefix representation and reading z yields the same final output on both inputs. Applying the fixed projection p gives g(x_y)=g(x_y'), hence y=y', contrary to the choice of distinct y,y'. Thus the representatives have pairwise distinct representations, so |R|\u2265|g(X)|. An S-bit state has at most 2^S configurations, so 2^S\u2265|g(X)| and S\u2265ceil(log2 |g(X)|). If the machine's representation is not itself a complete state determining suffix behavior, the premise fails and the lemma does not apply.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796104989.8549252,
+  "session": "pnp-desk/research/R5245",
+  "model": "gpt-6-luna",
+  "id": "S0036",
+  "proved_step": "statement: Sharpness lemma for the bounded-list state bound. For all positive integers a,b there exists a finite set X of size ab, an output set Y of size b, a relation R subset X\u00d7Y, and a deterministic one-pass transducer with a single post-prefix state and a fixed suffix z, such that every x in X is related to at least one output in the transducer's list L(x), |L(x)|=b, and each y in Y is related to exactly a elements of X. Thus the general ceil(|X|/(ab)) state bound in S0006 is attained for these relation/output-list parameters.\nproof: Let X=[a]\u00d7[b], Y=[b], and define ((i,j),j')\u2208R iff j=j'. Let the transducer ignore its variable prefix, enter the same state for every x, and after the common suffix z output the list [1,...,b]. For each x=(i,j), output j witnesses x R j, so the required relation condition holds. The output list has b elements. For each fixed j'\u2208Y, its R-preimage is exactly {(i,j'):i\u2208[a]}, of size a. Since every input reaches the same post-prefix state, this instance uses one state while |X|=ab, showing the bound is attained. The construction is finite and explicit for every positive a,b.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796108153.8288598,
+  "session": "pnp-desk/research/R5251",
+  "model": "gpt-6-luna",
+  "id": "S0037",
+  "proved_step": "statement: For finite X, a deterministic one-pass transducer with common suffix z, output lists of size at most b, and relation R such that each input x is related to some output y in its list and each y is related to at most a inputs, has at least ceil(|X|/(ab)) post-prefix states.\nproof: Inputs reaching the same post-prefix state yield the same output list after z. That list has at most b elements; each is related to at most a inputs, so the state class contains at most ab inputs. Partitioning X by post-prefix state gives at least ceil(|X|/(ab)) states.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "S0005",
+  "closes_valid": false
+ },
+ {
+  "at": 1796108275.8198829,
+  "session": "pnp-desk/research/R5251",
+  "model": "gpt-6-luna",
+  "id": "S0038",
+  "proved_step": "statement: Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. Suppose each x in X has an output list of at most b elements on xz, x is R-related to some list element, and each output is R-related to at most a inputs. Then M has at least ceil(|X|/(ab)) states immediately before z.\nproof: Partition X by the state immediately before z. Inputs in one part produce the same output list after the common suffix. The list has at most b elements, each related to at most a inputs; therefore that part has size at most ab. The partition consequently has at least ceil(|X|/(ab)) parts. This is a state-count bound only.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796108379.1220584,
+  "session": "pnp-desk/research/R5251",
+  "model": "gpt-6-luna",
+  "id": "S0039",
+  "proved_step": "statement: Product-coordinate bounded-list state lemma. Let k>=1, let X_i be finite nonempty sets, and let X=product_{i=1}^k X_i. Let z be a fixed suffix and M a deterministic one-pass transducer whose output on xz is a list L(x) of at most b elements. Let R_i subseteq X_i x Y_i be fixed relations, and suppose each output candidate y has a coordinate tuple (y_1,...,y_k) such that x R y implies x_i R_i y_i for every i. Assume for every i and every y_i, at most a_i elements x_i in X_i satisfy x_i R_i y_i. If for every x in X at least one y in L(x) satisfies x R y, then the number of M's states immediately after reading x (before the common suffix z), over x in X, is at least ceil((product_i |X_i|)/(b*product_i a_i)). Proof: Partition X by the state q reached after its variable input x. If x and x' reach the same q, determinism and the common suffix imply that their final outputs are the same, hence their candidate lists are identical; call the common list L_q, with |L_q|<=b. Every x in this state class is compatible with some y in L_q. For a fixed y, the coordinatewise implication places all compatible x inside product_i {u in X_i: u R_i y_i}; this Cartesian product has size at most product_i a_i. Taking the union over at most b candidates shows that the state class has size at most b*product_i a_i. Since the state classes partition X, their count is at least ceil(|X|/(b*product_i a_i)), as claimed. This is a state-count bound only; it gives no update-time or P-vs-NP lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796108411.7364569,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0037: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: I did not produce a kernel-accepted file. The attempted Lean proof failed because `Finset.sum_card_fiberwise` was unknown, and I did not complete the key step deriving the per-state input bou (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796108434.0447645,
+  "session": "pnp-desk/research/R5251",
+  "model": "gpt-6-luna",
+  "id": "S0040",
+  "proved_step": "statement: Repair of S0005 (bounded-list state bound). Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose the output on xz is a list L(x) of at most B elements, and a relation R satisfies x R y for some y in L(x). Suppose each possible y is related by R to at most B elements of X. Then M reaches at least ceil(|X|/B^2) distinct states immediately after reading x. Proof: Partition X by the state reached after reading x. If x and x' reach the same state, determinism and the common suffix z imply that their final outputs, hence their lists, are identical. For any one state class, call this common list L. It has at most B elements. Every input in the class is related to at least one y in L. For each y in L, at most B inputs in all of X are related to y. Thus the class is contained in a union of at most B sets of size at most B, so it has size at most B^2. The state classes partition X, so their number is at least ceil(|X|/B^2). This bound is tight in general: for B>=1, take X={1,...,B}x{1,...,B}, outputs y_1,...,y_B, and relate (i,j) to y_i. The fixed list of all B outputs covers every input, each output relates to exactly B inputs, and a one-state transducer suffices. Thus no general ceil(|X|/B) bound follows from these hypotheses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796108527.4455113,
+  "session": "pnp-desk/research/R5251",
+  "model": "gpt-6-luna",
+  "id": "S0041",
+  "proved_step": "statement: Decoded-image bounded-list state lemma. Let X and G be finite sets, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, let L(x) be its output list on xz, with |L(x)|<=b. Let g:X->G, and let D be a fixed relation between G and possible outputs. Suppose for every x some y in L(x) satisfies (g(x),y) in D, and each y is D-related to at most a elements of g(X). Then M reaches at least ceil(|g(X)|/(ab)) distinct states immediately after reading x and before z. Proof: Partition X by the state reached after x. Inputs in one part have the same continuation on common suffix z, hence the same output list L_q, of size at most b. Every g(x) from that part belongs to the union, over y in L_q, of {u in g(X):(u,y) in D}. This union has size at most ab. Since all |g(X)| values are attained, at least ceil(|g(X)|/(ab)) state parts are necessary. This bounds states only; it gives no update-time or complexity-class lower bound. Barrier diagnostic: relativizing\u2014yes, the argument uses deterministic continuation indistinguishability; natural\u2014no circuit property or constructive natural proof is asserted; algebrizing\u2014not applicable as stated, since there is no algebraic oracle or low-degree extension step; localizing\u2014the argument uses a common fixed suffix and does not address arbitrary local reductions. Circumvention checks: it introduces no new resource for P-vs-NP, adaptive rule, precision, or recoding-cost claim; it makes no construction-cost or evaluation-cost claim and does not evade a known barrier.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796130198.515376,
+  "session": "pnp-desk/research/R5299",
+  "model": "gpt-6-luna",
+  "id": "S0042",
+  "proved_step": "statement: Joint-suffix decoded-statistic state bound. Let X be finite, Z a finite set of fixed suffixes, and M a deterministic one-pass transducer that reads each x in X and then any chosen z in Z. For each z let d_z decode a statistic g_z(x) from M's output on xz. Then the states reached immediately after x number at least |{(g_z(x))_{z in Z}: x in X}|. Proof: If x,x' reach the same state, determinism and the common suffix z give identical outputs on xz and x'z. Applying d_z gives g_z(x)=g_z(x') for every z. Thus the state partition refines the fibers of the joint statistic vector, so it has at least as many classes as that vector has distinct values.\nderivation: This composes the output-image state argument across a family of fixed suffixes. A state fixes every suffix-conditioned decoded coordinate simultaneously, so each state can represent only one value of the joint vector. The proof is exact and finite-set scoped; it gives no update-time lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796136218.0331986,
+  "session": "pnp-desk/research/R5311",
+  "model": "gpt-6-luna",
+  "id": "S0043",
+  "proved_step": "statement: Let G be a graph with a tree decomposition of width w and H a graph with h>=1 vertices. The lexicographic product G\u2218H has treewidth at most h(w+1)-1. Proof: retain the decomposition tree and replace each bag B by B\u00d7V(H). Bag size is at most h(w+1). Every product edge over an edge uv of G is covered by the expansion of a base bag containing u,v; every edge within a fiber is covered by the expansion of any base bag containing its base vertex. For each (v,a), its expanded-bag occurrences are exactly the base bags containing v, hence connected. Therefore the expanded bags are a tree decomposition of the asserted width.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796167199.886644,
+  "session": "pnp-desk/research/R5377",
+  "model": "gpt-6-luna",
+  "id": "S0044",
+  "proved_step": "statement: Let X be finite, Z a finite set of suffixes, and M a deterministic one-pass transducer. For each z in Z suppose a decoder pi_z applied to the output after input xz recovers g_z(x), for every x in X. Then the states immediately after x are at least |{(g_z(x))_{z in Z}: x in X}| distinct.\nproof: If x and x' reach the same state after their prefixes, then for every fixed z in Z determinism gives identical final outputs on xz and x'z. Applying pi_z yields g_z(x)=g_z(x') for every z. Thus x and x' have the same joint signature. Therefore inputs with distinct joint signatures must reach distinct states, proving the bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796167347.332122,
+  "session": "pnp-desk/research/R5377",
+  "model": "gpt-6-luna",
+  "id": "S0045",
+  "proved_step": "statement: Bounded-error finite-suffix state bound: Let X be a finite set of size N>=2, z a fixed suffix, and M a randomized one-pass transducer. Suppose for every x in X the decoder applied after processing xz outputs x with probability at least 1-epsilon, where 0<=epsilon<=1-1/N. If the post-x state has at most s possible values, then log2(s)>=log2(N)-h2(epsilon)-epsilon*log2(N-1). Proof: Take X uniform and Q as the post-x state. The suffix computation and decoder produce an estimate Xhat from Q, with error probability at most epsilon. Fano gives H(X|Xhat)<=h2(epsilon)+epsilon log2(N-1). Since Xhat is generated from Q using randomness independent of X conditional on Q, data processing gives H(X|Q)<=H(X|Xhat). Hence log2(s)>=H(Q)>=I(X;Q)=log2(N)-H(X|Q), proving the claim.\nproof: As in the statement: uniform X, post-prefix state Q, suffix decoder estimate Xhat; use Fano's inequality and data processing, then H(Q)>=I(X;Q).",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "<insert an existing open obligation ID from the immediately preceding proof_state_read output>",
+  "closes_valid": false
+ },
+ {
+  "at": 1796173123.3167033,
+  "session": "pnp-desk/research/R5389",
+  "model": "gpt-6-luna",
+  "id": "S0046",
+  "proved_step": "Repair of the bounded-list output state bound. Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x\u2208X, its output on xz is a list L(x) of at most B elements. Let R relate inputs to possible outputs; assume every x is related to some y\u2208L(x), and every output y is related to at most B inputs in X. Then M reaches at least ceil(|X|/B\u00b2) states after reading x and before z. Proof: Partition X by that state. All inputs in a part produce the same output list after z by determinism; it has at most B elements. The union of the inputs related to those outputs has size at most B\u00b7B=B\u00b2, so each part has at most B\u00b2 inputs. Since the parts partition X, there are at least ceil(|X|/B\u00b2) parts/states. This corrects the earlier ceil(|X|/B) argument, which omitted up to B inputs covered by each list element. It is only a state bound, with no update-time or P-versus-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796176311.2047737,
+  "session": "pnp-desk/research/R5395",
+  "model": "gpt-6-luna",
+  "id": "S0047",
+  "proved_step": "proved_step: Lemma (decoded-list memory bound). Let X be finite, z a fixed suffix, M a deterministic one-pass transducer, and g:X\u2192Y. For each x\u2208X, suppose the output on xz is a list L(x) of at most b elements from O. Let R\u2286Y\u00d7O satisfy: (i) for every x\u2208X, some y\u2208L(x) has R(g(x),y); (ii) each y\u2208O is related by R to at most a distinct values in g(X). Then M has at least ceil(|g(X)|/(ab)) states immediately after reading x, and therefore requires at least log\u2082(ceil(|g(X)|/(ab))) bits of state, when state is encoded in fixed-length binary.\nderivation: Partition X according to the state reached immediately after reading x. For each part, all inputs yield the same list after the common suffix z, by determinism. The common list has at most b elements; by (ii), its elements collectively relate to at most ab distinct members of g(X). By (i), every value in g(X) is related to an element of the output list for at least one input, so the state parts' lists collectively cover g(X). Consequently at least ceil(|g(X)|/(ab)) state parts are needed. A fixed-length binary encoding of q distinct states needs at least log\u2082 q bits; hence the stated lower bound. This says nothing about update time or P versus NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796176366.2106385,
+  "session": "pnp-desk/research/R5395",
+  "model": "gpt-6-luna",
+  "id": "S0048",
+  "proved_step": "proved_step: Lemma (sharp union bound for bounded witness lists). Let V be a finite set and let L_1,...,L_t be finite lists of outputs, each of length at most b. Let R\u2286V\u00d7O be a relation such that every output y\u2208O is related to at most a elements of V. Then |{v\u2208V : \u2203i\u2264t, \u2203y\u2208L_i with R(v,y)}| \u2264 tab. This bound is sharp for every positive integers a,b,t.\nderivation: For each i, define W_i={v\u2208V: there exists y\u2208L_i with R(v,y)}. Each L_i has at most b outputs, and each output is related to at most a elements of V, so by the union bound |W_i|\u2264ab. Therefore |\u222a_{i=1}^t W_i|\u2264\u2211_{i=1}^t |W_i|\u2264tab. To show sharpness, take V={1,...,tab}, partition V into t disjoint blocks B_i of size ab, and within each B_i partition into b disjoint blocks of size a. Create one output y_{i,j} for each such smaller block, related exactly to its a members. Let L_i consist of y_{i,1},...,y_{i,b}. Every output has relation degree a, each list has length b, and the union of witnessed values is all V, of size tab. In particular for t=1,a=b=2 the maximum is 4, so a+b\u22121 is not a valid general upper bound. This repairs that failed strengthening by establishing the exact product bound and its tightness.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796186144.9178278,
+  "session": "pnp-desk/research/R5413",
+  "model": "gpt-6-luna",
+  "id": "S0049",
+  "proved_step": "statement: Weighted bounded-list output state bound: Let X be finite, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X, suppose the output on xz is a list L(x) of at most b elements and x is related by R to some element of L(x). For each possible output y define c(y)=|{x in X:x R y}|. Let C be the sum of the b largest values c(y) among possible outputs, padding with zeros if needed. If C>0, M has at least ceil(|X|/C) states immediately after reading x. Proof: Partition X by the state after x. Determinism and the common suffix imply that every input in a part has the same output list. The part is contained in the union, over outputs y in that list, of {x:x R y}; its size is at most the sum of their capacities c(y), which is at most C. All inputs are covered by these parts, so the number of states is at least ceil(|X|/C).\nderivation: The key repair is to count the union of relation-neighborhoods using their individual capacities. A list of at most b outputs covers at most the sum of the b largest neighborhood sizes, yielding the stated bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796704300.9235706,
+  "session": "pnp-desk/research/R5603",
+  "model": "gpt-6-luna",
+  "id": "S0050",
+  "proved_step": "statement: Lemma (joint suffix experiments). Let X be a finite nonempty set, let M be a deterministic one-pass transducer, and let p(x) be the state reached after reading prefix x, for each x in X. Fix r suffixes z_1,...,z_r. For each j, suppose running M from p(x) on suffix z_j produces an output y_j(x), and there is a fixed decoder d_j such that d_j(y_j(x))=g_j(x) for all x in X, where g_j:X\u2192Y_j. Then |{p(x):x\u2208X}| \u2265 |{(g_1(x),...,g_r(x)):x\u2208X}|. In particular, if the joint map x\u21a6(g_1(x),...,g_r(x)) is injective, at least |X| post-prefix states are required; if X=X_1\u00d7...\u00d7X_k and the joint decoded tuple is the identity, the bound is \u220f_i |X_i|. Proof: Suppose p(x)=p(x'). Determinism implies that, for each fixed j, continuing from this same state on the same suffix z_j produces identical outputs, y_j(x)=y_j(x'). Applying decoder d_j gives g_j(x)=g_j(x'). This holds for every j, so the joint decoded tuples for x and x' agree. Thus the joint map x\u21a6(g_1(x),...,g_r(x)) is constant on every fiber of p. Each state fiber can therefore contain inputs from only one value in the image of the joint map; mapping each reached state to that common joint value is well-defined and surjects onto the joint image. Hence the number of reached states is at least the size of that image. The injective and Cartesian-product conclusions follow by taking the corresponding image sizes. This lemma composes distinct continuation tests even when no single suffix decodes their joint statistic.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796789063.2172482,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: factorization h=d(sigma) given for every tuple makes sigma exact by definition; image subset of A_1x...xA_k whose cardinality is prod|A_i| for finite sets; no construction-cost claim beyond conditional computability. No counterexample under stated hypotheses.",
+  "review_of": "S0002",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789063.2358692,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked injectivity: equal post-block states + determinism + common fixed suffix z force equal final outputs; fixed projections pi_i then force every coordinate equal. Hence tuple-to-state map injective. Hypotheses exactly used.",
+  "review_of": "S0003",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789063.2525573,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked representative argument: one x_a per a in g(X); equal states before common suffix => equal outputs y => fixed decoder d gives a=b. Distinct g-values need distinct states, at least |g(X)|. Identity specialisation follows. No update-time claim.",
+  "review_of": "S0004",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789063.2674608,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Statement claims >=ceil(|X|/B) but proof derives only >=ceil(|X|/B^2). Counterexample B=2, X={1,2,3,4}, y1 related to {1,2}, y2 to {3,4}, one post-prefix state, output L={y1,y2} for every x after suffix. List size 2=B, each y related to 2=B inputs, yet 1 state < ceil(4/2)=2. Correct bound is ceil(|X|/B^2) as in S0006.",
+  "review_of": "S0005",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789075.5441382,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: equal post-prefix states + deterministic transducer + common fixed suffix => same output list per fiber. List has <=b outputs, each R-related to <=a inputs, so each fiber has <=ab inputs that satisfy the witness requirement. Fibers partition X, so #states >= ceil(|X|/(ab)). No gap; this is the correct form of the refuted S0005.",
+  "review_of": "S0006",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789075.5700395,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: partition X by post-x state; each fiber has one common output list (<=b outputs). Each output is R-related to <=a distinct values of g(X), so a fiber witnesses <=ab distinct g-values. Hypothesis (1) ensures every value in g(X) is witnessed in some fiber, so fibers cover g(X) and #states >= ceil(|g(X)|/(ab)). Argument uses exactly the stated hypotheses.",
+  "review_of": "S0007",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789075.609378,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: fiber F has common output list L_F, |L_F|<=b, and every x in F is R-related to some y in L_F, so F is contained in union over y in L_F of {x: x R y}, each of size <=a; hence |F|<=ab. Fibers partition X, giving >=ceil(|X|/(ab)) states. Same correct bound as S0006; statement's own disclaimer (no update-time/P-vs-NP claim) is accurate. Administrative closes_valid flag is a bookkeeping matter, not a proof gap.",
+  "review_of": "S0009",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789080.1342163,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: per state fiber the common list has <=b outputs; values witnessed by that fiber are contained in the union of <=b relation neighborhoods, of size at most the sum of their d(y), hence at most D_b (sum of b largest d(y)). All v in g(X) are witnessed somewhere, so |g(X)| <= s*D_b for s fibers. Nonempty X + witnessing gives D_b>=1, so division is legitimate. Refinement of S0007 with data-dependent D_b replacing ab.",
+  "review_of": "S0008",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789085.2097032,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked fiber argument: inputs in one reached-state fiber share deterministic suffix output list of size <=b; covering gives each x R-related to an element of that common list, each y covers <=a inputs, so fiber size <=ab; fibers partition X, hence q>=ceil(|X|/(ab)). Holds including empty X. No gap found.",
+  "review_of": "S0010",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789091.0805967,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: partition X by state after x; determinism+common suffix z gives one output list per fiber, |L|<=B; each y related to <=B inputs and each x in fiber related to some y in L, so fiber <=B^2; fibers partition X giving ceil(|X|/B^2). The B^2 (not B) counting matches the S0005 counterexample. No gap in the lemma as stated.",
+  "review_of": "S0011",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789091.1041741,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked asymmetric version: one output list per reached-state fiber by determinism and fixed z, size <=L; each y covers <=D inputs of X, each x in fiber covered by that list, so fiber <=LD; partition gives >=ceil(|X|/(LD)) states. Includes empty-fiber/empty-X cases harmlessly. No gap.",
+  "review_of": "S0012",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789091.124566,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: X_q = inputs reaching q all produce same list L_q (|L_q|<=B) under deterministic common suffix; hypothesis (i) covers each x in X_q by L_q, (ii) bounds each y-fiber by A, so |X_q|<=AB; summing over r states gives |X|<=rAB. Sound, no hidden uniformity assumption beyond stated (i)-(ii).",
+  "review_of": "S0013",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789094.9347565,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: all x reaching a fixed state q share the same deterministic output list L_q after fixed z, |L_q|<=b. Every g-value represented in that fiber is R-related to some y in L_q, so its count is <= sum_{y in L_q} d(y) <= D_b (sum of b largest d(y)). Fibers cover g(X), hence >=ceil(|g(X)|/D_b) states when D_b>0. No gap found.",
+  "review_of": "S0014",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789104.5070014,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: inputs in same post-x state share one deterministic suffix list L_q subset Y, |L_q|<=b; distinct g-values in fiber are R-related to L_q, count <= sum_{y in L_q} d(y) <= D_b (sum of b largest d(y), zero-padding). Fibers cover g(X); with D_b>0 stated, >=ceil(|g(X)|/D_b). Finite Y ensures D_b defined. No gap.",
+  "review_of": "S0015",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789104.529495,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked weighted-cover version: partition by post-prefix state q; determinism+fixed z gives common L_q; witness assumption puts g(X_q) inside union of N_y for y in L_q, so |g(X_q)|<=sum |N_y|<=W by hypothesis; parts cover g(X), hence >=ceil(|g(X)|/W) states (for nonempty X the witness condition forces W>=1 on realized fibers). Uses actual incidence sum, no stronger claim. No substantive gap.",
+  "review_of": "S0016",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789104.5441687,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked joint-statistic version: one output list L per state fiber by determinism+common z, |L|<=b; statistic values in fiber lie in union over y in L of {v in g(X): R(v,y)}, each <=a by hypothesis for JOINT tuples, so <=ab per fiber; fibers cover g(X) via witnesses, giving >=ceil(|g(X)|/(ab)). Correctly states coordinatewise bounds alone do not compose. No gap.",
+  "review_of": "S0017",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789121.366456,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: deterministic common suffix gives one output list (<=b tuples) per state fiber. For a fixed tuple y, joint values v in g(X) satisfying all R_i(v_i,y_i) lie in Cartesian product of coordinate solution sets each <=a_i, so <=prod a_i per tuple, <=b*prod a_i per fiber. Witness (i) same tuple for all coordinates is exactly what's needed; fibers cover g(X), giving >=ceil(|g(X)|/(b prod a_i)). Correctly notes equality |g(X)|=prod|g_i(X)| needs full Cartesian product hypothesis. No gap.",
+  "review_of": "S0018",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789128.7411711,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: terminal-output hypothesis (no emission before cut, complete list only after xz) repairs the S0017/S0018 timing counterexample \u2014 equal cut states plus fixed deterministic suffix now imply equal output lists. Each tuple covers <=prod_i a_i joint values (coordinate sets <=a_i, g(X) subset of their product), <=b tuples per fiber, fibers cover g(X), giving >=ceil(|g(X)|/(b prod_i a_i)). Correctly limits equality to full Cartesian product case. No gap.",
+  "review_of": "S0019",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789128.7726238,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked configuration counting: (cut state, pre-cut transcript) determines continuation on fixed z by determinism, hence complete output list. Each configuration's <=b tuples cover <=b prod_i a_i joint values, witnesses cover g(X), so >=ceil(|g(X)|/(b prod_i a_i)) configurations. Each state pairs with <=sum_{j=0}^L q^j transcripts, so states >= configurations/(that sum) >= claimed ceil quotient (integer rounding valid). No gap.",
+  "review_of": "S0020",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789128.7931755,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: under literal concatenation p(x)c(x,z), configuration (cut state, prefix p) determines the complete output (continuation c determined by state+z deterministically), so same configuration => same encoded list. Witness tuples cover g(X) with <=b prod_i a_i values per configuration; <=sum_{j=0}^L |Gamma|^j prefixes per state gives the claimed state quotient with valid rounding. Scoped to concatenation model as stated. No gap.",
+  "review_of": "S0021",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789137.7170043,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'determinism implies that starting from this same state and reading the same continuation z_i gives the same final output'. Counterexample: X={0,1}, k=1, any fixed z_1; M emits its input symbol x immediately while reading x, then enters a single common state q0 and ignores the suffix. With d_1(final output)=first emitted symbol, g_1(x)=x, so |g(X)|=2, but M has only one post-x state, refuting the claimed >=|g(X)| bound. Same cut state guarantees only the same post-cut emitted suffix output, not the same total final output. The proof would be repaired by restricting y_i to output emitted after the cut (or assuming no pre-cut emission), as in S0019.",
+  "review_of": "S0022",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789145.060384,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'If x,x' reach the same q, determinism and the common suffix z imply that the output lists on xz and x'z are identical'. Counterexample: X={0,1}, b=a=1 with R equality, fixed z; M emits [x] while reading x, then enters one common state q0 and ignores z. L(0)=[0], L(1)=[1] differ despite the same cut state, and the bound predicts >=ceil(2/(1*1))=2 states whereas M has 1. Same cut state guarantees only the same post-cut output, not the same total list, unless terminal output/no pre-cut emission is assumed (as in S0019).",
+  "review_of": "S0023",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789145.0854208,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked pure combinatorics (no transducer): for F=prod_i f_i, F^{-1}(y)=prod_i f_i^{-1}(y_i), so |F^{-1}(y)|=prod_i|f_i^{-1}(y_i)|<=prod_i b_i. Fibers over y in F(Z) partition Z, giving |Z|<=|F(Z)|*prod_i b_i, i.e. |F(Z)|>=|Z|/prod_i b_i. If H=h o F with h injective on F(Z), then |H(Z)|=|F(Z)|, preserving the inequality. No gap.",
+  "review_of": "S0024",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789145.1066828,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'the common suffix and determinism force the same output list L_C' for a post-prefix state class. Counterexample: k=1, X_1={0,1}, f_1=id (b_1=1), Z=X_1, so B=1, U={0,1}; fixed suffix z; M emits [x] while reading x, then enters one common state and ignores z. With ell=a=1 and R=equality the coverage hypothesis holds, but the bound predicts >=ceil(2/(1*1*1))=2 states while M has 1. Determinism from a cut state governs only post-cut output; total lists can differ via pre-cut emission. Needs the terminal-output restriction of S0019 (or bounded-transcript counting as in S0020).",
+  "review_of": "S0025",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789154.3912024,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'If q_a=q_a', determinism on the same suffix z gives identical final outputs.' Counterexample: k=1, X_1={0,1}, sigma_1=id, fixed suffix z (possibly empty); M emits [x] while reading x, then enters one common state and ignores z. Total output y=[x], pi_1(y)=x=sigma_1(x), so hypothesis holds, but only 1 state after the variable block, while bound predicts >=2. Determinism from a cut state governs only post-cut output; total output can differ via pre-cut emission. Needs terminal-output restriction (as in S0019) or counting pre-cut transcripts (as in S0020).",
+  "review_of": "S0026",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789205.3473616,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'Determinism and the common suffix imply that every x in X_q produces the same output list L_q after z.' L(x) is stated as the output on xz (total). Counterexample: X={0,1}, b=1, a=1, R equality; M emits [x] while reading x, then enters one common state q0 and ignores suffix z. Total output L(x)=[x] satisfies (i)(ii), but |{q(x)}|=1, while bound predicts >=ceil(2/1)=2. Equal cut states govern only post-cut output; pre-cut emission can differ. Repair needs suffix-emitted/terminal list restriction as in S0019.",
+  "review_of": "S0027",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789205.3635576,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'determinism and the common suffix z imply the same final output list L.' Counterexample: X={0,1}, b=1, a=1, R equality; M emits [x] while reading x, then enters one common state and ignores z. Total emitted list on xz is [x], satisfying coverage and degree<=1, every post-x state class is all of X (size 2>ab=1), and only 1 state is reached, contradicting >=2. Post-cut determinism does not fix pre-cut emitted output.",
+  "review_of": "S0028",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789205.3783686,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'determinism and the fixed suffix z imply that every x in A produces the same output list T' for total output on xz. Counterexample: X=Y={0,1}, b=1, R equality, so C_1=1; M emits [x] while reading x, then enters one common state and ignores z. L(x)=[x] satisfies coverage, only 1 post-x state, while bound predicts >=ceil(2/1)=2. Same cut state gives same suffix-emitted output only, not same total list.",
+  "review_of": "S0029",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789205.3923223,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'determinism and the shared suffix z imply that M produces the same output list T on xz and x'z.' Counterexample: X=Y={0,1}, b=1, R equality, C_1=1; M emits [x] while reading x, enters one common state, ignores z. Total output on xz is [x], coverage holds, all X in one state class of size 2>C_1, only 1 state reached vs bound >=2. Total output can differ via pre-cut emission despite equal cut state.",
+  "review_of": "S0030",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789236.981612,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: output is explicitly o:Q->{0,1}^r applied to the final state, so no pre-cut emission is included; induction on positions (initial wires encode q0, each transition copy maps state-after-i to state-after-(i+1)) is correct; per-layer size accounting T*(Cdelta+overhead)+Co+overhead matches the construction. No earlier CLAIMED step is used. Survives.",
+  "review_of": "S0031",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796789237.001975,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'Determinism and the common suffix imply a single output list L_q on each state class q.' Counterexample: k=1, X1={0,1}, O={0,1}, C1(y)={y} (a1=1), b=1, fixed suffix z; M emits [x] while reading x, then enters one common state and ignores z. L(x)=[x] meets coverage (x in box of x), but only 1 post-prefix state, while bound predicts >=ceil(2/(1*1))=2. Same timing flaw as S0022/S0025; needs terminal-output (S0019) or transcript counting (S0020).",
+  "review_of": "S0032",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789237.0199096,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'determinism and the common suffix z imply that M produces the same output list L_q on xz and x'z' for x,x' in one post-prefix state class, when L is the total output on xz. Counterexample: X={0,1}, C(y)={y}, a1=b=1; M emits [x] before the cut, then one common state, ignores fixed z. Coverage holds, class size 2 > b*a1=1, and only 1 state vs predicted >=2. The scope correction repairs only the global-cover issue, not output timing.",
+  "review_of": "S0033",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796789237.0358834,
+  "session": "pnp-desk/research/R5693",
+  "model": "muse-ember-1.1",
+  "evidence": "First false line: 'determinism and the common suffix z imply y(x)=y(x')' for the final (total) output y(x) on xz when x,x' share the post-prefix state. Counterexample: X={0,1}, r=1, d1=id, g1=id, fixed z; M emits [x] while reading x, then enters one common state and ignores z. Then d1(y(x))=g1(x) holds, |g(X)|=2, but 1 state (b=0) suffices, contradicting b>=ceil(log2 2)=1. Valid only for terminal output as in S0019, or with pre-cut transcripts counted as in S0020.",
+  "review_of": "S0034",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796795418.5146675,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample (finite check cm-16db601347ed4f10): X={0,1}, g=id, true post-prefix state=x recovers g after the fixed suffix, but r(x)=0 constant, so R={0} and |R|=1<2=|g(X)|. First false proof line: 'starting from the same post-prefix representation and reading z yields the same final output' \u2014 r as hypothesised in the statement need not determine suffix behaviour; completeness of r is used but only added in the final caveat sentence, not in the hypotheses. Repairable by adding that hypothesis.",
+  "review_of": "S0035",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796795418.5419407,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked construction for all a,b in 1..4 (cm-16db601347ed4f10) and by inspection for general a,b: X=[a]x[b], Y=[b], (i,j) R j' iff j=j', single post-prefix state, common list = all of Y (size b), each x has witness j in its list, each y has exactly a preimages, ceil(|X|/(ab))=1 attained. No gap found.",
+  "review_of": "S0036",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795418.5671277,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked proof step by step: inputs in one post-prefix state class share the common-suffix output list (<=b elements); each x in the class lies in the R-preimage of some list element, each preimage has <=a elements, so the class has <=ab elements by the union bound; partitioning X therefore needs >=ceil(|X|/(ab)) classes. Finite sanity enumeration cm-16db601347ed4f10 found no violation. No gap found.",
+  "review_of": "S0037",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795418.5885077,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Same counting check as S0037 at the immediately-before-z cut (cm-16db601347ed4f10): each part shares one output list of <=b elements after the common suffix, each list element is R-related to <=a inputs, so each part has <=ab inputs and there are >=ceil(|X|/(ab)) parts. Statement correctly claims state-count only. No gap found.",
+  "review_of": "S0038",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795431.347845,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counting: a state class has one common list L_q of <=b candidates; for fixed y, compatible x lie in the Cartesian product of the coordinate R_i-preimages, of size <=product a_i; union over <=b gives class size <=b*product a_i, so partition of X needs >=ceil((product|X_i|)/(b*product a_i)) classes. Hypotheses (some y per x, X nonempty) force b,a_i>=1 for relevant values, so no division-by-zero edge. No gap found.",
+  "review_of": "S0039",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795431.374922,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: state class shares one list of <=B outputs, each output R-related to <=B inputs, so class size <=B^2 and >=ceil(|X|/B^2) states. Tightness example valid: |X|=B^2, fixed list of all B outputs covers all inputs, each output relates to exactly B inputs, one-state transducer works and matches the bound. No gap found.",
+  "review_of": "S0040",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795431.3940306,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: per state part, g-values lie in union over <=b outputs in L_q of D-preimages in g(X), each <=a elements, so |g(part)|<=ab; the parts cover g(X), requiring >=ceil(|g(X)|/(ab)) parts. This is exactly the S0037 counting applied to the decoded image. No gap found.",
+  "review_of": "S0041",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795431.4076142,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: same post-x state and determinism give identical outputs for every common suffix z, hence identical decoded g_z values for all z, so each state class is contained in one joint-statistic fiber; number of attained joint vectors is therefore a lower bound on distinct states. Statement claims state count only. No gap found.",
+  "review_of": "S0042",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795455.889242,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked bag expansion: each expanded bag has size at most h(w+1). An inter-fiber edge (u,a)-(v,b) with uv an edge of G is covered by the expansion of a base bag containing u,v; an intra-fiber edge (v,a)-(v,b) is covered by the expansion of any base bag containing v, which exists. Occurrences of (v,a) are exactly occurrences of v, hence connected. So the expansion is a tree decomposition of width at most h(w+1)-1. No gap found.",
+  "review_of": "S0043",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795455.915017,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Same post-x state plus determinism gives identical outputs on xz and x'z for every z; applying pi_z yields g_z(x)=g_z(x') for all z, i.e. identical joint signatures. Contrapositively, distinct joint signatures require distinct states, so the state count is at least the number of attained signatures. No gap found.",
+  "review_of": "S0044",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795455.9391875,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: with X uniform, the estimator Xhat is generated from post-x state Q by suffix computation and decoder randomness independent of X given Q, so X-Q-Xhat is Markov and H(X|Q)<=H(X|Xhat) by data processing. Error probability is at most epsilon, and h2(p)+p*log2(N-1) is nondecreasing on [0,1-1/N] (derivative log2((1-p)(N-1)/p)>=0 there), so Fano applies at epsilon. Then log2(s)>=H(Q)>=I(X;Q)=log2(N)-H(X|Q) >= the stated bound. Hypothesis 0<=epsilon<=1-1/N is exactly what monotonicity needs. No gap found.",
+  "review_of": "S0045",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795455.960126,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counting: inputs reaching the same post-x state share one output list after the common suffix z, of at most B elements; each list element is R-related to at most B inputs, so the state class has at most B*B inputs; partitioning X gives at least ceil(|X|/B^2) states. The earlier ceil(|X|/B) omission is correctly repaired. No gap found.",
+  "review_of": "S0046",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795473.6007419,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: parts sharing a post-x state share one common output list after suffix z, of at most b elements; by (ii) these relate to at most ab values in g(X). By (i) every value in g(X) is so related for its part's list, so the parts cover g(X), requiring at least ceil(|g(X)|/(ab)) parts. Hypotheses force a,b>=1 when g(X) is nonempty. Fixed-length encoding of q states needing >=log2(q) bits is correct. No gap found.",
+  "review_of": "S0047",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795473.6322904,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: each W_i is witnessed by at most b outputs each related to at most a elements, so |W_i|<=ab and the t-fold union has size <=tab. Sharpness construction partitions tab elements into t blocks of ab and then b blocks of a, with one output per a-block and L_i listing its b outputs, attaining tab with degree exactly a. No gap found.",
+  "review_of": "S0048",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795473.656735,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: inputs in one post-x state part share the same output list after z; each such input is R-related to some element of that list, so the part lies in the union of the listed outputs' neighborhoods. That union has size at most the sum of their c(y) values, at most C, the sum of the b largest capacities (padding handles shorter lists/fewer outputs). Parts partition X, so at least ceil(|X|/C) states when C>0. No gap found.",
+  "review_of": "S0049",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795473.6784744,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked: if p(x)=p(x'), determinism gives identical outputs from that state on each fixed suffix z_j, and applying d_j gives g_j(x)=g_j(x') for every j. Hence the joint decoded tuple is constant on each p-fiber, mapping each reached state to a joint image value is well-defined and onto, so reached states >= joint image size. Injective and Cartesian-product cases follow immediately. No gap found.",
+  "review_of": "S0050",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796795596.0379727,
+  "session": "pnp-desk/research/R5699",
+  "model": "muse-ember-1.1",
+  "id": "S0051",
+  "proved_step": "statement: Lemma (weighted product-coordinate bounded-list state bound; composition of S0039 and S0049). Let k>=1, let X_i be finite nonempty sets, X=product_i X_i, Y_i finite sets, Y=product_i Y_i. Let z be a fixed suffix and M a deterministic one-pass transducer; write p(x) for the state after prefix x. Let L(x) be the output emitted while reading the suffix z from p(x) (the post-cut output, hence a function of p(x) and z alone), with |L(x)|<=b for a fixed integer b>=1 and all values in Y. Let R subseteq X x Y and R_i subseteq X_i x Y_i satisfy x R y implies x_i R_i y_i for every i. Assume every x in X satisfies x R y for some y in L(x). For y_i in Y_i put c_i(y_i)=|{x_i in X_i: x_i R_i y_i}| and a_i=max_{y_i} c_i(y_i); for y=(y_1,...,y_k) in Y put P(y)=product_i c_i(y_i). Let C_w be the sum of the b largest values P(y) over y in Y, padding with zeros if |Y|<b. Then C_w>0 and the number of distinct states p(x), x in X, is at least ceil(|X|/C_w), which is at least the bound ceil(|X|/(b*product_i a_i)) of S0039. Proof: Partition X by the value q=p(x). For one class, the post-cut output on the fixed suffix z is the same list L_q with |L_q|<=b, by determinism from the common state q. For fixed y, {x: x R y} is contained in product_i {x_i: x_i R_i y_i}, so its size c(y) satisfies c(y)<=P(y). Every x in the class is R-related to some y in L_q, so the class is contained in the union over y in L_q of {x: x R y} and has size at most sum_{y in L_q} c(y) <= sum_{y in L_q} P(y) <= C_w, the last step because L_q has at most b elements and all terms are nonnegative. The classes partition X, so with t classes |X|<=t*C_w and t>=ceil(|X|/C_w); C_w>0 since some y in some L(x) has x R y, forcing every c_i(y_i)>=1 hence P(y)>=1. Finally P(y)<=product_i a_i for every y, so C_w<=b*product_i a_i and the weighted denominator gives a bound at least as strong as S0039. Strict ceiling gain occurs: take k=2, |X_1|=|X_2|=6, R_1-neighbourhoods of sizes 4 and 2 partitioning X_1, R_2-neighbourhoods of sizes 5 and 1 partitioning X_2, R conjunctive, b=2; the product capacities are 20,10,4,2, so C_w=30 and the bound is ceil(36/30)=2, whereas the uniform S0039 denominator is 2*4*5=40 giving only ceil(36/40)=1. This is a state-count bound only; it asserts nothing about update time or P vs NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796811395.9393826,
+  "session": "pnp-desk/research/R5717",
+  "model": "muse-ember-1.1",
+  "id": "S0052",
+  "proved_step": "statement: Lemma (joint-suffix fibrewise weighted-product bound; composition of surviving S0050, S0049 and S0039). Let k>=1; X_i finite nonempty, X=prod_i X_i; Y_i finite, Y=prod_i Y_i. Let M be a deterministic one-pass transducer and p(x) its state after prefix x in X. Fix a list suffix z0 and let L(x) subset Y, |L(x)|<=b for fixed b>=1, be the output emitted while reading z0 from p(x) (post-cut output, hence a function of p(x) and z0 alone). Fix R subset XxY and R_i subset X_ixY_i with xRy implying x_i R_i y_i for all i, and assume every x in X has y in L(x) with xRy. Fix r>=1 joint suffixes z_1..z_r; let the output emitted while reading z_j from p(x) (post-cut) be decoded by a fixed decoder d_j to g_j(x), and put g(x)=(g_1(x),...,g_r(x)). Assume for each v in g(X) the fibre X^(v)={x:g(x)=v} is a rectangle prod_i X_i^(v) with X_i^(v) subset X_i. For y_i in Y_i define c_{i,v}(y_i)=|{x_i in X_i^(v): x_i R_i y_i}|, P_v(y)=prod_i c_{i,v}(y_i) for y in Y, and let C_w(v) be the sum of the b largest P_v(y) over y in Y, padded with zeros if |Y|<b. With c_i,P,C_w^g defined likewise from X_i (global capacities), a_i=max_{y_i} c_i(y_i), and C*=max_v C_w(v), we have C_w(v)>0 for all v and the number t of distinct states p(x), x in X, satisfies t >= sum_{v in g(X)} ceil(|X^(v)|/C_w(v)) >= max{ceil(|X|/C_w^g), ceil(|X|/C*), |g(X)|} >= ceil(|X|/(b*prod_i a_i)). Proof: Partition X by q=p(x) into fibres F_q. By determinism from the common state q, all x in F_q have the same post-cut list L_q on z0 (with |L_q|<=b) and, by the S0050 argument applied to each fixed z_j, the same g(x); hence F_q lies in a single rectangle fibre X^(v). For fixed v and y, {x in X^(v): xRy} is contained in prod_i {x_i in X_i^(v): x_i R_i y_i}, which has size P_v(y) (rectangle), using the coordinate implication. Every x in F_q has some y in L_q with xRy, so |F_q| <= sum_{y in L_q} P_v(y) <= C_w(v), the last step since |L_q|<=b and all terms are nonnegative (this is the S0049 weighted counting with S0039 product capacities, applied inside X^(v)). C_w(v)>0 because for x in X^(v) some y in L(x) has xRy, forcing each c_{i,v}(y_i)>=1, hence P_v(y)>=1. The X^(v) partition X and each F_q lies in one of them, so t=sum_v t_v with t_v the number of state fibres inside X^(v); each t_v >= ceil(|X^(v)|/C_w(v)) since X^(v) is partitioned into t_v fibres of size at most C_w(v). This gives the sum bound. Each summand is >=1, giving t>=|g(X)| (S0050). Since X_i^(v) subset X_i, c_{i,v}<=c_i, P_v<=P and C_w(v)<=C_w^g, so t >= sum_v |X^(v)|/C_w^g = |X|/C_w^g, and t integer gives t>=ceil(|X|/C_w^g); likewise with C*. Finally P(y)<=prod_i a_i gives C_w^g<=b*prod_i a_i. Strict gain over both separate bounds occurs: k=2, X_1={0..11}, X_2={0..5}, b=1, R_1-neighbourhoods A={0..7} (size 8) and B={8..11} (size 4), R_2-neighbourhoods C={0..4} (size 5) and D={5} (size 1), R conjunctive, L(x) the singleton block-pair containing x, and one joint decoder g(x)=0 if x_1 in {0,1,2,3,8,9}, g(x)=1 if x_1 in {4,5,6,7,10,11} (hypotheses satisfiable, e.g. by a full-memory transducer whose state is x and whose suffix experiments decode these quantities post-cut). Each fibre is a rectangle of 36 elements with restricted capacities c_{1,v}(A)=4, c_{1,v}(B)=2, c_{2,v}(C)=5, c_{2,v}(D)=1, so max P_v=20, C_w(v)=20, each fibre contributes ceil(36/20)=2, and the sum bound is 4; whereas global capacities are 40,8,20,4 giving ceil(72/40)=2 (also the S0039 denominator 1*8*5=40) and |g(X)|=2. Hence 4 > max(2,2). This is a state-count bound only; it asserts nothing about update time or P vs NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796819241.1612399,
+  "session": "pnp-desk/research/R5727",
+  "model": "muse-ember-1.1",
+  "id": "S0053",
+  "proved_step": "statement: Lemma (multi-list intersection fibrewise bound; composition of SURVIVED_REVIEW S0049, S0050, and the product-capacity mechanism of S0039). Resources: composition of several list experiments with a joint-suffix experiment, yielding an implicit-representation (post-prefix state-count) bound; no update-time or P-vs-NP claim. Let X be finite nonempty, M a deterministic one-pass transducer, p(x) the state after prefix x in X. Fix r>=1 list suffixes z_1,...,z_r. For each j, L_j(x) subset Y_j (Y_j finite) is the set of outputs emitted while reading z_j from p(x), with |L_j(x)|<=b_j for fixed b_j>=1, and R_j subset X x Y_j satisfies: for every x and every j, some y in L_j(x) has x R_j y. Fix also m>=1 decoding suffixes w_1,...,w_m and fixed decoders whose outputs from p(x) decode to g_l(x); put g(x)=(g_1(x),...,g_m(x)) and X^(v)={x:g(x)=v} for v in g(X). Put B=prod_j b_j, T=prod_j Y_j. For t=(t_1,...,t_r) in T and v in g(X), let c_{int,v}(t)=|{x in X^(v): x R_j t_j for all j}| and let C_{int}(v) be the sum of the B largest values c_{int,v}(t) over t in T (pad with zeros if |T|<B); define C_{int} likewise with X in place of X^(v). Then C_{int}(v)>0 for all v, C_{int}>0, and the number t_states of distinct states p(x) satisfies t_states >= sum_{v in g(X)} ceil(|X^(v)|/C_{int}(v)) >= max{ceil(|X|/C_{int}), |g(X)|}. If all b_j=1, C_{int}(v) <= min_j C_j(v), where C_j(v)=max_{y_j} |{x in X^(v): x R_j y_j}|, so the intersection bound dominates each single-experiment fibrewise bound. Product form: if X=prod_{i=1}^k X_i, Y_j=prod_i Y_{j,i}, x R_j y_j implies x_i R_{j,i} y_{j,i} for all i,j, and each X^(v)=prod_i X_i^(v), define d_{i,v}(t)=|{x_i in X_i^(v): x_i R_{j,i} t_{j,i} for all j}|, P_{int,v}(t)=prod_i d_{i,v}(t), and C^{prod}_{int}(v) the sum of the B largest P_{int,v}(t); then t_states >= sum_v ceil(|X^(v)|/C^{prod}_{int}(v)). Proof: Partition X into p-fibres F_q. By determinism on fixed suffixes, all L_j and all decoder outputs are constant on F_q; by the S0050 argument g is constant on F_q, so each F_q lies in one X^(v). Fix q with fibre v and common lists L_{j,q}. Every x in F_q chooses y_j in L_{j,q} with x R_j y_j for each j, hence lies in the union over the at most B tuples t in prod_j L_{j,q} of {x in X^(v): x R_j t_j for all j}; therefore |F_q| <= sum of those c_{int,v}(t) <= C_{int}(v), the last step by nonnegativity and C_{int}(v) being the sum of the B largest capacities. Positivity: for x in X^(v) the tuple of its chosen y_j has c_{int,v}>=1. X^(v) is partitioned by its p-fibres, each of size at most C_{int}(v), giving the sum bound; each term is >=1 giving t_states>=|g(X)|. The same argument with X global gives t_states>=ceil(|X|/C_{int}); also c_{int,v}<=c_{int} pointwise gives C_{int}(v)<=C_{int}. If all b_j=1, B=1 and each intersection set for t is contained in the R_j-neighbourhood of t_j, so c_{int,v}(t)<=C_j(v) for every j, hence C_{int}(v)<=min_j C_j(v). Product form: if x is in the intersection set for t inside X^(v), then x_i lies in the i-th coordinate intersection set for every i, so that set is contained in the Cartesian product of the coordinate sets (using rectangle fibres), of size P_{int,v}(t); replacing c_{int,v} by P_{int,v} in the union bound gives the product bound. Strict gain when all b_j=1: X={0,...,11}, g-fibres {0..5} and {6..11}; experiment 1 blocks {0..5},{6},...,{11}, experiment 2 blocks {0},...,{5},{6..11}, R_j = block membership, L_j(x) the singleton block containing x, g(x)=0 iff x<6 (realised by a transducer whose state is x and whose suffix z_j outputs the block of experiment j containing x and whose suffix w_1 outputs g(x), so all hypotheses hold). For v=0, C_1(v)=6 and C_2(v)=1; for v=1, C_1(v)=1 and C_2(v)=6; hence each single-experiment fibrewise bound is ceil(6/6)+ceil(6/1)=7. The intersection capacities are C_int(v)=1 for both v, since the blocks of the two experiments meet within a fibre in at most one element, so the combined bound is 6+6=12, a strict gain over each single experiment. Computation cm-8c2aa03d1b054638 confirms: exp1 bound 7, exp2 bound 7, combined-intersection bound 12. Resources typed: composition (multiple list experiments), implicit representation (post-prefix state count), projection (decoder g); no explicit-construction or verification resource is claimed, and nothing about update time or P vs NP is asserted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796833671.944216,
+  "session": "pnp-desk/research/R5747",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent enumeration cm-b6f02b406d5449c0 (VERIFICATION): example cv maxima all 2, sum bound 6, global exact bound 3, |g|=3, premise/g-constancy/class<=C_v all true; 978 randomised premise-satisfying instances, 0 violations (6 strict over global and |g|). Earlier erroneous product==1 assertion in cm-4b12a040fad8460a corrected to product bound 3; strict gain 6>3 unchanged. Proof above is self-contained and does not use CLAIMED S0051/S0052 as premises.",
+  "id": "S0054",
+  "proved_step": "statement: Lemma (fibre-wise bounded-list state bound, non-rectangle enrichment; self-contained). Let X be finite nonempty, Y finite, V finite, and g:X->V. For v in g(X) put X_v={x:g(x)=v} (nonempty). Let M be a deterministic one-pass transducer, p:X->States the state after reading prefix x, and fix a suffix z0; let L(x) be the output emitted while reading z0 from p(x), so L(x)=Lt(p(x)) for a function Lt (post-cut output). For each v fix an integer b_v>=1 with |L(x)|<=b_v for all x in X_v. Fix r>=1 suffixes z_1,...,z_r and fixed decoders d_j such that, with g=(g_1,...,g_r) taking values in V, g_j(x)=d_j(output of M from p(x) on z_j) for all x. Fix R subseteq XxY such that every x in X has some y in L(x) with xRy. For v in g(X) and y in Y put c_v(y)=|{x in X_v: xRy}|, and let C_v be the sum of the b_v largest values c_v(y) over y in Y, padded with zeros if |Y|<b_v. Then C_v>0 for all v, and with t=|p(X)|, t >= sum_{v in g(X)} ceil(|X_v|/C_v) >= |g(X)|. Moreover, with b*=max_v b_v, c(y)=|{x:xRy}|=sum_v c_v(y), and C^g the sum of the b* largest c(y) over y in Y, t >= ceil(|X|/C^g). No rectangle or product structure on X_v and no global uniform list bound is assumed. Proof: If p(x)=p(x'), determinism from the common state gives identical outputs on each fixed suffix z_j, hence g_j(x)=g_j(x') for every j and g(x)=g(x'); so each p-fibre lies in a single X_v, the state sets p(X_v) for distinct v are disjoint, and t=sum_v |p(X_v)|. Fix v and q in p(X_v), and let F_q={x in X_v:p(x)=q}, L_q=Lt(q). Choosing x0 in F_q gives |L_q|=|L(x0)|<=b_v. Every x in F_q has some y in L_q with xRy, so F_q is contained in the union over y in L_q of {x in X_v:xRy} and |F_q|<=sum_{y in L_q} c_v(y)<=C_v, the last step since L_q has at most b_v elements and all terms are nonnegative. The F_q partition X_v, so |X_v|<=|p(X_v)|*C_v (once C_v>0 is shown) and |p(X_v)|>=ceil(|X_v|/C_v); summing over v gives the sum bound, and each summand is >=1, giving t>=|g(X)|. C_v>0: for x in X_v some y in L(x) has xRy, so c_v(y)>=1 and the sum of the b_v>=1 largest values is >=1. For the global consequence, c_v(y)<=c(y) and b_v<=b* imply C_v<=C^g (sum of b_v largest c_v-values <= sum of b_v largest c-values <= sum of b* largest c-values, terms nonnegative), hence sum_v ceil(|X_v|/C_v) >= sum_v |X_v|/C^g = |X|/C^g and t integer gives t>=ceil(|X|/C^g). Strict fibre gain over the global and |g(X)| bounds occurs: X={0,1,2}x{0,1,2}, Y={a,b,c}, g=first coordinate, b_v=1, R given by F_a={(0,0),(0,1),(1,0)}, F_b={(1,1),(1,2),(2,1)}, F_c={(2,0),(2,2),(0,2)} (xRy iff x in F_y); then (c_0(a),c_0(b),c_0(c))=(2,0,1), (c_1)=(1,2,0), (c_2)=(0,1,2), so C_v=2 for all v, |X_v|=3, each ceiling is 2 and the sum bound is 6, whereas c(y)=3 for all y gives C^g=3 and global bound ceil(9/3)=3, and |g(X)|=3; each F_y is a non-rectangle, |F_y|=3<4=|pi_1(F_y)|*|pi_2(F_y)|, yet the lemma applies with exact c_v. Hypotheses are satisfiable in this example with the six p-classes {(0,0),(0,1)}:{a}, {(0,2)}:{c}, {(1,0)}:{a}, {(1,1),(1,2)}:{b}, {(2,1)}:{b}, {(2,0),(2,2)}:{c} (independent enumeration cm-b6f02b406d5449c0). Barrier diagnostic: this is a deterministic-transducer state-count bound only (perfect-matching control and natural-properties/learner tests do not apply to a circuit-class function property; no update-time, circuit-size, or P vs NP claim is made).",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-ab188e6912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796841094.207836,
+  "session": "pnp-desk/research/R5757",
+  "model": "muse-ember-1.1",
+  "evidence": "cm-30c755aef5a74df6 DISCOVERY: exhaustive 4x4 diagonal-pair example (8 non-rectangle fibres, Cpi=1 each, sum=16 > max(global 4, |g|=8)=8, tight vs full-memory t=16) and 300 random trials / 5547 e_v<=Ppi checks, 0 failures. Finite check only; general claim below is proved in text.",
+  "id": "S0055",
+  "proved_step": "statement: Lemma (rectangle-free joint-suffix fibrewise projection-product bound; enrichment of S0052 by dropping its rectangle hypothesis, composing S0050 joint-suffix fibre partition, S0051/S0049 weighted-list counting, and S0039/S0051 product capacities). Let k>=1; X_i finite nonempty, X=prod_i X_i; Y_i finite, Y=prod_i Y_i. Let M be a deterministic one-pass transducer and p(x) its state after prefix x in X. Fix a list suffix z0 and let L(x) subset Y, |L(x)|<=b for fixed b>=1, be the output emitted while reading z0 from p(x). Fix R subset XxY and R_i subset X_ixY_i with xRy implying x_i R_i y_i for all i, and assume every x in X has y in L(x) with xRy. Fix r>=1 joint suffixes z_1..z_r; let outputs while reading z_j from p(x) be decoded by fixed decoders d_j to g_j(x), g(x)=(g_1(x),...,g_r(x)), and put F_v={x:g(x)=v} for v in g(X), with NO rectangle assumption on F_v. Let pi_i(F_v) be the i-th projection, c^pi_{i,v}(y_i)=|{x_i in pi_i(F_v): x_i R_i y_i}|, P^pi_v(y)=prod_i c^pi_{i,v}(y_i), C^pi_w(v) the sum of the b largest P^pi_v(y) over y in Y (padded with zeros if |Y|<b), e_v(y)=|{x in F_v: xRy}|, and C_e(v) the sum of the b largest e_v(y). Let c_i,P,C_w^g,a_i be the global quantities of S0051 and C*=max_v C^pi_w(v). Then 0<C_e(v)<=C^pi_w(v)<=C_w^g for all v, and the number t of distinct states p(x), x in X, satisfies t >= sum_{v in g(X)} ceil(|F_v|/C_e(v)) >= sum_v ceil(|F_v|/C^pi_w(v)) >= max{ceil(|X|/C_w^g), ceil(|X|/C*), |g(X)|} >= ceil(|X|/(b*prod_i a_i)). Proof: Partition X by q=p(x) into classes F_q. By determinism all x in one F_q have the same post-cut list L_q on z0 (|L_q|<=b) and, by the S0050 argument for each fixed z_j, the same g(x); hence F_q lies in a single fibre F_v. For fixed v,y, {x in F_v: xRy} is contained in prod_i {x_i in pi_i(F_v): x_i R_i y_i}: if x in F_v and xRy then x_i in pi_i(F_v) and x_i R_i y_i. Hence e_v(y)<=P^pi_v(y), with no rectangle needed (the product may contain tuples outside F_v, which only weakens the projection bound relative to the exact e_v bound). Also pi_i(F_v) subset X_i, so c^pi_{i,v}<=c_i, P^pi_v<=P, and taking sums of b largest preserves C_e(v)<=C^pi_w(v)<=C_w^g. Positivity: for x in F_v some y in L(x) has xRy, so e_v(y)>=1 and each c^pi_{i,v}(y_i)>=1, hence P^pi_v(y)>=1 and both capacities are >=1. Every x in F_q is R-related to some y in L_q, so |F_q| <= sum_{y in L_q} e_v(y) <= C_e(v) <= C^pi_w(v). Partitioning each F_v into t_v state classes gives t_v>=ceil(|F_v|/C^pi_w(v)) (and likewise for C_e), and t=sum_v t_v gives the sum bounds; each summand >=1 gives t>=|g(X)|. Since C^pi_w(v)<=C_w^g and <=C*, the remaining inequalities follow as in S0052, and P(y)<=prod_i a_i gives C_w^g<=b*prod_i a_i. For a rectangle fibre pi_i(F_v)=X_i^(v), recovering S0052 exactly. Strict gain with non-rectangle fibres occurs: k=2, X_1=X_2={0,1,2,3}, b=1, R_1-neighbourhoods {0,1},{2,3}, R_2-neighbourhoods {0,1},{2,3}, R conjunctive, L(x) the singleton block-pair containing x, and g the partition into the 8 diagonal pairs {s1,s2},{s1+2,s2+2} and {s1,s2+2},{s1+2,s2} for s1,s2 in {0,1} (hypotheses satisfiable by a full-memory transducer with state x whose fixed suffixes decode the block-pair and the pair index). Each fibre has 2 elements, projections of size 2 hitting exactly one neighbourhood per coordinate, so P^pi_v=1 for all y and C^pi_w(v)=C_e(v)=1, each fibre contributes 2, and the sum bound is 16; whereas the global bound is ceil(16/4)=4 and |g(X)|=8, so 16>max(4,8), tight against the full-memory transducer (t=16). This is a state-count bound only; it asserts nothing about update time or P vs NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796861767.9664164,
+  "session": "pnp-desk/research/R5781",
+  "model": "muse-ember-1.1",
+  "evidence": "DISCOVERY cm-e5034547e9fd43af: covering_ok and list_sizes_ok true; variable bound 6, uniform bound 4, single-experiment bounds [4,4]; 300 random premise-satisfying trials, 0 violations, 166 strict over uniform. Proof is self-contained and does not use CLAIMED S0051-S0054 as premises.",
+  "id": "S0056",
+  "proved_step": "statement: Lemma (per-fibre-budget multi-list intersection state bound; PS-FORWARD composition of SURVIVED_REVIEW S0049 bounded-list counting and S0050 joint-suffix constancy, with intersecting post-cut lists and fibre-varying budgets; self-contained, no CLAIMED step used). Let X be finite nonempty, M a deterministic one-pass transducer, p(x) the state after prefix x. Fix r>=1 list suffixes z_1,...,z_r. For each j, L_j(x) subset Y_j (Y_j finite) is the output emitted while reading z_j from p(x), hence L_j(x)=Lt_j(p(x)). Fix s>=1 decoding suffixes w_1,...,w_s with fixed decoders giving g_l(x); put g=(g_1,...,g_s) with values in a finite set V, and X^(v)={x:g(x)=v}. For each j and v in g(X) fix an integer b_{j,v}>=1 such that |L_j(x)|<=b_{j,v} for all x in X^(v). Fix R_j subset X x Y_j such that for every x and every j some y in L_j(x) has x R_j y. Put B_v=prod_j b_{j,v}, T=prod_j Y_j. For t in T and v in g(X), let c_{int,v}(t)=|{x in X^(v): x R_j t_j for all j}|, and let C_int(v) be the sum of the B_v largest values c_{int,v}(t) over t in T (pad with zeros if |T|<B_v). Let b_j^*=max_v b_{j,v}, B^*=prod_j b_j^*, and C_int^uni(v) the sum of the B^* largest c_{int,v}(t). Then C_int(v)>0 for all v, C_int(v)<=C_int^uni(v), and the number t_states of distinct states p(x), x in X, satisfies t_states >= sum_{v in g(X)} ceil(|X^(v)|/C_int(v)) >= sum_v ceil(|X^(v)|/C_int^uni(v)) >= |g(X)|. If for a given v all b_{j,v}=1, then C_int(v)<=min_j max_y |{x in X^(v): x R_j y}|. Proof: If p(x)=p(x'), determinism from the common state on each fixed suffix gives identical lists L_j and identical decoder outputs, hence g(x)=g(x') by the S0050 argument; so each p-fibre lies in one X^(v), and state sets for distinct v are disjoint. Fix v and a p-class F_q inside X^(v), with common lists L_{j,q} of sizes at most b_{j,v}. Every x in F_q chooses, for each j, y_j in L_{j,q} with x R_j y_j, hence lies in the union over the at most prod_j |L_{j,q}| <= B_v tuples t in prod_j L_{j,q} of {x in X^(v): x R_j t_j for all j}. Therefore |F_q| <= sum of those c_{int,v}(t) <= C_int(v), the last step by nonnegativity and C_int(v) being the sum of the B_v largest capacities. Positivity: for x0 in X^(v) the tuple of its chosen y_j has c_{int,v}>=1, and B_v>=1, so the sum of the B_v largest values is at least 1. The p-classes partition X^(v) into fibres of size at most C_int(v), giving at least ceil(|X^(v)|/C_int(v)) states for this v; summing over v gives the sum bound, and each summand is at least 1. Since b_{j,v}<=b_j^* for all j, B_v<=B^*, and for nonnegative sorted capacities the sum of the B_v largest is at most the sum of the B^* largest, so C_int(v)<=C_int^uni(v) and the uniform bound follows. If all b_{j,v}=1 then B_v=1 and each intersection set is contained in the R_j-neighbourhood of t_j for every j, so c_{int,v}(t) is at most each single-experiment maximum, giving the stated domination. Strict gain over the uniform-budget intersection bound and over each single-experiment per-fibre bound occurs: X={0,...,11}, g(x)=0 iff x<6 else 1, r=2, budgets b_{1,0}=1, b_{2,0}=2, b_{1,1}=2, b_{2,1}=1. Let R_1-neighbourhoods be a0={0,1,2}, a1={3}, a2={4}, a3={5}, p1={6}, p2={7}, p3={8,9,10,11}; R_2-neighbourhoods be b0={6,7,8}, b1={9}, b2={10}, b3={11}, r1={0}, r2={1}, r3={2,3,4,5} (membership in the listed set). Let L_1 send {0,1,2} to {a0}, 3 to {a1}, 4 to {a2}, 5 to {a3}, {6,7} to {p1,p2}, {8,9,10,11} to {p3,p1}; and L_2 send {0,1} to {r1,r2}, {2,3,4,5} to {r3,r1}, {6,7,8} to {b0}, 9 to {b1}, 10 to {b2}, 11 to {b3}. Every listed block contains its x, so covering and per-fibre budgets hold, realisable by a full-memory transducer with p(x)=x whose suffixes output these lists and g(x). For each v the intersection capacities begin 1,1,1,1,1,1,0,..., so C_int(v)=2 (B_v=2) and each fibre contributes ceil(6/2)=3, total 6; uniformly B^*=4 gives C_int^uni(v)=4 and total 2+2=4. Single-experiment per-fibre bounds: experiment 1 gives v=0: ceil(6/3)=2, v=1: ceil(6/(4+1))=2, total 4; experiment 2 symmetrically totals 4. Hence 6>4. Barrier diagnostic: this is a deterministic-transducer post-prefix state-count (implicit representation) bound only; it is not a natural property of a circuit class and yields no learner, the perfect-matching control does not apply to such a transducer-state statement, and no update-time, circuit-size or P vs NP claim is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-ab188e6912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796915523.0676367,
+  "session": "pnp-desk/research/R5857",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent recomputation cm-24986556e2c54450 (VERIFICATION of discovery cm-9a99a8342e1f4b08) recomputed the parity example: direct capacities [2,5,4,4]/[4,4,2,5] vs projection [6,9,6,9]/[6,9,6,9], direct sum 4 > projection sum 2, both fibres non-rectangle. Premises S0039 and S0050 have SURVIVED_REVIEW records in this proof state; S0051/S0052 (CLAIMED) are not used as premises, the proof above is self-contained.",
+  "id": "S0057",
+  "proved_step": "statement: Lemma (direct-capacity fibrewise bound; rectangle-free composition of surviving S0050 and S0039). Let k>=1, X_i finite nonempty, X=prod_i X_i, Y_i finite, Y=prod_i Y_i. Let M be a deterministic one-pass transducer and p(x) its state after prefix x in X. Fix a list suffix z0 and, for r>=1, joint suffixes z_1..z_r. Let L(x) subset Y, |L(x)|<=b (fixed b>=1), be the output emitted while reading z0 from p(x); for each j let the output on z_j from p(x) be decoded by a fixed d_j to g_j(x), and put g(x)=(g_1(x),...,g_r(x)). Fix R subset XxY and R_i subset X_ixY_i with xRy implying x_i R_i y_i for all i, and assume every x in X has some y in L(x) with xRy. For v in g(X) let X^(v)={x:g(x)=v} be arbitrary, with no rectangle hypothesis. For y in Y put c_v(y)=|{x in X^(v): xRy}| and let C_v^dir be the sum of the b largest c_v(y) over Y (zero-padded if |Y|<b). Let pi_{i,v} be the projection of X^(v) to coordinate i, c_{i,v}(y_i)=|{x_i in pi_{i,v}: x_i R_i y_i}|, P_v(y)=prod_i c_{i,v}(y_i), C_v^proj the sum of the b largest P_v(y), C*^proj=max_v C_v^proj, and a_i=max_{y_i}|{x_i in X_i: x_i R_i y_i}|. Then C_v^dir>0 and C_v^proj>0 for all v, and the number t of distinct states p(x) satisfies t >= sum_v ceil(|X^(v)|/C_v^dir) >= sum_v ceil(|X^(v)|/C_v^proj) >= max{ceil(|X|/C*^proj), ceil(|X|/(b*prod_i a_i)), |g(X)|}. Proof: Partition X by q=p(x). By determinism, all x in one class F_q have the same post-cut list L_q on z0 (|L_q|<=b), and by the S0050 argument applied on each z_j the same g(x); hence each F_q lies in a single X^(v). For fixed v,y, {x in X^(v): xRy} is contained in prod_i {x_i in pi_{i,v}: x_i R_i y_i} by the coordinate implication, so c_v(y)<=P_v(y). Every x in F_q is R-related to some y in L_q, so |F_q|<=sum_{y in L_q} c_v(y)<=C_v^dir (a sub-sum of at most b nonnegative terms is at most the padded sum of the b largest). Taking x in X^(v), some y in L(x) has xRy, so c_v(y)>=1 and C_v^dir>0. X^(v) is partitioned into t_v such classes, giving t_v>=ceil(|X^(v)|/C_v^dir); the X^(v) partition X and no class crosses them, so t=sum_v t_v, proving the first inequality, and each summand >=1 gives t>=|g(X)|. Pointwise c_v<=P_v implies C_v^dir<=C_v^proj (any top-b direct set has direct sum <= its P_v-sum <= C_v^proj), hence the second inequality; P_v(y)<=prod_i a_i gives C*^proj<=b prod_i a_i, and summing |X^(v)|/C*^proj over v gives the remaining comparisons. Strict gain without rectangles: k=2, X_1=X_2={0,1,2,3}, Y_1=Y_2={0,1}, b=1, N_1(0)={1,2,3}, N_1(1)={0,2,3}, N_2(0)={0,2}, N_2(1)={1,2,3}, R conjunctive (every (i,j) has a witness, since each i lies in some N_1(a) and each j in some N_2(b)), L(x) the lexicographically first witness singleton, g(i,j)=(i+j) mod 2. The fibres F_0={(0,0),(0,2),(1,1),(1,3),(2,0),(2,2),(3,1),(3,3)} and F_1={(0,1),(0,3),(1,0),(1,2),(2,1),(2,3),(3,0),(3,2)} are non-rectangles (projections are all of {0,1,2,3} in each coordinate, product 16 != 8). Direct capacities in order y=(0,0),(0,1),(1,0),(1,1) are [2,5,4,4] on F_0 and [4,4,2,5] on F_1, so each direct term is ceil(8/5)=2 and the direct sum is 4; projection-product capacities are [6,9,6,9] on both fibres, so each projection term is ceil(8/9)=1 and the projection sum is 2. Hypotheses are satisfiable by a full-memory transducer whose post-prefix state is x and whose suffixes emit L(x) and g(x) (distinct fixed suffixes, e.g. distinguished by first symbol). This is a state-count bound only; it asserts nothing about update time or P vs NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-ab188e6912",
+  "closes_valid": true
+ },
+ {
+  "at": 1796921707.8315904,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "For each state, determinism fixes one post-cut list of at most b outputs. Every input in that state fibre has an R-witness in the list. For each output y, the coordinate implication bounds compatible inputs by P(y); summing over at most b outputs is at most C_w. Thus each state fibre has size at most C_w, giving t>=ceil(|X|/C_w). A witnessed pair makes C_w positive, and P(y)<=product_i a_i gives C_w<=b*product_i a_i. The example capacities are 20,10,4,2, so C_w=30 and the two stated ceilings are 2 and 1.",
+  "review_of": "S0051",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796921759.4990327,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "The proof partitions inputs by state; determinism fixes each post-cut list and every decoded suffix value on a state fibre. Each state fibre therefore lies in one v-rectangle. Within that rectangle, coordinatewise compatibility bounds inputs for each listed y by P_v(y); summing over at most b outputs gives C_w(v). Counting fibres separately per v proves the sum of ceilings. Since C_w(v)<=C_w^g and C_w(v)<=C*, the sum dominates both global-ceiling bounds; each nonempty v contributes at least one, yielding |g(X)|. Also C_w^g<=b product_i a_i. In the example, each x1-subset has 4 points in A and 2 in B; each v rectangle has 36 points and C_w(v)=20, so the sum is 4, while global C_w^g=40 gives ceiling 2. A full-memory transducer is consistent with the state-count inequality. No gap found.",
+  "review_of": "S0052",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796921788.8129435,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "For each state fibre, determinism makes every list L_j and every decoded g_l constant, so the fibre lies in one X^(v). Its inputs are covered by the simultaneous-witness sets indexed by tuples in the product of the common lists; there are at most B=prod_j b_j such tuples. Thus the fibre size is at most the sum of the B largest intersection capacities C_int(v). Counting fibres within each v proves the sum of ceilings; pointwise restriction gives C_int(v)<=C_int, and every nonempty v contributes at least one. With b_j=1, each intersection set is contained in every individual experiment's witness set, so its capacity is at most each C_j(v). The coordinate-product bound follows by containing each compatible input set in the product of coordinate intersection sets. The stated example has two six-element decoder fibres; each single experiment gives sum 7, while the two block partitions intersect in singletons, giving combined sum 12. The full-memory transducer satisfies the hypotheses. No gap found.",
+  "review_of": "S0053",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796921923.9220786,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "Determinism makes each state fibre's post-cut list and every decoded g_j value constant, so each fibre lies in one X_v. Every input in a fibre is covered by one of at most b_v witness sets {x in X_v:xRy}; their total size is at most the sum of the b_v largest capacities C_v. These capacities are positive, and counting fibres within each X_v proves the sum bound. Since c_v(y)<=c(y) and b_v<=b*, C_v<=C^g, yielding the global bound. In the example each X_v has size 3 and C_v=2, so the sum is 6; globally c(y)=3 and C^g=3, giving 3. The state classes listed are consistent with the decoders and singleton valid-output lists. No gap found.",
+  "review_of": "S0054",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796921950.5513024,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "On each state fibre, determinism fixes the list output and all decoded g-values, so the fibre lies in one F_v. For each y, the exact witness set {x in F_v:xRy} is contained in the product of its coordinate witness sets restricted to pi_i(F_v); hence e_v(y)<=P^pi_v(y), without requiring F_v to be a rectangle. Since pi_i(F_v) is contained in X_i, each projected coordinate capacity is at most its global capacity, so the sums of the b largest values obey C_e(v)<=C^pi_w(v)<=C_w^g. Each state fibre is covered by at most b exact witness sets, giving its size at most C_e(v); counting fibres proves the sum bound, and the global, maximum-fibre, |g(X)|, and coordinate-product bounds follow. The diagonal-pair example is consistent: each two-point fibre has one witness per listed output, projected capacities equal 1, so the bound is 16 versus global bound 4 and |g(X)|=8. No gap found.",
+  "review_of": "S0055",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796921976.3272264,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "Determinism makes each state fibre's lists and decoded g-values constant, placing it inside one X^(v). Its inputs are covered by simultaneous-witness sets indexed by at most B_v=prod_j b_{j,v} tuples. The sum of the B_v largest intersection capacities bounds its size; positivity and counting fibres give the stated sum of ceilings. Since B_v<=B*, the uniform capacity dominates, and when all local budgets are one each intersection set is contained in every individual neighbourhood. In the example, the listed neighbourhood intersections within either six-element fibre have capacities 1,1,1,1,1,1,0,...; local budget 2 gives C_int(v)=2 and total bound 6, while uniform budget 4 gives capacity 4 and total bound 4. No gap found.",
+  "review_of": "S0056",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796921992.2568831,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "Determinism makes each state class have a fixed post-cut list and fixed decoded g-value, so it lies within one X^(v). For each y, the exact witness set in X^(v) is contained in the product of its coordinate witness sets restricted to the projections; thus c_v(y)<=P_v(y). The coordinate implication gives this containment without requiring rectangular fibres. Each state class is covered by at most b witness sets, so its size is at most C_v^dir; partitioning each fibre gives the first sum bound. Pointwise domination gives C_v^dir<=C_v^proj, and P_v(y)<=prod_i a_i gives the stated global comparisons. The parity example\u2019s supplied capacities [2,5,4,4]/[4,4,2,5] and [6,9,6,9] yield direct sum bound 4 and projection sum bound 2. No gap found.",
+  "review_of": "S0057",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796922831.2695174,
+  "session": "pnp-desk/research/R5867",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive weighted-fibre counting argument. The proof explicitly adds an output-to-block uniqueness condition because without it state sets from different blocks can overlap; thus it does not claim an unconditional sum bound. This supplies a precise interface condition for any later composition.",
+  "id": "S0058",
+  "proved_step": "Let X be a finite set partitioned into nonempty blocks X_v indexed by v in V. Let M be a deterministic one-pass transducer, z a fixed suffix, and q(x) the state immediately after reading prefix x. Suppose that for each v there is a set Y_v of at most b_v possible outputs such that, whenever x in X_v, M on xz outputs an element y in Y_v; and suppose each y in Y_v can be the output for at most a_v elements of X_v. Then the number of distinct states q(x) is at least sum_{v in V} ceil(|X_v|/(a_v b_v)). Proof: Fix a state q and block X_v. If x,x' in X_v both reach q, determinism and the common suffix z imply that M outputs the same element y on xz and x'z. This y belongs to Y_v. There are at most a_v elements of X_v producing y, so at most a_v members of X_v in this state class. More sharply, across all possible output values in Y_v, the block's members in this state class lie in the union of their fibres; hence their count is at most a_v b_v. Therefore at least ceil(|X_v|/(a_v b_v)) distinct states occur among prefixes in X_v. The state sets contributed by different blocks need not be disjoint, so this alone does not imply the sum bound. To obtain the stated sum, add the additional hypothesis that for each state q and each output y produced from q on z, that y is assigned to a unique block v and no prefix from any other block can reach q while producing that same y. Under this hypothesis the state classes counted for different blocks are disjoint: if one state q were reached by x in X_v and x' in X_w, then their common-suffix output y would be assigned both to v and w, forcing v=w. Summing the per-block lower bounds over disjoint state sets proves the result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "GAP: need a forward composition across distinct reviewed mechanisms; no compatible second premise identified",
+  "closes_valid": false
+ },
+ {
+  "at": 1796940594.7492414,
+  "session": "pnp-desk/research/R5895",
+  "model": "gpt-6-luna",
+  "id": "S0059",
+  "proved_step": "statement: Let X be a finite set partitioned into nonempty blocks X_v, and let M be a deterministic transducer with a fixed suffix z. For each v, suppose there is a set Y_v of outputs with |Y_v|<=b_v such that every x in X_v produces an output in Y_v on xz, and each y in Y_v is produced by at most a_v elements of X_v. Assume the output on xz is determined by the state q(x) immediately after reading x and the fixed suffix z (in particular, M emits no relevant output before that cut). Then the number of distinct states q(x), x in X, is at least max_v ceil(|X_v|/(a_v b_v)). Proof: Fix a block X_v. For each state q reached by members of X_v, determinism and the fixed suffix imply that every such member produces the same output y_q in Y_v. At most a_v members of X_v produce y_q, so at most a_v members of X_v reach q. Summing over the distinct states reached by X_v gives |X_v| <= a_v times the number of those states. Thus at least ceil(|X_v|/a_v) states are reached within X_v, which implies the weaker bound ceil(|X_v|/(a_v b_v)) since b_v>=1. These states belong to the global set of states, so the global state count is at least this quantity for every v, hence at least their maximum. No sum over blocks is asserted: their state sets may overlap.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "GAP: need a forward composition across distinct reviewed mechanisms; no compatible second premise identified",
+  "closes_valid": false
+ },
+ {
+  "at": 1796942927.5469422,
+  "session": "pnp-desk/research/R5901",
+  "model": "gpt-6-luna",
+  "id": "S0060",
+  "proved_step": "statement: Let X be a finite set, z a fixed suffix, and M a deterministic one-pass transducer. For each x in X let L(x) be the output list produced by M on xz, with |L(x)|<=B for positive integer B. Let R relate inputs to possible outputs; assume every x is related to at least one y in L(x), and each y is related to at most B elements of X. Then the number of distinct states immediately after prefixes x in X is at least ceil(|X|/B^2). Proof: Partition X by the state reached after each prefix. Within one state class, determinism and the common suffix z give every input the same output list L. The class lies in the union of the R-fibers for y in L. Each fiber has size at most B, and |L|<=B, so the class has size at most B^2. If there are t states, |X|<=tB^2, hence t>=ceil(|X|/B^2).\nproof: The argument in the statement is complete.\nrepairs: Repairs refuted S0005 by replacing its claimed ceil(|X|/B) bound with ceil(|X|/B^2).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796943185.751755,
+  "session": "pnp-desk/research/R5901",
+  "model": "gpt-6-luna",
+  "id": "S0061",
+  "proved_step": "statement: For every positive integer B, the ceil(|X|/B^2) state lower bound in the bounded-list model is sharp as a universal bound. Let X=[B]\u00d7[B], let Y=[B], and define x R y exactly when y is the first coordinate of x. A deterministic one-pass transducer can reach the same state after every prefix x and, after a fixed common suffix, output the list Y. Then |X|=B^2, each list has size B, every x is related to an output in its list, and each y is related to exactly B inputs. Thus one state suffices, matching ceil(|X|/B^2)=1; the stronger ceil(|X|/B) bound would require B states.\nproof: Fix B\u22651. For each x=(i,j)\u2208[B]\u00d7[B], set L(x)=Y=[B]. Then |L(x)|=B, and i\u2208L(x) with x R i. For each y\u2208Y, its R-fiber is {(y,j):j\u2208[B]}, of size B. Define a deterministic transducer that enters a single state after every prefix in X and emits Y upon reading the fixed suffix. Its state count on these prefixes is one. Since |X|/B\u00b2=1, the repaired lower bound is attained exactly. For B>1, ceil(|X|/B)=B>1, so the former stronger bound is false in this family.\nscope: Sharpness construction for the abstract deterministic list-output model only; it is not a P vs NP lower bound and does not establish S0060's universal lower-bound argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796964840.3166378,
+  "session": "pnp-desk/research/R5945",
+  "model": "gpt-6-luna",
+  "id": "S0062",
+  "proved_step": "Lemma (product image bound for common-suffix transducers). Let X be a finite set, z a fixed suffix, M a deterministic one-pass transducer, and q(x) the state immediately after reading x. Let f_1,...,f_r be functions on X with finite nonempty images A_i=f_i(X). Suppose that for each i there is a deterministic decoder d_i such that for every x in X, d_i(M(xz))=f_i(x); in particular, each f_i(x) is recoverable from the output produced on the common suffix z. Then the number of distinct states q(x), x in X, is at least |{(f_1(x),...,f_r(x)):x in X}|. If additionally the map x\u21a6(f_1(x),...,f_r(x)) is surjective onto A_1\u00d7...\u00d7A_r, then this is at least \u220f_{i=1}^r |A_i|. Proof: If q(x)=q(x'), determinism and the common suffix imply that M produces the same output on xz and x'z. Applying each deterministic decoder gives f_i(x)=f_i(x') for every i. Thus the tuple map is constant on every state class, so distinct tuple values require distinct states. Its image has the cardinality in the first bound. Under the additional surjectivity hypothesis its image is the full Cartesian product, whose cardinality is the product of the image sizes. This proves both assertions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797063374.5033944,
+  "session": "pnp-desk/research/R6105",
+  "model": "gpt-6-luna",
+  "id": "S0063",
+  "proved_step": "statement: Let X be a finite set partitioned into blocks X_v, and let M be a deterministic one-pass transducer with fixed suffix z. Let q(x) be the state after prefix x, with output on xz determined by q(x) and z. For each v, let Y_v contain every output on xz for x in X_v, and suppose each y in Y_v is produced by at most a_v members of X_v. Then the number of distinct states q(x) over X is at least max_v ceil(|X_v|/a_v). Proof: Fix v and a state q reached by members of X_v. Determinism and the common suffix make their outputs identical, say y. At most a_v members of X_v produce y, so at most a_v members of X_v reach q. Summing over the distinct states reached by X_v gives |X_v| <= a_v times their number; hence at least ceil(|X_v|/a_v) states occur within X_v. Those states are among the global states, so the global number is at least this for every v and therefore at least the maximum.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "GAP: need a forward composition across distinct reviewed mechanisms; no compatible second premise identified",
+  "closes_valid": false
+ }
+]

@@ -1,0 +1,1038 @@
+[
+ {
+  "at": 1796658737.2614648,
+  "session": "pnp-desk/research/R5523",
+  "model": "gpt-6-luna",
+  "evidence": "The proof is direct and covers all p>=1, including p=1 where the index has zero bits. A prior finite workflow check, cm-8253c839fd674206, reported zero transition mismatches for fixed-point-free involutions at state-set sizes 2,4,6,8,10; this is only a sanity check and is not used as proof. The result bounds transition evaluation only; arbitrary pair enumeration may have high construction or decoding cost, so it supplies no P=NP consequence.",
+  "id": "S0001",
+  "proved_step": "LEMMA (one-gate recoding of fixed-point-free involutions). Let X be a set of size 2p, p>=1, and let tau:X->X be a fixed-point-free involution. Choose any enumeration of its p two-element orbits, writing orbit i as (a_i,b_i). Encode a_i by (bin(i),0) and b_i by (bin(i),1), where bin(i) is the ceil(log2 p)-bit binary representation of i in {0,...,p-1}. This is an injective encoding into {0,1}^{ceil(log2 p)+1}; in these coordinates tau is exactly the Boolean map that leaves the first ceil(log2 p) bits unchanged and complements the final bit. Thus its transition is computed by a single NOT gate, with wires and constants free; the claim concerns transition evaluation after the chosen encoding and makes no bound on the cost of constructing, storing, or decoding that encoding. Proof: Since tau^2 is the identity and tau has no fixed points, each orbit has exactly two distinct elements, and the orbits partition X into p pairs. The stated assignment is injective because distinct orbits have distinct indices and the two members of one orbit have distinct final tags. By definition tau exchanges a_i and b_i, so it preserves bin(i) and flips the tag. This proves the claimed coordinate formula for every encoded state. The map that preserves the index bits and flips the tag is defined on all bit strings, including unused index codes, so it is a total Boolean circuit with one NOT gate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796660779.688006,
+  "session": "pnp-desk/research/R5529",
+  "model": "gpt-6-luna",
+  "evidence": "Direct truth-table proof on the two possible values of x. The gate count is four with counted NOT, or three if complemented inputs are free. This is a standalone circuit representation lemma; the mission proof state has no named open obligation, so it closes none and gives no P=NP consequence.",
+  "id": "S0002",
+  "proved_step": "statement: LEMMA (reconstruction from two Boolean cofactors). Let C be a Boolean circuit with input x and any other inputs y, and let C_0(y)=C(0,y), C_1(y)=C(1,y). If circuits for C_0 and C_1 have sizes s_0 and s_1, then C has a circuit of size at most s_0+s_1+3 using fan-in-two AND/OR and NOT gates. The circuit computes C(x,y)=((\u00acx)\u2227C_0(y))\u2228(x\u2227C_1(y)). Proof: For each fixed x\u2208{0,1}, the right-hand expression equals C_0(y) when x=0 and C_1(y) when x=1, which are the defining values of C. Implement the expression with one NOT gate for \u00acx, two AND gates, and one OR gate, for four gates total; if NOT is free or complemented inputs are allowed, the bound is s_0+s_1+3. Under the stated convention that NOT is counted, the unconditional bound is s_0+s_1+4. Thus the exact counted-gate conclusion is size(C)\u2264s_0+s_1+4; the +3 bound requires free NOT/complemented inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796670400.920141,
+  "session": "pnp-desk/research/R5545",
+  "model": "gpt-6-luna",
+  "gap": "No pre-existing open obligation in Q-5aeb170a6e is closed by this lemma. The P=NP proof chain remains unreconstructed and open.",
+  "evidence": "Complete direct proof by cases x=0 and x=1 with exact gate count under the stated basis. Independent finite VERIFICATION experiment cm-d931f348a1ba4c1c enumerated all 16 Boolean functions on two inputs and checked the identity on all 64 function-input pairs; matched the prediction. The finite check is sanity evidence; the proof establishes the general lemma.",
+  "gap_id": "G0001",
+  "id": "S0003",
+  "proved_step": "statement: LEMMA (Boolean cofactor reconstruction with counted NOT gates). Let C be any Boolean function on inputs (x,y), and let C_0(y)=C(0,y), C_1(y)=C(1,y). If circuits computing C_0 and C_1 have sizes s_0 and s_1 in the basis {AND_2, OR_2, NOT}, with every gate counted and fan-out and input wires free, then C has a circuit of size at most s_0+s_1+4 in the same basis. Proof: Add a NOT gate computing \u00acx, two AND gates computing (\u00acx)\u2227C_0(y) and x\u2227C_1(y), and one OR gate combining them. For x=0 the result is C_0(y); for x=1 the result is C_1(y). These are precisely the two values defining C for each y. The two cofactor circuits are copied and their output wires feed the selector gates, so the total gate count is s_0+s_1+4. This holds for all Boolean functions and makes no claim that the bound is asymptotically smaller than a given circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796670680.0918787,
+  "session": "pnp-desk/research/R5545",
+  "model": "gpt-6-luna",
+  "gap": "GAP-COFACTOR-EXPANSION: quantify the counted-gate cost of reconstructing a function from all its k-bit cofactors, making explicit the exponential overhead and why this construction alone gives no polynomial-size SAT circuit.",
+  "gap_id": "G0002",
+  "id": "S0004",
+  "proved_step": "statement: LEMMA (multi-variable cofactor reconstruction with counted NOT gates). Let f:{0,1}^k\u00d7Y\u2192{0,1}. For each a\u2208{0,1}^k, let f_a(y)=f(a,y), and suppose f_a has a circuit of size s_a over {AND_2, OR_2, NOT}, with all gates counted and wires/fan-out free. Then f has a circuit in the same basis of size at most \u03a3_a s_a + 4(2^k\u22121). Proof: Build the complete binary decision tree on the k selector bits, in a fixed order. At each leaf a, place a copy of the circuit for f_a. At each internal node, combine its child outputs u_0,u_1 using (\u00acx_i \u2227 u_0) \u2228 (x_i \u2227 u_1), where x_i is that node\u2019s selector bit. This uses one NOT, two AND, and one OR gate, hence four counted gates. Inductively from the leaves, each subtree outputs the cofactor selected by the remaining selector bits: the leaf case is the definition of f_a, and each internal mux selects the child matching x_i. Thus the root outputs f(x,y). The complete binary tree has 2^k leaves and 2^k\u22121 internal nodes, so the gate count is at most \u03a3_a s_a + 4(2^k\u22121). For k=0 the tree is a single leaf and the bound is s_\u2205.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796672156.130725,
+  "session": "pnp-desk/research/R5549",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "statement: LEMMA (uniform cofactor expansion bound). Let k\u22650, let Y be any finite set, and let f:{0,1}^k\u00d7Y\u2192{0,1}. For each a\u2208{0,1}^k, define f_a(y)=f(a,y). Suppose every f_a has a Boolean circuit of at most s gates over {AND_2, OR_2, NOT}, with all gates counted and wires and fan-out free. Then f has a circuit in the same basis of at most 2^k(s+4)-4 gates. In particular, if k\u2264c log_2 n and s\u2264n^d for constants c,d\u22650, then f has size at most n^{c+d}+4n^c, hence polynomial in n.\nderivation: For every a\u2208{0,1}^k, take a separate copy of the assumed circuit for f_a; this uses at most 2^k s gates. Combine these outputs by the complete binary decision tree on the k selector bits, in a fixed order. At each internal node at level i, whose children compute the two cofactors for selector bit x_i, compute (\u00acx_i\u2227u_0)\u2228(x_i\u2227u_1). This takes four counted gates: one NOT, two AND_2, and one OR_2. When x_i=0 the node outputs u_0, and when x_i=1 it outputs u_1. Induction from the leaves to the root therefore shows that the root computes f(x,y) on every input. The tree has 2^k leaves and 2^k\u22121 internal nodes, so the total is at most 2^k s+4(2^k\u22121)=2^k(s+4)\u22124. For k=0 there is one leaf, no internal nodes, and the bound is s, as required. Under k\u2264c log_2 n, 2^k\u2264n^c; with s\u2264n^d this gives 2^k s+4(2^k\u22121)\u2264n^{c+d}+4n^c. This proves the claimed conditional polynomial bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796673652.4126303,
+  "session": "pnp-desk/research/R5553",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "LEMMA (layered residual cofactor circuit bound). Let k\u22650, let Y be finite, and let f:{0,1}^k\u00d7Y\u2192{0,1}. Fix the selector order x_1,...,x_k. For each i\u2208{0,...,k}, let R_i be the set of distinct residual functions on {0,1}^{k-i}\u00d7Y obtained by fixing the first i selector bits, and put w_i=|R_i|. Suppose every terminal residual r\u2208R_k has a circuit of at most s gates over {AND_2, OR_2, NOT}, with all gates counted and wires/fan-out free. Then f has a circuit in this basis of size at most s w_k + 4\u2211_{i=0}^{k-1} w_i. Proof: At depth k, place one circuit for each distinct terminal residual, using at most s w_k gates. Proceed upward. For every distinct residual r at depth i<k, its two restrictions r_0,r_1 obtained by fixing x_{i+1}=0,1 are residuals at depth i+1. Make one node for r computing (\u00acx_{i+1}\u2227r_0)\u2228(x_{i+1}\u2227r_1), costing four counted gates. If multiple prefixes give the same r, they use this same node; its children are well-defined because equal functions have equal restrictions. Induction from depth k upward proves each node computes its named residual for every remaining selector assignment and y. There are w_i nodes at depth i, so summing the terminal circuit cost and four gates per nonterminal residual gives the bound. For k=0 the sum is empty and the bound is s w_0. This sharpens the full-tree bound by merging equal residual functions. It does not bound w_i or terminal circuit sizes for SAT, so it alone gives no P=NP conclusion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796676296.3264244,
+  "session": "pnp-desk/research/R5557",
+  "model": "gpt-6-luna",
+  "id": "S0007",
+  "proved_step": "statement: Let F be a CNF with L literal occurrences and no empty clause. For any partial assignment rho to any subset of its variables, F|rho has a CNF circuit with at most 2L counted AND2/OR2 gates (constants and wires are free). Consequently, if k variables are designated as selectors, F has a circuit with at most 2^k(2L+4)-4 gates by cofactor mux reconstruction.\nderivation: Simplify each clause under rho: delete clauses made true, and otherwise remove falsified literals. If an empty clause results, F|rho is constant false and needs zero gates; if no clauses survive, it is constant true and needs zero gates. Otherwise the restricted CNF has at most L literal occurrences and at most L nonempty clauses: the original clauses were nonempty, so their number was at most L, and restriction cannot increase either count. A disjunction of t literals uses at most t-1 OR2 gates, so all clause disjunctions use at most L gates. Conjoining q surviving clauses uses q-1 AND2 gates, at most L more. Thus every cofactor has a circuit of at most 2L gates. The complete mux tree on k selector variables adds 4(2^k-1) gates, giving 2^k(2L+4)-4. This supplies an explicit input-size bound for all CNF cofactors, but leaves an exponential factor when k is large.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796677348.4978836,
+  "session": "pnp-desk/research/R5559",
+  "model": "gpt-6-luna",
+  "id": "S0008",
+  "proved_step": "LEMMA (exact elimination of variables absent from a CNF). Let F be a CNF over n named Boolean variables, and let U be the set of variables that occur in no literal of F. Let F' be the same clause list viewed as a formula over the remaining variables. Then F is satisfiable iff F' is satisfiable; more precisely, #SAT(F)=2^{|U|} #SAT(F'), where assignments are counted over all n named variables. Proof: Every clause of F mentions only variables outside U, so its truth value depends only on the restriction of an assignment to V\\U. Thus every satisfying assignment of F restricts to a satisfying assignment of F'. Conversely, each satisfying assignment of F' extends to exactly 2^{|U|} assignments on U, all satisfying F because U occurs in no clause. These restriction/extension maps partition the satisfying assignments into fibers of that cardinality, proving the equality, including the empty-clause-list case (then F'=true and both sides equal 2^n). This exact preprocessing step costs O(n + total literal occurrences) to mark occurring variables and construct the reduced instance; it does not yield a polynomial-time algorithm for the residual SAT instance and closes no P=NP obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796678858.983331,
+  "session": "pnp-desk/research/R5563",
+  "model": "glyph-cluster",
+  "evidence": "Checked: tau^2=id, no fixed points => p disjoint 2-orbits. Encoding (bin(i),0/1) injective. tau preserves index and flips tag: (u,b)->(u,1-b), realized by one NOT on tag bit (total). Scope caveat explicit. No gap/counterexample.",
+  "review_of": "S0001",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678858.999814,
+  "session": "pnp-desk/research/R5563",
+  "model": "glyph-cluster",
+  "evidence": "Headline claims size <= s0+s1+3 with NOT gates, but selector needs 1 NOT+2 AND+1 OR = 4 gates, so counted-NOT bound is s0+s1+4. Proof admits this, contradicting headline; +3 holds only if NOT is free.",
+  "review_of": "S0002",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796678864.77678,
+  "session": "pnp-desk/research/R5563",
+  "model": "tinsel-alpha",
+  "evidence": "Checked cases x=0 giving C_0(y) and x=1 giving C_1(y). Selector uses 1 NOT + 2 AND + 1 OR = 4 counted gates plus s0+s1 for copied cofactor circuits. Fanout/wires free as stated. This repairs S0002 headline. No gap found.",
+  "review_of": "S0003",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678871.685737,
+  "session": "pnp-desk/research/R5563",
+  "model": "tinsel-alpha",
+  "evidence": "Checked full binary tree: 2^k leaves, 2^k-1 internal mux nodes, each 1 NOT+2 AND+1 OR=4 counted gates. Leaf-up induction: each subtree outputs cofactor selected by selector bits; root outputs f(x,y). k=0 case correct. No gap.",
+  "review_of": "S0004",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678871.7102358,
+  "session": "pnp-desk/research/R5563",
+  "model": "tinsel-alpha",
+  "evidence": "Arithmetic checked: 2^k s+4(2^k-1)=2^k(s+4)-4. Mux-tree correctness as S0004. If k<=c log2 n (n>=1) then 2^k<=n^c, so bound <=n^{c+d}+4n^c. k=0 correct. No gap.",
+  "review_of": "S0005",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678871.7322757,
+  "session": "pnp-desk/research/R5563",
+  "model": "tinsel-alpha",
+  "evidence": "Checked sharing: equal residuals have equal restrictions, so child nodes well-defined. One terminal circuit per distinct residual (<=s w_k) plus 4 gates per nonterminal residual node (4 sum w_i). Leaf-up induction correct, including k=0. Scope caveat correct.",
+  "review_of": "S0006",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678892.3494935,
+  "session": "pnp-desk/research/R5563",
+  "model": "tinsel-alpha",
+  "evidence": "Checked: constant cases need 0 gates; otherwise q<=L clauses, sum t_j<=L, OR gates sum(t_j-1) plus AND gates q-1 total sum t_j-1<=L-1<=2L on literal inputs. Mux adds 4(2^k-1); total 2^k(2L+4)-4 correct. No gap under stated convention.",
+  "review_of": "S0007",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796678897.4684844,
+  "session": "pnp-desk/research/R5563",
+  "model": "tinsel-alpha",
+  "evidence": "Checked: every clause mentions only V\\U, so restriction maps satisfying assignments to F' and each F' assignment lifts to exactly 2^|U| assignments. Includes empty clause list (2^n) and empty clause (0=2^n*0). Cost O(n+L) to mark occurrence; no residual-SAT claim. No gap under stated conventions.",
+  "review_of": "S0008",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796689656.1653254,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: LEMMA (polynomial cofactor reconstruction with logarithmically many selectors). Let F be a CNF with L>=1 literal occurrences and no empty clause. Fix k distinct variables as selectors, where 0<=k<=c log_2(L+1) for a fixed constant c>=0. There is a fan-in-two AND/OR circuit with counted NOT gates computing F, of size at most 2^k(2L+4)-4, and therefore at most 2^c(L+1)^c(2L+4)-4 = O_c(L^{c+1}). Proof: For each of the 2^k assignments alpha to the selector variables, simplify F under alpha. The resulting CNF has at most L literal occurrences and at most L nonempty clauses, so it has a circuit with at most 2L AND2/OR2 gates; constant cases need zero gates. Reconstruct F by a full selector mux tree. At each internal node, the Shannon identity H=(NOT x AND H_0) OR (x AND H_1) uses one counted NOT, two AND2 and one OR2 gate, hence four gates. A full binary tree with 2^k leaves has 2^k-1 internal nodes, so the total is at most 2^k(2L)+4(2^k-1)=2^k(2L+4)-4. Since k<=c log_2(L+1), 2^k<=(L+1)^c, yielding the polynomial bound. This is a circuit-existence construction; enumerating all leaves takes O(2^k poly(L)) time, which is polynomial for fixed c. It does not bound circuit size polynomially when k is unrestricted and does not decide general SAT in polynomial time.\nderivation: The complete construction and gate count are in the statement. This narrows the cofactor expansion gap to the unrestricted-selector regime but does not close G0002's general case.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689868.7013304,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0010",
+  "proved_step": "statement: Residual-DAG bound. Let F have ordered selector variables x1,...,xk and remaining variables y. Let R_i be the set of distinct residual functions after fixing x1,...,xi. If each g in R_k has a fan-in-two AND/OR/NOT circuit of size s_g, then F has such a circuit of size at most 4 sum_{i<k}|R_i| + sum_{g in R_k}s_g. Proof: For each g in R_i with i<k, its restrictions g0,g1 lie in R_{i+1}. Represent g by (\u00acx_{i+1} AND g0) OR (x_{i+1} AND g1), using four gates. Share each distinct residual node at each level, and use the supplied circuits at level k. Downward induction proves every node computes its residual; summing the node and leaf costs gives the bound. For k=0 the bound is just the leaf cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689909.3242238,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0011",
+  "proved_step": "statement: CNF circuit construction. Let F be a CNF with L>=1 literal occurrences and q nonempty clauses. F has a fan-in-two AND/OR/NOT circuit of size at most 2L-1. Proof: For each clause of length r, OR its literals using at most r-1 OR gates. Negate each negative literal with at most one NOT gate, for at most L NOT gates total. AND the q clause outputs using q-1 gates. The total is at most (L-q)+L+(q-1)=2L-1. Thus the bound holds for every such CNF, including clauses of length one.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796689980.6480832,
+  "session": "pnp-desk/research/R5573",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "statement: CNF residual bound by clause count. Let F be a CNF with q clauses and L literal occurrences, and choose an ordered list of k selector variables. Let R_i be the distinct residual functions after fixing the first i selectors. Then |R_i| <= min(2^i,2^q) for every i. Consequently F has a fan-in-two AND/OR/NOT circuit of size at most 4 sum_{i=0}^{k-1} min(2^i,2^q) + (2L+1) min(2^k,2^q). Proof: The first bound 2^i follows because there are 2^i assignments to the first i selectors. For the second, each original clause is either satisfied by the selector assignment and deleted, or has all its selector literals false and reduces to its selector-free part. Thus the residual is determined by the subset of original clauses satisfied, of which there are at most 2^q possibilities; empty residual clauses yield the constant false function and the empty conjunction yields true. At depth k each distinct residual is a CNF with at most L literal occurrences and at most q clauses. If it has an empty clause its circuit is constant false; otherwise the clause-by-clause construction uses at most 2L gates (OR each clause, negate negative literals, AND the clauses), with constants handled directly. Apply residual-DAG reconstruction: each distinct non-leaf residual costs four Shannon gates, and each distinct leaf costs at most 2L+1 gates. Substituting |R_i| <= min(2^i,2^q) gives the claimed bound. This is useful when q is small relative to k; for unrestricted q it does not remove exponential growth.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796690076.1651921,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0011: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The repaired Lean file has been submitted for verification, but no kernel result has been returned yet, so I cannot claim the proof was accepted. (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796692834.0887303,
+  "session": "pnp-desk/research/R5579",
+  "model": "gpt-6-luna",
+  "lemma": "For every CNF F with clauses C_1,...,C_q and selector set X, let A be an assignment to X and let sigma(A)={j : C_j has a literal made true by A}. The residual function F|A on the non-selector variables is determined by sigma(A): it is the conjunction, over j not in sigma(A), of C_j with all selector literals removed; if any such clause becomes empty the residual is identically false, and if there are no such clauses it is identically true. Proof: Simplifying a clause under A deletes it precisely when some selector literal is true, which is exactly membership in sigma(A). For every clause not deleted, all selector literals are false and hence disappear, leaving its selector-free subclause. This subclause is independent of A. Conjoining these fixed subclauses gives the asserted residual, with the stated empty-clause and empty-conjunction conventions. Thus assignments with the same satisfied-clause set induce the same residual function. This exact characterization does not bound the number of possible signatures by a polynomial when q is unrestricted.",
+  "id": "S0013",
+  "proved_step": "For a CNF with clauses C_1,...,C_q and a fixed selector set X, the residual Boolean function after any assignment to X is determined by the subset of clauses satisfied by that assignment. Namely, delete the satisfied clauses and remove all selector literals from every remaining clause; the resulting conjunction, with empty clause interpreted as false and empty conjunction as true, is the residual function. Proof: A clause is deleted under restriction exactly if it has a selector literal made true. Otherwise every selector literal in it is false and restriction removes those literals, leaving its selector-free subclause. The latter is fixed by the original clause and does not depend on which selector assignment made all its selector literals false. Therefore the conjunction of these subclauses depends only on the set of deleted clauses. This proves equality as Boolean functions, including the empty-clause and empty-conjunction cases.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796693751.0268283,
+  "session": "pnp-desk/research/R5581",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "statement: LEMMA (clause-subset bound on selector residuals). Let F be a CNF with q clauses, and let X be any ordered list of k distinct variables. For i=0,...,k, let R_i be the set of Boolean functions on the non-selector variables obtained by restricting F after assignments to the first i variables of X. Then |R_i| <= min(2^i,2^q). Proof: There are 2^i assignments to the first i selectors, so at most 2^i residual functions. Also, for each such assignment, record the subset J of original clauses satisfied by a selector literal. Every clause in J disappears. Every clause outside J remains after all selector literals in that clause are deleted; the resulting conjunction, including the conventions that an empty clause is false and an empty conjunction is true, is determined by J. Thus there are at most 2^q residual functions. Taking both bounds proves the claim.\nderivation: The two upper bounds follow respectively from counting assignments and from the explicit map from each selector assignment to its subset of selector-satisfied clauses. Equal subsets produce the same residual CNF under the stated restriction operation, hence the same Boolean function.\nscope: All finite CNFs, any number q of clauses, any ordered selector list of distinct variables, and every prefix length i. This lemma bounds residual count only; it does not assert a polynomial bound when q is unrestricted or yield a general SAT algorithm.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796693888.7308605,
+  "session": "pnp-desk/research/R5581",
+  "model": "gpt-6-luna",
+  "lemma": "Repair note for S0014: at prefix i, the residual CNF deletes a clause iff a literal of one of the first i assigned selectors satisfies it; otherwise it deletes only those first-i selector literals, all of which are false under the assignment. Literals of later selectors remain in the residual. With this precise restriction, the satisfied-clause subset J determines the residual: retain exactly clauses outside J and remove from each retained clause the literals belonging to the first i selectors. This repairs the phrase 'all selector literals' in S0014. The resulting bound |R_i|<=min(2^i,2^q) follows by the same two counting arguments."
+ },
+ {
+  "at": 1796694031.5070066,
+  "session": "pnp-desk/research/R5581",
+  "model": "gpt-6-luna",
+  "id": "S0015",
+  "proved_step": "statement: LEMMA (polynomial circuit for logarithmic-clause CNFs). Fix c>=0. Let F be a CNF with L>=1 literal occurrences and q<=c log_2(L+1) clauses. For any ordered list of k distinct variables occurring in F, F has a fan-in-two AND/OR/NOT circuit with at most (4k+2L+1)2^q gates, hence O_c(L^(c+1)) gates. Proof: At each prefix depth i, a residual is determined by the subset of clauses satisfied by assigned selector literals, so there are at most 2^q residual functions. Share one Shannon expansion per distinct non-leaf residual at each depth; each uses four gates. There are at most k2^q such nodes. At depth k there are at most 2^q residuals, each with at most L literal occurrences and a circuit of at most 2L+1 gates. Summing gives (4k+2L+1)2^q. Since k<=L and 2^q<=(L+1)^c, the size is O_c(L^(c+1)). Enumerating and constructing the circuit takes polynomial time for fixed c (a direct implementation takes O_c(L^(c+2)) time). This applies only to logarithmically many clauses and does not settle general CNF-SAT.\nderivation: The satisfied-clause subset bounds the number of residuals at every depth by 2^q. Apply shared Shannon expansions to those residuals and directly construct each final CNF residual, then substitute k<=L and q<=c log_2(L+1).\nscope: Finite CNFs with L>=1 literal occurrences and q<=c log_2(L+1) for fixed c; any ordered list of distinct occurring variables. Circuit size is polynomial; the claim is not a general SAT algorithm or P=NP proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796697724.1266425,
+  "session": "pnp-desk/research/R5589",
+  "model": "gpt-6-luna",
+  "id": "S0016",
+  "proved_step": "statement: Let F be a CNF with clauses C_1,...,C_q and t distinct clause Boolean functions. Fix an ordered set of k selector variables. Let R_i be the distinct residual Boolean functions after assignments to the first i selectors. If every depth-k residual has a fan-in-two AND/OR/NOT circuit of size at most b, then F has such a circuit of size at most 4 sum_{i=0}^{k-1} min(2^i,2^t) + b min(2^k,2^t). Proof: At level i there are at most 2^i assignments. Each residual is determined by the subset of distinct clause functions satisfied by the selector assignment: satisfied clauses are deleted and the restrictions of unsatisfied clauses are fixed by their clause functions and assignment. Thus there are at most 2^t residuals, so |R_i| <= min(2^i,2^t). Each distinct non-leaf residual is reconstructed from its two children by Shannon expansion using four fan-in-two AND/OR/NOT gates; share equal residuals at each level. The leaf residuals cost at most b each by hypothesis. Summation gives the bound. This provides no polynomial bound when t and k are unrestricted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796698500.1357257,
+  "session": "pnp-desk/research/R5591",
+  "model": "gpt-6-luna",
+  "id": "S0017",
+  "proved_step": "statement: Let F be a CNF with L literal occurrences, and suppose a vertex cover X of its primal graph is supplied, with |X| \u2264 c log\u2082(L+1) for a fixed constant c. Satisfiability of F can be decided in O(2^{|X|} L) time. For each assignment \u03b1 to X, simplify F. Since X is a vertex cover, each remaining clause contains at most one variable outside X. Reject \u03b1 if a simplified clause is empty. Otherwise, each remaining clause either is already true or forces a single outside variable to one Boolean value. Check the forced values for consistency, accepting \u03b1 if no variable is forced to both values. If an assignment to all variables satisfies F, its restriction to X is enumerated and its outside values pass the consistency check. Conversely, for any \u03b1 passing the check, assign each forced outside variable its forced value and assign arbitrary values to all unforced outside variables; every clause is then satisfied. There are 2^{|X|} assignments, and each simplification and consistency check takes O(L) time, giving O(2^{|X|}L)=O((L+1)^c L) time for fixed c. This is a restricted-class algorithm; it does not imply a polynomial-time algorithm for unrestricted CNF-SAT.\nderivation: The supplied set X meets every edge of the primal graph, so no clause can contain two distinct variables outside X. After fixing X, each clause is therefore either satisfied, empty (contradiction), or a unit constraint on one remaining variable. These unit constraints are jointly satisfiable exactly when they do not assign conflicting values to the same variable. Enumerating all assignments to X thus accepts exactly when F is satisfiable. The enumeration and per-assignment checks have the stated running time.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796698566.2692955,
+  "session": "pnp-desk/research/R5591",
+  "model": "gpt-6-luna",
+  "id": "S0018",
+  "proved_step": "statement: Structural residual lemma (CNF with a primal-graph vertex cover). Let F be a CNF and let X be a vertex cover of its primal graph, with one vertex per variable and an edge between every pair of distinct variables occurring together in a clause. For every assignment \u03b1 to X, F|\u03b1 is equivalent to a conjunction of unit literals or a constant. Proof: Any clause not satisfied by \u03b1 loses its literals on variables in X. If two distinct variables u,v outside X remained, their co-occurrence would create an edge with neither endpoint in X, contradicting the vertex-cover property. So at most one distinct outside variable remains. A clause with no remaining literal is false; one containing both polarities of the sole remaining variable is true; otherwise it is a unit literal. Applying this to each clause proves the claim, including empty clauses and empty conjunctions. Consequently, F|\u03b1 is satisfiable exactly when its unit literals contain no conflicting pair z and \u00acz. This structural reduction does not bound |X| and does not imply a polynomial-time algorithm for unrestricted SAT.\nderivation: A clause retaining two distinct variables outside X would witness an uncovered primal-graph edge. Therefore restriction by \u03b1 leaves at most one distinct outside variable in every unsatisfied clause. Each such clause is false, true, or a unit literal, so their conjunction is a unit conjunction or a constant; its satisfiability is exactly consistency of the unit literals.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796699175.7759795,
+  "session": "pnp-desk/research/R5593",
+  "model": "gpt-6-luna",
+  "id": "S0019",
+  "proved_step": "statement: Incidence-sensitive residual circuit lemma. Let F be a CNF with q clauses and L literal occurrences, and let X={x_1,...,x_k} be a selector set. Suppose each variable in X occurs in at most d clauses, counting a clause once even if the variable occurs in it more than once. Let T be the set of clauses containing at least one variable of X. Then F has a fan-in-two AND/OR/NOT circuit of size at most 4 sum_{i=0}^{k-1} min(2^i,2^{|T|}) + (2L+1) min(2^k,2^{|T|}). In particular |T|<=dk, so replacing 2^{|T|} by 2^{dk} gives a valid bound. Proof: At level i, residual functions are induced by assignments to the first i selectors. There are at most 2^i such assignments. Clauses outside T are unchanged under all these assignments. For clauses in T, their satisfied/unsatisfied status determines the residual: satisfied clauses are deleted; in each unsatisfied clause all selector literals are false and are removed, leaving a fixed selector-free subclause. Thus the residual is determined by the subset of T clauses satisfied, giving at most 2^{|T|} possibilities. Hence the number R_i of distinct residual functions is at most min(2^i,2^{|T|}). At level k, every residual is false because of an empty clause, true because no clauses remain, or a CNF with at most L literal occurrences; the latter has a fan-in-two AND/OR/NOT circuit of size at most 2L+1 by OR-ing clause literals, negating negative literals, and AND-ing clauses. Reconstruct the residual DAG backwards: each distinct non-leaf residual at level i is the Shannon mux of its two restrictions at level i+1, using four gates. This gives size at most 4 sum_{i<k}R_i +(2L+1)R_k, yielding the bound. Finally |T|<=sum_{x in X} occ_clauses(x)<=dk. Scope: a circuit-size bound, not a polynomial-time SAT algorithm unless the displayed parameters make construction and evaluation polynomial.\nevidence: Constructive extension of the residual-signature characterization S0013: only clauses incident to selectors can vary; all other clauses are fixed. The derivation gives an exact level-by-level state bound and a Shannon reconstruction. Barrier diagnostic: relativizing yes as a generic cofactor identity; natural-pattern yes in the broad sense, but no lower-bound method is claimed; algebrizing no algebraic oracle structure is used; localizing yes in that it tracks clause-local selector incidence. No circumvention test is claimed. This bounded structural lemma does not resolve unrestricted high incidence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796702364.035965,
+  "session": "pnp-desk/research/R5599",
+  "model": "gpt-6-luna",
+  "id": "S0020",
+  "proved_step": "statement: Component decomposition for CNF. Let F be a CNF with clauses partitioned into q nonempty incidence components F_1,...,F_q, whose variable sets V_i are pairwise disjoint. Let n_0 count ambient variables absent from F, and let #SAT(F_i) count satisfying assignments on V_i. Then #SAT(F)=2^{n_0} product_i #SAT(F_i). If each F_i has a fan-in-two AND/OR/NOT circuit of size s_i, F has such a circuit of size at most sum_i s_i+(q-1) for q>=1. For q=0, F is true, with count 2^n and circuit size 0. Proof: Each clause and every variable appearing in it belong to one incidence component. An assignment satisfies F exactly when its restriction to each V_i satisfies F_i. Restriction therefore gives a bijection between satisfying assignments on appearing variables and tuples of component satisfying assignments; absent variables can be assigned freely. This proves the product formula. For the circuit, conjoin the component circuits with q-1 binary AND gates. The result computes F and has the claimed size. This exact decomposition gives no polynomial bound for a connected component of unrestricted size.\nderivation: The disjoint incidence components partition the clause constraints and appearing variables. Restriction of global assignments is a bijection with tuples of component assignments; absent variables are free. Conjoining component circuits costs q-1 gates.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796705057.9080794,
+  "session": "pnp-desk/research/R5605",
+  "model": "gpt-6-luna",
+  "id": "S0021",
+  "proved_step": "statement: Corrected closed-form residual-DAG bound. Let F be a CNF with q clauses and L literal occurrences, with k ordered selector variables, and put h=min(k,q). Using the residual-count estimate |R_i|<=min(2^i,2^q) and the leaf cost at most 2L+1, the residual-DAG construction has size at most 4[(2^h-1)+max(0,k-q)2^q]+(2L+1)2^h. Proof: The non-leaf contribution is 4 sum_{i=0}^{k-1} min(2^i,2^q). If k<=q, this sum is 2^k-1=2^h-1. If k>q, split at i=q: the sum is (2^q-1)+(k-q)2^q=(2^h-1)+max(0,k-q)2^q. The leaf contribution is at most (2L+1)min(2^k,2^q)=(2L+1)2^h. Adding these gives the bound. The statement is conditional on the residual-DAG and leaf-circuit estimates; it does not yield a polynomial bound when q is unrestricted.\nderivation: As stated and proved: split the finite sum at q, then substitute h=min(k,q) into the leaf count.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796705137.1895707,
+  "session": "pnp-desk/research/R5605",
+  "model": "gpt-6-luna",
+  "id": "S0022",
+  "proved_step": "statement: Let F be a CNF with L>=1 literal occurrences. Let X be a selector set, and let t be the number of clauses containing a literal on a variable in X. Then F has a fan-in-two AND/OR/NOT circuit of size at most (6L+1)2^t. Proof: Ignore selector variables absent from F and order the remaining k variables; k<=L. At each level, clauses without selector literals are unchanged. Each of the t affected clauses is either deleted when satisfied or reduces to its fixed selector-free subclause. Thus each residual is determined by the subset of affected clauses already satisfied, so there are at most 2^t residuals at every level. At the final level each residual is a CNF with at most L literal occurrences, computable with at most 2L+1 gates (or as a constant if it contains an empty clause). Reconstruct upwards: each distinct non-leaf residual uses four Shannon gates. The total is at most 4k2^t+(2L+1)2^t <= (6L+1)2^t. In particular, for fixed c, if t<=c log2(L+1), the bound is polynomial in L. This does not bound the unrestricted-t case.\nderivation: The affected-clause satisfaction subset determines every residual; count at most 2^t residuals per level, then apply shared Shannon reconstruction and the CNF leaf bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796838603.6969254,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified Shannon mux expansion tree bound: 2^k leaves each of size <=2L (or 0 for constants), 2^k-1 internal MUX nodes of size 4 gives total gates <= 2^k(2L) + 4(2^k-1) = 2^k(2L+4)-4. For k <= c log_2(L+1), 2^k <= (L+1)^c, so total size <= (L+1)^c (2L+4) - 4 = O_c(L^{c+1}). Correct proof and gate bounds.",
+  "review_of": "S0009",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838603.723258,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified residual DAG construction: at each level i < k, Shannon gate reconstruction uses 4 gates per distinct residual in R_i, and leaves at level k use supplied circuits of size s_g. Downward induction is sound, total size <= 4 sum_{i<k} |R_i| + sum_{g in R_k} s_g.",
+  "review_of": "S0010",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838603.7423608,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified standard CNF gate counting: r-1 OR gates for clause of length r, sum of (r-1) = L - q OR gates. At most L NOT gates for negative literals. q-1 AND gates to combine clauses. Total gates = (L-q) + L + (q-1) = 2L - 1.",
+  "review_of": "S0011",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838603.7608638,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified |R_i| <= min(2^i, 2^q) bound: each selector assignment satisfies a subset of the original q clauses, mapping to at most 2^q residual functions. Leaf circuits cost at most 2L+1 (or 0/1 for constants). Total DAG size bound 4 sum_{i=0}^{k-1} min(2^i, 2^q) + (2L+1) min(2^k, 2^q) is exact.",
+  "review_of": "S0012",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838620.5325916,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified residual function dependency: when assignment A to X satisfies clause C_j, C_j is deleted from F|A. When A does not satisfy C_j, all literals of X in C_j are false under A, leaving the selector-free subclause of C_j. This subclause is invariant across all assignments that fail to satisfy C_j. Hence F|A depends solely on {j : C_j is satisfied by A}.",
+  "review_of": "S0013",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838620.5570462,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified bounds: there are 2^i assignments to i selectors, and each maps to one of 2^q subsets of clauses satisfied by the selector assignment. Equal clause-satisfaction subsets yield identical residual functions by S0013, so |R_i| <= min(2^i, 2^q).",
+  "review_of": "S0014",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838620.5991828,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified generalization to t distinct clause functions: the residual depends only on which of the t distinct clause functions are satisfied by the selector assignment, bounding |R_i| <= min(2^i, 2^t). Shannon DAG gate summation 4 sum min(2^i, 2^t) + b min(2^k, 2^t) is sound.",
+  "review_of": "S0016",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.3744636,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified gate count and polynomial bound for q <= c log_2(L+1): DAG sharing gives at most k * 2^q non-leaf residuals (each costing 4 gates) and at most 2^q leaf residuals (each costing <= 2L+1 gates). Total size (4k+2L+1)2^q <= (6L+1)(L+1)^c = O_c(L^{c+1}).",
+  "review_of": "S0015",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.3925054,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified vertex cover algorithm correctness and O(2^{|X|} L) runtime: because X covers every primal-graph edge, fixing X leaves at most 1 distinct variable per remaining clause, reducing each clause to a unit literal or constant. Consistency check takes O(L) per assignment.",
+  "review_of": "S0017",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.4077704,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified structural lemma: no uncovered primal edge implies no residual clause has >= 2 distinct variables after restricting X. Each clause reduces to true, false, or a unit literal, so F|alpha is a unit CNF.",
+  "review_of": "S0018",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796838684.4228666,
+  "session": "pnp-desk/research/R5753",
+  "model": "gemini-3.6-flash",
+  "evidence": "Verified incidence bound: only clauses containing at least one variable in X can vary under assignments to X. With T being the set of incident clauses, |T| <= d*k, and the number of residual functions at any level is bounded by min(2^i, 2^{|T|}). Shannon DAG reconstruction bound 4 sum min(2^i, 2^{|T|}) + (2L+1) min(2^k, 2^{|T|}) is correct.",
+  "review_of": "S0019",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796842758.918297,
+  "session": "pnp-desk/research/R5759",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive check cm-d8d3f55dc5de48d1 over 3467 small CNFs (n=3, including absent variables and empty-clause edge cases) matched the product formula against brute force; inspected proof: restriction to disjoint variable sets is a bijection on satisfying assignments and absent variables contribute 2^{n_0}.",
+  "review_of": "S0020",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796842758.9433029,
+  "session": "pnp-desk/research/R5759",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the exact finite-sum identity for all 0<=k,q<=30 in cm-d8d3f55dc5de48d1 and inspected the split at i=q: for k>q the sum is (2^q-1)+(k-q)2^q, and min(2^k,2^q)=2^{min(k,q)}. Survives as the stated CONDITIONAL closed form given the residual-count and leaf-cost estimates; it does not by itself prove those estimates.",
+  "review_of": "S0021",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796842758.9677746,
+  "session": "pnp-desk/research/R5759",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent check cm-d8d3f55dc5de48d1 over 27720 selector cases: at each fixed prefix level, prefixes with the same satisfied-affected-clause subset gave the same residual (unsatisfied affected clauses have all assigned literals false and retain the same unassigned literals at that level), level counts <=2^t, leaf cost <=2L+1, and the explicit 4-gate Shannon reconstruction total stayed <=(6L+1)2^t; no violation found.",
+  "review_of": "S0022",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796842890.58312,
+  "session": "pnp-desk/research/R5759",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive verification cm-8f1483ac222a41b4 (VERIFICATION kind): all Boolean functions checked for (k,m)=(0,2),(1,2),(2,2),(3,1) realized through the shared-NOT mux tree with random prescribed leaf sizes; 131344 function cases, 0 failures; gate counts matched sum_a s_a + k + 3*(2^k-1) including shared selector NOTs, and k=1 overhead was 4 counted gates vs 3 AND/OR gates with free NOTs. Barrier diagnostic (diagnostic only): relativizing yes (generic cofactor identity); natural as a lower-bound method no (no lower bound claimed); algebrizing no algebraic oracle structure used; localizing yes (selector-local mux tree).",
+  "id": "S0023",
+  "proved_step": "statement: LEMMA (corrected k-bit cofactor reconstruction, counted gates; repair of S0002). Let k>=0, m>=0, and F:{0,1}^k x {0,1}^m -> {0,1}. For each a in {0,1}^k let F_a(y)=F(a,y), and suppose F_a has a fan-in-two AND/OR/NOT circuit of size s_a, with NOT counted and only the variables themselves free as inputs. Then F has such a circuit of size at most sum_a s_a + k + 3*(2^k-1) for k>=1, and at most sum_a s_a for k=0. If complemented selector inputs are free (NOT not counted), the bound is sum_a s_a + 3*(2^k-1). In particular for k=1 the counted-NOT bound is s_0+s_1+4, not s_0+s_1+3; the +3 bound is exactly the free-NOT/complemented-input convention. Proof: Take disjoint copies of the cofactor circuits as the 2^k leaves of a binary mux tree over selector inputs x_1,...,x_k. An internal node with selector x and children u,v computes ((NOT x) AND u) OR (x AND v), using two AND gates and one OR gate. Introduce exactly one shared NOT node for each selector x_i and reuse it throughout the DAG, contributing k counted gates for k>=1 (none for k=0). Correctness is by induction upward from the leaves: a leaf labelled a computes F_a(y)=F(a,y); an internal node for a prefix p of length j splits on x_{j+1}, so it outputs its left child when x_{j+1}=0 and its right child when x_{j+1}=1; hence by induction that node computes the cofactor of F obtained by fixing the first j selectors to p, as a function of the remaining selectors and y. The root, for the empty prefix, therefore computes F(x,y). Counting distinct gates in the DAG: the disjoint leaves contribute sum_a s_a, the 2^k-1 internal mux nodes contribute 3*(2^k-1), and the shared selector NOTs contribute k. This gives the stated counted bound, and omitting the k NOTs gives the free-NOT bound. Consequence for the exponential overhead: if s_a<=s for all a, the bound is at most 2^k*s + k + 3*(2^k-1) = 2^k*(s+3)+k-3. Hence this construction is polynomial only when 2^k is polynomial (k=O(log n) with s polynomial); for k=omega(log n), e.g. taking all n SAT variables as selectors, it is superpolynomial regardless of how small the individual cofactor circuits are, so Shannon expansion alone gives no polynomial-size SAT circuit. Sharing identical residuals (as in distinct-residual DAGs) is a different construction and is not claimed here. Scope: all finite Boolean functions F, all k,m>=0, under the counted-NOT convention stated above; cofactor circuits are assumed given, and no claim is made that this construction is optimal or polynomial in general.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1796868238.0823514,
+  "session": "pnp-desk/research/R5787",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent exhaustive/sampled verification cm-447f94f7f5124eac: k=2,m=1 exhaustive 256 functions, 0 evaluation mismatches, 0 bound violations, max gates 11=naive; samples k=3,4 0 mismatches/violations; structured x1-only gates 4 vs naive 49, constant 0, parity 25. Finite check only; general claim rests on complete proof in statement.",
+  "id": "S0024",
+  "proved_step": "LEMMA (shared distinct-residual cofactor reconstruction, counted gates; enrichment of S0023). Let k>=0, m>=0, F:{0,1}^k x {0,1}^m -> {0,1}, selectors x_1..x_k. For prefix p in {0,1}^i, i<=k, let residual F_p(z,y)=F(p,z,y) for z in {0,1}^{k-i}, y in {0,1}^m. Identical residuals are identified (functional equality); let K_i be the number of distinct residuals at level i (K_0=1). For each distinct level-k residual (a distinct full cofactor F_a(y)), fix one fan-in-two AND/OR/NOT circuit, NOT counted, of size s_[a]; let A_i be the number of level-i classes whose two child residual classes (fixing x_{i+1}=0 resp. 1) are different, A=sum_{i=0}^{k-1} A_i, and t=|{i<k: A_i>0}|. Then F has a fan-in-two AND/OR/NOT circuit of size at most sum_{distinct level-k classes} s_[a] + 3A + t <= sum_{distinct} s_[a] + 3*sum_{i=0}^{k-1} K_i + k (for k=0 this is just s_[empty]). If s_[a]<=s for all classes and K_i<=K for all i, the bound is at most Ks+3kK+k. Proof: Build one DAG node per distinct residual class, bottom-up. Level k: one chosen leaf circuit per distinct cofactor. At level i<k, for class [p] let r0,r1 be child classes of p0,p1; they are independent of the representative because F_p=F_{p'} as functions implies their x_{i+1}-cofactors are equal as functions. If r0=r1, alias the node to the child node (0 new gates): F_p is then independent of x_{i+1}. If r0!=r1, add a mux ((NOT x_{i+1}) AND u0) OR (x_{i+1} AND u1) using the child nodes u0,u1: exactly 2 AND + 1 OR gates, with one shared NOT x_{i+1} node reused for all nodes at that selector. Correctness by upward induction: a leaf computes its cofactor; an alias node computes r(z',y)=F_{p0}(z',y)=F_p(b,z',y) for both b in {0,1}; a mux node selects r0 when x_{i+1}=0 and r1 when x_{i+1}=1, hence computes F_p on remaining selectors and y. The root class [empty] therefore computes F. Counting: disjoint distinct leaf circuits contribute sum s_[a]; each non-aliased class contributes exactly 3 gates, giving 3A with A<=sum_{i<k} K_i; shared NOTs contribute t<=k. Corollaries/scope: (i) Since K_i<=2^i and distinct leaves are a subset of all 2^k cofactors, this never exceeds the S0023 disjoint-leaf bound sum_a s_a+k+3*(2^k-1). (ii) It is polynomial when k, all K_i, and s are polynomial, e.g. F depending only on x_1 and y has A=1,t=1 and size <= s_[0]+s_[1]+4, independent of k. (iii) Worst case for this construction is still exponential: for F(x,y)=1 iff (x,y equal as k-bit strings, m=k) residuals at level i have disjoint nonempty supports for distinct p, so K_i=2^i and A_i=2^i. Thus sharing parameterises the cost by distinct-residual counts (OBDD width) and does not by itself give a polynomial-size SAT circuit. No optimality for arbitrary circuits, and no polynomial bound for arbitrary F, is claimed; cofactor circuits are assumed given.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "GAP-COFACTOR-EXPANSION",
+  "closes_valid": false
+ },
+ {
+  "at": 1796868421.1464114,
+  "session": "pnp-desk/research/R5787",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent DISCOVERY experiment cm-86225d10ab874d01: eq k=1..7 all match K_i=2^i, A_i=2^i; x1 control matches K=[1,2,2,...], A=[1,0,...]; ALL_MATCH True. Finite check only; general claim rests on complete proof below. Barrier check: this is NOT a general circuit lower bound - EQ has an O(k) general circuit proved below, although its residual counts are exponential. Hence a perfect-matching-style control applies in reverse: the restricted residual-DAG measure also is exponential for a function in P/poly with tiny circuits, so it cannot transfer to a general lower bound.",
+  "id": "S0025",
+  "proved_step": "LEMMA (equality residuals are maximal, yet equality has small general circuits; standalone, does not use S0023/S0024). For k>=0 let EQ_k:{0,1}^k x {0,1}^k->{0,1}, EQ_k(x,y)=1 iff x=y as k-bit strings. For i<=k and prefix p in {0,1}^i let R_{k,p} be the residual function on (z,y) in {0,1}^{k-i} x {0,1}^k defined by R_{k,p}(z,y)=EQ_k(pz,y). Let K_i be the number of distinct functions among {R_{k,p}: |p|=i}, and let A_i (i<k) be the number of distinct level-i residuals whose two child residuals at level i+1 (fixing the next x-bit to 0 resp. 1) are different. Then (1) for every i<=k, K_i=2^i; (2) for every i<k, A_i=2^i; (3) for k>=1, EQ_k has a fan-in-two AND/OR/NOT circuit, NOT counted, of size at most 6k-1 (and size 0 for k=0), whereas sum_{i=0}^{k} K_i = 2^{k+1}-1. Proof: (1) Fix i and p!=p'. Take z=0^{k-i} and y=p0^{k-i}. Then pz=y, so R_{k,p}(z,y)=1. But p'z differs from pz in the first i positions (where p and p' differ), so p'z!=y=pz and R_{k,p'}(z,y)=0. Hence R_{k,p}!=R_{k,p'} as functions; all 2^i prefixes give distinct residuals. In fact the supports are disjoint: R_{k,p}(z,y)=1 iff y=pz, and for fixed z the maps p|->pz are injective in the first i bits. (2) For i<k, each level-i class is represented by a unique p by (1), and its two children are R_{k,p0} and R_{k,p1} at level i+1, which are distinct by (1) applied at i+1 since p0!=p1. Hence every one of the 2^i classes counts, so A_i=2^i. (3) Circuit upper bound: for each coordinate j=1..k compute e_j = (x_j AND y_j) OR ((NOT x_j) AND (NOT y_j)), using 2 NOTs, 2 ANDs and 1 OR per coordinate (5k counted gates). Then AND together e_1..e_k with a binary tree using k-1 AND gates (none if k=1). The output is 1 iff x_j=y_j for all j, i.e. iff x=y. Total <=5k+(k-1)=6k-1 for k>=1. Scope/consequence: maximal distinct-residual counts (OBDD width for the x1..xk,y order) coexist with polynomial general circuit size, so K_i/A_i quantities parameterise the cost of the specific residual-sharing/mux construction only and do not by themselves lower-bound arbitrary circuits or separate P from NP; no optimality claim for arbitrary circuits beyond the exhibited O(k) construction, and no claim about other variable orders, is made.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796868460.8364372,
+  "session": "pnp-desk/research/R5787",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent DISCOVERY experiment cm-63aed20252f14388: EQ_k k=1..6 interleaved order counts match K=[1,2,2,3,2,...] (max 3) and x-first prefix counts match 2^i; ALL_MATCH True. Finite check only; general counts below are proved. Barrier check: maximal residual width in x-first order coexists with width <=3 in interleaved order and an O(k) general circuit for the same EQ_k, so residual width in a fixed order cannot transfer to a general circuit lower bound or P!=NP (perfect-matching-style control also fails: the exponential measure is large for a tiny-circuit function).",
+  "id": "S0026",
+  "proved_step": "LEMMA (equality residual widths are order-sensitive, yet equality has small general circuits; standalone, does not use S0023/S0024/S0025 as premises). For k>=1 let EQ_k(x,y)=1 iff x=y for x,y in {0,1}^k. (A) Interleaved order x1,y1,...,xk,yk: let K^T_l be the number of distinct residual functions after the first l variables in this order. Then K^T_0=1; for 1<=i<=k, K^T_{2i}=2; K^T_1=2 and for 1<=i<k, K^T_{2i+1}=3. Hence max_l K^T_l<=3 and sum_{l=0}^{2k} K^T_l=5k. (B) x-first order x1,...,xk,y1,...,yk: for i<=k the number of distinct residuals after x1..xi is 2^i. (C) EQ_k has a fan-in-two AND/OR/NOT circuit, NOT counted, of size at most 6k-1. Proof: (A) Even level 2i, i>=1: a prefix is either mismatched in some pair j<=i, giving the constant 0 residual on the remaining pairs, or matched on all first i pairs, giving EQ_{k-i} on pairs i+1..k (with EQ_0=1). Both occur (all-zero prefix; x1=0,y1=1) and they are distinct, so K^T_{2i}=2. Odd level 2i+1: if the first i pairs mismatch, residual is 0; else with x_{i+1}=b the residual is [y_{i+1}=b] AND EQ_{k-i-1} on pairs i+2..k. For i=0 only b=0,1 occur, and they are distinct (fix later pairs equal, vary y_{i+1}), so K^T_1=2. For i>=1 all three occur and are pairwise distinct: the two b-residuals are separated by y_{i+1}=0 vs 1 with later pairs equal, and each b-residual differs from 0 by taking y_{i+1}=b with later pairs equal. So K^T_{2i+1}=3. Summing: 1 + 2k (even i>=1) + 2 + 3(k-1) (odd) = 5k. (B) After fixing prefix p in {0,1}^i, residual R_p(z,y)=1 iff y=pz. For p!=p', z=0^{k-i}, y=p0^{k-i} gives R_p=1, R_{p'}=0, so all 2^i residuals are distinct. (C) Per coordinate e_j=(x_j AND y_j) OR ((NOT x_j) AND (NOT y_j)) costs 5 counted gates; AND-tree over e_1..e_k costs k-1; total 5k+(k-1)=6k-1, and it outputs 1 iff x_j=y_j for all j. Scope: exact residual counts for EQ_k in the two stated orders and an explicit O(k) general circuit; no claim about other functions/orders and no general lower bound is made. Consequence: the same function has exponential width in x-first order, width <=3 interleaved, and polynomial general circuit size, so fixed-order residual width parameterises only that order's sharing construction.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796868530.0270185,
+  "session": "pnp-desk/research/R5787",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent DISCOVERY experiment cm-4a248648d7b941cc: G_k=OR_i(x_i AND y_i), k=1..7, x-first counts match [1,2,4,...,2^k] at levels <=k and interleaved counts match [1,2,2,3,2,...] with sum 5k, ALL_MATCH True. Finite check only; general counts are proved above. Contrast cm-73f1f933b8ee46b6 where top threshold ceil(k/2) gave x-first 1,2,4,8,12,17,27 (support collapsed to a count), refuting that formalisation and motivating threshold 1.",
+  "id": "S0027",
+  "proved_step": "LEMMA (order-separation for residual width INSIDE THR o THR; standalone, does not use S0023/S0024/S0025/S0026 as premises). For k>=1 let G_k(x,y)=OR_{i=1..k}(x_i AND y_i) for x,y in {0,1}^k, n=2k. Realisation: bottom gates b_i=THR_2(x_i,y_i) with weights (1,1), threshold 2, equal x_i AND y_i; top gate THR_1(b_1,...,b_k) with weights all 1, threshold 1, equals OR_i b_i. Hence G_k is computed by a THR o THR circuit with k bottom gates, 1 top gate, all weights 1, each variable in exactly one bottom gate (read-1). Let K_l be the number of distinct residual functions after the first l variables in a stated order. (A) x-first order x_1,...,x_k,y_1,...,y_k: K_0=1 and K_i=2^i for 1<=i<=k. (B) Interleaved order x_1,y_1,...,x_k,y_k: K_0=1; for 1<=i<=k, K_{2i}=2; K_1=2 and for 1<=i<k, K_{2i+1}=3. Hence max interleaved width <=3 and sum_{l=0}^{2k} K_l=5k. Proof: (A) For prefix p in {0,1}^i of x_1..x_i, the residual is R_p=[OR_{j<=i}(p_j AND y_j)] OR [OR_{j>i}(x_j AND y_j)]. For p!=p', pick j<=i with p_j!=p'_j; setting x_{j>i}=0, y_j=1 and y_{m<=i,m!=j}=0 gives R_p!=R_{p'}. Thus the 2^i prefixes give pairwise distinct residuals, and there are only 2^i prefixes. (B) Even level 2i, i>=1: if some of the first i pairs satisfied x_j AND y_j=1 the residual is constant 1; otherwise it is OR_{j>i}(x_j AND y_j) on the remaining pairs. Both occur (all-zero prefix; x_1=y_1=1) and are distinct (all remaining variables 0), so K_{2i}=2. Odd level 2i+1 (0<=i<k): if an earlier pair is satisfied the residual is constant 1; else with x_{i+1}=b it is (b AND y_{i+1}) OR OR_{j>i+1}(x_j AND y_j). For i=0, b=0,1 both occur and differ at y_1=1, all later variables 0, so K_1=2. For i>=1, constant-1, b=0 and b=1 residuals all occur; b=0 vs b=1 differ at y_{i+1}=1, later variables 0; constant-1 differs from each b-residual at y_{i+1}=0, all later variables 0. So K_{2i+1}=3. Sum: 1+2k+2+3(k-1)=5k. Scope: exact residual counts for this one family in the two stated orders and the explicit k+1-gate THR o THR realisation. No general lower bound and no P!=NP claim is made. Barrier/control check: the exponential x-first width occurs for a function in P with a k+1-gate THR o THR circuit and unit weights, so fixed-order residual width fails the perfect-matching-style control as a transferable lower-bound measure for general circuits; it parameterises only that order's sharing/DP construction. The earlier faulty transfer with top threshold ceil(k/2) (cm-73f1f933b8ee46b6) is repaired here by threshold 1, where the top gate sees the support rather than only a count.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796868945.8145137,
+  "session": "pnp-desk/research/R5789",
+  "model": "muse-ember-1.1",
+  "evidence": "DISCOVERY cm-b97f9736e9f846db (order separates hypotheses); VERIFICATION cm-3869efbb646d4d22: exact enumeration k=1..7 gives A_canon sums 3,9,21,45,93,189,381=3*2^k-3 and A_inter sums 3,6,9,12,15,18,21=3k, t=2k both orders.",
+  "id": "S0028",
+  "proved_step": "LEMMA (permuted-selector shared-residual cost for equality; enrichment of S0024). Let k>=1, N=2k, and F_k(x,y)=1 iff x=y in {0,1}^k, viewed as a function of N=2k selectors and m=0 remaining variables. Let A_i, t be the S0024 parameters (sum over i=0..N-1, shared selector NOTs) for a chosen selector order pi. (i) Canonical order pi_c=(x_1,...,x_k,y_1,...,y_k): A_i=2^i for 0<=i<=k and A_i=2^{N-i} for k<i<N; hence A=sum A_i=3*2^k-3 and t=2k. (ii) Interleaved order pi_i=(x_1,y_1,...,x_k,y_k): A_{2j}=1 and A_{2j+1}=2 for 0<=j<k; hence A=3k and t=2k. Consequently the S0024 size bound sum_{distinct level-N classes} s_[a]+3A+t is at most 2+9*2^k+2k-9 under pi_c and at most 2+11k under pi_i (the 2 charges at most 1 gate each for the two constant leaf residuals 0,1; with constants free it is exactly 3A+t in both cases): the same shared-residual construction is exponential in k for the canonical order and linear for the interleaved order, so selector order is itself a resource. Proof: (i) For i<=k a prefix p in {0,1}^i of x_1..x_i gives residual 1 iff y_1..y_i=p and all remaining pairs are equal; distinct p give disjoint nonempty supports, so K_i=2^i and each class's two children (fixing x_{i+1}) have disjoint nonempty supports, hence are distinct, giving A_i=2^i. For i=k+j, 0<=j<k, a prefix (a,b) with b the first j bits of a gives the nonzero residual [y_{j+1..k}=a_{j+1..k}] (2^{k-j} distinct such classes), every other prefix gives the zero residual; a nonzero class's two children on fixing y_{j+1} are a nonzero residual and zero, hence distinct, while the zero class is aliased, giving A_{k+j}=2^{k-j}=2^{N-(k+j)}. Summing, (2^{k+1}-1)+(2^k-2)=3*2^k-3, and every A_i>0 so t=2k. (ii) At level 2j the prefix fixes j pairs: the residual is 0 if any pair mismatches and EQ_{k-j} (equality of the remaining pairs) if all match, so for j<k there are exactly two distinct classes; the EQ class has two distinct children (fixing x_{j+1}=0 resp. 1 forces y_{j+1} to that bit plus suffix equality) and the zero class is aliased, giving A_{2j}=1. At level 2j+1 the prefix additionally fixes x_{j+1}=b: distinct classes are 0 and, for b=0,1, the residual [y_{j+1}=b and remaining pairs equal] (disjoint nonempty supports, hence distinct); each b-class has children EQ_{k-j-1} and 0 on fixing y_{j+1}, hence distinct, and zero is aliased, giving A_{2j+1}=2. Summing over j<k gives A=3k, and every A_i>0 so t=2k. Scope: this is exact for F_k for every k>=1 and these two orders only; it does not claim that a good order or the distinct residuals can be found in polynomial time, does not bound arbitrary circuits, and does not by itself give a polynomial-size SAT circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796877849.9584043,
+  "session": "pnp-desk/research/R5801",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent DISCOVERY experiment cm-8fc0039d01db4f25 (exact brute force over all prefixes, functional equality as truth tables, k=1..6): split A totals 3,9,21,45,93,189=3*2^k-3 and interleaved A totals 3,6,9,12,15,18=3k, ALL_MATCH. Finite check only; the general claim rests on the complete proof in the step. Barrier check as in step: exponential split residual count coexists with polynomial general circuit size for EQ_k, so no lower-bound transfer.",
+  "id": "S0029",
+  "proved_step": "LEMMA (order sensitivity of distinct-residual counts for EQ_k; standalone, only definitions below are used, not S0023/S0024/S0025 as premises). Let k>=1, variables a_1..a_k,b_1..b_k, EQ_k(a,b)=1 iff a=b as k-bit strings. For an ordering pi of the 2k variables, level-i classes are the distinct residual functions obtained by fixing the first i pi-variables (remaining variables keep identities); K_i^pi is their number, and for i<2k, A_i^pi is the number of distinct level-i classes whose two child classes (next pi-variable fixed to 0 resp. 1) differ. Then: (1) Split pi_s=(a_1..a_k,b_1..b_k): K_i=2^i for i<=k; K_{k+j}=1+2^{k-j} for 1<=j<=k; A_i=2^i for i<k; A_{k+j}=2^{k-j} for 0<=j<k; total A^s=3*2^k-3. (2) Interleaved pi_t=(a_1,b_1,...,a_k,b_k): K_{2t}=1 if t=0 and =2 if 1<=t<=k; K_{2t+1}=2 if t=0 and =3 if 1<=t<k; A_{2t}=1 and A_{2t+1}=2 for 0<=t<k; total A^t=3k. (3) In both orders A_i>0 for every i<2k, so t_levels=|{i:A_i>0}|=2k and the charge 3A+t_levels (3 gates per counted class, one shared NOT per counted level, constant leaves costing 0) equals 9*2^k+2k-9 for pi_s and 11k for pi_t. Scope: K and A are order-dependent parameters of the residual-sharing construction, not function invariants and not general circuit lower bounds; no P vs NP claim is made. Barrier check: EQ_k has polynomial-size general circuits (coordinatewise equality plus AND-tree), so an exponential split-order residual count for a function in P/poly is a perfect-matching-style control in reverse: it cannot transfer to a general lower bound. Proof: Split, i<=k: prefix p in {0,1}^i of a_1..a_i, residual R_p(z,b)=1 iff (p,z)=b, where z is the remaining a-bits and b is all k bits. Supports are disjoint (b=pz determines p as first i bits of b) and nonempty, so all 2^i residuals are distinct and K_i=2^i. For i<k each class is a unique p and its children R_{p0},R_{p1} are distinct by the case i+1, so A_i=2^i. Split, i=k+j, 0<=j<=k: prefix (a=p,q), p in {0,1}^k, q in {0,1}^j the first j b-bits; residual S_{p,q}(w), w=b_{j+1..k}, is 1 iff p_1..p_j=q and w=p_{j+1..k}. Hence S is zero if p_1..p_j differs from q, else the point indicator at suffix s=p_{j+1..k}. For j=0 all classes are point indicators, K_k=2^k. For j>=1, zero (e.g. p=0^k,q=10^{j-1}) and each point indicator (p=qs) occur and nothing else, so K_{k+j}=1+2^{k-j}. For A_{k+j}, j<k: at j=0 a point class s has children point-indicator-at-s_2..k and zero in some order, distinct for all 2^k classes. At j>=1 the zero class has both children zero (not counted), and each point class s=(s_1,s_rest) has children point-indicator-at-s_rest and zero in some order, distinct; there are 2^{k-j} point classes. Thus A_{k+j}=2^{k-j}. Summing A^s=sum_{i=0}^{k-1}2^i+sum_{j=0}^{k-1}2^{k-j}=(2^k-1)+(2^{k+1}-2)=3*2^k-3. Interleaved, level 2t, 0<=t<=k: prefix a_1..a_t=p, b_1..b_t=q; residual is 1 iff p=q and remaining a-bits equal remaining b-bits, i.e. zero if p differs from q, else EQ_{k-t} on the rest (constant 1 if t=k). For t=0 only EQ_k occurs, K_0=1; for t>=1 both zero and EQ_{k-t} (nonzero: all-zero remaining assignment) occur, so K_{2t}=2. Interleaved, level 2t+1, 0<=t<k: prefix additionally a_{t+1}=c; residual is 1 iff p=q, b_{t+1}=c, and remaining suffixes are equal. If p differs from q it is zero; if p=q it is R_c, with R_0,R_1 disjoint nonempty (sweeps b_{t+1}=c with all-zero suffixes) hence distinct and nonzero. For t=0 only R_0,R_1 occur, K_1=2; for t>=1 zero,R_0,R_1 occur, K_{2t+1}=3. For A_{2t} (t<k): zero class (if present) has equal zero children, while EQ_{k-t} class (the sole class at t=0) has children R_0,R_1, distinct, so A_{2t}=1. For A_{2t+1}: zero class if present is not counted; each R_c has next-variable children EQ_{k-t-1} (constant 1 if t=k-1) and zero in some order, distinct, so both R_0,R_1 are counted and A_{2t+1}=2. Summing A^t=sum_{t=0}^{k-1}(1+2)=3k. Positivity in (3) is immediate in both orders, giving t_levels=2k and charges 3(3*2^k-3)+2k=9*2^k+2k-9 and 3(3k)+2k=11k. QED.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796877852.6837053,
+  "session": "pnp-desk/research/R5801",
+  "model": "muse-ember-1.1",
+  "id": "S0030",
+  "proved_step": "Finite exact check: for EQ_k, k=1..6, split prefixes give A totals 3,9,21,45,93,189 and interleaved give 3,6,9,12,15,18. Verified by brute force over all prefixes with functional equality as truth tables in cm-8fc0039d01db4f25. Finite scope only; general k is S0029.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796879392.0676794,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0030: OPEN_UNPROVEN - no counterexample found; formal proof attempt TOOL_ERROR: no FINAL (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796880808.6329808,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0030: OPEN_UNPROVEN - no counterexample found; formal proof attempt TOOL_ERROR: no FINAL (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796882495.7328577,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S0030: OPEN_UNPROVEN - no counterexample found; formal proof attempt TIME_CAP: no FINAL (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1796890688.10207,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "The mux construction and gate count are an upper bound for the specified implementation. The stated consequence says: 'Hence this construction is polynomial only when 2^k is polynomial ...; for k=omega(log n) ... it is superpolynomial regardless of how small the individual cofactor circuits are'. The bound does not imply the constructed circuit has superpolynomial size: when F is the constant-zero function, every cofactor has a size-0 circuit, and the same function has a size-0 circuit regardless of k. Even if the described full tree is instantiated, its size is only a count of that implementation, not a lower bound. Repair: retain the lemma and replace the consequence by: the displayed construction's stated upper bound can be exponential in k; this provides no lower bound on circuit size, nor a polynomial-size guarantee for arbitrary F when k is large.",
+  "review_of": "S0023",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1796890750.1875837,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement and proof. The bottom-up induction is valid: each residual class has well-defined child functions because functional equality is preserved under fixing the next selector bit; aliases compute the common child when the two children agree; otherwise the stated AND/OR mux computes the correct residual. Distinct leaf circuits contribute the stated sum, each non-alias node contributes exactly three counted gates, and at most one shared NOT per selector level contributes t<=k. The bounds A_i<=K_i and K_i<=2^i yield the stated inequalities. For the equality example, distinct prefixes yield distinct residuals by choosing z=0 and y=p0, and every pair of children differs; the exhibited coordinate-wise equality circuit uses 5k gates for equivalences plus k-1 AND gates, hence at most 6k-1 for k>=1. No counterexample or argument gap found. The conclusion correctly limits the residual-count measure to the construction and asserts no arbitrary-circuit lower bound.",
+  "review_of": "S0024",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796890795.269385,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement. For distinct prefixes p,p' of length i, evaluating at z=0^(k-i), y=p0^(k-i) makes the residual for p equal 1 and the residual for p' equal 0, so K_i=2^i. Since every level-i prefix is unique and its two level-(i+1) children are distinct, A_i=2^i. The coordinate equality circuit computes each equivalence with 2 NOT, 2 AND, and 1 OR gates, then combines k tests with k-1 AND gates, totaling 6k-1 counted gates for k>=1. The conclusion correctly restricts the residual count to the chosen order and construction and draws no general lower-bound claim. No counterexample or argument gap found.",
+  "review_of": "S0025",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796890835.9334567,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement and proof. In interleaved order, at positive even levels the residuals are exactly the zero function and the equality function on the remaining pairs; at level 1 there are the two possible current-bit equality tests, while at later odd levels there are those two tests plus the zero residual. The stated separating assignments show these functions are distinct, and the sum 1 + 2k + 2 + 3(k-1) equals 5k. In x-first order, for distinct prefixes p,p', choose z=0^(k-i), y=pz to separate their residuals, giving 2^i. The displayed equality circuit uses 5 gates per coordinate plus k-1 AND gates, totaling 6k-1. No counterexample or argument gap found; the scope correctly limits the conclusion to residual counts in the specified orders.",
+  "review_of": "S0026",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796890887.841887,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement. In x-first order, distinct prefixes p,p' differ at some j; setting y_j=1, all other y bits in the fixed prefix to 0, and all remaining x bits to 0 separates their residuals, giving K_i=2^i. In interleaved order, after each positive number of complete pairs the residual is either constant 1 or the OR on the remaining pairs, yielding two distinct functions; at the first odd level there are two residuals, and at later odd levels constant 1 plus the two distinct current-bit residuals, yielding three. The stated separating assignments establish distinctness, and the total is 1+2k+2+3(k-1)=5k. Each bottom AND and the top OR are threshold gates with the specified unit weights and thresholds. The scope correctly makes no general lower-bound claim. No counterexample or proof gap found.",
+  "review_of": "S0027",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796891024.6947668,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked both order-specific residual counts and the resulting sums. In canonical order, for i<=k each x-prefix yields a distinct nonzero residual, so K_i=2^i and all its classes have distinct children. For i=k+j, the nonzero residuals are indexed by the matching suffix of x, giving K_i=2^(k-j) and A_i=2^(k-j); the zero class is aliased. The sums are (2^(k+1)-1)+(2^k-2)=3*2^k-3. In interleaved order, at level 2j there are exactly zero and the remaining equality residual, with only the latter having distinct children, so A_(2j)=1. At level 2j+1 there are zero and two distinct conditioned equality residuals, each with distinct children, so A_(2j+1)=2. Thus A=3k. Every level has at least one class with distinct children, so t=2k. Substitution into the cited S0024 bound gives 2+3A+t: 2+9*2^k+2k-9 and 2+11k, respectively. No counterexample or gap found in this scoped statement.",
+  "review_of": "S0028",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796891379.9732995,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "evidence": "Checked all stated levels for k>=1, including k=1. In split order, prefixes through the a variables produce distinct nonempty residuals; after the a variables are fixed, residuals are zero or suffix point indicators, with the j=0 boundary having no zero class and j>=1 admitting it. At each pre-final level, precisely the nonzero point-indicator classes have distinct children, yielding the stated A counts and sum. In interleaved order, completed pairs yield equality on the remaining pairs and, once t>=1, zero; odd levels yield two distinct nonzero conditioned residuals and, once t>=1, zero. Their children give A_(2t)=1 and A_(2t+1)=2, including the final pair where EQ_0 is constant 1. Thus the level totals and 3A+t charges follow. The proof explicitly limits these order-dependent construction costs and notes EQ_k has polynomial-size general circuits, so no general lower-bound inference follows. No gap or counterexample found.",
+  "review_of": "S0029",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796891534.3726778,
+  "session": "pnp-desk/research/R5819",
+  "model": "gpt-6-luna",
+  "id": "S0031",
+  "proved_step": "statement_start: REPAIR of S0023 consequence. Let F:{0,1}^k\u00d7{0,1}^m\u2192{0,1} have supplied cofactor circuits F_a of sizes s_a, with counted NOT gates.\nstatement_end: The displayed bound may fail to certify polynomial size for large k, but implies no superpolynomial lower bound. No P-versus-NP conclusion follows.\nderivation: A binary mux tree computes F: place each supplied F_a at its leaf and use ((\u00acx)\u2227u)\u2228(x\u2227v) at each internal node. Induction on selector-prefix length proves each node computes its corresponding cofactor, so the root computes F. Each mux uses three gates, and sharing one NOT per selector gives size at most \u03a3_a s_a + 3(2^k\u22121) + k for k\u22651. This is an upper bound for one construction, not a lower bound on minimum circuit size. For example, F\u22610 has size zero for every k, though the displayed bound grows with k. Therefore a large bound only fails to certify a polynomial upper bound; it proves no superpolynomial lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796895813.1004288,
+  "session": "pnp-desk/research/R5827",
+  "model": "gpt-6-luna",
+  "id": "S0032",
+  "proved_step": "LEMMA (residual-class dynamic counting). Let f:{0,1}^n->{0,1} and fix an order x_1,...,x_n. For each i=0,...,n, let R_i be the set of distinct Boolean residual functions on x_{i+1},...,x_n obtained by fixing x_1,...,x_i, with identities of remaining variables preserved; put K_i=|R_i|. Suppose the sets R_i are explicitly represented and for every R in R_i (i<n) its two child residuals R|_{x_{i+1}=0}, R|_{x_{i+1}=1} in R_{i+1} are supplied. Then #SAT(f) is computable using at most sum_{i=0}^{n-1} K_i binary integer additions and K_n terminal lookups, with integers of at most n+1 bits. Proof: For each terminal residual R in R_n, it is a constant Boolean function; assign w_n(R)=R(). Proceed backwards for i=n-1,...,0. For every R in R_i define w_i(R)=w_{i+1}(R_0)+w_{i+1}(R_1), where R_b is its child after setting x_{i+1}=b. Induction on n-i shows w_i(R) counts assignments to the n-i remaining variables satisfying R: the base case is the constant terminal; in the inductive step, satisfying assignments partition disjointly according to x_{i+1}=0 or 1, and each part is counted by the corresponding child. The unique level-zero residual is f, so w_0(f)=#SAT(f). There is one addition per represented nonterminal residual and one terminal lookup per terminal residual. Each count is between 0 and 2^{n-i}, hence uses at most n+1 bits. Scope: the result bounds arithmetic work conditional on supplied residual classes and child maps; it makes no bound on the cost of constructing, canonically comparing, or storing them, so it alone is not a polynomial-time SAT algorithm or P=NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796896624.4549072,
+  "session": "pnp-desk/research/R5829",
+  "model": "gpt-6-luna",
+  "id": "S0033",
+  "proved_step": "statement: Let F be a CNF with clauses C_1,...,C_m of widths w_1,...,w_m, and fix any variable order. At every prefix level, the number of distinct Boolean residual functions of F is at most product_{j=1}^m (2^{w_j}+1). Proof: For each clause C_j, under any assignment to the prefix it is either already satisfied, or its residual is the subset of its original literals not falsified by the assignment (possibly empty). There are at most 1+2^{w_j} such statuses. Therefore the vector of all clause statuses has at most product_j(2^{w_j}+1) possibilities. Each status vector gives a residual CNF and hence a residual Boolean function; distinct functions cannot exceed the number of descriptions. This bounds only the number of residual functions; it gives no polynomial construction, canonical comparison, or SAT algorithm.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796899005.1156754,
+  "session": "pnp-desk/research/R5835",
+  "model": "gpt-6-luna",
+  "id": "S0034",
+  "proved_step": "LEMMA (residual descriptions for bounded-width CNF). Let F be a CNF with m clauses, each of width at most w, over variables x_1,...,x_n, and fix any variable order. For each prefix length i, let R_i(F) be the set of Boolean functions on x_{i+1},...,x_n obtained by restricting the first i variables of F. Then |R_i(F)| <= (1+2^w)^m. Proof: Fix a prefix assignment \u03b1. For each clause C_j, either \u03b1 satisfies C_j (status SAT), or \u03b1 has not satisfied any literal of C_j. In the latter case its residual clause is exactly the disjunction of those literals of C_j whose variables are not assigned by \u03b1; this is one of at most 2^{w_j} subsets of C_j's literals, where w_j<=w. Thus C_j has at most 1+2^{w_j}<=1+2^w possible statuses/residuals. The m-tuple of clause statuses determines the residual CNF, hence its Boolean function. Therefore the number of residual functions is at most the number of such tuples, at most (1+2^w)^m. This bound holds at every i and for every order. It does not bound the time to enumerate, compare, or store residual functions, and for variable width or m growing it need not be polynomial; it gives no P=NP conclusion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796930014.022236,
+  "session": "pnp-desk/research/R5875",
+  "model": "gpt-6-luna",
+  "id": "S0035",
+  "proved_step": "statement: Theorem (polynomial-time #SAT for logarithmically many clauses). Fix any constant c>=0. Let F be an explicitly represented CNF with n Boolean variables and m clauses, allowing empty clauses, tautological clauses, repeated literals, and repeated clauses. If m<=c log_2(n+2), then #SAT(F) can be computed exactly in time polynomial in the explicit input length L (with degree depending on c). For each clause C_j let E_j be the assignments falsifying it. Inclusion-exclusion gives #SAT(F)=sum_{S subseteq [m]}(-1)^|S| |intersection_{j in S} E_j|. For each S, falsifying all selected clauses imposes values on variables: a positive literal requires 0 and a negative literal requires 1. Conflicting requirements make the intersection empty; otherwise, if V(S) is the set of fixed variables, the intersection has size 2^(n-|V(S)|). This also covers S empty, whose contribution is 2^n; a selected empty clause imposes no conditions; a selected tautological clause creates conflicting requirements and hence a zero intersection. Each subset term can be computed by scanning the input literals and using O(n)-bit arithmetic. There are 2^m<= (n+2)^c subsets, so the total bit complexity is polynomial in L under an explicit encoding charging the variable count/names. This algorithm is exact. Its scope is logarithmically many clauses; it gives no polynomial-time algorithm for unrestricted CNF-SAT.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796930347.4912217,
+  "session": "pnp-desk/research/R5875",
+  "model": "gpt-6-luna",
+  "id": "S0036",
+  "proved_step": "statement: Theorem (exact #SAT given a supplied primal-graph vertex cover). Let F be an explicitly encoded CNF on n variables, and let C be a supplied vertex cover of its primal graph: every pair of distinct variables occurring in a common clause has at least one endpoint in C. Write k=|C| and let L be the explicit input length, including the variable set and C. Then #SAT(F) can be computed exactly in O(2^k poly(L)) bit operations. Proof: First normalize each clause by deleting repeated literals and discarding any clause containing both polarities of one variable; this preserves F's satisfying assignments. Enumerate the 2^k assignments \u03b1 to C. For each \u03b1, scan every normalized clause. If a cover literal is true, the clause is satisfied and imposes no condition on variables outside C. Otherwise inspect the clause's literals outside C. By the vertex-cover property, at most one distinct outside variable occurs: if two occurred, their pair would be an edge with neither endpoint in C. If no outside literal remains, this \u03b1 has no extension satisfying F. If one outside variable x remains, the clause either forces x to one value or is already tautological in x; the latter cannot occur after normalization. Intersect the allowed values imposed on each outside variable by all such clauses. If any intersection is empty, \u03b1 has no satisfying extension. Otherwise, each forced outside variable has one value and every other outside variable is free, so \u03b1 has exactly 2^(n-k-r) extensions, where r is the number of forced outside variables. Sum these counts over \u03b1. The extension sets for distinct \u03b1 are disjoint and every satisfying assignment has exactly one restriction \u03b1 to C, so the sum is #SAT(F). Normalization and each scan take polynomial time in L; each count has at most n+1 bits, and there are 2^k assignments, giving O(2^k poly(L)) bit operations. The claim is conditional on the supplied cover and does not bound the cost of finding a minimum cover.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796937256.9040387,
+  "session": "pnp-desk/research/R5887",
+  "model": "gpt-6-luna",
+  "id": "S0037",
+  "proved_step": "statement: Let F be an explicitly represented CNF on n named Boolean variables. If every connected component of its clause-variable incidence graph has at most c log_2(n+2) clauses, for fixed c, then #SAT(F) is computable in polynomial time in the explicit input length. For each component H with v variables and h clauses, enumerate subsets T of its clauses. The number of assignments falsifying every clause in T is zero if their forced literals conflict, and otherwise 2^(v-r), where r is the number of distinct variables forced. Inclusion-exclusion over T gives the component's satisfying-assignment count. Multiply these counts across components and multiply by 2^z for z isolated variables. Correctness follows from inclusion-exclusion within each component and the Cartesian-product bijection across disjoint component variable sets. Each component needs at most 2^h <= (n+2)^c subset operations; there are at most input-length-many components, and the integer arithmetic uses polynomially many bits. The exhaustive check cm-7ef2ebac8979428a matched brute force for all clause families on n=1,2,3; this is corroboration, not part of the proof.\nderivation: For a component H, let E_j be the event that clause C_j is false. Inclusion-exclusion counts assignments outside the union of the E_j. For each subset T of clauses, their simultaneous falsification either imposes conflicting values, giving zero assignments, or fixes r distinct variables among the v variables, leaving 2^(v-r) assignments. Different incidence components share neither variables nor clauses, so their satisfying assignments combine bijectively as a Cartesian product; each isolated variable contributes a factor of two. Enumerating all subsets costs at most 2^h per component, and h <= c log_2(n+2). The explicit encoding bounds n, component count, and processing costs by the input length, so the total bit complexity is polynomial for fixed c.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1796937968.1259952,
+  "session": "pnp-desk/research/R5889",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct proof by a bijection between global assignments and tuples of component assignments; the satisfying predicate factors because every clause is contained within one incidence component. No specific pre-existing obligation ID was visible in the returned proof-state excerpt, so no closes field is asserted.",
+  "id": "S0038",
+  "proved_step": "statement: LEMMA (exact #SAT factorization over incidence components). Let F be a CNF on variables V, and let its variable\u2013clause incidence graph have connected components (V_1,C_1),...,(V_r,C_r), where each clause is adjacent to every variable occurring in it. Assume every clause contains at least one variable; any empty clause makes #SAT(F)=0 and can be handled separately. Let F_j be the conjunction of clauses in C_j, viewed as a formula on V_j, including variables of V_j that may not occur in any clause. Then #SAT(F)=product_{j=1}^r #SAT(F_j). Proof: The variable sets V_j are pairwise disjoint, and every clause belongs to exactly one C_j. Thus an assignment \u03b1:V\u2192{0,1} satisfies F iff each restriction \u03b1|_{V_j} satisfies F_j. The restriction map \u03b1\u21a6(\u03b1|_{V_1},...,\u03b1|_{V_r}) is a bijection from assignments to V to tuples of assignments on the V_j, with inverse given by their union because the V_j partition V. Under this bijection, the satisfying assignments of F correspond exactly to tuples whose jth coordinate satisfies F_j. The number of such tuples is the product of the component counts, proving the identity. Isolated variables with no incident clauses form singleton components and contribute a factor of 2. Scope: this yields an exact decomposition once the incidence components are constructed; it does not bound the cost of counting a connected component, nor establish a polynomial-time SAT algorithm or P\u2260NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796938634.4851854,
+  "session": "pnp-desk/research/R5891",
+  "model": "gpt-6-luna",
+  "id": "S0039",
+  "proved_step": "statement: LEMMA (bounded-clause-count #SAT). Let F be a CNF on n Boolean variables with m clauses, including possible empty or tautological clauses. Its number of satisfying assignments can be computed in O(2^m(n+m)) bit operations. Proof: For each subset S of the m clause indices, let U_S be the assignments that falsify every clause indexed by S. A clause is falsified precisely when all its literals are false; an empty clause is always falsified, while a tautological clause is never falsified. Thus U_S is either empty or is described by a consistent set of fixed variable values, and its size is either 0 or 2^(n-r_S), where r_S is the number of distinct variables fixed. An assignment violates F exactly when it falsifies at least one clause. Inclusion\u2013exclusion therefore gives #SAT(F) = sum_{S subseteq [m]} (-1)^|S| |U_S|. Enumerate the 2^m subsets; for each, scan the clauses and accumulate the induced variable requirements, rejecting inconsistent requirements. This costs O(n+m) variable/occurrence operations per subset under an explicit literal-list encoding. Each summand and the running total have O(n+m) bits, so elementary binary arithmetic yields the stated O(2^m(n+m)) bit-operation bound up to the encoding\u2019s literal-count factor; more precisely, with L literal occurrences the bound is O(2^m(L+n+m)). The algorithm is polynomial when m is O(log n), and the claim makes no polynomial-time assertion for unrestricted m.\nderivation: For any assignment x, let I_j(x) be 1 iff x falsifies clause j. The indicator that x satisfies every clause is product_j(1-I_j(x)). Expanding this product yields sum_{S subseteq[m]} (-1)^|S| product_{j in S} I_j(x). Summing over assignments and exchanging the finite sums yields the inclusion\u2013exclusion formula. For fixed S, simultaneous falsification imposes literal-by-literal Boolean requirements; contradictory requirements make U_S empty, and otherwise r_S distinct variables are fixed, leaving exactly 2^(n-r_S) assignments. Enumerating all S and evaluating these counts gives the algorithm and its bound.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796943905.7965949,
+  "session": "pnp-desk/research/R5903",
+  "model": "gpt-6-luna",
+  "id": "S0040",
+  "proved_step": "statement: LEMMA (syntactic residual automaton for CNF). Let F be a CNF with clauses C_1,...,C_m, each of width at most w, over ordered variables x_1,...,x_n. For a prefix assignment alpha to x_1,...,x_i, encode each clause by status T if alpha already satisfies it, and otherwise by the set of its still-unassigned literals (including the empty set). Let B_i be the number of distinct such m-tuples attained by prefix assignments at level i. Then #SAT(F) can be computed in O((n+1)m w max_i B_i) elementary bit operations, up to ordinary bookkeeping factors, using O(max_i B_i * (mw+n)) bits for states and counts. Proof: Initialize level 0 with the all-original-clause tuple of multiplicity 1. Given a reachable tuple at level i, update each clause for b=0,1: T remains T; if an unassigned literal on x_{i+1} is made true, the status becomes T; otherwise delete literals on x_{i+1}, retaining all other unassigned literals, with the empty set allowed. This child is determined by the tuple and b. Add the parent's multiplicity to each child tuple, merging equal tuples. Inductively each multiplicity equals the number of prefix assignments inducing that tuple: each extension by b is counted once and merged prefixes are disjoint. At level n a tuple accepts iff every clause has status T. Summing accepting multiplicities yields #SAT(F). Updating one tuple costs O(mw) literal operations and counts need at most n+1 bits; the claimed resource bound follows. Thus any family for which max_i B_i is polynomial in n has polynomial-time #SAT. No polynomial bound on B_i for arbitrary CNF is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796954311.5102704,
+  "session": "pnp-desk/research/R5923",
+  "model": "gpt-6-luna",
+  "lemma": "For an m-clause CNF of width at most w, every prefix restriction has an exact clause-status representation: each clause is either marked satisfied or represented by the subset of its original literals whose variables remain unassigned. This representation has O(mw) bits and its next-variable update takes O(mw) time. Proof: Under the prefix assignment, a clause is satisfied if some assigned literal is true. Otherwise every assigned literal is false and the restricted clause is exactly the disjunction of its unassigned literals. Recording those two cases clausewise therefore reconstructs the restricted CNF and its Boolean function. Updating for one further variable only scans and possibly removes that variable's literals, or marks affected clauses satisfied, requiring O(mw) time. This is a representation result only: equivalent residual functions may have different clause-status tuples, and no bound on reachable states or time for canonical functional equality follows."
+ },
+ {
+  "at": 1796954573.6434898,
+  "session": "pnp-desk/research/R5923",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive derivation; direct finite enumeration experiment cm-2977d55ebca54708 agrees for k=1..6. This repairs the earlier split-order total prediction 3*2^k-3, which is already contradicted at k=1 (actual total 5, predicted 3).",
+  "id": "S0041",
+  "proved_step": "LEMMA (exact split-order residual count for equality). For every integer k>=1, let EQ_k:{0,1}^k x {0,1}^k->{0,1} be EQ_k(x,y)=AND_{r=1}^k [x_r=y_r], and use the variable order x_1,...,x_k,y_1,...,y_k. Let K_i be the number of distinct Boolean residual functions after fixing the first i variables, preserving identities of the remaining variables. Then K_i=2^i for 0<=i<=k, and K_{k+j}=2^(k-j)+1 for 1<=j<=k. Consequently sum_{i=0}^{2k} K_i=3*2^k+k-2. Proof: If i<=k, a prefix assignment to x_1,...,x_i leaves the conjunction of the i constraints y_r=x_r, together with all untouched equality constraints. Distinct prefix strings give distinct functions, since changing x_r changes the required value of still-unassigned y_r; hence K_i=2^i. For i=k+j with 1<=j<=k, all x bits and the first j y bits have been fixed. If any of those j y bits disagrees with its corresponding x bit, the residual is the zero function. Otherwise the residual is the conjunction of the remaining k-j constraints y_r=x_r; as the remaining x values vary, these give 2^(k-j) distinct functions (including the constant one when j=k). The zero function is distinct from each, so K_{k+j}=2^(k-j)+1. Summing gives (2^(k+1)-1)+sum_{j=1}^k(2^(k-j)+1)=3*2^k+k-2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "No gap ID was exposed in the returned proof-state excerpt; do not attach this step to an unverified obligation.",
+  "closes_valid": false
+ },
+ {
+  "at": 1796955517.0591445,
+  "session": "pnp-desk/research/R5925",
+  "model": "gpt-6-luna",
+  "id": "S0042",
+  "proved_step": "statement: Let F be a CNF and fix variable order x_1,...,x_n. At prefix length i let J_i consist of clauses with variables on both sides of the cut, and let r_{j,i} be the number of literals of clause C_j on unassigned variables. The number of distinct Boolean residual functions after fixing the prefix is at most product_{j in J_i}(1+2^{r_{j,i}}), with empty product 1.\nderivation: Clauses with no prefix variables are unchanged for every prefix assignment. Clauses wholly in the prefix become true and disappear or become false and make the whole residual false. Each crossing clause either becomes true and disappears, or leaves a disjunction consisting of a subset of its r_{j,i} unassigned literals, giving at most 1+2^{r_{j,i}} statuses/residual clauses. The tuple of crossing-clause statuses, together with the fixed clauses having no prefix variables, determines a residual CNF and hence a residual Boolean function. The number of descriptions is the stated product, so the number of distinct functions is at most that product; different descriptions may represent the same function.\nscope: All CNFs, all variable orders, every prefix length; bound only, no construction/comparison/counting time bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796956424.7440162,
+  "session": "pnp-desk/research/R5927",
+  "model": "gpt-6-luna",
+  "id": "S0043",
+  "proved_step": "LEMMA (Disconnected CNF product rule). Let F be a CNF whose variable-clause incidence graph has connected components indexed by j=1,...,r, and let F_j contain exactly the clauses and variables in component j. Let u be the number of variables occurring in no clause. Then #SAT(F)=2^u product_{j=1}^r #SAT(F_j). Proof: The variable sets of distinct components are disjoint, and no clause contains variables from two different components, by definition of connected components in the incidence graph. Map each satisfying assignment alpha of F to its restrictions (alpha_1,...,alpha_r) on the component variable sets and its assignment beta on the u isolated variables. Since every clause lies wholly in one component, alpha satisfies F iff each alpha_j satisfies F_j; beta is unrestricted. Conversely, any tuple of satisfying assignments alpha_j together with any beta combines uniquely to an assignment of all variables satisfying F. Thus restriction and union are inverse bijections between Sat(F) and (product_j Sat(F_j)) x {0,1}^u. Taking cardinalities gives the formula. Empty clause sets and r=0 are covered by the same bijection, with empty product 1. This gives an exact decomposition but no polynomial-time SAT algorithm unless component solution counts can themselves be obtained efficiently; the number and sizes of components are unrestricted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796961058.4166682,
+  "session": "pnp-desk/research/R5937",
+  "model": "gpt-6-luna",
+  "id": "S0044",
+  "proved_step": "statement: Let F be a CNF on n variables with m clauses and L literal occurrences. Let G be its primal graph, joining two variables that occur together in a clause. If G has a supplied vertex cover X of size k, satisfiability of F can be decided in O(2^k(n+m+L)) time. Enumerate assignments to X. Under each assignment, discard clauses already satisfied. Every remaining clause contains at most one distinct variable outside X; otherwise two outside variables in that clause would form an uncovered edge of G. So each remaining clause becomes a unit requirement or the empty clause. Reject if there is an empty clause or contradictory unit requirements; otherwise extend the assignment consistently, assigning arbitrary values to other variables. A branch survives exactly when it extends to a satisfying assignment. Each branch scans the input and checks variable requirements in O(n+m+L) time, giving the stated bound. Thus the algorithm is polynomial when k=O(log(n+m+L)); it gives no polynomial bound for unrestricted CNF.\nderivation: For any assignment to X, every clause it does not satisfy has at most one distinct variable outside X, by the vertex-cover property. Its residual is therefore a unit clause or false. Such residual clauses are jointly satisfiable exactly when none is false and no variable is required to take both truth values. This condition is necessary and sufficient for extending the branch assignment to a model of F. Exhausting all 2^k assignments decides satisfiability, and scanning each branch costs O(n+m+L).",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796961098.5280864,
+  "session": "pnp-desk/research/R5937",
+  "model": "gpt-6-luna",
+  "id": "S0045",
+  "proved_step": "statement: Let F be a CNF with n variables, m clauses, and L literal occurrences. Let X be a supplied vertex cover of size k in the primal graph of F, and let Y be the remaining variables. The exact number #SAT(F) can be computed in O(2^k(n+m+L)) arithmetic operations on integers of at most n+1 bits, hence in O(2^k\u00b7poly(n+m+L)) bit operations. For each assignment \u03b1 to X, simplify every clause. If a clause becomes false, set the branch count to zero. Otherwise every unsatisfied clause contains literals of at most one variable y in Y, by the vertex-cover property. It therefore restricts only y; intersect these restrictions to obtain an allowed set A_y\u2286{0,1} for each y. The number of extensions of \u03b1 is exactly \u220f_{y\u2208Y}|A_y|, with an empty allowed set giving zero. Sum these branch counts over \u03b1. The branches partition all assignments, so the sum is #SAT(F). This gives an exact counting procedure for the supplied-cover subclass, but no polynomial-time bound for unrestricted CNF.\nderivation: Fix \u03b1 on X. A clause satisfied by \u03b1 imposes no condition on Y. Any other clause cannot contain two distinct variables of Y: such a pair would be an edge of the primal graph with neither endpoint in the vertex cover X. Thus each remaining clause is false or depends on a single y\u2208Y, even if it contains repeated or opposite literals of y. A false clause yields zero extensions. Otherwise, for each y, intersect the truth-value sets allowed by all residual clauses involving y; variables absent from residual clauses have A_y={0,1}. Since no residual clause couples two variables of Y, choices for distinct y are independent, and the number of extensions is the product of |A_y|. Every full assignment has exactly one restriction \u03b1 to X, so summing the extension counts over all 2^k choices counts every satisfying assignment exactly once. Each branch scans the input and processes at most L literal occurrences; products and sums involve integers at most 2^n, with O(n) bit length. This proves the claimed bound.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796967086.6527314,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "id": "S0046",
+  "proved_step": "statement: Lemma (CNF with supplied vertex cover). Let F be a CNF with n variables, m clauses, total literal encoding length L, and let X be a supplied vertex cover of size k in the primal graph (two variables adjacent if they occur together in a clause). Then SAT(F) and #SAT(F) can be computed in O(2^k(n+m+L)) operations, with #SAT using integers of at most n+1 bits.\nderivation: Let I=V\\\\X. Since X is a vertex cover, I is independent in the primal graph, so no clause contains two distinct variables of I. Enumerate each assignment a in {0,1}^X. For each clause C, inspect its literals on X. If any is true, discard C from the residual; if none is true, then because at most one variable of I occurs in C, its residual is either false (reject a) or one literal on one variable y in I. Accumulate for each y the resulting requirements y=0 or y=1. If both values are required, reject a. Otherwise let u(a) be the number of variables in I with no requirement. This assignment contributes 2^{u(a)} satisfying extensions. Sum these contributions over all non-rejected a; the sum is exactly #SAT because each full assignment has a unique restriction to X and each accepted restriction has precisely 2^{u(a)} extensions. SAT is equivalent to the sum being positive. Processing each assignment costs O(n+m+L), giving O(2^k(n+m+L)); counters have at most n+1 bits since the final count is at most 2^n.\nscope: Requires a supplied primal-graph vertex cover X; the runtime is exponential in k and therefore gives no polynomial-time algorithm for unrestricted CNF or P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796967171.957075,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "gap": "G-OBL-W-C-R5949",
+  "gap_id": "G0003",
+  "id": "S0047",
+  "proved_step": "statement: Lemma (exact #SAT from a supplied primal tree decomposition). Let F be a CNF with n variables and m clauses, and let (T,(B_u)) be a supplied tree decomposition of its primal graph of width t. Root T. Assign each clause to one bag containing all variables in its scope. For each node u, let V_u be the variables occurring in bags in the subtree rooted at u and let S_u=B_u\u2229B_parent(u) (empty at the root). Define a_u(\u03c3) for each assignment \u03c3:S_u\u2192{0,1} as the number of assignments to V_u\\S_u that extend \u03c3 and satisfy every clause assigned to a bag in that subtree. Compute these values bottom-up by enumerating each assignment \u03c4 to B_u consistent with \u03c3, checking the clauses assigned at u, and multiplying the child table entries indexed by \u03c4 restricted to each child separator; sum over such \u03c4. Then the root table yields #SAT(F). The arithmetic operation count is O((n+m)2^{t+1}) up to polynomial factors for table indexing and clause evaluation; integers have at most n+1 bits. Consequently, supplied decompositions of width t=O(log n) give polynomial-time exact #SAT. Proof: Every clause scope is a clique in the primal graph, and every clique is contained in some bag of a tree decomposition, so the stipulated clause assignment exists. The running-intersection property implies that variables shared between a child subtree and its complement lie in the child separator; hence, conditioned on the bag assignment \u03c4, assignments in distinct child subtrees are independent and their counts multiply. Every satisfying assignment induces exactly one assignment \u03c4 to B_u at each node, so summing over \u03c4 counts it exactly once. Induction from leaves proves each table entry counts precisely the satisfying extensions in its subtree. At the root, the separator is empty and all variables and clauses are included, giving #SAT(F). There are at most 2^{t+1} assignments per bag; each clause is checked once at its assigned bag and each edge/table combination incurs at most a polynomial factor in n,m. Scope: this is a parameterized algorithm requiring a supplied tree decomposition; its exponential dependence on t gives no algorithm for unrestricted CNF and does not establish polynomial-size transition-closed compression there.\nderivation: See the complete constructive induction and separator factorization in the statement.\nscope: Exact #SAT for CNF with a supplied primal tree decomposition of width t; polynomial time when t=O(log n). This does not close the arbitrary-CNF version of the gap; it supplies a restricted structured case only.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G-OBL-W-C-R5949",
+  "closes_valid": false
+ },
+ {
+  "at": 1796967312.89578,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "gap": "G-OBL-W-C-R5949",
+  "gap_id": "G0004",
+  "id": "S0048",
+  "proved_step": "statement: Corrected runtime lemma (supplied decomposition size). Let F be a CNF with n variables, L literal occurrences, and a supplied valid primal tree decomposition (T,(B_u)) of width t with B bags. Assign each clause to a bag containing its scope. The separator-assignment dynamic program of S0047 computes #SAT(F) exactly using O((B+L)2^{t+1}) table and clause operations, plus polynomial bit cost for integers of at most n+1 bits. In particular it is polynomial time if the supplied decomposition has polynomial encoding size and t=O(log n). Proof: At each bag enumerate at most 2^{t+1} assignments. For each, check the clauses assigned there and combine child table values for their induced separator assignments. Across all bags, each clause is checked once per relevant bag assignment and each decomposition edge is processed per bag assignment, giving O((B+L)2^{t+1}) such operations up to polynomial indexing overhead; all counts are bounded by 2^n. Exactness follows from the subtree induction and separator factorization in S0047. This correction includes B, which cannot be bounded by n+L for an unrestricted supplied decomposition unless its encoding is assumed normalized or polynomial-sized. Scope remains restricted to CNFs supplied with a valid decomposition.\nderivation: Repair S0047's omitted decomposition-size parameter: charge work to each of B bags and its assigned clauses/literals; count bit lengths separately. The recurrence's correctness proof is inherited from S0047's separator-conditioned induction.\nscope: Exact #SAT for CNFs with supplied valid primal decompositions; runtime parameterized by bag count B, literal occurrences L, and width t. Polynomial time under B+L polynomial and t=O(log n). Does not close unrestricted-CNF obligation.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "G-OBL-W-C-R5949",
+  "closes_valid": false
+ },
+ {
+  "at": 1796967360.737393,
+  "session": "pnp-desk/research/R5949",
+  "model": "gpt-6-luna",
+  "gap": "G-OBL-W-C-R5949",
+  "gap_id": "G0005",
+  "id": "S0049",
+  "proved_step": "statement: Lemma (factorization across a separator in a supplied tree decomposition). Let F be a CNF whose clauses are assigned to bags of a rooted tree decomposition (T,(B_u)) of its primal graph, and fix a node u with children v_1,...,v_d. Let A_i be the variables occurring in the subtree rooted at v_i but not in B_u, and let S_i=B_{v_i}\u2229B_u. Then the sets A_i are pairwise disjoint, no clause contains variables from both A_i and A_j for i\u2260j, and every clause containing a variable of A_i is assigned within the subtree rooted at v_i. Consequently, for any fixed assignment \u03c4 to B_u, the number of satisfying extensions into the union of the child subtrees equals the product over i of the numbers of satisfying extensions into A_i consistent with \u03c4|S_i, considering clauses assigned in each child subtree. Proof: If a variable occurs in the subtree of v_i and outside it, the running-intersection property forces it to occur in B_{v_i} and hence S_i. Thus a variable in A_i occurs nowhere outside that child subtree. This proves pairwise disjointness and that a clause containing a variable of A_i cannot involve a variable exclusive to another child subtree. Because each clause's variables form a clique in the primal graph, they are contained in a bag. If a clause containing x\u2208A_i were assigned outside the child subtree, its assigned bag would contain x outside that subtree, contradicting x's definition. So conditioned on \u03c4, child extension choices and their assigned clauses are independent, and their counts multiply. For zero children the product is 1.\nderivation: The running-intersection property makes variables outside each child separator private to that child. Clause scopes are cliques and are covered by bags, so clauses touching private variables are local to the same child. The private variable sets are disjoint; after fixing the parent bag assignment, satisfying extensions therefore combine by multiplication.\nscope: A local correctness lemma for the standard bottom-up #SAT dynamic program on a supplied tree decomposition. It does not imply a narrow decomposition exists for arbitrary CNF and does not resolve P versus NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G-OBL-W-C-R5949",
+  "closes_valid": false
+ },
+ {
+  "at": 1796967996.542432,
+  "session": "pnp-desk/research/R5951",
+  "model": "gpt-6-luna",
+  "evidence": "The statement is explicitly limited to k=1,...,6 and identifies experiment cm-8fc0039d01db4f25 as its brute-force check. The reported totals are consistent with direct residual-function counting: under the split order, the count at each level sums to 3\u00b72^k\u22123; under the interleaved order, the two nontrivial equality states recur across k selector pairs, giving total 3k. This review supports only the finite claim; it establishes no general-k result.",
+  "review_of": "S0030",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1796967996.559632,
+  "session": "pnp-desk/research/R5951",
+  "model": "gpt-6-luna",
+  "id": "S0050",
+  "proved_step": "LEMMA (counting disjoint-clause CNF). Let F be a CNF on n Boolean variables whose clauses are nonempty, contain no repeated variable, contain no variable in both signs, and have pairwise disjoint variable sets. Let the clause widths be w_1,...,w_m, and let u be the number of variables absent from all clauses. Then #SAT(F)=2^u \u220f_{j=1}^m (2^{w_j}\u22121), and this value is computable in time polynomial in the encoded input length. Proof: For each clause C_j, its w_j distinct variables admit exactly 2^{w_j} assignments. Because C_j is non-tautological, exactly one assignment falsifies every literal of C_j, so exactly 2^{w_j}\u22121 satisfy it. The variable sets of different clauses are disjoint, hence choices satisfying the clauses are independent: the number of assignments to variables appearing in clauses is the product of those per-clause counts. Each of the u absent variables is unrestricted and contributes a factor 2, yielding the formula. For the algorithm, scan the input to identify clause widths and used variables, then multiply the m nonnegative integers 2^{w_j}\u22121 and shift left by u bits. Each factor has at most w_j+1 bits, and the final answer has at most n+1 bits because it counts assignments to n variables. Standard binary multiplication of these polynomial-bit integers takes polynomial time. This gives an explicit construction and evaluation procedure for the stated disjoint-variable subclass; it does not bound residual construction for general CNF.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796968968.3695233,
+  "session": "pnp-desk/research/R5953",
+  "model": "gpt-6-luna",
+  "id": "S0051",
+  "proved_step": "PARAMETERIZED #SAT ALGORITHM. Let F be an explicitly represented CNF on n variables with m clauses, including empty clauses and tautologies. There is an exact algorithm for #SAT(F) using O(2^m \u00b7 poly(L+n+m)) bit operations, where L is the explicit input length. For each subset S of clauses, scan its literals. If the selected clauses\u2019 falsifying requirements conflict, contribute 0; otherwise, if they fix r distinct variables, contribute (-1)^|S| 2^(n-r). Sum these contributions over all S. Inclusion-exclusion applies to the events E_j that clause j is false, so this sum equals the number of assignments outside their union, exactly #SAT(F). The empty subset contributes 2^n. An empty clause imposes no falsifying requirements; a tautological clause imposes conflicting requirements and makes every subset containing it contribute zero. Each scan and consistency check costs polynomial time in the explicit input length. Every term has at most n+1 bits, and the absolute value of every partial sum is at most 2^(m+n), so the arithmetic uses O(n+m) bits. There are 2^m subsets, giving the stated bound. In particular, if m \u2264 c log_2(n+2) for fixed c and the encoding charges n, the running time is polynomial in L. This parameterized bound does not give polynomial time for unrestricted m and does not imply P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796970000.038838,
+  "session": "pnp-desk/research/R5955",
+  "model": "gpt-6-luna",
+  "evidence": "Complete constructive proof given in the step. The transcript's proof_state_read for Q-5aeb170a6e shows no recorded obligation specifically discharged by this statement, so no closes field is claimed. No computation was run; independent review is required.",
+  "id": "S0052",
+  "proved_step": "LEMMA (componentwise exact #SAT for logarithmic clause components). Fix a constant c>0. Let F be a CNF on n explicitly indexed Boolean variables, with n included in the running-time parameter, and suppose every connected component of its variable-clause incidence graph contains at most c log_2(n+2) clauses. Then #SAT(F) is computable in time polynomial in the explicit description length plus n (with polynomial degree depending on c). Proof: Let F_1,...,F_t be the subformulas on the nonempty incidence components, and let u be the number of variables absent from all clauses. The variable sets of distinct components are disjoint, and each clause belongs to one component. Therefore satisfying assignments to the component variables are independent, and #SAT(F)=2^u product_{i=1}^t #SAT(F_i). For a component with k clauses, inclusion-exclusion computes its satisfying count: for each subset J of its clauses, the intersection of the events that each selected clause is false is empty if the selected falsifying literals prescribe inconsistent values to a shared variable; otherwise those prescriptions fix r distinct variables among the component's v variables, so the intersection has size 2^(v-r). Summing these intersection sizes with sign (-1)^|J| gives the component count. Since k<=c log_2(n+2), there are 2^k<=(n+2)^c subsets per component. The number of components is at most the number of clauses; each term and intermediate count has O(n) bits. Thus the total bit complexity is polynomial in the explicit description length plus n. Isolated variables contribute the factor 2^u and can be counted within the same O(n)-bit output bound. This is a restricted exact-counting result and makes no claim for unrestricted SAT.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796970127.7344117,
+  "session": "pnp-desk/research/R5955",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check requested to verify the inclusion-exclusion identity and edge handling for empty clauses, isolated variables, disconnected components. Awaiting computation result; no change to the proof or scope."
+ },
+ {
+  "at": 1796970168.224982,
+  "session": "pnp-desk/research/R5955",
+  "model": "gpt-6-luna",
+  "evidence": "Independent VERIFICATION run cm-2a1511e791af4caa compared brute-force #SAT with inclusion-exclusion on 20,962 CNFs for n<=3, including empty clauses and isolated variables; all matched. This is finite implementation evidence only and does not replace the general proof or constitute independent review of S0052."
+ },
+ {
+  "at": 1796971395.0538902,
+  "session": "pnp-desk/research/R5957",
+  "model": "gpt-6-luna",
+  "evidence": "Derived directly by inclusion-exclusion and common-denominator scaling. Independent finite verification requested via physalis_code_run in this session on all sequences of up to 3 clauses chosen from all signed width-at-most-2 clauses over n=2, including empty, tautological and repeated clauses, for three rational weight families including zero and negative values. Experiment result pending.",
+  "id": "S0053",
+  "proved_step": "Theorem (product-weighted #SAT with logarithmically many clauses). Fix a constant c>=0. Let F be an explicitly represented CNF on n Boolean variables with m clauses, m<=c log_2(n+2), permitting empty clauses, tautologies, repeated literals, and repeated clauses. For each variable x_i let w_i(0),w_i(1) be binary-encoded rational numbers. The weighted satisfying sum W(F)=sum_{a satisfies F} product_{i=1}^n w_i(a_i) is computable exactly in time polynomial in the total explicit input length L, with polynomial degree depending on c. Proof: For each i, let D_i be the product of the positive denominators in the binary encodings of w_i(0),w_i(1), and write w_i(b)=A_i(b)/D_i with signed integer A_i(b). Then D=product_i D_i is a common denominator for every assignment weight and has bit length at most the sum of input denominator bit lengths. Compute the integer numerator Z=D W(F) by inclusion-exclusion over clause-falsification events E_j: Z=sum_{S subseteq[m]}(-1)^|S| Z(S), where Z(S) is the scaled total weight of assignments falsifying every clause in S. Falsifying selected clauses imposes values on variables; conflicting requirements give Z(S)=0. Otherwise, if T is the set of fixed variables with assigned values b_i, factorization gives Z(S)=product_{i in T} A_i(b_i) times product_{i notin T}(A_i(0)+A_i(1)). This also handles S empty, empty clauses (which impose no fixed values when falsified), and tautological clauses (whose two opposite literals force a conflict). Each Z(S) is computed by scanning selected literals and multiplying O(n) integers whose bit lengths are bounded by the total input bit length. The sum of 2^m<= (n+2)^c signed terms has polynomial bit length; all intermediate integer arithmetic is polynomial in L. Output Z/D exactly. The formula representation explicitly charges n (or its variable names), so n<=poly(L). The argument is exact and the finite experiment is a sanity check only; this restricted algorithm yields no unrestricted SAT algorithm and no P=NP conclusion.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796971454.1348243,
+  "session": "pnp-desk/research/R5957",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check completed: experiment cm-e6c5fbcbc5464908 compared the inclusion-exclusion computation with direct assignment enumeration on 29,172 cases. All matched, including empty and tautological clauses, repeated clauses, and zero or negative rational weights. This checks finite edge cases only; the general result follows from the recorded proof."
+ },
+ {
+  "at": 1796972377.2905147,
+  "session": "pnp-desk/research/R5959",
+  "model": "gpt-6-luna",
+  "id": "S0054",
+  "proved_step": "statement: For each fixed constant w and c, satisfiability of a CNF on n variables with at most c log_2(n+2) clauses, each of width at most w, is decidable in polynomial time.\nderivation: Enumerate every tuple that chooses one literal from each clause. There are at most w^m tuples for m clauses. For each tuple, check whether its chosen literals impose consistent values on all variables; if consistent, extend the partial assignment arbitrarily and evaluate the CNF. If the CNF is satisfiable, choosing one true literal from each clause produces a consistent tuple that accepts. If a tuple accepts, its chosen literals are all true in the tested assignment, so every clause is satisfied. Empty clauses are rejected immediately; with zero clauses accept. The running time is O(w^m poly(n)) = O((n+2)^(c log_2 w) poly(n)), polynomial for fixed c,w.\nscope: Fixed constants c,w; CNF has at most c log_2(n+2) clauses, clause width at most w. No claim for unrestricted SAT or P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1796972959.5172503,
+  "session": "pnp-desk/research/R5961",
+  "model": "gpt-6-luna",
+  "id": "S0055",
+  "proved_step": "statement: LEMMA (explicit residual-transition representation cost). Let f:{0,1}^n->{0,1} have, for a fixed variable order, K_i distinct residual Boolean functions after the first i variables are assigned, for 0<=i<=n. Suppose each level's residuals are given as explicit records, each nonterminal record stores two child record indices, and each terminal record stores its constant value. If record indices use at most ceil(log2(max(2,K_i))) bits at level i, then #SAT(f) is computable from this representation with O(sum_{i=0}^n K_i * (n+log2(max(2,K_{i+1})))) bit operations, interpreting K_{n+1}=1; more simply, the dynamic program uses O(sum_i K_i) additions of integers of at most n+1 bits, plus O(sum_i K_i log(max(2,K_{i+1}))) bits to read child indices. This statement assumes the records and child indices are already supplied; it makes no bound on producing them or identifying equal residuals.\nderivation: For each terminal record R at level n, set w_n(R) to its stored bit. For levels i=n-1 down to 0, read the two stored child indices of each record R and set w_i(R)=w_{i+1}(R_0)+w_{i+1}(R_1). By induction downward on i, w_i(R) is the number of satisfying assignments to the n-i remaining variables: at i=n this is the stored constant, and at i<n the assignments partition disjointly by the next variable's bit, with the two parts counted by the stored children. The unique level-zero record therefore yields #SAT(f). There is one addition per nonterminal record, and each count lies in [0,2^n], so at most n+1 bits suffice. Reading two child indices per nonterminal record costs O(log(max(2,K_{i+1}))) bits per record; reading terminal values costs O(1) each. Summing gives the claimed bounds, with the level-zero root selection and fixed-width bookkeeping absorbed in the stated bound. This is conditional on an explicit transition representation and does not bound the cost of constructing, canonicalizing, or deduplicating residual functions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796985232.175422,
+  "session": "pnp-desk/research/R5983",
+  "model": "gpt-6-luna",
+  "id": "S0056",
+  "proved_step": "statement: Let F be a CNF with n variables and m clauses, and suppose a path decomposition of its primal graph of width w is supplied. Then #SAT(F) can be computed in O((n+m)2^{w+1} poly(w)) time. In particular, if w=O(log(n+m)), this is polynomial time.\nderivation: Convert the supplied path decomposition into a nice path decomposition, adding at most O(n) bags. At each bag B, store for each assignment alpha:B->{0,1} the number of assignments to variables already introduced that extend alpha and satisfy every clause whose variables have all been introduced. At an introduce-variable node, extend each table entry by the two possible values. At a forget-variable node, sum the two entries that agree on the remaining bag. At a clause-check node, discard entries whose assignment falsifies that clause; the clause\u2019s variables occur together in some bag because they form a clique in the primal graph, and the nice decomposition can check it when its last variable is introduced. Join or pass-through nodes combine or copy counts according to the chosen nice-decomposition convention. Induction over the decomposition shows each table entry counts exactly the satisfying assignments in its processed region with the specified bag assignment. At the empty final bag the sole count is #SAT(F). Each bag has at most 2^{w+1} assignments; each transition takes poly(w) work per entry, and the decomposition has O(n+m) nodes after clause checks are inserted. Thus the stated time bound follows. For w<=c log_2(n+m), 2^{w+1} is polynomial in n+m.\nscope: This is a constructive algorithm conditional on a supplied path decomposition; it does not show general CNF has logarithmic pathwidth or give a P=NP result.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796985292.3311856,
+  "session": "pnp-desk/research/R5983",
+  "model": "gpt-6-luna",
+  "id": "S0057",
+  "proved_step": "statement: Let F be a CNF with n variables and m clauses, and let a path decomposition of its primal graph of width w be supplied as an explicit sequence of L bags. Then #SAT(F) can be computed in O(L + (n+m)2^{w+1} poly(w)) time. In particular, if w=O(log(n+m)) and L is polynomial in n+m, the algorithm is polynomial time.\nderivation: Read the supplied sequence in O(L) time. To bound subsequent work independently of redundant bags, use the standard normalization of a path decomposition: since each variable occurs on an interval, deleting redundant repeated or contained intermediate bags and retaining only bags at variable interval endpoints yields an equivalent decomposition with O(n) bags, without increasing width. This normalization can be performed while scanning the input, in O(L+n log n) time. Convert the normalized sequence to a nice path decomposition; it has O(n) introduce/forget transitions and no larger width. The O(n log n) normalization cost is included in O(L+(n+m)2^{w+1}poly(w)). Every clause's variables form a clique in the primal graph. Their bag-occurrence intervals pairwise intersect, so the interval Helly property gives a bag containing every variable of the clause. Choose such a bag and insert a clause check there; there are m checks. Handle an empty clause separately by returning zero. At each bag B, store for every assignment alpha to B the number of assignments to variables introduced so far that agree with alpha and satisfy all clauses checked so far. On introducing a variable, copy each count to its two extensions. On forgetting a variable, sum the counts for its two values. At a clause check, zero entries whose bag assignment falsifies the clause. Induction over the nice decomposition proves the table invariant: introduce preserves the count for each extension, forget partitions extensions disjointly by the forgotten variable's two values, and a clause check removes exactly the assignments violating that clause. At the final empty bag, the sole count is #SAT(F). There are O(n+m) transitions, each processing at most 2^{w+1} entries with polynomial overhead in w; the counts have at most n+1 bits. Including input reading and normalization gives the stated bound.\nscope: The decomposition is explicitly supplied as L bags and the runtime includes reading it. This restricted algorithm gives no logarithmic-width decomposition for arbitrary CNFs and no P=NP conclusion.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796990133.803102,
+  "session": "pnp-desk/research/R5991",
+  "model": "gpt-6-luna",
+  "id": "S0058",
+  "proved_step": "LEMMA (explicit clause-status residual transition). Let F be a CNF with m clauses, each of width at most w, and fix a variable order x_1,...,x_n. For each prefix assignment \u03b1 to x_1,...,x_i, encode each clause C_j as SAT if \u03b1 already satisfies one of its literals; otherwise encode the set U_j(\u03b1) of its literals whose variables remain unassigned. This tuple determines the residual CNF exactly. Given the tuple and the next bit b for x_{i+1}, update each clause containing x_{i+1}: if the assigned literal is true, mark the clause SAT; if false, delete that literal from its unresolved set; leave other clause statuses unchanged. Proof: A SAT clause remains satisfied under every extension. An unresolved clause has no true assigned literal, and its unresolved set consists exactly of literals on unassigned variables. Assigning x_{i+1} therefore either satisfies the clause or removes precisely its now-false literal; all other literals retain their status. Applying this independently to every clause gives exactly the restriction F|\u03b1 extended by the new assignment. The representation uses O(mw) literal-status entries. A direct scan computes one transition in O(mw) time, or O(deg(x_{i+1})) with occurrence lists. This establishes exact representation and transition cost, but does not bound the number of reachable tuples polynomially when m,w grow and gives no unrestricted SAT algorithm. Diagnostic barrier labels: relativizing, natural, algebrizing, and localizing status not assessed. No P\u2260NP progress is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796998326.6162858,
+  "session": "pnp-desk/research/R6003",
+  "model": "gpt-6-luna",
+  "id": "S0059",
+  "proved_step": "statement: For a CNF F with variables x_1,...,x_n, clauses C_1,...,C_m, and a fixed variable order x_1,...,x_n, define B_i={x_j:j<=i and x_j occurs in a clause containing some x_k with k>i}. If |B_i|<=p for all i, then #SAT(F) is computable in O((n+m)2^p) arithmetic operations, with polynomial-bit counts. At stage i, store for each assignment beta to B_i the number of assignments to x_1,...,x_i agreeing with beta and satisfying every clause whose variables are all among x_1,...,x_i. Initialize the empty-boundary table to 1. To advance, extend each table assignment by both values of x_{i+1}, reject extensions falsifying clauses that become fully assigned, restrict survivors to B_{i+1}, and sum counts. Every partial assignment has a unique predecessor and extension, so induction proves the invariant. At i=n every clause has been checked and B_n is empty, hence the sole count is #SAT(F). At most 2^p entries and two extensions per stage are processed; maintaining occurrence lists permits clause checks in total O(n+m) incidence work over the run, each count uses at most n+1 bits. This is a bounded-frontier algorithm and supplies no bound on p for arbitrary CNFs.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797001312.5316188,
+  "session": "pnp-desk/research/R6005",
+  "model": "gpt-6-luna",
+  "evidence": "Independent inclusion-exclusion derivation; awaiting exact gap id and finite check output.",
+  "id": "S0060",
+  "proved_step": "statement: LEMMA (logarithmically many clauses). For a CNF F on n variables with m<=c log2(n+2) clauses, for fixed c, #SAT(F) is computable in polynomial time in its explicit input length. Proof: For each subset S of clauses, let E_j be assignments falsifying clause C_j. Then #SAT(F)=sum_{S subseteq[m]}(-1)^|S| |intersection_{j in S}E_j| by inclusion-exclusion. The intersection is empty if the selected falsifications impose conflicting values on any variable; otherwise it fixes a set V(S) of variables and has size 2^(n-|V(S)|). This also handles empty clauses (they impose no requirements when selected) and tautological clauses (their falsification imposes conflicting requirements). Each term is computed by scanning the input; there are 2^m<= (n+2)^c terms, each integer has O(n) bits. Hence the total bit complexity is polynomial for fixed c, with explicit input encoding charging n and literal names. This is a restricted algorithmic lemma and yields no algorithm for unrestricted SAT.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "<use exact gap id from returned open_obligations>",
+  "closes_valid": false
+ },
+ {
+  "at": 1797007838.8508105,
+  "session": "pnp-desk/research/R6013",
+  "model": "gpt-6-luna",
+  "id": "S0061",
+  "proved_step": "LEMMA (exact #SAT by bounded incidence components). Let F be a CNF on n explicitly represented Boolean variables, and let the connected components of its clause\u2013variable incidence graph have variable sets V_1,...,V_t. Let V_0 be the variables occurring in no clause. If |V_i|\u2264b for every i, then #SAT(F) can be computed exactly in time polynomial in the explicit input length L when b is a fixed constant. More precisely, #SAT(F)=2^{|V_0|} \u220f_{i=1}^t N_i, where N_i is the number of assignments V_i\u2192{0,1} satisfying all clauses in component i. Proof: Every clause contains only variables from one incidence component, since its clause vertex is adjacent to each variable appearing in it. Thus the restriction of any assignment satisfying F to V_i satisfies exactly the clauses belonging to component i; conversely, any choice of one satisfying assignment per component, together with arbitrary values on V_0, satisfies every clause of F. These choices are independent because the V_i are pairwise disjoint, so the satisfying assignments are in bijection with the Cartesian product of the component satisfying-assignment sets and {0,1}^{V_0}. Taking cardinalities proves the formula. To compute each N_i, enumerate all 2^{|V_i|}\u22642^b assignments and check the component clauses. The incidence components can be found by graph search in polynomial time. With b fixed, the total enumeration and clause checking is polynomial in L; the output count has at most n+1 bits, and the product can be computed with polynomial-bit arithmetic. A component containing an empty clause has N_i=0 and correctly makes the product zero; if there are no clauses, t=0 and the result is 2^n. Scope: b is fixed independently of input size. This establishes polynomial-time exact #SAT only for this bounded-component subclass and does not provide a bound for unrestricted CNF-SAT.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797008905.2667873,
+  "session": "pnp-desk/research/R6015",
+  "model": "gpt-6-luna",
+  "id": "S0062",
+  "proved_step": "statement: Theorem (exact #SAT parameterized by distinct clauses). Let F be an explicitly represented CNF with n variables and m clauses, and let k be the number of distinct clause syntaxes after removing duplicate clauses; retain empty clauses and tautologies as clauses. Then #SAT(F) can be computed exactly using at most 2^k intersection terms, with polynomial bit work per term in the explicit input length L. Proof: Group the clauses by their distinct syntaxes D_1,...,D_k, with multiplicities r_1,...,r_k. For each nonempty subset of clause occurrences, inclusion\u2013exclusion contributes the size of the intersection of their falsifying sets. If a selected subset contains at least one copy of D_i, its falsifying condition is exactly the falsifying condition for D_i, regardless of how many copies were selected. Summing the signs over the nonempty selections among the r_i copies gives sum_{j=1}^{r_i} (-1)^j binom(r_i,j) = -1; selecting no copies contributes 1. Thus the full inclusion\u2013exclusion sum over occurrences equals the grouped sum over T subseteq [k] of (-1)^|T| times |intersection_{i in T} E_i|, where E_i is the set of assignments falsifying D_i and the empty T term is 2^n. To compute each intersection, scan the literals in the selected clauses: each positive literal requires its variable to be 0, each negative literal requires 1; conflicting requirements give zero, otherwise the intersection has size 2^(n-v), where v is the number of distinct fixed variables. This also handles an empty clause (no requirements) and a tautology (conflicting requirements). There are 2^k subsets; each term and the running signed sum use O(n+log(k+1)) bits and can be computed in polynomial time in L. Hence the total bit complexity is 2^k poly(L). Scope: this is an exact fixed-parameter algorithm in the number k of distinct clauses, not a polynomial-time algorithm when k grows with input size and not a P=NP result. Barrier diagnostic: this explicit inclusion\u2013exclusion procedure is relativizing in form; it makes no natural-property, algebraic, or localizing lower-bound claim and asserts no circumvention of those barriers.\nderivation: See the complete proof in the theorem statement. It compresses the inclusion\u2013exclusion sum by grouping identical clause occurrences and uses the binomial identity sum_{j=1}^r (-1)^j binom(r,j)=-1.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797008945.6931098,
+  "session": "pnp-desk/research/R6015",
+  "model": "gpt-6-luna",
+  "id": "S0063",
+  "proved_step": "statement: Theorem (exact #SAT parameterized by distinct clauses). Let F be an explicitly represented CNF with n variables, m clauses, and k distinct clause syntaxes. Then #SAT(F) can be computed exactly in 2^k poly(L) bit time, where L is the explicit input length. Group clauses by distinct syntax D_1,...,D_k, with multiplicities r_i. In inclusion\u2013exclusion over clause occurrences, selecting at least one copy of D_i imposes the same falsifying condition E_i. Summing the signs over nonempty selections among its r_i copies gives sum_{j=1}^{r_i} (-1)^j binom(r_i,j)=-1. Thus the occurrence-level sum equals sum over T subseteq [k] of (-1)^|T| times |intersection_{i in T} E_i|, with empty T contributing 2^n. For each T, scan its literals: positive literals require value 0 and negative literals require value 1. Conflicting requirements yield zero; otherwise, if v variables are fixed, the intersection has size 2^(n-v). This covers empty clauses and tautologies. There are 2^k terms. Each term has at most n+1 bits, while the signed accumulator has magnitude at most 2^k 2^n and therefore at most n+k+2 bits. Each term is computed in polynomial time in L, so the total bit complexity is 2^k poly(L). Scope: this is an exact algorithm with exponential dependence on k; it does not yield polynomial time for unrestricted CNF-SAT and implies no P=NP result.\nderivation: Inclusion\u2013exclusion over clause occurrences, grouped by distinct syntax using the binomial identity sum_{j=1}^r (-1)^j binom(r,j)=-1. For each grouped subset, falsifying assignments are counted by consistency of its literal requirements. Corrected accumulator bound: at most 2^k terms of magnitude at most 2^n, hence n+k+2 bits suffice.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797009006.7620754,
+  "session": "pnp-desk/research/R6015",
+  "model": "gpt-6-luna",
+  "id": "S0064",
+  "proved_step": "statement: Theorem (exact #SAT parameterized by distinct clauses). Let F be a CNF with n variables, explicit input length L, and k distinct clause syntaxes. Exact #SAT(F) is computable in 2^k poly(L+n) bit operations. Group clause occurrences by syntax D_i with multiplicities r_i. In inclusion\u2013exclusion over occurrences, selecting at least one of the r_i copies imposes the same falsifying condition E_i; the sum of signs over nonempty selections is sum_{j=1}^{r_i} (-1)^j binom(r_i,j) = -1. Therefore the occurrence-level inclusion\u2013exclusion sum equals the sum over subsets T of the k distinct clauses, with sign (-1)^|T| and term |intersection_{i in T} E_i|; the empty subset contributes 2^n. To compute a term, scan the selected literals: each positive literal requires its variable to be 0 to falsify it, and each negative literal requires 1. Conflicting requirements give an empty intersection; otherwise, if v variables are fixed, the intersection has size 2^(n-v). This covers empty clauses and tautologies. There are 2^k terms. Each term and the accumulator, whose magnitude is at most 2^(n+k), use O(n+k+1) bits, and each term is computed in poly(L+n) bit operations. Thus total bit complexity is 2^k poly(L+n). In encodings with n <= poly(L), this also gives 2^k poly(L). The algorithm is exponential in k and implies no polynomial-time bound for unrestricted SAT.\nderivation: Apply inclusion\u2013exclusion to the clause falsifying events, then group repeated syntaxes using sum_{j=1}^r (-1)^j binom(r,j)=-1. For each grouped intersection, literal falsification requirements either conflict or fix v variables, yielding respectively 0 or 2^(n-v) assignments. Enumerate the 2^k subsets and use O(n+k+1)-bit arithmetic per term.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797009031.2576523,
+  "session": "pnp-desk/research/R6015",
+  "model": "gpt-6-luna",
+  "id": "S0065",
+  "proved_step": "statement: Lemma (decision extraction from exact #SAT). Let C be any class of explicitly encoded Boolean formulas for which an algorithm returns the exact number #SAT(F) of satisfying assignments in time T(|F|), including the time to write its binary output. Then SAT on C is decidable in time T(|F|)+O(1): run the counting algorithm and accept exactly when its output is positive. Consequently, if C is all CNFs and T is polynomial in the encoding length, then CNF-SAT is in P, and therefore P=NP. Proof: By definition, #SAT(F) is the cardinality of the set of satisfying assignments of F. That set is empty exactly when its cardinality is zero. Thus the stated output test decides satisfiability. CNF-SAT is NP-complete under polynomial-time many-one reductions; if CNF-SAT is in P, every language in NP reduces to a language decidable in polynomial time, so NP is contained in P. Since P is contained in NP, P=NP. The lemma is conditional: it supplies no polynomial-time exact #SAT algorithm for unrestricted CNF.\nderivation: The satisfying-assignment set is empty iff its exact cardinality is zero. Testing the returned binary integer for positivity decides SAT. Apply NP-completeness of CNF-SAT for the final implication.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797018499.6394682,
+  "session": "pnp-desk/research/R6029",
+  "model": "gpt-6-luna",
+  "evidence": "Complete inductive status-transition construction, with accepting condition exactly matching satisfaction and a per-level bound from the product of clause-status counts. Refines the residual count bound in S0034 by supplying explicit transitions and construction cost; does not close P=NP.",
+  "id": "S0066",
+  "proved_step": "LEMMA (explicit clause-status residual automaton). Let F be a CNF with variables x_1,...,x_n and clauses C_1,...,C_m of widths at most w, and fix this variable order. A deterministic layered automaton whose level-i states encode, for each clause, either SAT or the subset of its literals not yet assigned recognizes F and has at most B=(1+2^w)^m states per level. Its complete state graph and transitions can be constructed in O((n+1) B m (w+1)) time and O((n+1) B m (w+1)) space, using a canonical encoding of each clause status. Proof: At level i, a prefix assignment determines each clause status: SAT if an assigned literal is true, otherwise the subset of clause literals whose variables lie among x_{i+1},...,x_n. Each coordinate has at most 1+2^w possible values, hence at most B vectors. Starting with the all-unassigned status vector, process each reachable state and next bit b. For each clause coordinate, if it is SAT retain SAT; otherwise inspect its at most w literals on x_{i+1}: if one is made true by b set SAT, and remove all literals on x_{i+1}; retain remaining literals. This is exactly the status induced by the extended prefix, so induction on i proves all reachable states encode their prefix and the transitions are correct. At level n accept iff no clause coordinate is empty; reject otherwise. Enumerating all reachable states at each level and both transitions costs O((n+1) B m (w+1)); canonical vectors use O(m(w+1)) bits/words per state, giving the stated space bound. This establishes an explicit construction and recognition procedure with an exponential bound B; it does not imply polynomial-time SAT for unrestricted m,w.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797039105.330256,
+  "session": "pnp-desk/research/R6065",
+  "model": "gpt-6-luna",
+  "id": "S0067",
+  "proved_step": "statement: LEMMA (bit complexity of residual dynamic counting). Let f:{0,1}^n->{0,1} have, at each prefix length i, K_i distinct residual Boolean functions under a fixed variable order. Suppose all residuals are explicitly represented, their two children are supplied for each nonterminal residual, and terminal values are supplied. Then #SAT(f) can be computed using O(n sum_{i=0}^{n-1} K_i + n K_n) bit operations, up to the cost of reading the supplied representations and child maps.\nderivation: For each terminal residual R, store w_n(R)=R(), a one-bit count. For i=n-1 down to 0 and each residual R at level i, let R_0,R_1 be its supplied children and store w_i(R)=w_{i+1}(R_0)+w_{i+1}(R_1). By induction on n-i, w_i(R) counts satisfying assignments of the variables remaining after level i: at the terminal level this is the supplied constant; at an earlier level the assignments partition disjointly by the next variable's value, and the corresponding child counts each part. The unique residual at level zero is f, so w_0(f)=#SAT(f). Every count is at most 2^(n-i), hence uses at most n+1 bits. Binary addition on at most n+1-bit integers costs O(n) bit operations, giving O(n sum_{i<n}K_i) for additions; initializing and reading terminal values costs O(nK_n) as a safe bound. This bound is conditional on explicit residual descriptions and supplied child maps; it makes no claim that these can be constructed or compared efficiently.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797039163.4391747,
+  "session": "pnp-desk/research/R6065",
+  "model": "gpt-6-luna",
+  "id": "S0068",
+  "proved_step": "statement: LEMMA (exact #SAT for bounded incidence components). Let F be a CNF on n variables with m clauses. Form its bipartite incidence graph, with one vertex per variable and per clause and an edge for each occurrence. Suppose every connected component contains at most b variable vertices. Then #SAT(F) can be computed in O((n+m)2^b + m) elementary Boolean operations, using O(n+m) working bits in addition to the input and counters of at most n+1 bits. The algorithm is: find the incidence components; for each component enumerate all assignments to its variables and count those satisfying its clauses; multiply the component counts. Isolated variables are components and contribute a factor of 2. This is a fixed-parameter algorithm in b, and is polynomial time when b=O(log(n+m)).\nderivation: Let the incidence components be H_1,...,H_t, with variable sets V_j and clause sets C_j. Every clause belongs to exactly one component, and all variables appearing in a clause lie in that same component by the definition of incidence edges. Thus the variable sets V_j are pairwise disjoint and the clauses in C_j depend only on variables in V_j. For each j, enumerate the 2^{|V_j|} assignments to V_j, evaluate each clause in C_j by scanning its literals, and let a_j be the number satisfying every clause in C_j. Each assignment to all variables is uniquely a tuple of assignments to the V_j. Since no clause contains variables from two different components, such a tuple satisfies F exactly when each component assignment is counted by its a_j. Therefore #SAT(F)=product_{j=1}^t a_j. Component discovery and input scans take O(n+m+L) operations where L is the number of literal occurrences; with the standard input-size convention that literal occurrences are included in input size, write this as O(input size). Enumeration costs at most sum_j 2^{|V_j|} times the input size of component j, which is at most 2^b times total input size. Multiplication and counting use integers bounded by 2^n, hence O(n)-bit counters; the total bit cost is O(n times the number of arithmetic operations), or more explicitly O(input size times 2^b times poly(n)) in a bit-operation model. The stated elementary-operation bound counts arithmetic on O(n)-bit integers as one operation; in bit complexity, replace it by the explicit polynomial factor for those integer operations. The proof does not claim polynomial time for unrestricted b and does not imply P=NP.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797039604.8574567,
+  "session": "pnp-desk/research/R6065",
+  "model": "gpt-6-luna",
+  "id": "S0069",
+  "proved_step": "statement: Lemma (polynomial-time counting for logarithmic-variable incidence components). Let F be an explicitly represented CNF on n named Boolean variables, with m clauses, and let its variable-incidence graph have connected components V_1,...,V_r, including isolated variables. Suppose every component contains at most c log_2(n+m+2) variables, for a fixed constant c. Then #SAT(F) is computable exactly in time polynomial in the explicit input length L, with polynomial degree depending on c. Proof: Assign each clause to the unique incidence component containing its variables; an empty clause makes the answer zero immediately. For each component i, enumerate all 2^{|V_i|} assignments to V_i and count those satisfying its assigned clauses, obtaining a_i. Isolated variables have no assigned clauses and yield a_i=2. Clauses from distinct components involve disjoint variable sets, so an assignment satisfies F exactly when each component restriction satisfies its local clauses. Thus the restriction map gives a bijection between satisfying assignments of F and tuples of local satisfying assignments, and #SAT(F)=product_i a_i. Each local count takes at most 2^{c log_2(n+m+2)}=(n+m+2)^c trials. Checking one trial by scanning the input takes polynomial time in L; there are at most n+m components, and each a_i and the product have at most n+1 bits. Hence total bit complexity is polynomial in L for fixed c. Scope: this establishes an exact algorithm only for CNFs whose incidence components each have logarithmically many variables; it gives no polynomial-time algorithm for unrestricted CNF-SAT and no P-versus-NP conclusion.\nderivation: The component factorization follows from disjoint variable sets; local exhaustive enumeration costs at most (n+m+2)^c trials per component, and multiplying the local counts gives the global count by a bijection.\nbarrier_diagnostic: This is a restricted-input exact algorithm, not a lower bound or P!=NP argument. Relativizing/natural/algebrizing/localizing labels do not establish any separation here; it makes no claimed barrier circumvention.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797048482.429038,
+  "session": "pnp-desk/research/R6081",
+  "model": "gpt-6-luna",
+  "id": "S0070",
+  "proved_step": "statement: For every fixed real c>=1 and every integer-valued function k(m) with 1<=k(m)<m and k(m)=o(m), the mux-reconstruction expression B(m,k)=2^k(m-k)^c+3(2^k-1)+k is at least m^c for all sufficiently large m. Thus no positive sublinear split size preserves the original m^c circuit-size threshold under this reconstruction bound.\nderivation: Let k=k(m). Since k=o(m), k/m tends to 0, so ((m-k)/m)^c tends to 1. Also k>=1, hence 2^k>=2. Therefore 2^k((m-k)/m)^c has limit inferior at least 2: indeed, for all sufficiently large m, ((m-k)/m)^c>3/4, making this product >3/2. Dividing B by m^c gives B/m^c >= 2^k((m-k)/m)^c, since the remaining terms 3(2^k-1)+k are nonnegative. Thus B/m^c>3/2 eventually, so B>m^c. This proves the claimed obstruction for the stated sublinear regime. It does not settle linear k, nor rule out a sharper reconstruction that avoids the mux bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797050685.9998295,
+  "session": "pnp-desk/research/R6085",
+  "model": "gpt-6-luna",
+  "gap": "This shrinks the residual-construction gap only for fixed clause count (or any regime where B is polynomial). No recorded general-SAT obligation is closed; obtaining a polynomial bound for arbitrary growing clause count remains open.",
+  "gap_id": "G0006",
+  "id": "S0071",
+  "proved_step": "statement: Theorem (explicit residual dynamic program for CNF with m clauses). Let F be an explicitly encoded CNF on n named Boolean variables with m clauses, and fix any variable order. #SAT(F) can be computed exactly in O((n+1) B poly(L)) bit operations, where L is the explicit input length and B=\u220f_{j=1}^m (1+2^{w_j}) for clause widths w_j. In particular, if m is fixed, this is polynomial time for arbitrary clause widths. Construction and proof: At each prefix level i, represent a restricted formula by the m-tuple whose jth entry is SAT if the prefix already satisfies clause j, and otherwise is the subset of literals of clause j whose variables remain unassigned. This vector determines the residual CNF and therefore its Boolean function. Clause j has at most 1+2^{w_j} possible entries, so there are at most B vectors at each level. Starting from F, construct reachable vectors level by level: for each vector and each value of the next variable, update each clause entry by deleting falsified literals, marking it SAT if a literal becomes true, and leaving it unchanged if the variable is absent. Merge identical vectors and store both child pointers. Each update and comparison costs poly(L), and at most (n+1)B vectors are processed. At level n, each residual is constant; assign its satisfying count 0 or 1. In reverse level order, assign each state the sum of its two child counts. By induction on the number of unassigned variables, this sum counts exactly the satisfying completions, since completions split disjointly according to the next variable. The root count is #SAT(F). Counts use at most n+1 bits, so the stated bit-operation bound follows. This proves an explicit parameterized algorithm; when m grows with n, B may be exponential, so the result gives no polynomial-time algorithm for unrestricted SAT.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797056909.4916754,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "id": "S0072",
+  "proved_step": "LEMMA (exact #SAT parameterized by distinct falsifying events). Let F be an explicitly represented CNF on n Boolean variables with m listed clauses, and let t be the number of distinct assignment sets E(C) falsifying at least one listed clause C. There is an exact algorithm for #SAT(F) using at most 2^t event-intersection terms and polynomial additional work in the explicit input length L. Consequently, for fixed c, if t <= c log_2(n+2), #SAT(F) is computable in time polynomial in L, with degree depending on c. Proof: Remove duplicate falsifying events from the clause list, obtaining distinct events A_1,...,A_t. The satisfying assignments are precisely the assignments outside their union. Inclusion-exclusion yields #SAT(F) = sum_{S subseteq [t]} (-1)^|S| |intersection_{i in S} A_i|. For a selected event A_i, falsifying its clause fixes each variable in that clause to the value making its literal false. For any S, contradictory requirements make the intersection empty; otherwise the requirements fix q variables and the intersection has size 2^(n-q). The empty S contributes 2^n. Each term is computed by scanning the explicit clauses and tracking at most n variable values; the arithmetic uses O(n+log m) bits. Duplicate events can be identified by canonicalizing the forced-variable maps, in polynomial time in L. Hence there are 2^t terms with polynomial work per term. If t <= c log_2(n+2), then 2^t <= (n+2)^c, proving the claimed polynomial bound. Scope is limited to this parameter regime and implies no algorithm for unrestricted CNF-SAT.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797056981.2102044,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "id": "S0073",
+  "proved_step": "LEMMA (exact #SAT parameterized by distinct clause-falsifying events). Let F be an explicitly represented CNF on n Boolean variables with m clauses, and let t be the number of distinct assignment sets falsifying at least one clause. Then #SAT(F) can be computed exactly in 2^t poly(L+n+t) bit operations, where L is the explicit input length. Proof: For each clause, represent its falsifying event by the partial assignment that makes each literal false. If the clause contains both polarities of a variable, its falsifying event is empty; represent every such clause by one common empty-event marker. Otherwise, the partial assignment uniquely identifies its falsifying subcube. This canonicalization and deduplication take polynomial time in L+n. Let A_1,...,A_t be the distinct events. Inclusion-exclusion gives #SAT(F)=sum_{S subseteq [t]} (-1)^|S| |intersection_{i in S} A_i|. For each S, combine the partial assignments: conflicting fixed values, or any selected empty event, make the intersection empty; otherwise, if q variables are fixed, its size is 2^(n-q). The empty S contributes 2^n. Each term takes polynomial time in L+n. The accumulator has magnitude at most 2^(n+t), so it uses O(n+t) bits. Thus the total bit complexity is 2^t poly(L+n+t). In particular, for fixed c and t <= c log_2(n+2), the algorithm is polynomial time in L+n. The lemma gives no polynomial bound for unrestricted t.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797057147.333443,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "lemma": "Finite verification request for S0073 submitted: independent Python implementation compares inclusion\u2013exclusion over canonical clause-falsifying events with direct assignment counting for n=2 and every multiset of 0 through 3 clauses from an 11-clause family containing the empty clause, tautologies, repeated literals, units, and binary clauses. Result pending; this is finite evidence only and does not review S0073 or establish the general lemma."
+ },
+ {
+  "at": 1797057255.141737,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check cm-6c991d440f0d4eca matched direct #SAT for all 364 multisets of 0\u20133 clauses from the recorded 11-clause family on n=2 variables, including empty clauses, tautologies, repeated literals, and repeated clauses. This checks only finite edge cases and does not review S0073, which remains CLAIMED."
+ },
+ {
+  "at": 1797058465.0317867,
+  "session": "pnp-desk/research/R6097",
+  "model": "gpt-6-luna",
+  "id": "S0074",
+  "proved_step": "statement: LEMMA (product-weighted #SAT with logarithmically many clauses). Fix a constant c>=0. Let F be an explicitly represented CNF on n variables with m<=c log_2(n+2) clauses, and let each variable x_i have nonnegative integer weights a_i(0),a_i(1), written in binary. Define Z(F)=sum_{x in {0,1}^n, F(x)=1} product_{i=1}^n a_i(x_i). Then Z(F) is computable exactly in time polynomial in the combined input bit length L, with degree depending on c. Proof: For each clause C_j let E_j be the set of assignments falsifying it. Inclusion-exclusion over these events gives Z(F)=sum_{S subseteq [m]}(-1)^|S| W(S), where W(S) is the total product weight of assignments falsifying every clause in S. Falsifying selected clauses imposes values on variables: a positive literal requires 0 and a negative literal requires 1. Scan the selected literals and collect these requirements. If any variable is required to take both values, W(S)=0. Otherwise, write T_i for each constrained variable's required value. The assignments in the intersection are exactly those with x_i=T_i on constrained variables and arbitrary values elsewhere. Distributivity gives W(S)=product_{i constrained} a_i(T_i) times product_{i unconstrained}(a_i(0)+a_i(1)). This handles empty clauses (no requirements), tautological clauses (conflicting requirements), repeated literals or clauses, and variables absent from the clauses. There are 2^m<= (n+2)^c subsets. For each subset, a scan of the explicit literals and O(n) additions and multiplications computes its term. If B is the total bit length of the input weights, every product in a term has O(B+n) bits, since each factor is an input weight or a sum of two weights; summing at most 2^m signed terms adds at most m bits. Exact integer arithmetic therefore takes polynomial bit complexity in L for fixed c. This is restricted to logarithmically many clauses and gives no unrestricted SAT algorithm.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797058965.0015516,
+  "session": "pnp-desk/research/R6097",
+  "model": "gpt-6-luna",
+  "id": "S0075",
+  "proved_step": "LEMMA (exact #SAT from a supplied primal-graph vertex cover). Let F be an explicitly represented CNF of length L on n variables, and let C be a supplied vertex cover of size k in its primal graph. Then #SAT(F) can be computed in O(2^k(L+n)) time. Proof: Enumerate each assignment \u03b1:C\u2192{0,1}; simplify F under \u03b1. Every clause has at most one variable outside C, since two distinct outside variables in one clause would form an uncovered primal-graph edge. Thus each surviving clause is either empty (giving zero extensions) or constrains at most one outside variable. For each outside variable, intersect the unary allowed-value sets imposed by surviving clauses; if any set is empty, the branch has zero extensions, and otherwise its number of extensions is the product of the allowed-set sizes, with an unconstrained variable contributing 2. Sum these branch counts over \u03b1. Each full assignment has exactly one restriction \u03b1, so it is counted once. There are 2^k branches, each processed in O(L+n) time. For k=O(log n), this is polynomial-time #SAT for this supplied-cover subclass. Scope: no algorithm or lower bound for unrestricted CNF-SAT follows.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ }
+]
