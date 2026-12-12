@@ -14177,5 +14177,58 @@
   "proved_step": "statement: SUFFIX-SUPPORT TRANSITION BOUND. Let C:{0,1}^N->{0,1} be a Boolean circuit with g gates, fix t<N and a\u2208{0,1}, and let J be a set of k positions among the N-t-1 suffix inputs such that C is independent of every suffix input outside J. Then T(p)=1 iff there exists z\u2208{0,1}^{N-t-1} with C(paz)=1, for p\u2208{0,1}^t, has a fan-in-two Boolean circuit of size at most 2^k(g+1)-1, allowing constants.\nderivation: Enumerate all assignments u\u2208{0,1}^J. For each u, create a copy of C with p wired to its first t inputs, a fixed at the next input, u wired to the positions in J, and arbitrary constants wired to the other suffix positions. Since C is independent of those other positions, this copy's output for every p equals C(paz) for any suffix z extending u. OR the 2^k outputs. For each p this OR is 1 iff some assignment to J, and hence some full suffix z, makes C(paz)=1. The copies use 2^k g gates and the binary OR tree uses 2^k-1 gates, giving 2^k(g+1)-1.\nscope: All Boolean circuits C with a specified suffix support J of size k; fixed t and a, variable prefix p. In particular the bound is polynomial in N and g when k=O(log N). It gives no polynomial bound when suffix support is unrestricted and no bridge to arbitrary MCSP decision circuits.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797069733.6171842,
+  "session": "pnp-desk/research/R6116",
+  "model": "gpt-6-luna",
+  "id": "S1364",
+  "proved_step": "statement: EXPLICIT CANDIDATE-FILTER AUTOMATON FOR EXT. Fix n,s and an ordered list x_1,...,x_N of the 2^n inputs. Let D be the finite set of descriptions of Boolean circuits on n inputs of size at most s, with one fixed canonical encoding per circuit, and let M=|D|. There is a deterministic exact streaming algorithm for EXT_{n,s} whose state is an M-bit vector indexed by D. Initially every coordinate is 1. On reading bit b at position t, replace coordinate d by its old value AND [d(x_t)=b]. After t bits, the accepting condition is that at least one coordinate remains 1. The algorithm uses M state bits; each transition can be implemented with O(M\u00b7poly(s,n)) Boolean gates, including the circuit evaluations and coordinate updates. Proof: By induction on t, coordinate d is 1 exactly when circuit d agrees with the t-bit prefix read so far. The induction holds initially, and the transition retains d exactly when its next truth-table bit equals b. Thus the vector is nonzero exactly when some size-at-most-s circuit has the prefix, which is the definition of EXT acceptance. The stated gate bound follows by evaluating each of the M circuits on x_t and updating its coordinate. This is an exact explicit transition implementation, but its M-bit state and gate cost may be exponential in s log(n+s); it gives no polynomial-cost representation by operations on an arbitrary MCSP decision circuit H_C.\nderivation: Enumerate all valid circuit descriptions of size at most s once and index them by coordinates. Maintain the subset consistent with the prefix. Inductively, after t bits, the live coordinates are precisely the descriptions whose truth tables begin with that prefix. Filtering each coordinate by its next output bit realizes one transition. Nonemptiness is equivalent to extendability by a candidate circuit, proving exactness. Evaluating all candidates and updating all coordinates costs O(M\u00b7poly(s,n)) gates per transition.\nscope: Fixed n,s, fixed truth-table input order, finite fan-in-two Boolean circuit basis with canonical descriptions; explicit candidate enumeration. No implication for arbitrary MCSP decision circuits or P versus NP.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797069906.5320048,
+  "session": "pnp-desk/research/R6116",
+  "model": "gpt-6-luna",
+  "lemma": "Candidate-filter representation for EXT: for fixed n,s, maintain one Boolean coordinate for each canonical size-at-most-s circuit description; filter by each incoming truth-table bit. Induction on prefix length proves exactness. If M descriptions exist, the representation uses M bits and direct transitions cost O(M\u00b7poly(s,n)) Boolean gates. Diagnostic barrier labels: relativizing\u2014no oracle separation claim, construction is model-independent; natural\u2014no natural-proofs lower-bound property is proposed; algebrizing\u2014no algebraic oracle or algebraic lower-bound method is used; localizing\u2014prefix filtering is local in the input stream, but no local proof-complexity lower bound is claimed. No P-vs-NP circumvention is claimed; this finite-state upper-bound construction does not meet a lower-bound target.",
+  "gap": "Open: compress the candidate-set state or implement its filtering transition by bounded real-gate operations on an arbitrary MCSP decision circuit H_C, with a cost bound strong enough to address the assigned connection test.",
+  "gap_id": "G0258"
+ },
+ {
+  "at": 1797069977.2898488,
+  "session": "pnp-desk/research/R6116",
+  "model": "gpt-6-luna",
+  "gap": "G0258 remains open: the finite candidate-filter automaton proves exactness with M coordinates and O(M poly(s,n)) transition gates, but no bounded-cost simulation by an arbitrary MCSP decision circuit H_C or compression adequate for the connection test is established. The diagnostic only tests a particular count-only summary on the two-bit universe; it cannot resolve arbitrary state encodings.",
+  "gap_note_on": [
+   "G0258"
+  ]
+ },
+ {
+  "at": 1797070054.068051,
+  "session": "pnp-desk/research/R6116",
+  "model": "gpt-6-luna",
+  "id": "S1365",
+  "proved_step": "statement: RESIDUAL-SET AUTOMATON FOR A FINITE CANDIDATE FAMILY. Let F be a set of M distinct words of length N over {0,1}. For each t and prefix p in {0,1}^t define R_{t,p}={z in {0,1}^{N-t}: pz in F}. A deterministic exact layered automaton for L=F can use the distinct R_{t,p} as its states at layer t. Its transition on b sends R to R_b={z: bz in R}; it accepts at layer N exactly when the residual is nonempty. The number D_t of layer-t states satisfies D_t <= min(2^t,2^M), so at most min(t,M) bits suffice (zero bits if D_t=1). Proof: There are 2^t prefixes. Each residual is determined by the subset of F whose words extend p, so at most 2^M residuals occur. For any representative p of R, z is in R_b exactly when p b z is in F; hence R_b is the residual of pb and is independent of the representative. At t=N the residual is either {empty word} or empty, and membership is exactly nonemptiness. This proves exact recognition and the state bound.\nderivation: Store the residual language after each prefix as the state. Reading one symbol takes its left derivative. A residual is determined by the subset of candidate words consistent with the prefix, so there are at most 2^M residuals, as well as at most 2^t prefixes.\nscope: Finite explicitly given F subset {0,1}^N, exact layered recognition. This bounds information states only; it gives no real-gate bound for transitions from a succinct circuit H_C and no P-vs-NP implication.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797070114.43813,
+  "session": "pnp-desk/research/R6116",
+  "model": "gpt-6-luna",
+  "id": "S1366",
+  "proved_step": "statement: DISJOINT-RESIDUAL STATE BOUND. Let F be a set of M distinct binary words of common length N. At layer t, define R_p={z in {0,1}^{N-t}: pz in F} for each p in {0,1}^t. The number D_t of distinct residual sets is at most M+1; hence the exact layered residual automaton has at most ceil(log2(M+1)) state bits at each layer (zero bits if D_t=1). Proof: For each prefix p, let F_p={w in F: w starts with p}. At a fixed length, the F_p are pairwise disjoint. Deleting the common prefix p maps F_p bijectively to R_p, so there are at most M nonempty residuals. All empty residuals coincide, adding at most one. The transition is well-defined because R_{pb}={z:bz in R_p}; the final residual is nonempty exactly for words in F.\nderivation: At one fixed layer, candidate words are partitioned by their length-t prefixes. Each nonempty residual is exactly the suffix set of one nonempty part of this partition. There are at most M such parts, and all dead prefixes share the unique empty residual. Left derivative gives the next residual.\nscope: Finite F subset {0,1}^N, fixed N and binary alphabet. State-count bound only; this does not bound the real-gate complexity of transitions computed from a succinct MCSP decision circuit H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797070208.19721,
+  "session": "pnp-desk/research/R6116",
+  "model": "gpt-6-luna",
+  "id": "S1367",
+  "proved_step": "statement: EXPLICIT-LIST FILTER TRANSITION COST. Let F={w_1,...,w_M} be an explicitly listed set of distinct words in {0,1}^N, and process an input prefix in the fixed coordinate order 1,...,N. A deterministic exact streaming algorithm stores q in {0,1}^M, initially all ones, and on reading bit b at coordinate t sets q_i'=q_i AND [w_i(t)=b]. It accepts iff some coordinate remains one. Each transition has a Boolean circuit of O(M) gates (for a variable incoming bit b, share one NOT gate and use O(M) AND gates). Proof: By induction on t, q_i=1 exactly when w_i agrees with the prefix read so far. The update preserves this invariant because it retains i exactly when the next coordinate of w_i equals b. Thus q is nonzero exactly when some word of F extends the prefix. Each coordinate update uses at most one AND gate when b is fixed; with b variable, equality to the fixed bit w_i(t) is either b or NOT b, and one shared NOT suffices, followed by one AND per coordinate. Hence O(M) gates per transition.\nderivation: Maintain one live bit per explicitly listed candidate word. After each bit, filter candidates by their next coordinate. Induction gives exact agreement with the prefix; coordinatewise filtering uses O(M) gates.\nscope: Finite explicitly listed F subset {0,1}^N, fixed order. For F=Im(Eval) the list may have M exponential in s log(n+s); this theorem provides no bounded-cost simulation by an arbitrary MCSP decision circuit H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

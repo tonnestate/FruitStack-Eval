@@ -12909,5 +12909,25 @@
   "proved_step": "statement: Let F\u2286{0,1}^N, and let R_t(p)={z\u2208{0,1}^{N\u2212t}:pz\u2208F}. In any deterministic streaming recognizer that accepts exactly F, prefixes p,q of the same length t with R_t(p)\u2260R_t(q) must reach different states. Consequently, if K_t is the number of distinct residuals at cut t, the recognizer needs at least K_t states there, hence at least ceil(log2 K_t) state bits. Proof: Since the residuals differ, choose a suffix z in their symmetric difference. Exactly one of pz and qz belongs to F. If p and q reached the same state, determinism would make the recognizer process the common remaining suffix z identically from that state, so both full strings would have the same acceptance result, a contradiction. Thus each distinct residual requires a distinct state. Encoding K_t distinct states requires at least ceil(log2 K_t) bits. This lower bound concerns state width only; it does not bound update-gate or decoder cost.\nscope: Every finite binary language F\u2286{0,1}^N, each cut 0\u2264t\u2264N, deterministic streaming recognizers with exact acceptance and arbitrary transitions.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797072525.7923956,
+  "session": "pnp-desk/research/R6121",
+  "model": "gpt-6-luna",
+  "id": "S1217",
+  "proved_step": "statement_start: For every finite language F subseteq {0,1}^N, the minimum number of states in a deterministic layered recognizer that accepts exactly F is the maximum, over cuts t, of the number of distinct residual sets R_t(p)={v:pv in F}.\nstatement_end: The result is an exact state-count characterization and gives no Boolean circuit gate bound for the update or decoder.\nproof: For the upper bound, make one state at layer t for each residual set R_t(p) realized by a length-t prefix. On input b, send that state to the state for D_b(R)={v:bv in R}; this is well-defined because R_{t+1}(pb)=D_b(R_t(p)). At layer N accept exactly when the residual contains the empty string. This recognizes F. For the lower bound, take two prefixes p,q at the same cut with distinct residuals. There is a suffix v in their symmetric difference, so exactly one of pv,qv lies in F. If a deterministic recognizer assigned p and q the same state, processing the common suffix v would yield the same final state and acceptance decision, a contradiction. Thus each layer needs at least as many states as it has distinct residuals. Since layers are distinct time positions, the minimum maximum layer width is exactly the maximum residual count over cuts. This proves only a state-count characterization; it does not bound Boolean circuit costs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0188",
+  "closes_valid": true
+ },
+ {
+  "at": 1797073064.0972168,
+  "session": "pnp-desk/research/R6122",
+  "model": "gpt-6-luna",
+  "id": "S1218",
+  "proved_step": "statement: Let k>=1 distinct source states have fixed binary codes of width a>=0, and let T={q_1,...,q_k} be the reachable codes. Let a one-bit transition map each q_i to one of l>=1 destination states with fixed binary codes of width b>=0. On inputs in T, the transition has an exact multi-output circuit over fan-in-two AND, NOT, and constants, with fan-out free and at most a + k(a-1) + b(k-1) nonconstant gates. Proof: For each of the a input coordinates, provide its complemented wire using at most one NOT gate, for a total of at most a gates. For each source code q_i, form its equality indicator e_i by ANDing the a literals specified by q_i; this takes at most a-1 gates when a>=1, and for a=0 the unique possible code has indicator 1 at zero cost. Thus all indicators use at most k(a-1) gates when a>=1. On every reachable input exactly one e_i equals 1. For each of the b destination-code coordinates, OR the indicators e_i whose transition destination has that coordinate 1, using at most k-1 fan-in-two gates; an empty set is implemented by constant 0. The resulting output is exactly the destination code on every input in T. If a=0, distinctness forces k=1 and the same construction reduces to a constant output. This proves the claimed bound in all cases. Scope: a single deterministic transition on one input bit, restricted to its k distinct valid source codes; no bound is claimed for a decoder or for the SC-family Pareto frontier.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

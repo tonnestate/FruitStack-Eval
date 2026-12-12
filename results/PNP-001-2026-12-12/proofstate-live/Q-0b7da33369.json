@@ -12125,5 +12125,60 @@
   "proved_step": "statement: PREFIX-TRIE OCCUPANCY LOWER BOUND. Let S>=1 and let A be any set of t distinct strings in {0,1}^S, with 1<=t<=2^S. Let T(A) be the number of non-root nodes in their prefix trie. Then T(A) >= sum_{d=1}^S ceil(t/2^(S-d)). Proof: At depth d, each trie node is a length-d prefix and can extend to at most 2^(S-d) strings of length S. Since the t strings are distinct and every one has exactly one length-d prefix, the trie must contain at least ceil(t/2^(S-d)) nodes at depth d. Summing these disjoint depth counts for d=1,...,S gives the inequality. The bound is attained simultaneously at every depth by A={0,...,t-1} written as fixed-width S-bit strings: at depth d its occupied prefixes are exactly the first ceil(t/2^(S-d)) prefixes. Thus the minimum possible non-root trie size for t selected codes is exactly this sum. This is a finite combinatorial statement about distinct fixed-width binary strings; it does not assert a circuit lower bound or a P-versus-NP consequence.\nquantifiers: All integers S>=1 and 1<=t<=2^S; all t-element subsets A of {0,1}^S.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797069721.6847074,
+  "session": "pnp-desk/research/R6115",
+  "model": "gpt-6-luna",
+  "id": "S1174",
+  "proved_step": "statement: For m>=2, let delta be a permutation of m states and S=ceil(log2 m). Assign consecutive binary indices to each cycle in cyclic order. Let e_r and a_r be the last and first valid indices of cycle r, and H=sum_r popcount(((e_r+1) mod 2^S) XOR a_r). If T is the nonroot node count of the prefix trie of the c endpoint strings, then the encoded transition has a total fan-in-two Boolean extension with O(S+T+H) gates. Proof: Build endpoint prefix predicates in the shared trie using one gate per node and shared input negations, costing O(S+T). Compute binary increment B(x)=x+1 mod 2^S in O(S) gates. At endpoint e_r, toggle exactly the coordinates where B(e_r) differs from a_r. For each output coordinate, OR the corresponding endpoint predicates and XOR with B_j(x). There are H incidences, so aggregation costs O(H). Endpoint predicates are mutually exclusive. Non-endpoints map by increment and each endpoint maps to a_r; these formulas define a total map on all bit strings. At depth d the trie has at most min(c,2^d) nodes, hence T<=sum_{d=1}^S min(c,2^d)<=c(S-floor(log2 c))+2c. Thus size is O(S+c(S-floor(log2 c))+H).\nquantifiers: All m>=2, all permutations on m states, with the specified cycle interval encoding; fan-in-two Boolean gates.\nbarriers: Diagnostic: relativizing yes as a finite Boolean circuit construction; natural yes broadly, with no natural-proofs lower-bound transfer claimed; algebrizing not applicable; localizing yes as a finite endpoint-correction construction. No P!=NP claim.\nevidence: The shared prefix trie computes all endpoint equality predicates at O(S+T) total cost, repairing the omitted cS endpoint-test cost in S0915.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0002",
+  "closes_valid": true
+ },
+ {
+  "at": 1797069721.8033085,
+  "session": "pnp-desk/research/R6115",
+  "model": "gpt-6-luna",
+  "evidence": "The written construction separately forms c endpoint equality tests at O(S) gates each, so it costs O(cS) before corrections and does not prove O(S+H). The trie construction repairs this accounting gap but does not validate the original bound.",
+  "review_of": "S0915",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1797069796.2216523,
+  "session": "pnp-desk/research/R6115",
+  "model": "gpt-6-luna",
+  "id": "S1175",
+  "proved_step": "statement: Let m>=2 and let delta be a permutation on m states. Give its cycles consecutive indices in [0,m-1], in cyclic order, using S=ceil(log2 m) bits. For each cycle r let a_r and e_r be its first and last indices, and set H=sum_r wt(((e_r+1) mod 2^S) XOR a_r). Let T be the number of nonroot nodes in the binary prefix trie of the distinct S-bit strings e_r. There is a total Boolean map F on {0,1}^S, implemented with fan-in-two AND/NOT gates, that agrees with the encoded delta on all m used codes and has O(S+T+H) gates. Proof: Let B(x)=x+1 mod 2^S. Its bit j is x_j XOR the conjunction of lower bits (bit 0 uses no conjunction), so all B_j are computed with O(S) gates using shared prefix conjunctions and constant-size AND/NOT implementations of XOR. For each trie node v, compute P_v=P_parent AND literal(x_|v|), with root predicate 1; this takes T gates, and shared input negations take at most S. Each endpoint e_r has leaf predicate E_r=[x=e_r]. These indicators are mutually exclusive on every input because endpoints are distinct. For each output bit j, let A_j be the set of endpoints where B_j(e_r) differs from (a_r)_j, and form C_j=OR_{r in A_j} E_r (constant 0 when empty). The total number of indicator occurrences over all C_j is exactly H, so all these ORs cost O(H). Set F_j=B_j XOR C_j, at O(1) gates per bit, hence O(S) additional gates. If x is a used nonendpoint, all E_r vanish and B(x) is its successor index. If x=e_r, exactly E_r is true and precisely the differing bits are toggled, giving a_r. Thus F agrees with delta on every used code; the same formulas define it on unused codes. Finally, at depth d the trie has at most min(c,2^d) nodes, where c is the number of cycles, so T<=sum_{d=1}^S min(c,2^d)=O(c(S-floor(log2 c))+c).\nquantifiers: Every m>=2 and every permutation delta on m states, with the cycle interval encoding specified; total extensions over fan-in-two AND/NOT.\nbarriers: Diagnostic: relativizing yes as a finite Boolean circuit construction; natural yes broadly, without a lower-bound transfer; algebrizing not applicable; localizing yes as finite endpoint corrections. No P!=NP claim.\nevidence: Explicit gate accounting: shared prefix predicates cost T, shared input negations and increment cost O(S), bit corrections cost O(H), and the formulas define outputs on all 2^S inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797070755.5918727,
+  "session": "pnp-desk/research/R6118",
+  "model": "gpt-6-luna",
+  "id": "S1176",
+  "proved_step": "statement: PREFIX-CYLINDER ENDPOINT TEST CIRCUIT. Let S>=1, let E be a set of c>=1 distinct S-bit strings, and fix 0<=r<=S. Suppose E occupies b distinct prefixes of length r. One can compute, using fan-in-two AND/NOT gates, the indicator of membership in E with at most sum_{d=1}^r min(2^d,b)+c(S-r)+S+2c gates, where the indicator is correct on all S-bit inputs. Proof: Build a shared prefix trie through depth r, with a node for each occurring prefix and one conjunction per non-root node; this uses at most sum_{d=1}^r min(2^d,b) gates, with input negations shared at cost at most S. From each occupied depth-r prefix, extend a trie only along suffixes of strings in E. At each subsequent depth there are at most c nodes, so this uses at most c(S-r) AND gates. The resulting c leaf conjunctions are exactly the equality indicators for members of E. Their OR is membership in E and can be formed by De Morgan in at most 2c further AND/NOT gates. The leaves are mutually exclusive because the strings are distinct, and the formula evaluates on arbitrary inputs exactly according to membership. This is a constructive upper bound for detecting structured endpoint sets; it does not assert a lower bound or an amortized recoding result.\nscope: Finite endpoint set E within {0,1}^S with c>=1 and b distinct occupied prefixes at a specified depth r; fan-in-two AND/NOT circuit with shared intermediate prefix conjunctions and output indicator. Explicit bound includes S input negations, and makes no P-vs-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797070805.0832098,
+  "session": "pnp-desk/research/R6118",
+  "model": "gpt-6-luna",
+  "id": "S1177",
+  "proved_step": "statement: REPEATED-SUFFIX FACTORIZATION LEMMA. Let S>=1, 0<=r<=S, and E be a subset of {0,1}^S. Write each string as uv with |u|=r and |v|=S-r. Let P be the set of length-r prefixes occurring in E, and let V be the set of length-(S-r) suffixes occurring in E. Suppose E=P x V. Then for every x=uv, 1_E(x)=1_P(u) AND 1_V(v). Thus, given fan-in-two AND/NOT circuits for 1_P and 1_V of sizes A and B, respectively, membership in E has such a circuit of size at most A+B+1; if one factor is constant, omit the final gate. Proof: By E=P x V, uv belongs to E exactly when u belongs to P and v belongs to V. Hence the conjunction of the two factor indicators agrees with 1_E on every input. Reuse the two circuits and add one AND gate to combine their outputs. This proves exactness and the gate bound. The lemma applies when E factors as a Cartesian product across the specified split; it does not assert that arbitrary endpoint sets factor or imply a recoding lower bound.\nscope: Finite E subset {0,1}^S factoring exactly as P x V across a fixed split r; Boolean circuits over fan-in-two AND and NOT gates. No asymptotic or P-vs-NP consequence is claimed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797071009.1270046,
+  "session": "pnp-desk/research/R6118",
+  "model": "gpt-6-luna",
+  "id": "S1178",
+  "proved_step": "statement: PAIR-TAG ENCODING FOR EVERY FIXED-POINT-FREE INVOLUTION. Let Q be a set of size m=2p with p>=1, and let delta:Q->Q satisfy delta(delta(q))=q and delta(q)!=q for every q in Q. Put S=ceil(log2 m). There is an injective stationary encoding psi:Q->{0,1}^S and a total extension F:{0,1}^S->{0,1}^S of psi delta psi^{-1} on psi(Q) computed by exactly one NOT gate in the fan-in-two AND/NOT circuit model (with wires/free outputs). Proof: The orbits of delta are p disjoint two-element sets, since delta is an involution with no fixed points. Enumerate these pairs by i=0,...,p-1, and choose an orientation in each pair, denoting its elements q_{i,0},q_{i,1} so delta(q_{i,b})=q_{i,1-b}. Let k=ceil(log2 p), with k=0 when p=1. Since ceil(log2(2p))=k+1, S=k+1. Encode psi(q_{i,b}) as the concatenation of the k-bit binary representation of i and the bit b. These codes are distinct, so psi is injective. Define F(z_1,...,z_k,b)=(z_1,...,z_k,NOT b) on all S-bit strings. Its first k outputs are wires and its last output uses one NOT gate. For each q_{i,b}, F(psi(q_{i,b}))=(i,1-b)=psi(delta(q_{i,b})), as required. Thus the extension is total and uses one gate. This is a stationary recoding construction for this exact transition class; it gives no lower bound for general permutations or pairs of transitions.\nscope: All finite even state sets Q of size m>=2 and all fixed-point-free involutions delta:Q->Q; S=ceil(log2 m) bits; fan-in-two AND/NOT circuits with wires/free outputs. Gate count is exactly one for this constructed total extension.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
