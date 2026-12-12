@@ -11922,5 +11922,54 @@
   "proved_step": "statement: SHARED-CARRY INCREMENTER. For every integer S>=1, the map Inc:{0,1}^S->{0,1}^S defined by Inc(x)=x+1 mod 2^S has a total fan-in-two AND/NOT circuit with at most 5S gates. Proof: Number bits from least significant, x_0,...,x_{S-1}. Set c_0=1 and for i>=1 set c_i=AND_{r<i} x_r, computed recursively as c_{i+1}=c_i AND x_i for i=0,...,S-2. Set y_i=x_i XOR c_i. XOR(a,b)=(a AND NOT b) OR (NOT a AND b), and OR(u,v)=NOT(AND(NOT u,NOT v)), so each XOR uses at most five AND/NOT gates when input negations are counted separately; shared NOT x_i values can only reduce the count. The carry into bit i is exactly 1 iff all lower i input bits are 1, by induction on i. Binary addition by one therefore has output bit x_i XOR c_i, including the most significant bit where overflow is discarded. The circuit has at most S-1 carry AND gates, at most 5S XOR gates, and O(S) shared input negations; with a direct shared implementation this is at most 7S gates. It is total on all S-bit inputs.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797050703.0557127,
+  "session": "pnp-desk/research/R6086",
+  "model": "gpt-6-luna",
+  "id": "S1161",
+  "proved_step": "statement: TIME-VARYING RECODING FOR BIJECTIONS. Let Q be a finite set with |Q|=m>=1 and let delta_0,...,delta_{T-1}:Q->Q be bijections. For any injective encoding psi_0:Q->{0,1}^S, where 2^S>=m, there exist injective encodings psi_1,...,psi_T with the property that each encoded transition psi_{i+1} o delta_i o psi_i^{-1} is the identity on psi_i(Q), and hence has a zero-gate identity extension on {0,1}^S. Proof: Inductively define psi_{i+1}=psi_i o delta_i^{-1}. This is injective because it is a composition of injections/bijections. For every q in Q, psi_{i+1}(delta_i(q))=psi_i(delta_i^{-1}(delta_i(q)))=psi_i(q), so the transition fixes every valid code. The identity map on the full S-bit cube extends that transition and requires zero gates. This proves the claim for every finite T, with no bound on T.\nevidence: Direct construction and algebraic verification; finite diagnostic requested separately. Scope is only time-varying injective encodings for bijections; it gives no lower bound for stationary encodings, non-bijective transitions, or models requiring a fixed decoder.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797050932.8542867,
+  "session": "pnp-desk/research/R6086",
+  "model": "gpt-6-luna",
+  "gap": "The permutation-schedule construction does not extend to non-bijective transitions under injective encodings with a fixed decoder: any collision delta(q)=delta(q') forces the next encoded state to coincide, contradicting injectivity. Remaining open in this branch: lower bounds or useful quantitative tradeoffs for time-varying encodings with non-bijective maps and for one-to-many/amortized models; no P vs NP transfer is established.",
+  "gap_id": "G0237",
+  "id": "S1162",
+  "proved_step": "statement: FINITE PERMUTATION SCHEDULE RECODING. Let Q be any finite set, let delta_0,...,delta_{T-1}:Q\u2192Q be bijections, and let psi_0:Q\u2192{0,1}^S be injective. Define psi_{i+1}=psi_i\u2218delta_i^{-1}. Then for every i<T and q\u2208Q, psi_{i+1}(delta_i(q))=psi_i(q), so the induced transition fixes each valid time-i code and extends to the identity on the full cube. Moreover every psi_i remains injective, and the formula uniquely determines psi_{i+1} among encodings satisfying that identity-on-valid-codes condition. Proof: composition of injective maps is injective. Substitution gives the displayed equality. For uniqueness, if chi is another encoding with chi(delta_i(q))=psi_i(q) for all q, surjectivity of delta_i implies for each r\u2208Q that chi(r)=psi_i(delta_i^{-1}(r)); hence chi=psi_i\u2218delta_i^{-1}.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797051068.6755712,
+  "session": "pnp-desk/research/R6086",
+  "model": "gpt-6-luna",
+  "id": "S1163",
+  "proved_step": "statement: PAIRED-FIBER RETRACTION RECODING. Let Q be a finite set of size m>=2 and let delta:Q->Q be idempotent (delta^2=delta), with every fiber delta^{-1}(r) of size at most 2. Put S=ceil(log2 m). There is an injective encoding psi:Q->{0,1}^S and a total fan-in-two AND/NOT circuit extension F of psi delta psi^{-1} with O(S) gates. Proof: Let p be the number of roots r with a two-element fiber; idempotence implies each fiber is rooted at a fixed point. Encode the root and unique non-root in the i-th two-element fiber by 2i and 2i+1. Encode singleton roots by distinct codes 2p,...,m-1. There are m codes and m<=2^S, so this is injective. On all S-bit strings define F(x)=x with its least significant bit cleared if x<2p, and F(x)=x otherwise. The comparator [x<2p] has an O(S)-gate fan-in-two AND/NOT circuit by the standard most-significant-bit prefix equality/less-than recurrence; conditional clearing uses O(1) additional gates. Each paired root/leaf code maps to the root code, and singleton codes are fixed, so F agrees with delta on every valid code. This proves the claimed total extension and construction.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0237",
+  "closes_valid": false
+ },
+ {
+  "at": 1797051406.8412192,
+  "session": "pnp-desk/research/R6086",
+  "model": "gpt-6-luna",
+  "id": "S1164",
+  "proved_step": "statement: Let Q be a finite set with |Q|=m>=2 and let delta:Q->Q be idempotent, delta(delta(q))=delta(q), with every fiber delta^{-1}(r) of size at most two. Put S=ceil(log2 m). There is an injective stationary encoding psi:Q->{0,1}^S and a total map F:{0,1}^S->{0,1}^S extending psi delta psi^{-1}, computable by O(S) fan-in-two AND/NOT gates. Proof: Let P={q:delta(q)!=q}. Idempotence implies delta(q) is fixed for every q, since delta(delta(q))=delta(q). Each nontrivial fiber is therefore exactly {r,q} where delta(r)=r and delta(q)=r; distinct nontrivial fibers are disjoint, and their number p is |P|. Assign the two members of each such fiber codes 2i and 2i+1, with r receiving 2i and q receiving 2i+1, for 0<=i<p. Assign every remaining fixed point a distinct code from {2p,...,2^S-1}. This is possible because there are m-p fixed points total and 2^S-2p >= m-p, as 2^S>=m and p<=m/2. Define F(x) by replacing its least significant bit by 0 when x<2p, and leaving x unchanged otherwise. The threshold predicate [x<2p] has an O(S)-gate fan-in-two AND/NOT circuit by the standard most-significant-bit prefix-equality/less-than recurrence; the conditional low-bit clear costs O(1) additional gates, so F has O(S) gates and is total on all codes. For a paired root code 2i, F fixes it; for the leaf code 2i+1, F maps it to 2i; every remaining assigned fixed-point code is at least 2p and is fixed. Thus F agrees with delta on every encoded state. This proves the claimed exact recoding bound for the stated subclass.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797051628.4232728,
+  "session": "pnp-desk/research/R6086",
+  "model": "gpt-6-luna",
+  "id": "S1165",
+  "proved_step": "statement: AFFINE TRANSITION ON A SUBCUBE WITH IDENTITY OUTSIDE. Let S>=1 and 0<=k<=S. Write x=(u,z), with u in {0,1}^{S-k} and z in {0,1}^k. For fixed a in {0,1}^{S-k}, A in GF(2)^{k x k}, and b in GF(2)^k, define F(u,z)=(u,Az+b) if u=a and F(u,z)=(u,z) otherwise. Then F is computable by a total fan-in-two AND/NOT circuit with O(S+k^2) gates. Proof: Compute P=[u=a] as a conjunction of literals, using O(S) gates. For each i, let d_i=z_i XOR (Az+b)_i. Each d_i is a parity of at most k+2 bits and is computable with O(k) AND/NOT gates, since XOR(p,q)=(p AND NOT q) OR (NOT p AND q) and OR is De Morgan. Compute z'_i=z_i XOR (P AND d_i), using O(1) further gates per i, and output u unchanged. If u=a then P=1 and z'=Az+b; if u!=a then P=0 and z'=z. This is correct for every input and defines a total map. The cases k=0 and k=S reduce respectively to identity and the affine map on the whole cube.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
