@@ -1,0 +1,493 @@
+# Projektübergreifender Lean-Index (BSD-001, YM-001, PNP-001) — erzeugt 2026-12-12
+
+Eine Zeile pro Datei: Pfad — erste Zeile des Kopfkommentars. Neu erzeugen: Befehl am Ende.
+
+## /root/BSD-001/lean/BSD001
+- `BSDStatement.lean` — BSD-STMT: a precise Lean statement of the weak BSD conjecture over ℚ
+- `Budget.lean` — Division-free global budget (Alpöge-type, abstract form).
+- `CanonicalHeight.lean` — CANON-HT: the Néron–Tate canonical height (Tate's limit construction)
+- `CrossPrime.lean` — INF-9 (Evolutionary coloured hypergraph): cross-prime coupling dichotomy.
+- `Descent.lean` — BSD-001 · route to BSD-MW (weak Mordell–Weil via 2-descent), step DESCENT-1.
+- `DescentMap.lean` — BSD-001 · route to BSD-MW, step DESCENT-3: the 2-descent map is a group homomorphism.
+- `DetSq.lean` — Algebraic core of the fixed-prime determinant identity (EXPERIMENTS.md, Satz S).
+- `Gauge.lean` — Gauge invariance of the normalised Kurihara constant μ⁰ = δ / (c₁ c₂ Δ²).
+- `Halving.lean` — BSD-001 · route to BSD-MW, step HALVE (kernel of the full 2-descent map lies in 2E).
+- `ImageQ.lean` — BSD-001 · IMAGE-Q: over ℚ the 2-descent image is finite (full rational 2-torsion, eᵢ ∈ ℤ).
+- `Interp.lean` — INF-6 (Exact interpolative reconstruction): elementary certified cores.
+- `Kernel.lean` — BSD-001 · KERNEL: for y² = (x-e₁)(x-e₂)(x-e₃) (distinct eᵢ, char ≠ 2),
+- `Lift.lean` — LIFT-1 (owner 2026-12-12, PNP T151 transfer): short integral representatives of a
+- `MordellWeilGen.lean` — MW-Q: Mordell–Weil over ℚ for every elliptic curve `y² = x³ + a₂x² + a₄x + a₆`
+- `MordellWeilQ.lean` — BSD-001 · WEAK-MW-2T and MW-2T: Mordell–Weil over ℚ for curves with full rational 2-torsion.
+- `MordellWeilReduction.lean` — BSD-001 · MW-RED: Mordell–Weil ⇐ weak Mordell–Weil, over every number field.
+- `MulRank.lean` — Multiplication-operator rank in a finite-dimensional local algebra
+- `NonTorsion.lean` — NONTORS-2: points with a pole at a place above 2 have infinite order
+- `OrderLemma.lean` — BSD-001 · O-LA-1 (generic linear algebra step of the brief's "core strategy").
+- `Pencil.lean` — Polynomial/pencil reduction (owner proposal 2026-12-11).
+- `RegulatorPos.lean` — REG-POS: the regulator of ℤ-independent points is positive
+- `SelmerCount.lean` — BSD-001 · O-SEL-1: the finite-group kernel/cokernel count behind
+- `SelmerFinite.lean` — SELMER-FIN: finiteness of `K⟮S, n⟯`
+- `Theta.lean` — Target algebra for two-prime Kurihara numbers (H-R10-A1, formal core).
+- `WeakMWNF.lean` — WEAK-MW-NF: weak Mordell–Weil over number fields, full 2-torsion
+
+## /root/fruits/research/YM-001/formal/YM001
+- `AnchorBound.lean` — D25: the owner's decoupled anchor, finite core
+- `BlockedBakryEmery.lean` — YM-001 T104 — Bakry–Émery for exact blocked variables: oscillation bound along closed geodesics,
+- `BoundarySensitivity.lean` — YM-001 T118 — boundary sensitivity χ_F(B_R): replica identity (scalar shadow), two-point TV extremal bound
+- `CasimirSplit.lean` — D23: the start excess splits into pressure plus a nonnegative Casimir term
+- `CenterTopology.lean` — YM-001 T096 — center topology: twist eaters, cube Bianchi sign rule, exact U(1) twist minimum,
+- `Commutator.lean` — YM-001 formal layer: T089 small-field commutator bound, abelian control,
+- `ConvolutionSmoothing.lean` — YM-001 T105 — conditional variance bounds without fibre convexity for path-product blocking:
+- `CoupledSurface.lean` — YM-001 T094/T095: coupled-surface referee and the 4D twist obstruction (real-analytic cores).
+- `CovariantTransport.lean` — YM-001 T099 — covariant transports: single-link covariance forces centre multiplication;
+- `CrossingSaturation.lean` — YM-001 T113 — crossing saturation of Friedrichs angles: trace–Cauchy–Schwarz correlation bound
+- `D4Bootstrap.lean` — YM-001 D69: elementary certificates for the 4D partition-function bootstrap start.
+- `EnergyAngleCore.lean` — YM-001 T159/T160/T162 — scalar cores of the energy-angle and block-Bochner arguments. Standard axioms only.
+- `FinalChain.lean` — YM-FINAL chain: Lean certificates for the elementary PROVED links of manuscript/YM-FINAL-PROOF.md (2026-12-10).
+- `FiniteSize.lean` — YM-001 S3a: finite-size (Dobrushin-type block influence) criterion, algebraic and
+- `FixedLatticeEntropy.lean` — YM-001 T097 — fixed-lattice entropy of the twisted sector: algebraic core.
+- `FriedrichsAngle.lean` — YM-001 T112 — Friedrichs angles of block projections: plaquette lower bound on adjacent maximal correlation
+- `HaarPoissonCertificate.lean` — YM-001 T116 — Haar–Poisson loop certificate: truncated-exponential derivative defect, gradient identity
+- `HamiltonianLehmann.lean` — YM-001 T110 — Hamiltonian G₂ (Temple–Lehmann) certificate cores: scalar Schur step and the Rayleigh bound for
+- `HSProjection.lean` — D88: Hilbert–Schmidt certificate, exact optimality, projected trial vacua
+- `Interpolation.lean` — YM-RECON-001 D14/D16 — volume interpolation, finite-spectrum core
+- `KineticFilter.lean` — YM-001 T121 — Chebyshev filter growth (discarded spectral complement of a degree-d minimax filter),
+- `LocalizationObstruction.lean` — YM-001 — IMS localization obstructions for the variational route (recorded in OBLIGATIONS, no T file).
+- `LocalPoincareKnabe.lean` — YM-001 T111 — scalar cores: Knabe patch counting with deficit, mixture preserves density-ratio bounds,
+- `LoopGramCertificate.lean` — YM-001 T114 — Gram certificates G_{2k+1} ⪯ q G_{2k}: spectral sufficiency (finite spectral sums),
+- `MonopoleLoop.lean` — YM-001 T098 — local two-link monopole-loop construction: algebraic core and probability tools.
+- `MultiPathRandomization.lean` — YM-001 T106 — UV randomization of one-step multi-path blockings: total-variation arithmetic for
+- `NonabelianCurvature.lean` — YM-001 T103 — nonabelian curvature: exact group-commutator identity for unit quaternions,
+- `OscStability.lean` — YM-001 T120 — exact oscillation stability of one renormalization step (finite form) and the
+- `PhaseCollapse.lean` — YM-RECON-001 D19(i) — phase collapse core
+- `PhysicalOperator.lean` — YM-001 T129 — instantiation layer for the physical operators (F1–F3, constructive core).
+- `QuotientInfluence.lean` — YM-001 T107 — arithmetic cores: Wilson-Hessian rank count and dimension gap for isometric-quotient blockings,
+- `Reconstruction.lean` — YM-001 formal layer (2026-12-04). Lean 4 + Mathlib (/opt/lean-mathlib, v4.35.0).
+- `Recoupling.lean` — YM-001 T094 §3 (parallel session) — exact SU(2) recoupling frames, rebuilt 2026-12-04 after a
+- `RGInduction.lean` — YM-001 T119 — renormalization induction: residual recursion R_{k+1} ≤ αR_k + ε_k gives R_k ≤ α^k R_0 + E/(1−α)
+- `SeamTransport.lean` — YM-001 T100 — joint seam transport: stabiliser monotonicity of equivariant maps, crossing-plaquette
+- `SparseCertificateLocality.lean` — YM-001 T117 — sparse (OMP-type) Schwinger–Dyson certificates: locality orthogonality, residual lower bound
+- `SpectralCertificate.lean` — Final consolidation (2026-12-12): elementary spectral-certificate layer
+- `SurfaceFusion.lean` — YM-001 T093: real-analytic core of exact SU(2) surface fusion screening, the fused
+- `TransferPositivity.lean` — YM-RECON-001 D20 / D17.1 / D21.2 — finite-dimensional cores
+- `TruncationSchedule.lean` — YM-001 T115 — truncated moment sets: width monotonicity, compactness limit, diagonal certified schedule,
+- `TwistAverage.lean` — D24: H_start forces every temporal-twist ratio close to one
+- `TwistDeterminant.lean` — YM-001 T102 — exact twisted determinant reconstruction (Chebyshev product), coth identity and
+- `UVHolonomy.lean` — YM-001 T101 — ultraviolet holonomy damping: Bessel ratio bounds, greedy plaquette-independent sets,
+- `WilsonForceMass.lean` — YM-001 T108 — Wilson analogue of T029 Thm 1.1: test-state mass on large-force events.
+- `ZeroTolerant.lean` — D30.2 (final real step): zero-tolerant amplification
+
+## /root/fruits/research/PNP-001/lean
+- `consolidation/C_T001.lean` — Formalisiert: (i) Inklusion-Exklusion: F = 1 − [a=0][y1=0] − [a=1][y2=0] (Summand {C1,C2} = 0);
+- `consolidation/C_T002.lean` — Formalisiert nur „Matrix 0 ⇔ F unerfüllbar“ (allgemein, jeder Schnitt X|Y, jedes F); „Rang ≥ 1 ⇔ Matrix ≠ 0“ ist Standard (nicht eige
+- `consolidation/C_T006.lean` — Z_F(λ) = Σ_x λ^{v(x)}, v(x) = Anzahl verletzter Klauseln (Bericht Z. 32). Koeffizientenliste a_j = #{x : v(x) = j}.
+- `consolidation/C_T007.lean` — Bipartiter Fall: Pf([[0,B],[−Bᵀ,0]]) = ±det B; der Term des perfekten Matchings σ hat Vorzeichen sgn(σ)·Π_i s(i,σ(i))
+- `consolidation/C_T008.lean` — Formalisiert (0-basierte Indizes; Bericht 1-basiert): Pf_4(A) = a01·a23 − a02·a13 + a03·a12; Pf(A(x,y)) = xy (jeder komm. Ring);
+- `consolidation/C_T009a.lean` — Hier nur F_5 (Fourier-Matrix (F_5)_{jk} = ζ_5^{jk}, wie im Bericht „Fourier matrices“).
+- `consolidation/C_T009b.lean` — Konventionen (Formalisierungsentscheidungen, nicht im Bericht):
+- `consolidation/C_T009c.lean` — Konventionen (Formalisierungsentscheidungen, nicht im Bericht):
+- `consolidation/C_T009d.lean` — Konventionen (Formalisierungsentscheidungen, nicht im Bericht):
+- `consolidation/C_T009e.lean` — Konventionen (Formalisierungsentscheidungen, nicht im Bericht):
+- `consolidation/C_T009f.lean` — Konventionen (Formalisierungsentscheidungen, nicht im Bericht):
+- `consolidation/C_T009p.lean` — BEFUND (ohne offene Annahme): Für jede primitive 5. Einheitswurzel ζ in einem Integritätsbereich R (z. B. ζ = exp(2πi/5) ∈ ℂ)
+- `consolidation/C_T010.lean` — Formalisierung: Polynome als Termlisten (Koeffizient, Exponentenvektor über (a,b,c,d,z)). Zeile α der Koeffizientenmatrix
+- `consolidation/C_T015.lean` — K(n,h) := [H^{h+1} U^{n−1} V^{n−1}] (H+U)^n (H+V)^{n−1} (U+V)^h (checks/t15/polar_count.py, Docstring).
+- `consolidation/C_T017.lean` — Formalisiert nur die im Bericht stehenden Zahlen bei k = 128: T = C(q+2,2) (Bericht Z. 15, Prop 4.3) = 946,
+- `consolidation/C_T020.lean` — Formalisiert allgemein (jede Größe n, jeder kommutative Ring, D1, D2 diagonal) mit Mathlibs `Matrix.permanent`;
+- `consolidation/C_T029.lean` — Formalisiert: Euler-Endwert Σ_{j<2^k} 2^{-k}·cos(2π·2^n·j/2^k); exakte Lösung y(t) = sin(2π2^n t)/(2π2^n).
+- `consolidation/C_T036.lean` — (1) W_m = (1,2,…,2^{m−1},1,2,…,2^{m−1}); C(S) = min über Reihenfolgen π von max_i |erreichbare Teilsummen nach i Gewichten|.
+- `consolidation/C_T037.lean` — P(x) = Π_i (1 + x^{w_i}) (Erzeugende Funktion der Teilsummen). Formalisiert: c_4 = 41 (Aufzählung aller 2^9 Teilmengen),
+- `consolidation/C_T038.lean` — (1) Gegenbeispiel explizit, Klassen von h: {0}↦0, {1,2}↦1, {3}↦2; existentieller Quotient: y →' y' gdw ∃x, h x = y ∧ h(δ x) = y'.
+- `consolidation/C_T040c.lean` — Endliche Prüfung (keine allgemeinen Beweise): Gruppen als (Ordnung N, Verknüpfung auf 0..N−1):
+- `consolidation/C_T040d.lean` — Endliche Prüfung (keine allgemeinen Beweise): Gruppen als (Ordnung N, Verknüpfung auf 0..N−1):
+- `consolidation/C_T040e.lean` — Endliche Prüfung (keine allgemeinen Beweise): Gruppen als (Ordnung N, Verknüpfung auf 0..N−1):
+- `consolidation/C_T040f.lean` — Allgemeiner Beweis (ersetzt die endliche Prüfung auf (ℤ/2)³, die > 6 GB Kernel-Speicher brauchte).
+- `consolidation/C_T040.lean` — Endliche Prüfung (keine allgemeinen Beweise): Gruppen als (Ordnung N, Verknüpfung auf 0..N−1):
+- `consolidation/C_T041.lean` — Nur die endlichen Einzelaussagen. E(x,y,z) :⇔ x+y+z = 1 (Boolesch). Die allgemeinen Sätze von T41 (D1, D3–D6, Thm T, S, PI, FP, TW, §7–§10c, 
+- `consolidation/C_T042b.lean` — SEP: für jede Primzahl p_j gibt es b^{(j)} ∈ {0,1}^n mit Σ b_i w_i ≡ t (mod p_j); JOINT: ein b ∈ {0,1}^n mit Σ b_i w_i ≡ t (mod M);
+- `consolidation/C_T042.lean` — SEP: für jede Primzahl p_j gibt es b^{(j)} ∈ {0,1}^n mit Σ b_i w_i ≡ t (mod p_j); JOINT: ein b ∈ {0,1}^n mit Σ b_i w_i ≡ t (mod M);
+- `consolidation/C_T045.lean` — Formalisiert nur der explizite P4-Zeuge: feste Klauseln (x0∨¬x1), (x0∨x1), (¬x1∨x2) vorhanden, alle übrigen abwesend außer
+- `consolidation/C_T046.lean` — Formalisiert nur der explizite P4-Zeuge der letzten Tabellenzeile: Atome a=[x0=0], b=[x0=1], c=[x1=1], d=[x1=0] (Unit-Constraints C0/C1),
+- `consolidation/C_T052.lean` — Formalisiert: (i) f(J) = 2·rk(J) − |J| ≥ 0 für alle J ⊆ {1..4} (Partitionierbarkeit nach Edmonds-Kriterium, wie im Bericht), straff: 2·rk = 4
+- `consolidation/C_T053.lean` — Formalisiert nur das Beispiel: Σ_{y∈F3}(y−2) = 0 in ZMod 3, während die Anzahl Boolescher Erweiterungen 2 ≢ 0 (mod 3) ist,
+- `consolidation/C_T054.lean` — Formalisiert: F = Σ_{z∈F3} x³z² = −x³ in F3[x] (formaler Grad 3); modulo x³ − x ist F ≡ −x (Grad 1);
+- `consolidation/C_T064.lean` — (1) 4 Klassen, 2 Fasern {1,2,3},{4}: Durchschnittsschranke ⌈log₂(4/2)⌉ = 1 Bit; drei Klassen in einer Faser brauchen ⌈log₂3⌉ = 2 Bit:
+- `consolidation/C_T065.lean` — B27: g(a,b,d) = Σ_c [a∨b∨c]·[c∨d] = 1 + [a∨b]·d; symmetrisch unter a↔b, nicht unter a↔d und nicht unter b↔d.
+- `consolidation/C_T066.lean` — (1) Zustand (a,b,y,z) ∈ F2^4, Schritt (a,b,y,z) ↦ (a,b,y+ab,z+y); Formel für alle 16 Anfangszustände und T < 40;
+- `consolidation/C_T067.lean` — Formalisiert: (1) g∘F^T = x + T·1 liegt im Modul ⟨x, 1⟩, und x, 1 sind über Z/2^w linear unabhängig (allgemein, jedes w ≥ 1):
+- `consolidation/C_T069.lean` — Über F2^n (Bits von x): Stück i < n = {x : untere i Bits 1, Bit i = 0}, Stück n = {alle Bits 1}; auf Stück i ist F(x) = x ⊕ (2^{i+1}−1)
+- `consolidation/C_T070.lean` — Allgemein für jeden kommutativen Ring der Charakteristik 2. -/
+- `consolidation/C_T073.lean` — Gegenbeispiel (ganzzahlig): d_max = 3, n−k = 3 (N/b = 8): h = ⌈log_3 8⌉ = 2 (3^1 < 8 ≤ 3^2), d' = 2^{⌈3/2⌉} = 4 > 3 und d'^h = 16 ≠ 8.
+- `consolidation/C_T075.lean` — DAG-Kette v_0 = x, v_{i+1} = μ(v_i, v_i) = 2·v_i²: allgemein v_h = 2^{2^h−1}·x^{2^h} (für jedes x ∈ ℕ), Baumgröße der Entfaltung 2^{h+1}�
+- `consolidation/C_T076b.lean` — Formalisiert nur die konkreten Instanzen u = v = (0,1,…,5), k = 1, 2: die 6×6-Matrix ((1+u_i v_j)^{2^k}) (k-fache
+- `consolidation/C_T076.lean` — §2d: konkret u = v = (0,1,…,5), k = 1, 2: Matrix ((1+u_i v_j)^{2^k}) hat Rang 2^k+1 = 3 bzw. 5 über ℚ (Zertifikat).
+- `consolidation/C_T077.lean` — B = Boolescher Semiring (Bool, ∨, ∧, false, true); Semiring-Hom = erhält 0, 1, +, ×.
+- `consolidation/C_T100.lean` — P5 -/
+- `consolidation/C_T101.lean` — C3 -/
+- `consolidation/C_T103.lean` — - Lagrange-Selektoren über F3 (Nenner invertiert: 1/2 = 2, 1/(-1) = -1). -/
+- `consolidation/C_T104.lean` — - Kriterium: ∃ z ∈ Z_q^n, A z ≡ 1 (mod q), |{z_i}| ≤ 2. -/
+- `consolidation/C_T105.lean` — - V2-System (x1..x6 als Indizes 0..5) über einem Ring. -/
+- `consolidation/C_T106.lean` — - Erfüllbarkeit der eingeschränkten Formel F_b (Bitmasken über n² Knoten). Die s_uv werden kantenweise
+- `consolidation/C_T107.lean` — - Klausel zur Kante {u,v} des Komplementgraphen: Summe über alle i ∉ {u,v}. -/
+- `consolidation/C_T108.lean` — - Zertifikat: Summe der sechs Gleichungen ergibt 4T = 6. -/
+- `consolidation/C_T109.lean` — - Familieninstanz: (Anzahl, Owner-gcd-Liste, bipartite Komponenten (l,r), Größen nichtbipartiter Komponenten). -/
+- `consolidation/C_T110b.lean` — P2 (Z.14): "n=4 (k=2): exactly one minimal type, K_{1,3}. n=5 (k=3): exactly four: K_{1,4}, K3+K2, C5, bull"
+- `consolidation/C_T110.lean` — - Partitionen von `n` in nichtsteigende Teile `≥ 2` und `≤ mx`. -/
+- `consolidation/C_T111.lean` — - Klauseln (Variablen x1..x8 als Indizes 0..7). -/
+- `consolidation/C_T113.lean` — - r = 2,3,4,5 (a = 1,1,2,1): q = 3,7,10,21; q mod r = a. -/
+- `consolidation/C_T114.lean` — (kein Kopfkommentar)
+- `consolidation/C_T115.lean` — - Schranken aus A.3/A.4: k ≥ p^h + p, q ≥ ⌈(4p^h+6)/3⌉. -/
+- `consolidation/C_T122b.lean` — (kein Kopfkommentar)
+- `consolidation/C_T122.lean` — (kein Kopfkommentar)
+- `consolidation/C_T133.lean` — (kein Kopfkommentar)
+- `consolidation/C_T135.lean` — - F2-Rang über XOR-Basis (Minimum-Trick). -/
+- `consolidation/C_T138.lean` — (kein Kopfkommentar)
+- `consolidation/C_T141.lean` — (kein Kopfkommentar)
+- `consolidation/C_T145.lean` — - Basisunabhängigkeit: sind die u'_j Linearkombinationen der u_i und umgekehrt (gleicher Spann, punktweise
+- `consolidation/C_T150.lean` — - Nullstellenmenge A(F) eines Funktionenraums. -/
+- `consolidation/C_T151.lean` — - Pro Klausel: für Boolesche x,y,w ∈ F3 gilt x+y+w = 1 genau dann, wenn genau eine 1 ist. -/
+- `consolidation/C_T159.lean` — - Möbius-Transformation (ANF-Koeffizienten) einer Wahrheitstafel der Länge 2^m. -/
+- `consolidation/C_T162.lean` — (kein Kopfkommentar)
+- `consolidation/C_T167.lean` — - B_j(t) = ∏_{i: j_i = 1} t_i. -/
+- `consolidation/C_T172.lean` — (kein Kopfkommentar)
+- `consolidation/C_T174b.lean` — (kein Kopfkommentar)
+- `consolidation/C_T174.lean` — - Selektor: W ist auf ganz F3³ der Indikator von (a,b Boolesch, c = ab) (27 Fälle). -/
+- `consolidation/C_T175.lean` — - F_g(c) − F_g(h) = (c − h)·(β + γ(c + h)), β = F(2)−F(1), γ = −(F(0)+F(1)+F(2)). -/
+- `consolidation/C_T176.lean` — - Mit 0/1-wertigem R: B_j = 1 − ∏_v (1 − R_{j,v}) ist OR über v, und ∏_j B_j = 1 ⇔ ∀ j ∃ v, R_{j,v} = 1. -/
+- `consolidation/C_T178b.lean` — - Binärsuche auf [lo, hi]; jeder Brennstoffschritt wertet B genau einmal aus. -/
+- `consolidation/C_T178.lean` — (kein Kopfkommentar)
+- `consolidation/C_T179.lean` — (kein Kopfkommentar)
+- `consolidation/C_T180.lean` — - π_S(P) ∩ π_S(B) = ∅  ⇔  S trifft jedes D(p,b), p ∈ P, b ∈ B. -/
+- `consolidation/C_T184.lean` — - Ziffer i (Basis 3) der Kodierung x einer Färbung. -/
+- `consolidation/C_T185.lean` — H0 -/
+- `consolidation/C_T186.lean` — §1 LUV -/
+- `consolidation/C_T187.lean` — - Diamant K4−e: Terminals a = 0, b = 1 (Grad 2), c = 2, d = 3; Kanten ac, ad, bc, bd, cd. -/
+- `consolidation/C_T189.lean` — - Ziffer i (Basis 3) der Kodierung x einer Färbung. -/
+- `consolidation/C_T191.lean` — - Projektion nach Elimination von v: Nachbarfärbung x ist fortsetzbar ⇔ es gibt eine freie Farbe für v. -/
+- `consolidation/C_T199.lean` — Fano (Geraden von PG(2,2) wie in checks/T199/contraction.py) -/
+- `consolidation/C_T200.lean` — - S(n+1,2) + 1 = 2^n. -/
+- `consolidation/C_T201.lean` — Diamant: a = 0, b = 1, u = 2, v = 3; Kanten ab, au, bu, av, bv (wie checks/T201/diamond.py) -/
+- `consolidation/C_T206.lean` — - Interpretation M (Spannenmitte bei jedem T): 0.80 %, 2.18 %, 3.27 % stimmen; bei T = 64 ergibt sich 3.94 % (≠ 3.8 %). -/
+- `consolidation/C_T207.lean` — - q_i(y_j) = [i ≥ j]. -/
+- `consolidation/C_T210.lean` — - Summe aller 7 Klauseln = 3 Σ x_i = 0 über F_3 (jede Variable in genau 3 Geraden). -/
+- `consolidation/C_T211.lean` — Unvollständigkeit: drei paarweise schneidende, gemeinsam punktfreie Mengen -/
+- `consolidation/C_T212.lean` — - A = Paritätsraum (jede Klausel ungerade). -/
+- `consolidation/C_T213.lean` — - p_i = Indikator der Geraden i: in A, verletzt genau Klausel i. -/
+- `consolidation/C_T214.lean` — - Ordnung-2-Residuen 4.47 → 5.09 → 7.78 (Z. 25). -/
+- `consolidation/C_T215.lean` — - Bodengesetz am K₄-Diamanten: C ≤ Σ_k ⌊U_L⌋⌊U_R⌋ mit (gleich: U_R = 0), (verschieden: U_L = 8/9). -/
+- `consolidation/C_T217.lean` — - Ecken-Paritätszustände: x ∈ {0,1}^3 mit ungerader Summe = {100, 010, 001, 111}. -/
+- `consolidation/C_T223.lean` — Fano auf dem Paritätsraum A: H(x) = Anzahl verletzter Klauseln -/
+- `consolidation/C_T227.lean` — - F₂ + F₃ zusammen = Modul 6 (CRT), und auf Gewichten ≤ 4 ist das Gleichheit mit 1. -/
+- `consolidation/C_T230.lean` — - Z-Gitter: v = Σ c_i u_i (u_i = 1 − e_i) ⇔ Σv ≡ 0 mod 4. -/
+- `consolidation/C_T232.lean` — (kein Kopfkommentar)
+- `consolidation/C_T234.lean` — - Vorzeichen (−1)^{|x|} als Produkt. -/
+- `consolidation/C_T236.lean` — - Affine Abbildungen x ↦ Ax + b auf F_2^3: Parameter (A,b) ∈ F_2^{3×3} × F_2^3, 2^{9+3} = 4096 … -/
+- `consolidation/C_T237.lean` — - Vorzeichen (−1)^{|x|} als Produkt. -/
+- `consolidation/C_T239.lean` — Z. 11 (allgemein, beliebige Kreuzkantenmenge) -/
+- `consolidation/C_T240.lean` — (kein Kopfkommentar)
+- `consolidation/C_T241.lean` — - Kegelsumme aus der Tabelle (Anzahl · Kegelgröße; Kegel (t+1)²). -/
+- `consolidation/C_T242.lean` — - Vorzeichen (−1)^{|x|} als Produkt. -/
+- `consolidation/C_T243.lean` — (kein Kopfkommentar)
+- `consolidation/C_T246.lean` — - Partielle Symbolabbildung {0,1} ⇀ {0,1}. -/
+- `consolidation/C_T247.lean` — - comp g f = „erst f, dann g“. -/
+- `consolidation/C_T248.lean` — - Nicht-bijektive nichtleere Ereignisse legen das geschriebene Symbol fest. -/
+- `consolidation/C_T252.lean` — - Diamant (Dreiecke r s u, r s v; u, v nicht adjazent): in jeder echten 3-Färbung c(u) = c(v). -/
+- `consolidation/C_T253.lean` — (kein Kopfkommentar)
+- `consolidation/C_T254.lean` — - §9: unter der Ausschlussklausel ¬(a = α ∧ b = β) gilt e ↔ a∧b genau dann, wenn die affine Ersetzung gilt. -/
+- `consolidation/C_T256.lean` — - D_v zählt genau die Einspaare in verschiedenen Fasern: Σ_{u<u'} w_u w_{u'}. -/
+- `consolidation/C_T257.lean` — - Grover-Iteration als Drehung um 2θ: nach einer Iteration Erfolg sin²(3θ), mit sin²θ = 3/8. -/
+- `consolidation/C_T258.lean` — - Klauseln {0,1,2}, {0,3,4}, {1,3,5}; Spalte von Variable v = Inzidenzvektor in F₃³. -/
+- `consolidation/C_T264.lean` — - S(n+1,2) + 1 = 2^n. -/
+- `consolidation/C_T265.lean` — - Punktweise Fixierer einer Farbmenge S: (3 − |S|)! Permutationen. -/
+- `consolidation/C_T266.lean` — (kein Kopfkommentar)
+- `consolidation/C_T270.lean` — §1 Blow-up, Instanz s = 2 auf dem Dreieck K₃ (Ecken (v,a), v : Fin 3, a : Fin 2) -/
+- `consolidation/C_T272.lean` — - tr [[1,1],[1,0]]^ℓ über die Matrixpotenz (a,b,c,d) ↦ (a,b,c,d)·[[1,1],[1,0]]. -/
+- `consolidation/C_T283_NotPolyShared.lean` — PNP-001 · Refutation of `PolyShared` (T283) for the syntactic shared-DAG elimination
+- `consolidation/C_T98.lean` — - Konstanten: t=0,a=1,b=2,c=3. Einzige Lösung t=1, a=b=c=0 (Bitmaske 1). -/
+- `consolidation/C_T99.lean` — - Gadgetgewichte w(0)=-1, w(1)=0, w(2)=1. -/
+- `consolidation/C_V17_Thm115_Equiv.lean` — - (a) Teleskopierung über ℤ. -/
+- `Diagonal183.lean` — PNP-001, Lemmas 183.59 / 183.60 / (W): logical skeleton, machine-checked
+- `PNP_BidirectionalCertificates.lean` — PNP-001 — Bidirectional certificate composition and graded transport (2026-12-06). No `sorry`.
+- `PNP_CertificateTransport.lean` — PNP-001 — Constructive ideal membership and certificate transport (2026-12-06). No `sorry`.
+- `PNP_ClosureComposition.lean` — PNP-001 — Composition of exact reductions and the closure hypothesis (2026-12-06). No `sorry`.
+- `PNP_Cocircuit.lean` — PNP-001 — Cocircuit selection (2026-12-06). No `sorry`.
+- `PNP_CollectiveRepair.lean` — - Independent quotient coordinates can be prescribed jointly; forbidden
+- `PNP_CompressedElimination.lean` — PNP-001 — Compressed ideal elimination in feature space (2026-12-06). No `sorry`.
+- `PNP_ConflictCompensation.lean` — PNP-001 — Constructive conflict compensation (2026-12-06). No `sorry`.
+- `PNP_DensityTransfer.lean` — PNP-001 — Density transfer: kernel-checked components (2026-12-06). No `sorry`.
+- `PNP_DirectionRelease.lean` — - A repair may change other blocks, provided one selected zero remains zero in each. -/
+- `PNP_Exchange.lean` — PNP-001 — Homogenised cocircuits, exact exchange and bounded-distance repair (2026-12-06).
+- `PNP_FoundationalClosure.lean` — PNP-001 — Foundational closure (2026-12-06). No `sorry`.
+- `PNP_GroebnerElimination.lean` — PNP-001 — Constructive Gröbner-free elimination in the Boolean ring (2026-12-06). No `sorry`.
+- `PNP_MorpherExactOne.lean` — - On the parity window the solution set is the union of the affine sections
+- `PNP_PaddingDownward.lean` — PNP-001 — Padding lemmas, 2026-12-06. Kernel-checked, no `sorry`.
+- `PNP_RankSignatureSelection.lean` — PNP-001 — Rank elimination, signature pruning and algebraic selection (2026-12-06). No `sorry`.
+- `PNP_ReconstructionCostBridge.lean` — PNP-001 — Bridge between universal symbolic reconstruction and the cost-compensation
+- `PNP_RecursiveExchange.lean` — PNP-001 — Recursive algebraic exchange under affine commitments (2026-12-06). No `sorry`.
+- `PNP_RepairCompensation.lean` — - A coupled exception bound implies the strict repair-count condition. -/
+- `PNP_SingleExceptionRepair.lean` — - XOR with a nonzero binary direction leaves the unique forbidden pair. -/
+- `PNP_UniversalAugmentation.lean` — PNP-001 — Universal hypergraph augmentation (2026-12-06). No `sorry`.
+- `PNP_WeightedCertificates.lean` — PNP-001 — Generator-weighted certificate degrees (2026-12-06). No `sorry`.
+- `QuantumMorpher.lean` — - Pinning is multiplication by a common indicator, so linear combinations commute with it. -/
+- `R5_Reach.lean` — R-Weg, abstrakter Hauptsatz (Owner 2026-12-05): Fortschritt nur auf ERREICHBAREN erfüllbaren Zuständen.
+- `SAC_Soundness.lean` — PNP-001 SAC decoder soundness (director, 2026-12-05). Core Lean 4.35, no Mathlib.
+- `T138_Selector.lean` — Counter-witness register, selector family (owner 2026-12-05).
+- `T273_Contraction.lean` — PNP-001 · T273 — Contraction laws for the V26 §7.3 evaluation obligation
+- `T274_ImplicitBoundary.lean` — PNP-001 · T274 — Exact implicit boundary representation (V26 §4, §7.2–7.3)
+- `T275_RootEvaluation.lean` — PNP-001 · T275 — Constructive root evaluation with explicit cost and Prop. 8.1 certificate
+- `T276_SymbolicElimination.lean` — PNP-001 · T276 — Symbolic elimination without branching (affine-pair calculus)
+- `T277_GeneralElimination.lean` — PNP-001 · T277 — General symbolic elimination over F₂ and the rank-2 closure obstruction
+- `T278_AggregatedElimination.lean` — PNP-001 · T278 — Aggregated elimination is Shannon quantification
+- `T279_EliminationFramework.lean` — PNP-001 · T279 — Formal framework for exact elimination; status of obligations 1–6
+- `T280_AlgebraObstruction.lean` — PNP-001 · T280 — Obstruction: shared linear bases closed under products
+- `T281_FactorizedElimination.lean` — PNP-001 · T281 — Factorized (bucket) elimination: exact, closed, size bound by level
+- `T282_DepthIsExact.lean` — PNP-001 · T282 — For the factorized representation, nesting depth is the exact criterion
+- `T283_SharedDAG.lean` — PNP-001 · T283 — Shared-DAG elimination, compensation, exact node accounting
+- `T284_ExactOneElimination.lean` — PNP-001 · T284 — Exact-One variable elimination without cofactors
+- `T285_FlatCompensation.lean` — PNP-001 · T285 — Compensation rules for affine-factor products
+- `T286_GuardedBlock.lean` — PNP-001 · T286 — Guarded affine elimination: normalisation and the cofactor identity
+- `T287_GuardedGauss.lean` — PNP-001 · T287 — Guarded affine block elimination: executable Gauss–Jordan test
+- `T288_SelectionConflicts.lean` — PNP-001 · T288 — Factor selection and conflict certificates (owner directive 2026-12-03)
+- `T289_SpanCompensation.lean` — PNP-001 · T289 — Linear-span compensation of pair defects (owner correction to T288, 2026-12-03)
+- `T290_FunctionalExactOneGadgets.lean` — PNP-001 · T290 — Functional Positive Exact-One gadgets (Claude, 2026-12-04, owner directive
+- `T291_GlobalCharacterCompensation.lean` — PNP-001 · T291 — Constructive global character compensation (Claude, 2026-12-04, owner directive
+- `T292_VertexLocalIdentity.lean` — PNP-001 · T292 — Vertex local identity for the T291 certificate on T290 gadgets
+- `T293_LatticeForcing.lean` — PNP-001 · T293 — Constructive Boolean lattice compensation (Claude, 2026-12-04, owner directive
+- `T294_ProductLiftCertificates.lean` — PNP-001 · T294 — Set product lift: soundness and kernel-checked dual certificates for G10 and F16
+- `T295_BooleanAggregates.lean` — PNP-001 · T295 — Boolean aggregate contraction and the PHP compensation certificate
+- `T296_PositivityChecker.lean` — PNP-001 · T296 — Positivity in the lift checker: lattice forcing + Farkas nonnegativity
+- `T297_LatticeRounding.lean` — PNP-001 · T297 — Lattice–positivity feedback: attainable values of linear forms, lattice-strengthened
+- `T298_OddWheelSeparation.lean` — PNP-001 · T298 — Polynomial odd-wheel separation via the parity double cover
+- `T299_ColourCompensation.lean` — PNP-001 T299 — global colour compensation, parity double-cover recognition, girth obstruction
+- `T300_WindingLattice.lean` — PNP-001 T300 — winding (ℤ-lift) lattice certificate for 3-colouring (Claude, 2026-12-04).
+- `T301_WindingHypergraph.lean` — PNP-001 T301 — exact winding domains, five-cycle Exact-One compensation, overlap relations,
+- `T302_RoundedWinding.lean` — PNP-001 T302: global rounded winding separation (Claude, 2026-12-04).
+- `T303_QuadraticWinding.lean` — PNP-001 T303: quadratic winding compensation (Claude, 2026-12-04).
+- `T304_SpectralCompensation.lean` — PNP-001 T304: spectral hypergraph compensation and integer spectral positivity (Claude, 2026-12-04).
+- `T305_JointStates.lean` — PNP-001 T305: exact joint spectral states and cycle-state generalisation (Claude, 2026-12-04).
+- `T306_BagCert.lean` — PNP-001 T306 Part F — soundness of Z_q bag-contraction certificates (Claude, 2026-12-05).
+- `T306_Contraction.lean` — PNP-001 T306 — constructive contraction to XOR / 2-SAT: exact encoding, generalised odd-cycle law,
+- `T306_Implicit.lean` — PNP-001 T306 — implicit cycle laws and the degree-1 linear winding criterion (Claude, 2026-12-04).
+- `T306_Lattice.lean` — PNP-001 T306 — parity rounding of the winding inequalities (owner analysis 2026-12-04, "Exact Global
+- `T306_StateContraction.lean` — PNP-001 T306 — Recursive spectral state contraction: exact lemmas (Claude, 2026-12-04).
+- `T306_Windings.lean` — PNP-001 T306 — fixed-winding difference-constraint representation (Claude, 2026-12-04).
+- `T307_PhaseOperators.lean` — PNP-001 T307 — phase operators, witness extraction and YM Gram-residual closure for the winding problem
+- `T308_FaradayInduction.lean` — PNP-001 T308 — exactness of the edge-insertion ("Faraday induction") law (owner directive
+- `T309_KempeInduction.lean` — PNP-001 T309 — simultaneous Kempe-component induction (owner directive, 2026-12-04; formalised by Claude).
+- `T310_WindingClasses.lean` — PNP-001 T310 — winding invariance of cyclic rotations, separation from Kempe moves (owner directive 2026-12-04;
+- `T311_BoundaryCompression.lean` — PNP-001 T311 — observational winding compression (owner directive 2026-12-04; formalised by Claude).
+- `T312_UnionCompression.lean` — PNP-001 T312 — exact union compression (owner directive 2026-12-04; formalised by Claude).
+- `T313_F3StateCompression.lean` — PNP-001 T313 — recursive algebraic state compression over F₃ (owner directive 2026-12-04; formalised by Claude).
+- `T314_BooleanAbsorption.lean` — PNP-001 T314 — Boolean relational composition and absorption (owner directive 2026-12-04; formalised by Claude).
+- `T315_F2Elimination.lean` — PNP-001 T315 — recursive degree-preserving elimination over F₂ (owner directive 2026-12-04; formalised by Claude).
+- `T316_ERTAbsorption.lean` — PNP-001 T316 — structural absorption before tensor construction (owner directive 2026-12-04; formalised by Claude).
+- `T317_GallaiContraction.lean` — PNP-001 T317 — constructive degree-list colouring steps and exact Gallai block-tree contraction
+- `T318_RubinAbsorption.lean` — PNP-001 T318 — constructive Rubin absorption, Boolean-DAG Gallai contraction, symbolic boundary masks
+- `T319_GallaiObstruction.lean` — PNP-001 T319 — symbolic Gallai obstruction over F₂² (owner directive 2026-12-04; formalised by Claude).
+- `T320_AffinePlaneAbsorption.lean` — PNP-001 T320 — affine plane absorption for nonzero parity constraints (owner directive 2026-12-04; formalised by
+- `T321_QuadraticClosure.lean` — PNP-001 T321–T324 — integrated quadratic closure (owner directive 2026-12-04; formalised by Claude).
+- `T325_QuadraticCoefficientClosure.lean` — PNP-001 T325–T330 — global quadratic information compression (owner directive 2026-12-04; formalised by Claude).
+- `T331_DualElimination.lean` — PNP-001 T331–T340 — demand-driven dual elimination (owner directive 2026-12-04; formalised by Claude).
+- `T332_S3GaugePottsThreshold.lean` — PNP-001 T332 (cycle T331–T340) — S₃ gauge / orbit reduction and Potts threshold (owner directives 2026-12-04; by Claude).
+- `T341_CertifiedAlgebraicAutoencoder.lean` — PNP-001 T341 — certified algebraic autoencoder (owner directive 2026-12-04; formalised by Claude).
+- `T342_KrylovFilter.lean` — PNP-001 T342 — quantum Krylov compression and exact spectral filter (owner directive 2026-12-04; by Claude).
+- `T343_AdaptiveMomentCompression.lean` — PNP-001 T343 — certified adaptive moment compression (owner directive 2026-12-04; formalised by Claude).
+- `T344_ReversibleRecombination.lean` — PNP-001 T344 — reversible algebraic compression and recombination (owner directives 2026-12-04; by Claude).
+- `T345_CertifiedMultiscaleResidual.lean` — PNP-001 T345 — certified multiscale residual compression (owner directive 2026-12-04; formalised by Claude).
+- `T346_CoherentPhaseCompression.lean` — PNP-001 T346/T347 — coherent phase compression and adaptive algebraic spectral filtering
+- `T348_AlgebraicEchoStream.lean` — PNP-001 T348 — algebraic streaming and echo reconstruction (owner directive 2026-12-04; formalised by Claude).
+- `T349_AsynchronousSaturation.lean` — PNP-001 T349 — asynchronous bidirectional algebraic streaming (owner directive 2026-12-04; formalised by Claude).
+- `T350_AlgebraicTunnel.lean` — PNP-001 T350 — asynchronous algebraic tunnel with interpolative reconstruction
+- `T351_FeasibilityFilter.lean` — PNP-001 T351 — feasibility-preserving family filter with reconstruction (Claude, 2026-12-04; continues T350).
+- `T352_AlgebraicDecoding.lean` — PNP-001 T352 — algebraic decoding as the decision mechanism (owner directive 2026-12-04; formalised by Claude).
+- `T353_CertifiedMerge.lean` — PNP-001 T353 — locally certified merges: a solution-preserving elimination law and its obstruction
+- `T354_ProbedRelations.lean` — PNP-001 T354 — non-local relation certificates by gauged probing (Claude, 2026-12-04; continues T353).
+- `T355_AlgebraicMobility.lean` — PNP-001 T355 — algebraic mobility and invariant compression (owner directive 2026-12-04; formalised by Claude).
+- `T356_FourierTensionTunnel.lean` — PNP-001 T356 — qutrit projector, sign families, decoding radius and recovery (owner directive 2026-12-04;
+- `T357_RGBMorphing.lean` — PNP-001 T357 — RGB blow-up morphing, colour/defect decoupling, spectral transfer, exact-one interpolation
+- `T358_ExecutionPath.lean` — PNP-001 T358 — integrated execution path and its cost decomposition (owner directive 2026-12-04; by Claude).
+- `T359_ReconstructionOperator.lean` — PNP-001 T359 — constructive reconstruction vs enumeration: the search↔decision self-reducibility,
+- `T360_TreeLattice.lean` — T360 — Tree lemma (Lemma T, theory/TVM-hyperplane-avoidance-2026-12-05.md §M2): base case and leaf step.
+- `T360_WitnessFreeInversion.lean` — PNP-001 T360 — witness-free constructive inversion of the product-of-affine residual (owner directive
+- `T361_PessimisticWitnessDecoder.lean` — PNP-001 T361 — constructive certificate reconstruction by the pessimistic-estimator decoder
+- `T362_SelectionVectorReconstruction.lean` — PNP-001 T362 — the selection vector is the exact missing piece of Cook certificate reconstruction
+- `T363_Alg.lean` — T363 §23 (Claude, 2026-12-05): Zhuk / Barto–Hadek–Zhuk cross-reference.
+- `T363_AndDef.lean` — T363 §21.4 AND-Definition elimination (owner derivation 2026-12-05, Claude formalisation).
+- `T363_AndRank.lean` — T363 §23.20 (Claude, 2026-12-05): completion of the AND elimination (§23.18/23.19), owner request.
+- `T363_Compose.lean` — T363 — corrected statements (theory/T363-recursive-branch-contraction-2026-12-05.md).
+- `T363_DnnfExt.lean` — Counter-witness register §G (owner 2026-12-05), local parts only.
+- `T363_DnnfFamily.lean` — Owner 2026-12-05: monotone 2-CNF (Bova–Capelli–Mengel–Slivovsky DNNF family) in the Exact-One byte language.
+- `T363_Elim.lean` — T363 §19 (Claude, 2026-12-05): exact one-variable elimination over F₂ (owner's formula for
+- `T363_ExistElim.lean` — Register row 8 (Claude, 2026-12-05): existential (Davis–Putnam) elimination of p over F₂ without
+- `T363_Greedy.lean` — T363 §23.8 (Claude, 2026-12-05): greedy parity sets under contraction (closes Vermutung E for one hyperplane).
+- `T363_H21.lean` — T363 §21.6 (Claude, 2026-12-05): H-21 bounded-rank linearization via extension fields (owner route).
+- `T363_HullCex.lean` — T363 §23.21 (Claude, 2026-12-05): owner counterexample — hull closure is not preserved by polar contraction.
+- `T363_Nullity.lean` — T363 §14–§15 (owner directives 2026-12-05 "Constructive Nullity Reduction" and
+- `T363_Pack.lean` — T363 §21.9 (Claude, 2026-12-05): independent defect packings.
+- `T363_PairDrop.lean` — T363 §21.9 (Claude, 2026-12-05): independent defect packings.
+- `T363_Polar.lean` — T363 §23.19 (Claude, 2026-12-05): polar contractions (degree-preserving nonlinear elimination).
+- `T363_Prism.lean` — Counter-witness register (owner 2026-12-05): the connected prism family.
+- `T363_Quot.lean` — T363 §21.2 (Claude, 2026-12-05): the rank-0 layer of the V26 phase sum is an exact quotient.
+- `T363_Repair.lean` — T363 §20 (Claude, 2026-12-05): repair directions and conditional (case-split) retractions.
+- `T363_Retr3.lean` — T363 §23.14–23.16 (Claude, 2026-12-05): value-dependent (three-valued) translation retractions for one product pair.
+- `T363_Select.lean` — T363 §15–§16 (Claude, 2026-12-05): the algebraic steps of the factor-selection composition.
+- `T363_SelectorBranch.lean` — Selector family F_H (COUNTERWITNESS-REGISTER §F), branch s = 0.
+- `T363_SharedDirection.lean` — Shared-direction compensation (owner contract 2026-12-06, §2), with grouping.
+- `T369_Certification.lean` — T369 certification (Claude, 2026-12-08). Lean 4.35 / Mathlib (/opt/lean-mathlib).
+- `T369_MI21.lean` — T369 completion + MI-21′ descent/work skeleton (Claude, 2026-12-08). Reuses T369_Certification
+
+Neu erzeugen: Verfahren beschrieben in EXPERIMENTS.md, Abschnitt H-CONS-2.
+
+# Ausschlussresultate (DO-NOT-RE-ATTACK) — vor jeder Neuentwicklung prüfen
+
+Eine Zeile pro Fundstelle: Datei:Zeile — Auszug (gekürzt). Volltext an der Fundstelle lesen; durchgestrichene/korrigierte Stellen dort beachten.
+
+## /root/BSD-001
+- `EXPERIMENTS.md:25` — ## Falsification log (DO-NOT-RE-ATTACK)
+- `EXPERIMENTS.md:128` — DO-NOT-RE-ATTACK: "derive rank 2 from Castella Thm B/C or Kim Thm 1.1 alone" — each needs an unproven nonvanishing.
+- `EXPERIMENTS.md:143` — 4,422 pairs (E,p), rank ≥2, p<1000. Open: finiteness of the WHOLE Ш (all p) for any rank-2 curve. EXP-R2-1 (p<100) is redundant with this — DO-NOT-RE-ATTACK numerics of this kind.
+- `EXPERIMENTS.md:159` — DO-NOT-RE-ATTACK: deriving K-MT′ from BKS (circular via BSD) or from BH Thm 1.4 (order-of-vanishing only).
+- `EXPERIMENTS.md:166` — DO-NOT-RE-ATTACK: "prove Ш[p]=0 for almost all p by Kurihara/Kolyvagin-system formalism alone" without an independent uniform input.
+- `EXPERIMENTS.md:210` — Ruled out (DO-NOT-RE-ATTACK): finitely many pairs cannot give Ш[p]=0 for almost all p (each pair is Kolyvagin only for primes p | gcd(ℓ1−1,ℓ2−1)); GRH ⇒ BSD (no implicatio
+- `EXPERIMENTS.md:337` — e Zertifizierung erfordert einen globalen, Ш- und p-freien Faktor von 1_S. ~~Einziger~~ Ein identifizierter Kandidat: MT2 (A = K_E·Reg_MT). DO-NOT-RE-ATTACK gilt nur für statische Kombinationen identischer Detektoren.
+- `EXPERIMENTS.md:346` — ndliche, im festen Gitter sichtbare Ausnahmemenge hinaus reduzieren. Der unendliche Teil braucht eine globale Identität (MT2, Mission R19). DO-NOT-RE-ATTACK.
+- `EXPERIMENTS.md:489` — n Zahlen. Nächster Probe: in einer Mission `gp --version` und `ls /root/BSD-001` ausgeben lassen. Bis dahin keine weiteren Rechenmissionen (DO-NOT-RE-ATTACK ohne Infrastrukturfix).
+- `EXPERIMENTS.md:545` — en/Beilinson-Elemente ↔ Kato z_Q) existiert, aber seine Identifikation mit η^alg ist im Rang 2 die GPR. ⇒ Tate-Twists ≠ elliptisches Motiv; DO-NOT-RE-ATTACK: VWin direkt auf E übertragen.
+- `EXPERIMENTS.md:574` —  Σ_{a<p} a² ≡ 0 mod p für p>3. Gültig bleibt nur: Kein bekannter Satz liefert einen p-uniformen Zeugen. Status: OFFEN, keine Unmöglichkeit. DO-NOT-RE-ATTACK: „Zertifikatsseite konstruieren“ – sie ist trivial.
+- `EXPERIMENTS.md:604` — - DO-NOT-RE-ATTACK: Zertifikatsseite, Macaulay-Rang, Büschel- und Normalformen.
+- `EXPERIMENTS.md:612` — - Eine echte untere Schranke ist NICHT bekannt. Die Behauptung „unmöglich“ wird nicht übernommen. DO-NOT-RE-ATTACK: Komplexitätsbarriere aus der Summandenzahl.
+- `EXPERIMENTS.md:662` — n {δ_n : ν(n)=2, p | I_n} erzeugt. Jedes feste n ist nur für die endlich vielen p | I_n zulässig (eingeschränkte untere Schranke, BEWIESEN, DO-NOT-RE-ATTACK). Also liefert keine endliche Menge von Kurihara-Zahlen ein D.
+- `EXPERIMENTS.md:751` — - Bestätigt die DO-NOT-RE-ATTACK-Notiz: Feste Ausgabedimension ist keine beschränkte Zertifikatskomplexität.
+- `EXPERIMENTS.md:882` — - Das ist **dieselbe Struktur wie die eingeschränkte untere Schranke** bei Kurihara-Hilfsleitern (R10, DO-NOT-RE-ATTACK): Hilfsobjekte gelten pro p, kein festes Objekt deckt unendlich viele p.
+- `EXPERIMENTS.md:883` — - **DO-NOT-RE-ATTACK:** Abstieg sichtbarer Klassen auf feste Stufe über Degenerations-/Hecke-Korrespondenzen als unabhängiger Weg zu D.
+- `EXPERIMENTS.md:1038` — - DO-NOT-RE-ATTACK.
+- `EXPERIMENTS.md:1166` — - DO-NOT-RE-ATTACK: reine Tensorverstärkung als Ersatz für arithmetische Information.
+- `EXPERIMENTS.md:1230` — **H-INF3 WIDERLEGT** (DO-NOT-RE-ATTACK). Meine Annahme, c_XX und c_YY seien generisch ≠ 0, war falsch.
+- `EXPERIMENTS.md:1298` — - DO-NOT-RE-ATTACK: Rangbeschränkung oder Kompression des Erzeugers als Hebel.
+- `EXPERIMENTS.md:1352` — t eine äquivalente Umformulierung, keine neue Obstruktion: rang H = p−1 ist trivial, die Hankel-Route liefert genau N(z) = Norm-Route = O2. DO-NOT-RE-ATTACK lautet: „Hankel = Norm-Route, auf O2 reduziert“.
+- `EXPERIMENTS.md:1354` — - Die direkte Kompression von Charakterwerten wird aus dem Auftrag gestrichen (Owner). DO-NOT-RE-ATTACK.
+- `EXPERIMENTS.md:1445` — ichtenbaum ∏#H² = |w·ζ_F(−e)| mit ζ_F(−e) ∈ Q (Siegel–Klingen). Für E schon geprüft und gescheitert an T1–T3 (R10/VWin). Kein neuer Befund; DO-NOT-RE-ATTACK bleibt.
+- `EXPERIMENTS.md:1483` — eine p-gleichmäßige Information; die T151-Analogie trägt nur auf Lemma-Ebene (dort sind die gehobenen Relationen p-unabhängig, hier nicht). DO-NOT-RE-ATTACK als Hebel; Lemma bleibt BEWIESEN. Wortlaut korrigiert: Ш[p]=0 für unendlich viele p gibt nicht die Endlichkeit von Ш.
+- `EXPERIMENTS.md:1516` — , CM-Kurven; Hsiehs p-adische Tripelprodukt-L-Funktion als Eingabe; DR16 nur erste Zeile gelesen); Ledger RANK-2-Baseline (Z. ~122–128) mit DO-NOT-RE-ATTACK „Rang 2 aus Castella Thm B/C oder Kim Thm 1.1 allein ableiten“; Fitting-Konsolidierung mit Castella–Sano Thm B. Castella–Hsieh (Nichtverschwind
+
+## /root/fruits/research/YM-001
+- `manuscript/YM-FINAL-PROOF-01-2026-12-10.md:103` — - Full list of closed routes: T158 §2 and RESEARCH-LOG DO-NOT-RE-ATTACK entries.
+- `protocol/DIRECTION-CONTROL.md:195` —  K4 (Mannigfaltigkeitsversion von T13-P11.1), K5 (Kontinuum). R1-E (T104-Brücke) braucht punktweises IR-BE bei ℓ★ (OFFEN) + B2/B3 + C1/(V). DO-NOT-RE-ATTACK-Liste: T158 §2.
+- `protocol/RESEARCH-LOG.md:312` — versed, carries all IR claims; H(k) µ_k=c1/g² asserted; counterterm summability tautological; audit tally 3 proven/5 carry/14 cond/19 open. DO-NOT-RE-ATTACK: Odusanya programme as source of IR/Bałaban closures. Reusable: KP combinatorics, DLR, CT/walk bounds, finite-rank det bounds.
+- `protocol/RESEARCH-LOG.md:322` — vić, Meurice). Satz 68 BEWIESEN: Sandwich aus zweiseitigen Platzschranken liefert f(t0)/Seed-u nicht a-gleichmäßig (braucht c_u−c_l=O(a⁴)); DO-NOT-RE-ATTACK nur für diese Subtraktion. Satz 69 BEDINGT: Quotient/Einschränkung/Block-Spin transportieren Lücken nur fein→grob; Lipschitz-Transport Referenz
+- `protocol/RESEARCH-LOG.md:336` — chrödinger-Unterkante von Q_*μ_Ω bei ℓ★Λ=O(1), je Twist), K2 (UV d* wechselwirkend, OBL-8), K4 (Mannigfaltigkeits-R-dicht), K5 (Kontinuum). DO-NOT-RE-ATTACK-Liste T158 §2.
+- `protocol/RESEARCH-LOG.md:340` — e 0.729 (ℓ=8, K→0) = Konditionierungsartefakt, durch MGS behoben. Refuter: confirmed 0.88 / Eich prototype 0.75; Korrekturen eingearbeitet. DO-NOT-RE-ATTACK: K1′ über Varianz-Score/Poincaré-Produkt (verliert ln ℓ).
+- `protocol/RESEARCH-LOG.md:344` —  (Split-/Linien-/Paar-Lemmata), Slacks ≥0 ℓ≤32. Anomalie 0.7724 (ℓ=32) = f64-Artefakt (MGS: 0.8268). ν-Reduktion: gültig, aber unbrauchbar (DO-NOT-RE-ATTACK). T159-Tabellen = Gitterminima (Korrekturhinweis gesetzt). Refuter läuft.
+- `protocol/RESEARCH-LOG.md:349` — Defekt-Reduktion BEDINGT auf DGE; DGE NICHT lokal (Refuter); blockweiser BBCG-Lyapunov zirkulär (1/λ) bzw. Faktor N bzw. nur ρ_i-Schranke → DO-NOT-RE-ATTACK in Einzelblockform; offen: Cluster-Lyapunov bei unterkritischer Defektperkolation. block_bochner.rs e668de0b1ea630fc.
+- `protocol/RESEARCH-LOG.md:352` — ode e^{H}: notwendig r ≤ E_{e^{H}}[V−ΔH] ⇒ leer für 1D/Ric=0-Blöcke (r=0 exakt im Produktfall). Vorhersagen: 1 bestätigt, 2+3 FALSIFIZIERT. DO-NOT-RE-ATTACK für U(1)-artige Blöcke; SU(2) (Ric=2) OFFEN. block_bochner.rs afe993fffef3af71.
+- `protocol/RESEARCH-LOG.md:365` —  für SU(2)-Wilson d=4: V_l ≤ 2−12β punktweise ⇒ r ≤ E V < 0 für β>1/6, clusterunabhängig (Plaquette 3:1 Mischterme:Diagonale vs Kette 1:1). DO-NOT-RE-ATTACK Einzel-Link-Blöcke bei Plaquette-Wirkung; nötig: bindungsartige Blockkopplung oder Faserlücken-Kato-Hybrid.
+- `protocol/RESEARCH-LOG.md:383` — -Schicht; 'exakt' gestrichen (Gleichheit nur L_t→∞); Mechanismus nur in Axialeichung gezeigt; Übertragung gap_orig|inv ≥ gap_axial ergänzt. DO-NOT-RE-ATTACK: Satz 97 mit sup-κ in Axialeichung (Einzellinks, 2-Ketten) bei β★ ≳ 0.24.
+- `protocol/RESEARCH-LOG.md:393` — c)/„SU(2) erwartet ja“ in Skelettvariablen WIDERLEGT. §4 K-inv in Blockform = bekanntes DS-/Martinelli–Olivieri-Kriterium (Umformulierung). DO-NOT-RE-ATTACK: Dobrushin-Zeilensummen in Link- oder Skelettlinkvariablen bei schwacher Kopplung; Markov-Skelett als „exakte RG + Becken“ (Exaktheit und Becke
+- `protocol/RESEARCH-LOG.md:437` — d Q174 (Röhre, führende Ordnung, SU(2)/G₂/SU(3)) NEGATIV — Fusionswechsel liefert keine abstandsextensive Kontraktion des führenden Kanals. DO-NOT-RE-ATTACK: „Gap durch Fusionswechsel bei nichtnegativen Amplituden“. Offen: Abgleich ±3u mit Münster 1981/Seo 1982 (EXTERN).
+- `protocol/RESEARCH-LOG.md:443` — tten-Max-Mode) confirmed 0.85 mit „eindeutiges Minimum“. Folgerung: H0 in ℝ-Faser-Erweiterung WIDERLEGT; für kompakte S³-Fasern (K1) OFFEN. DO-NOT-RE-ATTACK: „DGE aus (α)+Seltenheit allein“.
+- `protocol/RESEARCH-LOG.md:445` — 176 = möglicher hinreichender Weg zu starker Mischung (research). Bem. 132 confirmed 0.85 (d=4). Tabelle: T174/T175 prototype/BEDINGT statt DO-NOT-RE-ATTACK; T171 präzisiert; „gemeinsamer Befund“ → Interpretation (OFFEN). Datei umbenannt: theory/YM-T177-satz98-on-rn-h176-as-route-to-strong-mixing-co
+- `protocol/RESEARCH-LOG.md:454` — er, nur S4-Input statt K1). Tomboulis-/Ito–Seiler-Einordnung korrigiert. Lehre: vor neuer Reduktion eigene Sätze (theory/) per grep prüfen. DO-NOT-RE-ATTACK: Einzellink-Dobrushin (TV/W1/Krümmung) bei schwacher Kopplung.
+- `protocol/RESEARCH-LOG.md:464` — ₀ reicht im Starkunordnungs-Regime (ε₀ > 1−1/k bzw. Disagreement-Percolation 1−ε₀ < p_c, EXTERN); für ε₀ = e^{−M} mit großem M unbrauchbar. DO-NOT-RE-ATTACK: „Kommutator-Observabilität als schwächere Voraussetzung als die Lücke“ (äquivalent); (V) mit nackter Kommutator-Faltung.
+- `protocol/RESEARCH-LOG.md:475` — halt von Prop 149. Satz 157 nur für Pfadprodukt-Blockung; Prop 158 bestätigt. Vorhersagen (1) bis (4) bestätigt, (1) und (3) mit Bedingung. DO-NOT-RE-ATTACK: scharfe und T171-geschmierte Blockung als IR-Massenmechanismus (BEDINGT auf β(a)).
+- `protocol/RESEARCH-LOG.md:477` — rüft. KORREKTUR einer eigenen Aussage: die Route C_P·J (M*) ist schon durch T159 Satz 90 WIDERLEGT (logarithmische Divergenz im Gauß-Fall), DO-NOT-RE-ATTACK. Dasselbe gilt für die Formulierung „einzige Pflicht M* < ∞“ in T185 §3(a) und T186 §3: die lebende Form ist C₋₁ (H⁻¹). Vorhersagen (1), (2), (
+- `protocol/RESEARCH-LOG.md:1235` — - **DO-NOT-RE-ATTACK:** Haar-Pivot-Minorisierung als Lückenmechanismus (gruppenblind).
+- `protocol/RESEARCH-LOG.md:1377` — - DO-NOT-RE-ATTACK: the heavy-quark direction (no gapped starting point).
+- `protocol/RESEARCH-LOG.md:1638` — - Rényi/Jarzynski: exact, but no information gain for the residual. DO-NOT-RE-ATTACK unless a cancellation-aware bound is available.
+- `protocol/RESEARCH-LOG.md:1657` — **DO-NOT-RE-ATTACK:** plaquette bounds at finite L_max on the infinite lattice used as a D_4 certificate.
+- `protocol/RESEARCH-LOG.md:1742` — - **DO-NOT-RE-ATTACK:** MK-decimation interpolations for F_v.
+- `protocol/RESEARCH-LOG.md:1786` — - **DO-NOT-RE-ATTACK.** Do not port Grover App. B to centre twists via the |ψ| argument.
+- `protocol/RESEARCH-LOG.md:1818` — - **DO-NOT-RE-ATTACK.** Do not port PRCM homological percolation group-blind to the SU(2) vortex free energy (Z_q negative control, β_sd = log(1+√q)).
+- `theory/YM-RECON-001-consolidated-proof-reconstruction-2026-12-11.md:2582` — ** Kirk ist kein Eingang für OBL-*. Der Mechanismus „Haar-Pivot-Minorisierung“ ist gruppenblind wie BW/Rotor (D48) und fällt unter dieselbe DO-NOT-RE-ATTACK-Regel.
+- `theory/YM-T132-ir-menu-per-phase-weinberg-witten-helicity-restriction-necessity-of-intermediate-coupling-window-refutation-of-t131-2026-12-05.md:39` — DO-NOT-RE-ATTACK: H2–H5 (nur mit neuer, BZ-falscher Eingabe wieder öffnen).
+- `theory/YM-T132-ir-menu-per-phase-weinberg-witten-helicity-restriction-necessity-of-intermediate-coupling-window-refutation-of-t131-2026-12-05.md:53` — H4/H5 im Ledger: → INCONCLUSIVE. DO-NOT-RE-ATTACK nur noch H1, H2-ohne-Feldinhalt, H3.
+- `theory/YM-T133-maxwell-isomorphism-preservation-table-u2-bound-equals-tempered-kallen-lehmann-exact-structures-maxwell-compatible-uv-asymptotic-fiber-2026-12-05.md:90` — DO-NOT-RE-ATTACK: H8, H9, Satz 5 als Gap-Route; Satz 6 für jede endliche OPE-Ordnung.
+- `theory/YM-T149-odusanya-programme-audit-coupling-direction-overlap-mass-variation-2026-12-05.md:137` — - **DO-NOT-RE-ATTACK.** Do not mine the Odusanya programme for IR or Bałaban closures. Its asymptotic-freedom input has the wrong sign along the coarse-graining tow
+- `theory/YM-T153-new-leads-triage-lattice-site-stability-bounds-insufficient-contraction-direction-2026-12-05.md:30` — und Chatterjee sind für die f(t0)-Endlichkeit (T151) und den Seed-Defekt u (T143 §C.3) **nicht ausreichend**. Das ist ein negativer Befund. DO-NOT-RE-ATTACK gilt nur für die Sandwich-Subtraktion aus zweiseitigen Platzschranken. Die Cluster-Entwicklungs-Technik von FdV–O'C ist damit nicht ausgeschlos
+- `theory/YM-T158-consolidation-dependency-graph-bochner-kato-block-route-open-core-2026-12-06.md:26` — ## 2. Abgeschlossene Wege (DO-NOT-RE-ATTACK, mit Beleg)
+- `theory/YM-T158-consolidation-dependency-graph-bochner-kato-block-route-open-core-2026-12-06.md:96` — in M(u)] (Satz 98, BEWIESEN). K1 ⟸ (α) Dominanz typischer ν★-Blöcke ∧ (β) Defekt-Gradientenenergie DGE (nicht lokal). Einzelblock-Lyapunov: DO-NOT-RE-ATTACK; offen Cluster-Lyapunov bei unterkritischer Defektperkolation.]*
+- `theory/YM-T160-transport-form-of-k1prime-k2-hminus1-poincare-fisher-measure-preserving-lift-manifold-2026-12-06.md:151` — - This is the same core as K1, now in the time domain. It is not a DO-NOT-RE-ATTACK case: T067 excludes only *pointwise ambient*
+- `theory/YM-T164-bochner-kato-local-schroedinger-route-anti-gibbs-zero-mode-obstruction-2026-12-06.md:52` — | Leerheit: S¹ und Produkte von S¹ | BEWIESEN; gekoppelte S¹-Blöcke EMPIRISCH; DO-NOT-RE-ATTACK für Ric = 0 |
+- `theory/YM-T164-bochner-kato-local-schroedinger-route-anti-gibbs-zero-mode-obstruction-2026-12-06.md:188` — leer — das ist der bekannte Starkkopplungsbereich (T13 (B)), keine neue Information. **DO-NOT-RE-ATTACK:** Einzel-Link-
+- `theory/YM-T166-otto-reznikoff-block-ceiling-link-variables-gauge-invariant-actions-2026-12-06.md:60` — - **DO-NOT-RE-ATTACK:** Satz 97/Otto–Reznikoff auf Würfel-, Stern- oder Einzellink-Zerlegungen von ν★ bei β★ ≥ 3e^{o}/18 + r_pair.
+- `theory/YM-T168-multiscale-and-localization-routes-for-compact-links-structural-map-2026-12-06.md:64` — Einzellinkfeldern schreiben? Ja ⇒ die Γ-adaptierte CCP-Route lebt. Nein ⇒ 4-Linearität als Grund ins DO-NOT-RE-ATTACK.
+- `theory/YM-T168-multiscale-and-localization-routes-for-compact-links-structural-map-2026-12-06.md:65` — - **DO-NOT-RE-ATTACK:** isotrope lineare SL auf S³-Links (Zirkularität exakt). Γ-adaptierte oder nicht-isotrope Schemata sind nicht erfasst.
+- `theory/YM-T177-satz98-on-rn-h176-as-route-to-strong-mixing-consolidation-t170-t176-2026-12-06.md:27` — | Zellen-Dezimierung + einfaches Dobrushin (T170) | ausgeschlossen bei großem β | DO-NOT-RE-ATTACK (nur diese Kombination) |
+- `theory/YM-T186-ir-reconstruction-sharp-and-t171-smeared-obstructed-analytic-bessel-schur-commutator-2026-12-10.md:65` — - **Sharp blocking and T171 smearing are retired as an IR mass mechanism.** (DO-NOT-RE-ATTACK.)
+- `theory/YM-T187-dual-separation-certificate-equals-principal-angle-lift-construction-recursive-instability-2026-12-10.md:52` — LEGT:** it is T159 Satz 89's C = sup‖J‖/d_y, and T159 Satz 90 proves C(ℓ) ≥ (4/π²)ln ℓ − π²/4 → ∞ already in the massless Gaussian control. DO-NOT-RE-ATTACK. Only the H⁻¹ form C₋₁ remains.
+
+## /root/fruits/research/PNP-001
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:35336` — onfidence 0.85).** Closure *similarity* does not single out probe families, because selector and gadget literals share the same closures. **DO-NOT-RE-ATTACK:** similarity clustering of unit-propagation closures as an OR-node recogniser.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:35409` — tical twin counts on all 34; Q3 (UP-only SAC₁ refutes none) CONFIRMED; Q4 (SAC₁^{UP+ℤ₂/ℤ₃/both} refutes ≥1) FALSIFIED — 0/34 in every mode. DO-NOT-RE-ATTACK: level-1 ℤ₂/ℤ₃ module probing on this family.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:35435` — - So at the remaining stalls no inference of the low-rank kind can progress. **The low-rank phase direction is closed for this gap (DO-NOT-RE-ATTACK at hull-exact stalls).** The only remaining rank-2 type is uv + u = 0, which merely re-expresses a 2-option defect (Lean `rank2_defect`).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:35755` —  ν* ≤ 2ν₀). Outcome → conclusion: ν₀ = O(log n) on all → closure suffices on this class, test at n300; ν₀ grows linearly → closure route is DO-NOT-RE-ATTACK, retractions only.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:35839` — these stalls any affine-leaf OR-decomposition needs ≥ (3/2)^{32} ≈ 4·10⁵ leaves at n300, growing with n. **The closure/affine-leaf route is DO-NOT-RE-ATTACK on r13** unless leaves become non-affine (23.12(d)).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:36701` — s ≡ 1 in O(|V|+|E|) for every G (FINAL Thm 11.11). No new hypertree-width hierarchy, no re-examination of bounded-consistency completeness (DO-NOT-RE-ATTACK, closed parametrised route).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:36737` — - 2026-12-08 T364 §11.5 status: homotopy NOT reopened (owner); mapped onto T41/T76/T227–T230/T273–T283/T363/V17 11.5. **DO-NOT-RE-ATTACK** as a separate direction: homotopy, local convergence theorems, zero reconstruction.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:36753` — .10). Degree-3 refutes PHP up to (5,4) and not PHP(6,5): degree-3 PC is incomplete **as an UNSAT proof system** (that is the only scope). ~~DO-NOT-RE-ATTACK: "constant-degree compensated elimination decides Exact-One"~~ withdrawn (owner correction, quantifier error: the hypothesis concerns SAT resid
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:36760` — 64: Φ + Z (F₂ affine propagation + 2-SAT on 2-circuits + T291 lattice) is sound and polynomial, but incomplete. O₉ is the counterexample. **DO-NOT-RE-ATTACK:** "F₂-linear algebra + pairwise reasoning + abelian characters decides Positive Exact-One" — refuted by O₉.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:39813` — - This is WIDERLEGT for root SAC as a candidate complete decoder. DO-NOT-RE-ATTACK: "SAC-1 at the root decides random 1-in-3".
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:39960` — DO-NOT-RE-ATTACK: "SAC-1 at the root decides random 1-in-3" (WIDERLEGT, M3). Constant-depth SAC is only a candidate; it is not a decider.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:40177` — - **DO-NOT-RE-ATTACK:** "Cl (Q₀) recovers Tseitin parities from the Exact-One gadget" (B4).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:40212` — - DO-NOT-RE-ATTACK: expander separation / width invariance for the colouring encoding (T272 §4, WStarLower).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41193` — #### Schlussliste B — DO-NOT-RE-ATTACK / negatives Wissen im Block T0–T45
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41196` — - T6: O2 zurückgestellt, nicht widerlegt (kein DO-NOT-RE-ATTACK im strengen Sinn).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41199` — - Ein formal als "DO-NOT-RE-ATTACK" etikettierter Vermerk wurde in T40–T45 nicht gefunden; obige Punkte sind funktional äquivalent (Bericht verwendet "CLOSED", "RETIRED", "dead")
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41232` — - DO-NOT-RE-ATTACK: nicht wörtlich vermerkt; implizit "Port-Failure als Härtemaß" aufgegeben.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41289` — - DO-NOT-RE-ATTACK: nicht wörtlich; Williams-Route (Prop 5.2) und "Thm 4 + Simulation in A2" ausdrücklich als nicht tragfähig (Z. 120-121, 132-137).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41323` — - DO-NOT-RE-ATTACK: nicht wörtlich; "Result transfer VP≠VNP -> P≠NP remains closed" (Z. 69).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:41631` — - DO-NOT-RE-ATTACK: nicht wörtlich; Z. 4: keine der 32 Widerlegungen ist ein allgemeines Unmöglichkeitstheorem außer [R].
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:42145` — ##### Abschlussliste B — DO-NOT-RE-ATTACK
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:42147` — Im Block T84-T90 wurde keine Notiz mit dem Wortlaut "DO-NOT-RE-ATTACK" gefunden (rg-/Leseprüfung der Berichte T84-T90). Für T46-T83 siehe Abschnitte. Der Sache nach als gesperrt benannt (nicht als DO-NOT-RE-ATTACK
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:42801` — ###### B. DO-NOT-RE-ATTACK
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:42802` — Der Block enthält KEINE Berichtszeile mit dem wörtlichen Vermerk "DO-NOT-RE-ATTACK" (gezielte Suche in den gelesenen Abschnitten; die vollständige Lektüre von T93-bingo, T112, T128, T129 war stichprobenhaft). Sinngemäß als ges
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:43673` — #### DO-NOT-RE-ATTACK-Hinweise
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:43674` — Keine ausdrücklich so bezeichneten DO-NOT-RE-ATTACK-Vermerke in den Berichten T136–T180 gefunden (nur obige Rücknahmen als Negativbefunde; falls einzelne Berichte sinngemäße Sperrvermerke tragen,
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:44003` — - Owner-Anweisung 2026-12-01: Existenz kompakter Zertifikate nicht erneut untersuchen (Z. 7; wiederholt in T202, T203) — kein DO-NOT-RE-ATTACK im Sinne des Ledgers, aber bindende Einschränkung.
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:44412` — ##### DO-NOT-RE-ATTACK-Vermerke im Block
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:44414` — - Keine Vermerke mit dem Wortlaut "DO-NOT-RE-ATTACK" in T181–T225 (rg über alle 45 Dateien, 0 Treffer).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:45029` — - DO-NOT-RE-ATTACK-Vermerk: „No further missions that restate this obligation“ (§12 Z. 203); „Do not pursue“-artige Schlussfolgerung für festes Format (jedes gete
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:45341` — ler expliziter Signaturkardinalität als notwendige Bedingung wird eingestellt | BEWIESEN (Konsequenz); Programmentscheidung: eingestellt (**DO-NOT-RE-ATTACK-artig**, Owner-Order 2026-12-02) | 88–91 | — | n.a. |
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:45492` — ##### Schlussliste B — DO-NOT-RE-ATTACK- bzw. „nicht weiterverfolgen“-Vermerke im Block (wörtlich im Bericht; kein Bericht verwendet die Formel „DO-NOT-RE-ATTACK“)
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:46827` — - Ledger-Hinweis: Diese Datei ist ein Konsolidierungsbefund; DO-NOT-RE-ATTACK-Einträge entstehen nicht (nichts wurde widerlegt).
+- `manuscript/PNP-001_FINAL_COMPLETE-2026-12-08.md:50366` —  exakt als Vereinigung affiner F₃-Nebenklassen trägt (T358), ist auf dieser Familie exponentiell. Polynomiales R ist als Pflicht WIDERLEGT (DO-NOT-RE-ATTACK).
+- `theory/T363-recursive-branch-contraction-2026-12-05.md:306` — onfidence 0.85).** Closure *similarity* does not single out probe families, because selector and gadget literals share the same closures. **DO-NOT-RE-ATTACK:** similarity clustering of unit-propagation closures as an OR-node recogniser.
+- `theory/T363-recursive-branch-contraction-2026-12-05.md:379` — tical twin counts on all 34; Q3 (UP-only SAC₁ refutes none) CONFIRMED; Q4 (SAC₁^{UP+ℤ₂/ℤ₃/both} refutes ≥1) FALSIFIED — 0/34 in every mode. DO-NOT-RE-ATTACK: level-1 ℤ₂/ℤ₃ module probing on this family.
+- `theory/T363-recursive-branch-contraction-2026-12-05.md:405` — - So at the remaining stalls no inference of the low-rank kind can progress. **The low-rank phase direction is closed for this gap (DO-NOT-RE-ATTACK at hull-exact stalls).** The only remaining rank-2 type is uv + u = 0, which merely re-expresses a 2-option defect (Lean `rank2_defect`).
+- `theory/T363-recursive-branch-contraction-2026-12-05.md:725` —  ν* ≤ 2ν₀). Outcome → conclusion: ν₀ = O(log n) on all → closure suffices on this class, test at n300; ν₀ grows linearly → closure route is DO-NOT-RE-ATTACK, retractions only.
+- `theory/T363-recursive-branch-contraction-2026-12-05.md:809` — these stalls any affine-leaf OR-decomposition needs ≥ (3/2)^{32} ≈ 4·10⁵ leaves at n300, growing with n. **The closure/affine-leaf route is DO-NOT-RE-ATTACK on r13** unless leaves become non-affine (23.12(d)).
+- `theory/T364-selection-identity-algebraic-dependency-elimination-2026-12-07.md:458` — s ≡ 1 in O(|V|+|E|) for every G (FINAL Thm 11.11). No new hypertree-width hierarchy, no re-examination of bounded-consistency completeness (DO-NOT-RE-ATTACK, closed parametrised route).
+- `theory/T364-selection-identity-algebraic-dependency-elimination-2026-12-07.md:494` — - 2026-12-08 T364 §11.5 status: homotopy NOT reopened (owner); mapped onto T41/T76/T227–T230/T273–T283/T363/V17 11.5. **DO-NOT-RE-ATTACK** as a separate direction: homotopy, local convergence theorems, zero reconstruction.
+- `theory/T364-selection-identity-algebraic-dependency-elimination-2026-12-07.md:510` — .10). Degree-3 refutes PHP up to (5,4) and not PHP(6,5): degree-3 PC is incomplete **as an UNSAT proof system** (that is the only scope). ~~DO-NOT-RE-ATTACK: "constant-degree compensated elimination decides Exact-One"~~ withdrawn (owner correction, quantifier error: the hypothesis concerns SAT resid
+- `theory/T364-selection-identity-algebraic-dependency-elimination-2026-12-07.md:517` — 64: Φ + Z (F₂ affine propagation + 2-SAT on 2-circuits + T291 lattice) is sound and polynomial, but incomplete. O₉ is the counterexample. **DO-NOT-RE-ATTACK:** "F₂-linear algebra + pairwise reasoning + abelian characters decides Positive Exact-One" — refuted by O₉.
+- `theory/TVM-hyperplane-avoidance-2026-12-05.md:771` — - This is WIDERLEGT for root SAC as a candidate complete decoder. DO-NOT-RE-ATTACK: "SAC-1 at the root decides random 1-in-3".
+- `theory/TVM-hyperplane-avoidance-2026-12-05.md:918` — DO-NOT-RE-ATTACK: "SAC-1 at the root decides random 1-in-3" (WIDERLEGT, M3). Constant-depth SAC is only a candidate; it is not a decider.
+- `theory/consolidation/ANDPIV-PREDICTIONS-2026-12-05.md:57` — - **DO-NOT-RE-ATTACK:** "Cl (Q₀) recovers Tseitin parities from the Exact-One gadget" (B4).
+- `theory/consolidation/ANDPIV-PREDICTIONS-2026-12-05.md:92` — - DO-NOT-RE-ATTACK: expander separation / width invariance for the colouring encoding (T272 §4, WStarLower).
+- `theory/consolidation/BLOCK-T000-T045.md:972` — # Schlussliste B — DO-NOT-RE-ATTACK / negatives Wissen im Block T0–T45
+- `theory/consolidation/BLOCK-T000-T045.md:975` — - T6: O2 zurückgestellt, nicht widerlegt (kein DO-NOT-RE-ATTACK im strengen Sinn).
+- `theory/consolidation/BLOCK-T000-T045.md:978` — - Ein formal als "DO-NOT-RE-ATTACK" etikettierter Vermerk wurde in T40–T45 nicht gefunden; obige Punkte sind funktional äquivalent (Bericht verwendet "CLOSED", "RETIRED", "dead")
+- `theory/consolidation/BLOCK-T046-T090.md:25` — - DO-NOT-RE-ATTACK: nicht wörtlich vermerkt; implizit "Port-Failure als Härtemaß" aufgegeben.
+- `theory/consolidation/BLOCK-T046-T090.md:82` — - DO-NOT-RE-ATTACK: nicht wörtlich; Williams-Route (Prop 5.2) und "Thm 4 + Simulation in A2" ausdrücklich als nicht tragfähig (Z. 120-121, 132-137).
+- `theory/consolidation/BLOCK-T046-T090.md:116` — - DO-NOT-RE-ATTACK: nicht wörtlich; "Result transfer VP≠VNP -> P≠NP remains closed" (Z. 69).
+- `theory/consolidation/BLOCK-T046-T090.md:424` — - DO-NOT-RE-ATTACK: nicht wörtlich; Z. 4: keine der 32 Widerlegungen ist ein allgemeines Unmöglichkeitstheorem außer [R].
+- `theory/consolidation/BLOCK-T046-T090.md:938` — ## Abschlussliste B — DO-NOT-RE-ATTACK
+- `theory/consolidation/BLOCK-T046-T090.md:940` — Im Block T84-T90 wurde keine Notiz mit dem Wortlaut "DO-NOT-RE-ATTACK" gefunden (rg-/Leseprüfung der Berichte T84-T90). Für T46-T83 siehe Abschnitte. Der Sache nach als gesperrt benannt (nicht als DO-NOT-RE-ATTACK
+- `theory/consolidation/BLOCK-T091-T135.md:646` — ### B. DO-NOT-RE-ATTACK
+- `theory/consolidation/BLOCK-T091-T135.md:647` — Der Block enthält KEINE Berichtszeile mit dem wörtlichen Vermerk "DO-NOT-RE-ATTACK" (gezielte Suche in den gelesenen Abschnitten; die vollständige Lektüre von T93-bingo, T112, T128, T129 war stichprobenhaft). Sinngemäß als ges
+- `theory/consolidation/BLOCK-T136-T180.md:851` — # DO-NOT-RE-ATTACK-Hinweise
+- `theory/consolidation/BLOCK-T136-T180.md:852` — Keine ausdrücklich so bezeichneten DO-NOT-RE-ATTACK-Vermerke in den Berichten T136–T180 gefunden (nur obige Rücknahmen als Negativbefunde; falls einzelne Berichte sinngemäße Sperrvermerke tragen,
+- `theory/consolidation/BLOCK-T181-T225.md:321` — - Owner-Anweisung 2026-12-01: Existenz kompakter Zertifikate nicht erneut untersuchen (Z. 7; wiederholt in T202, T203) — kein DO-NOT-RE-ATTACK im Sinne des Ledgers, aber bindende Einschränkung.
+- `theory/consolidation/BLOCK-T181-T225.md:730` — ## DO-NOT-RE-ATTACK-Vermerke im Block
+- `theory/consolidation/BLOCK-T181-T225.md:732` — - Keine Vermerke mit dem Wortlaut "DO-NOT-RE-ATTACK" in T181–T225 (rg über alle 45 Dateien, 0 Treffer).
+- `theory/consolidation/BLOCK-T226-T272.md:599` — - DO-NOT-RE-ATTACK-Vermerk: „No further missions that restate this obligation“ (§12 Z. 203); „Do not pursue“-artige Schlussfolgerung für festes Format (jedes gete
+- `theory/consolidation/BLOCK-T226-T272.md:911` — ler expliziter Signaturkardinalität als notwendige Bedingung wird eingestellt | BEWIESEN (Konsequenz); Programmentscheidung: eingestellt (**DO-NOT-RE-ATTACK-artig**, Owner-Order 2026-12-02) | 88–91 | — | n.a. |
+- `theory/consolidation/BLOCK-T226-T272.md:1062` — ## Schlussliste B — DO-NOT-RE-ATTACK- bzw. „nicht weiterverfolgen“-Vermerke im Block (wörtlich im Bericht; kein Bericht verwendet die Formel „DO-NOT-RE-ATTACK“)
+- `theory/consolidation/DEPGRAPH-FORMAL-T000-T272-2026-12-05.md:395` — - Ledger-Hinweis: Diese Datei ist ein Konsolidierungsbefund; DO-NOT-RE-ATTACK-Einträge entstehen nicht (nichts wurde widerlegt).
+- `theory/consolidation/UNIFIED-RECONSTRUCTION-PROCEDURE-2026-12-05.md:117` —  exakt als Vereinigung affiner F₃-Nebenklassen trägt (T358), ist auf dieser Familie exponentiell. Polynomiales R ist als Pflicht WIDERLEGT (DO-NOT-RE-ATTACK).
+
+## BSD-001: zusätzlich als WIDERLEGT/kill markierte Hebel (2026-12-11/12)
+- INF-7 (G) Boolesche-Algebra-Bedingung; INF-9 Kopplungsdichotomie; LIFT-1 als Hebel; H-SPEC; Hankel-Kompression (= Norm-Route O2); direkte Charakterwert-Kompression; VWin direkt auf E; H-INF3.
+
+## Zielunterscheidung (Owner 2026-12-12)
+- dim_{Q_p} Sel(Q,V_pE) = 2 ⇔ Ш(E)[p^∞] endlich (bei Rang 2). dim_{F_p} Sel_p(E) = 2 ⇔ Ш(E)[p] = 0 (E(Q)/p hat Dim. 2, E(Q)_tors = 0) ⇒ Ш[p^∞] = 0. Die zweite ist strikt stärker; Ziel „Ш[p]=0 für unendlich viele p“ meint die zweite.
+
+Neu erzeugen: Verfahren beschrieben in EXPERIMENTS.md, Abschnitt H-CONS-2.
