@@ -1,0 +1,1411 @@
+# Evolutionary Universal Blow-Up Hypergraphs: XOR Algebra and Recursive Exact Decision
+
+**PNP-001 — Mathematical preprint, version 9.0**  
+**2 December 2026**  
+**Research lineage:** *Every Basis Sees the Blow-Up*, v4 (22 November 2026).  
+**Status:** Finite structural induction over unbounded evolutionary growth; recursive work and amortized termination criteria. The author’s automatic-attainment argument is retained; the universal polynomial construction is not yet established.
+
+## Abstract
+
+The universal support-overlap theorem for the colouring kernel identifies an unavoidable lexicographic blow-up, without imposing a time lower bound on every representation. We combine recursive relational contraction, XOR parity elimination and symbolic matching interfaces, proving polynomial decision for a class with at most logarithmic residual branching nullity and an exact occupancy quotient that eliminates redundant incidence columns. We give a finite structural-induction argument independent of any global size cap, separate global nullity from recursive evaluation work, and formulate an input-relative amortized criterion that entails termination and polynomial total work without requiring an upper bound on the abstract evolutionary universe.
+
+## 1. Introduction
+
+Our investigation of Positive 1-in-3-SAT began with the Universal Blow-Up Theorem: every spanning family of the colouring kernel contains the same unavoidable overlap structure. This theorem concerns the geometry of representations, not an unrestricted lower bound on decision time. We therefore ask how an evolving representation can preserve the structure while eliminating unnecessary computation.
+
+The elementary construction is the one-byte Exact-One relation, extended by XOR projection, recursive hyperedges and symbolic cancellation. We prove that global feature dimension and interface width need not determine the cost of decision, and combine matching contraction with parity elimination of three-way equality branches. Identical incidence columns admit a further exact quotient, with explicit witness reconstruction.
+
+The author's central argument is that recursive evolution automatically attains a polynomial decision representation, with no repeated discovery of established mathematical operators and with exponential growth compensated algebraically. We distinguish the unbounded evolutionary universe from finite input-dependent derivations, establish correctness by structural induction rather than enumeration, and derive an amortized termination and work criterion. The claimed conclusion $P=NP$ is retained as the author's position; the general construction satisfying this criterion is not yet established.
+
+## 1.1. Logical preliminaries
+
+Let $Q$ denote the proposition $P=NP$. The two classical alternatives satisfy
+
+$$
+\boxed{(P=NP)\oplus(P\ne NP)=\top},\qquad Q\land\neg Q=\bot.
+$$
+
+The exclusivity is exact; it does not select either outcome. Independence from a given axiomatic system, if established, concerns provability, not an additional classical truth value. Let $\mathcal D$ be the set of uniform deterministic algorithms deciding the Positive Exact-One language, and let $N(F)=\max(2,|F|)$ be the encoded input length. By NP-completeness (Schaefer, 1978),
+
+$$
+\begin{aligned}
+P=NP &\iff \exists D\in\mathcal D\;\exists C>0\;\exists k\in\mathbb N\;\forall F:\ T_D(F)\le C N(F)^k,\\
+P\ne NP &\iff \forall D\in\mathcal D\;\forall C>0\;\forall k\in\mathbb N\;\exists F:\ T_D(F)> C N(F)^k.
+\end{aligned}
+$$
+
+For an instance with satisfaction predicate $F(x)$, the distinct instance-level duality is
+
+$$
+D(F)=\bigvee_x F(x),\quad \overline D(F)=\bigwedge_x(1\oplus F(x)),\quad D(F)\oplus\overline D(F)=1.
+$$
+
+The class-level XOR, the instance-level XOR and Boolean-ring addition have different mathematical roles. The first is a logical alternative, the second is exact decision duality, and the third is a computational operation. NP-completeness is compatible with polynomial-time decidability precisely in the case $P=NP$; the reference language is not altered by a new algorithm.
+
+## 2. The Universal Blow-Up Theorem
+
+### 2.1 Exact-one encoding of graph colouring
+
+Let $G=(V,E)$ be a finite nonempty simple graph and $C=\{0,1,2\}$. Introduce Boolean variables $x_{v,c}$ and $y_{e,c}$ for vertices, edges and colours. The original encoding is
+
+$$
+\operatorname{EXACT1}(x_{v,0},x_{v,1},x_{v,2})\quad(v\in V),
+$$
+
+$$
+\operatorname{EXACT1}(x_{u,c},x_{v,c},y_{e,c})
+\quad(e=\{u,v\}\in E,\ c\in C).
+$$
+
+A satisfying Boolean assignment corresponds exactly to a proper 3-colouring, with uniquely determined slack variables. Three colours are the origin of this theorem, not a restriction on the arity or feature dimension of the proposed evolutionary hypergraph.
+
+For any field $\mathbb F$, define $I_G=(V\times C)\sqcup(E\times C)$ and the homogeneous kernel
+
+$$
+K_G(\mathbb F)=\left\{z\in\mathbb F^{I_G}:
+\sum_{c\in C}z_{v,c}=0\ (v\in V),\quad
+z_{u,c}+z_{v,c}+z_{e,c}=0\ (e=\{u,v\},c\in C)\right\}.
+$$
+
+Set
+
+$$
+T_{\mathbb F}=\{(a,b,c)\in\mathbb F^3:a+b+c=0\}.
+$$
+
+Vertex triples are independent free coordinates, while edge coordinates are determined by $z_{e,c}=-z_{u,c}-z_{v,c}$. Hence the restriction map gives
+
+$$
+\boxed{K_G(\mathbb F)\cong T_{\mathbb F}^{V}},\qquad
+\boxed{\dim K_G=2|V|}.
+$$
+
+The canonical local parametrization is
+
+$$
+\begin{pmatrix}a\\b\\-a-b\end{pmatrix}=
+\begin{pmatrix}1&0\\0&1\\-1&-1\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}.
+$$
+
+The homogeneous kernel exists independently of Boolean satisfiability. It must not be identified with the set of valid Boolean witnesses.
+
+### 2.2 The actual universal subgraph theorem
+
+For a finite indexed spanning family $B=(b_j)_{j\in J}$ of $K_G$, define
+
+$$
+\operatorname{supp}(b_j)=\{i\in I_G:(b_j)_i\ne0\},
+$$
+
+$$
+V(H_B)=J,\qquad
+jk\in E(H_B)\iff j\ne k\text{ and }\operatorname{supp}(b_j)\cap\operatorname{supp}(b_k)\ne\varnothing.
+$$
+
+The lexicographic product $G[K_d]$ has vertices $(v,a)\in V\times\{1,\ldots,d\}$. Distinct vertices $(u,a)$ and $(v,b)$ are adjacent exactly when $u=v$ or $uv\in E(G)$. Each vertex becomes a clique and each original edge becomes a complete join between the corresponding cliques.
+
+**Established result from the original preprint (Theorem 5.4 and Proposition 5.3):** For every field and every finite spanning family,
+
+$$
+\boxed{G[K_2]\hookrightarrow H_B}.
+$$
+
+The embedding is spanning for a basis, not necessarily induced. The canonical basis $B_{\mathrm{nat}}$ attains
+
+$$
+\boxed{H_{B_{\mathrm{nat}}}\cong G[K_2]}.
+$$
+
+This is the original Universal Blow-Up Graph; it is not a metaphor or a newly invented replacement.
+
+### 2.3 Proof mechanism and abstract extension
+
+The preprint isolates three properties of a block-indexed linear space $K$ with blocks $I_v$ and rank parameter $d$:
+
+- **Rank:** $\operatorname{rank}\pi_X\ge d|X|$ for every $X\subseteq V$, where $\pi_X$ restricts to the corresponding blocks.
+- **Local intersection:** vectors nonzero on the same vertex block have intersecting supports.
+- **Edge intersection:** vectors nonzero on adjacent vertex blocks have intersecting supports.
+
+For $S_v=\{j:b_j|_v\ne0\}$, the spanning condition gives
+
+$$
+\left|\bigcup_{v\in X}S_v\right|\ge d|X|.
+$$
+
+Local and edge intersection make $S_v$ and $S_u\cup S_v$ cliques for $uv\in E$. Hall's theorem yields disjoint sets $A_v\subseteq S_v$ of cardinality $d$. Choosing an enumeration of each $A_v$ gives an injection
+
+$$
+\iota:V\times\{1,\ldots,d\}\hookrightarrow J
+$$
+
+preserving all edges of $G[K_d]$. If $\dim K=d|V|$ and $B$ is a basis, the embedding is spanning.
+
+For the colouring kernel, $d=2$. A nonzero vector in $T_{\mathbb F}$ has at least two nonzero coordinates, so two such triples intersect in support. Across an edge, if the vectors do not already intersect at a vertex, the forced slack coordinates produce the intersection. The independent vertex triples provide the rank condition.
+
+The abstract theorem permits other values of $d$ **when its hypotheses are established**. Arbitrary hyperedge arity does not imply these hypotheses automatically. In particular, the preprint explicitly refutes the direct $(q-1)$-clique generalization for $q\ge4$ colours: on one vertex, the basis $(e_1-e_2,e_2-e_3,\ldots,e_{q-1}-e_q)$ has overlap graph $P_{q-1}$, not $K_{q-1}$. The evolutionary generalization must preserve this known counterexample rather than assume it away.
+
+### 2.4 Structural conservation and its exact scope
+
+For every subgraph-monotone graph parameter $p$,
+
+$$
+\min_B p(H_B)=p(G[K_2]).
+$$
+
+In particular,
+
+$$
+\begin{aligned}
+\min_B\operatorname{tw}(H_B)&=2\operatorname{tw}(G)+1,\\
+\min_B\operatorname{pw}(H_B)&=2\operatorname{pw}(G)+1,\\
+\min_B|E(H_B)|&=|V|+4|E|,\\
+\min_B\omega(H_B)&=2\omega(G),\\
+\min_B\chi(H_B)&=\chi_2(G),
+\end{aligned}
+$$
+
+where $\chi_2$ denotes the two-fold chromatic number. This is conservation under the specified basis changes and fixed encoding coordinates, not conservation under arbitrary nonlinear re-encodings. The original preprint reports Lean 4 formalization of the treewidth identity over $\mathbb F_3$; the general subgraph theorem is a paper proof, not independently certified here. The preprint also establishes that unbounded overlap treewidth does not imply long Resolution refutations.
+
+A concrete illustration is $G=K_{r,r}$ for $r\ge1$. Its treewidth is $r$, hence its minimum basis-overlap treewidth is $2r+1$. Yet in a proper three-colouring at least one side is monochromatic. Inclusion–exclusion gives
+
+$$
+|\operatorname{Col}_3(K_{r,r})|=3\cdot2^r+3\cdot2^r-6=6\cdot2^r-6.
+$$
+
+A witness is immediately constructible. This illustrates the difference between a structural invariant and a universal computational obstruction; it is not evidence that arbitrary three-colouring is easy.
+
+### 2.5 Recursive blow-up and additive kernel growth
+
+Define the recursive geometric scaffold by
+
+$$
+G^{(0)}=G,\qquad G^{(t+1)}=G^{(t)}[K_2].
+$$
+
+Associativity of the lexicographic product yields
+
+$$
+\boxed{G^{(t)}\cong G[K_{2^t}]},\qquad
+|V(G^{(t)})|=2^t|V(G)|.
+$$
+
+Writing $d=2^t$, the exact structural size and widths are
+
+$$
+|E(G^{(t)})|=|V|\binom d2+d^2|E|,
+$$
+
+$$
+\operatorname{tw}(G^{(t)})=d(\operatorname{tw}(G)+1)-1,
+\quad
+\operatorname{pw}(G^{(t)})=d(\operatorname{pw}(G)+1)-1.
+$$
+
+If $G\subseteq G'$ is a graph extension, the canonical free-coordinate spaces give the natural decomposition
+
+$$
+\boxed{K_{G'}\cong K_G\oplus T_{\mathbb F}^{V(G')\setminus V(G)}},\qquad
+\Delta\dim K=2|V(G')\setminus V(G)|.
+$$
+
+The splitting extends old vertex coordinates by zero and recomputes all slack coordinates, including newly added edge coordinates. This is not a claim that arbitrary zero-padding of the old full coordinate vector satisfies the new equations. Adding constraints to the represented system may remove Boolean witnesses even when homogeneous kernel dimension grows.
+
+The lexicographic construction, tensor powers of algebraic operators, and semantic-preserving hypergraph extensions are three different operations. Their relationships must be proved, not assumed from similar exponential dimensions.
+
+## 3. Semantic invariance and evolving representations
+
+For a finite Boolean relational system $\mathcal S=(X,\mathcal R)$ with $X=\{x_1,\ldots,x_n\}$ and local relations $R_j$,
+
+$$
+W(\mathcal S)=\{x\in\{0,1\}^n: \forall j,\ R_j(x|_{\operatorname{scope}(R_j)})=1\},
+$$
+
+$$
+F_{\mathcal S}(x)=\bigwedge_jR_j(x|_{\operatorname{scope}(R_j)}),\qquad
+D(\mathcal S)=\bigvee_{x\in\{0,1\}^n}F_{\mathcal S}(x).
+$$
+
+SAT means $W\ne\varnothing$; UNSAT means $W=\varnothing$. The witness set is fixed by the system, regardless of the maturity of its graph representation. The proposed graph is a network that can cover a whole finite system, with relations between individual variables and recursively encoded groups of variables.
+
+Distinguish semantic boundaries of the system, structural invariants within a specified representation, and computational resource bounds for a specified model. An unresolved computational bound is not automatically a semantic boundary of the system, nor a proven limit of every possible representation.
+
+## 4. Boolean-ring foundations
+
+Use the Boolean ring
+
+$$
+\mathcal B_n=\mathbb F_2[x_1,\ldots,x_n]/\langle x_i^2-x_i\rangle_{i=1}^n,
+\qquad \boxed{\mathcal O_0=\{\land,\lor,\oplus,0,1\}}.
+$$
+
+The exact identities are
+
+$$
+a\land b=ab,\quad a\oplus b=a+b,\quad a\lor b=a+b+ab,\quad \neg a=1+a.
+$$
+
+Addition is modulo two here. Every Boolean hyperedge function has a unique algebraic normal form (ANF):
+
+$$
+H(x)=\bigoplus_{I\subseteq[n]}c_I\prod_{i\in I}x_i,\qquad c_I\in\mathbb F_2.
+$$
+
+The expansion may be exponentially long; use factored expressions, shared DAGs and recursive generators where possible. XOR is already definable using ordinary Boolean connectives. Its explicit presence does not change standard complexity classes, but exposes parity, linear dependencies and exact cancellation as first-class evolutionary operations.
+
+For the original Exact-One reference relation,
+
+$$
+\boxed{E(a,b,c)=a\oplus b\oplus c\oplus abc}.
+$$
+
+| a | b | c | AND | OR | XOR | Exact-One |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+
+For a clause set $C$,
+
+$$
+F_C(x)=\prod_{(i,j,k)\in C}(x_i\oplus x_j\oplus x_k\oplus x_ix_jx_k).
+$$
+
+Equivalently,
+
+$$
+E(a,b,c)=1\iff\begin{cases}a\oplus b\oplus c=1,\\ab\oplus ac\oplus bc=0.\end{cases}
+$$
+
+Substituting $c=1\oplus a\oplus b$ reduces the quadratic equation to $ab=0$. Linear XOR-SAT is polynomially solvable by Gaussian elimination; the nonlinear remainder is the actual research target. Positive 1-in-3-SAT is NP-complete (Schaefer, 1978) and remains so even if P = NP.
+
+## 5. Evolutionary hypergraph construction
+
+Introduce the proposed typed architecture
+
+$$
+\mathfrak G_t=(V_t,E_t,\mathcal H_t,\mathcal L_t;\iota_t).
+$$
+
+$V_t$ includes original variables, derived features, algebraic objects and references to subgraphs. $E_t$ includes binary dependencies. $\mathcal H_t$ contains finite-arity relations or functions with explicit scope and semantics. $\mathcal L_t$ contains verified reusable operators and generators. The map $\iota_t$ records the original blow-up scaffold within the typed architecture when the system has the colouring-kernel encoding. This is a proposed design invariant, distinct from the original theorem about $H_B$.
+
+A hyperedge is not merely an edge with several endpoints. A **semantic hyperedge** is a relation or operator on its incident objects; its scope may include encoded subgraphs, other hyperedges, witness families or entire operators. Each encoded object has a finite description, with a defined evaluation semantics. There is no predetermined finite arity cap on the grammar as a whole; each individual construction has finite arity. Recursive descriptions must have defined semantics and terminating evaluation whenever used as decision operations.
+
+The persistent repertoire grows conservatively:
+
+$$
+\boxed{\mathfrak G_{t+1}=\mathfrak G_t\cup\Delta\mathfrak G_t}.
+$$
+
+Here union means componentwise extension with typed, compatible objects. Physical representations may be replaced by equivalent compact forms. Candidate mutations may be rejected or removed from the working population, while the verified repertoire is retained. The architecture must not confuse persistence of verified capabilities with monotonicity of every speculative candidate.
+
+For a feature map $\Phi(x)=(x,f_1(x),\ldots,f_k(x))$,
+
+$$
+W'=\{(x,y):x\in W(\mathcal S),\ y_i=f_i(x)\},\qquad \pi_X(W')=W(\mathcal S).
+$$
+
+This conservative extension is the foundation of evolution without changing the original system.
+
+For $\mathcal R=\{R_1,\ldots,R_m\}$ write
+
+$$
+W(\mathcal S)=\Join_{i=1}^mR_i,\qquad
+H_J=\pi_J\left(\Join_{i\in I}R_i\right).
+$$
+
+For a correctly typed projection onto variables $J$ in the selected scopes,
+
+$$
+\boxed{W(\mathcal S)\Join H_J=W(\mathcal S)}.
+$$
+
+**Proof.** Each global witness satisfies the selected relations; its restriction belongs to the projection. Joining a logical consequence back into the witness relation preserves every witness and introduces none. The construction may be repeated on already derived hyperedges.
+
+For instance, from $x+a+b=1$ and $x+c+d=1$ over the ordinary integers with Boolean variables, eliminating $x$ gives the four-argument hyperedge $a+b=c+d\le1$. This exact projection is not a free computation: its creation and evaluation costs are part of the model.
+
+### 5.1. Unbounded expressiveness and finite derivations
+
+The system has no prescribed absolute maximum number of objects, hyperedge arity, dimensions or generations. This does not mean an individual input is infinite. We separate the abstract evolving universe, the finite derivation used for an input, and the work of executing that derivation.
+
+Let $\mathfrak G_0\subseteq\mathfrak G_1\subseteq\cdots$ be an increasing sequence of finite stages, retaining verified objects and rules (or immutable versions of them). Define the abstract union
+
+$$
+\mathfrak G_\infty=\bigcup_{t\ge0}\mathfrak G_t.
+\tag{UB-1}
+$$
+
+**Proposition 5.1 (Finite support of a finite derivation).** Every finite collection $H$ of objects, edges, hyperedges and rule instances in $\mathfrak G_\infty$ is contained in some finite stage. In particular, if a finite derivation uses only these objects and rule instances, the entire derivation is available at a finite stage.
+
+**Proof.** For each element $h\in H$, choose a finite stage $t(h)$ at which it first appears. For nonempty $H$, take $t_H=\max_{h\in H}t(h)$; for empty $H$ take $t_H=0$. Monotonicity gives $H\subseteq\mathfrak G_{t_H}$. $\square$
+
+This statement neither bounds $t_H$ polynomially nor provides an algorithm for finding $H$. It proves that correctness of a finite construction need not depend on constructing a global boundary or materializing the union. A finite symbolic description can also denote objects that are never explicitly enumerated.
+
+**Proposition 5.2 (Structural induction without a global size cap).** Consider finite well-founded expressions with leaves given by exact local relations (in particular the Exact-One byte), and constructors given by sound renaming, conjunction, existential projection and any additional semantically verified transformation. A constructor may accept an arbitrary finite list of subexpressions, including entire previously constructed hyperedges. Suppose each constructor preserves the stated relation semantics for all admissible arguments. Then every expression constructed by finitely many such applications has its stated relation semantics, regardless of its arity, depth or potential denoted size.
+
+**Proof.** Induct on the height of the finite expression (or a topological ordering of its finite dependency DAG). Leaves are exact by hypothesis. At an internal node all child relations are exact by the induction hypothesis. Substitution of those relations into the constructor's semantic identity gives the exact output relation; for RC-1 this follows directly from conjunction and existential projection over the shared variables. The induction uses only finite dependencies and does not assume a maximum height or arity valid for all expressions. $\square$
+
+A newly evolved constructor is eligible for the induction once its semantic identity is established and it has an effective implementation; rules may themselves be generated recursively. Induction over the full derivation of the new rule replaces checking all future concrete applications. A cyclic dependency is not covered unless it has an independently justified fixed-point or well-founded semantics.
+
+**Corollary 5.3 (Finite symbolic description of the decision on every input).** Write the explicit input as $F=\bigwedge_{j=1}^m E_j$ on $n$ Boolean variables. The expression
+
+$$
+D(F)=\exists x_1\cdots\exists x_n\ \bigwedge_{j=1}^m E_j
+\tag{UB-2}
+$$
+
+is constructed with $m$ local leaves, at most $m-1$ binary conjunctions and $n$ unary quantifier nodes for $m\ge1$ (the empty conjunction is true). The expression has polynomial encoding size and is constructed in polynomial time from an explicit input. If existential projection is retained as a symbolic operator, $n$ symbolic projections suffice to obtain a nullary expression. Its evaluation is not necessarily polynomial: a nullary expression denoting an answer is not the answer bit itself. This separates the proved finite derivation and semantic induction from the unresolved cost of obtaining the bit.
+
+The universal statement in Proposition 5.2 is a finite mathematical proof, not an infinite sequence of experiments. No upper bound on the global system size is a prerequisite for this proof.
+
+## 6. Additive growth, complete coverage and dual SAT/UNSAT grounding
+
+For indicator functions $r_t$ of an explored region and $\delta_t$ of a new region in a common finite ambient space,
+
+$$
+\boxed{r_{t+1}=r_t\oplus\delta_t\oplus r_t\delta_t},\qquad
+u_{t+1}=u_t(1\oplus\delta_t),\quad u_t=1\oplus r_t.
+$$
+
+The AND term corrects overlapping regions. XOR alone is symmetric difference and would erase common witnesses.
+
+For the separate characteristic-three linear encoding of positive Exact-One, $Ax=b$ with $x\in\{0,1\}^n$ and columns $a_i$, exactly one true literal is equivalent to the corresponding sum being 1 modulo 3. Define
+
+$$
+R_0=\{0\},\quad R_i=\sum_{j=1}^i\{0,a_j\},\quad R_{i+1}=R_i\cup(R_i+a_{i+1}).
+$$
+
+In the fixed ambient space $V=\mathbb F_3^m$, $U_i=V\setminus R_i$ satisfies
+
+$$
+\boxed{U_{i+1}=U_i\cap(U_i+a_{i+1})}.
+$$
+
+Translation and complementation commute, giving the identity by De Morgan's law. At completion, $b\in R_n$ means SAT and $b\in U_n$ means UNSAT. A partial failure to reach $b$ is not an UNSAT proof.
+
+The additive-saturation mechanism is exact: if a collection $I$ satisfies
+
+$$
+\sum_{i\in I}\{0,a_i\}=L
+$$
+
+for a linear subspace $L$, then $R_n=L+R_{\mathrm{rest}}$ and
+
+$$
+\boxed{b\in R_n\iff\pi_L(b)\in\pi_L(R_{\mathrm{rest}})}.
+$$
+
+Two nonzero parallel or antiparallel columns over $\mathbb F_3$ already saturate their line. A higher-rank example uses independent $a,b,c$ and the six existing directions $a,b,c,a+b,a+c,b+c$; their subset sums cover $\mathbb F_3^3$ in the corresponding basis. To verify, target vectors with no coordinate 2 use only singleton directions; those with a 2 and a nonzero second coordinate can use suitable pair directions plus singletons (with two 2s use their pair and both singletons); a target with just one 2 uses all three pairs plus singletons in the other two coordinates; the target with three 2s uses all three pairs. This is a local saturation example, not a restriction to dimension three. Arbitrarily large saturated subspaces may be quotient out if their existence and witness reconstruction are established efficiently. Crucially, one cannot add new *independent* selectable columns merely because they are sums of old columns: doing so may change the reachable set. New hyperedges must preserve original dependencies.
+
+## 7. Hyperedge composition, cancellation and exact certificates
+
+For Boolean equations $p_i(x)=0$, every identity
+
+$$
+p_{\mathrm{new}}(x)=\bigoplus_iq_i(x)p_i(x)=0
+$$
+
+is a valid consequence on the original witness space. The multipliers $q_i$ may be evolved functions. In particular $p\oplus p=0$ regardless of the size of the identical represented function. The equivalence of generators must be established, not inferred solely from equal sizes.
+
+Existential elimination is the exact AND–OR–XOR operation
+
+$$
+\boxed{\exists z\,f(x,z)=f(x,0)\oplus f(x,1)\oplus f(x,0)f(x,1)}.
+$$
+
+It may be recursively composed on arbitrary finite sets of variables. If the required projection is constructed, the nullary hyperedge $\pi_\varnothing W$ is $\{()\}$ for SAT and $\varnothing$ for UNSAT.
+
+A SAT grounding is a witness checked against the original constraints. An UNSAT grounding can be a sound derivation, for example
+
+$$
+1=\bigoplus_i q_i p_i\quad\text{in }\mathcal B_n.
+$$
+
+The telescoping identity
+
+$$
+\bigoplus_i p_i\prod_{j<i}(1\oplus p_j)=1\oplus\prod_i(1\oplus p_i)
+$$
+
+shows existence of such a Boolean-ring identity when the equations are inconsistent. Proving the right-hand expression identically 1 may itself be difficult. A syntactically short expression is not automatically a polynomially checkable UNSAT certificate. The architecture investigates both endpoints of the same system; it does not assume NP = coNP or a short efficiently checkable proof for every UNSAT instance.
+
+## 8. XOR feature evolution in unrestricted finite dimension
+
+Let $F:\mathbb F_2^n\to\mathbb F_2^m$ be explicitly represented by quadratic Boolean polynomials. Define its polar form
+
+$$
+B_F(x,u)=F(x\oplus u)\oplus F(x)\oplus F(u)\oplus F(0).
+$$
+
+It is bilinear. The common radical
+
+$$
+U=\{u:B_F(x,u)=0\ \forall x\}
+$$
+
+can be obtained by linear algebra from the quadratic coefficients. For $L(u)=F(u)\oplus F(0)$, $L|_U$ is linear and
+
+$$
+F(x\oplus u)=F(x)\oplus L(u)\quad(u\in U).
+$$
+
+Choose a complement $Y$ with $\mathbb F_2^n=Y\oplus U$ and the quotient map $\pi:\mathbb F_2^m\to\mathbb F_2^m/L(U)$. Then
+
+$$
+\boxed{\exists x:F(x)=b\iff\exists y\in Y:\pi(F(y))=\pi(b)}.
+$$
+
+**Proof.** Write $x=y\oplus u$. The equation is equivalent to $L(u)=b\oplus F(y)$, which has a solution in $U$ exactly when the quotient condition holds. Solve the resulting linear system to reconstruct $u$.
+
+A $d$-dimensional radical accounts for $2^d$ input displacements. The research question is whether conservative, efficiently constructed feature transformations can systematically expose further eliminable directions in nonlinear systems. A feature must not be treated as an unconstrained new variable.
+
+A complementary exact coordinate transformation is
+
+$$
+\Phi(x,y,b)=(x,y,b\oplus x\cdot y),\qquad \Phi^2=\operatorname{id}.
+$$
+
+The graph relation $b=x\cdot y$ becomes the coordinate equation $r=0$ after transformation. This illustrates representation-dependent algebraic complexity; the cost and effect on all other relations must still be accounted for. It does not show that arbitrary simultaneous nonlinear constraints become easy.
+
+## 9. Exact projection, linearization and recursive contraction
+
+### 9.1 Potential size versus materialization
+
+The recursive graph from Section 2 already grows as $2^t|V|$. Define
+
+$$
+N_{\mathrm{pot}}(t)=|V(\mathfrak G_t^{\mathrm{pot}})|,\qquad N_{\mathrm{mat}}(t)=|V(\mathfrak G_t^{\mathrm{mat}})|.
+$$
+
+Potential size refers to the finite structure generated by a description; materialized size refers to explicitly constructed objects. Also account for hyperedge descriptions, their evaluation, dependencies and the cost of the generators. The hypothesis permits exponential potential growth; it does not grant unit-cost access to an arbitrary exponentially large object.
+
+### 9.2 SAT tables as families of systems
+
+For assignments $x$ and a fixed clause universe $C_1,\ldots,C_m$, the incidence table is $M_{x,j}=C_j(x)$. Selection bits $s\in\mathbb F_2^m$ encode entire systems:
+
+$$
+D_n(s)=\bigvee_{x\in\mathbb F_2^n}\prod_{j=1}^m\bigl(1\oplus s_j(1\oplus C_j(x))\bigr).
+$$
+
+The truth table of $D_n$ contains $2^m$ system decisions, distinct from the assignment table of one system. The existing exhaustive SAT tables are intended as material for discovering exact recurring laws between system sizes, not as a scalable lookup table. The precise current table inventory must be retrieved from the live research corpus before running new experiments.
+
+For the original colouring family, the witness generating function
+
+$$
+U_G(X)=\sum_{\sigma\in\operatorname{Col}_3(G)}\prod_{v\in V}X_{v,\sigma(v)}
+$$
+
+symbolically represents all valid witnesses. Its integer-coefficient semantics differs from parity over $\mathbb F_2$: substituting 1 gives the exact number of colourings, while reduction modulo two can hide an even nonzero number. Existential decision must retain OR or equivalent noncancelling semantics.
+
+### 9.3 Involutive Möbius transformation
+
+For a Boolean function $f$ with truth vector $v_f$, the ANF coefficients are
+
+$$
+c_I=\bigoplus_{J\subseteq I}f(1_J).
+$$
+
+Let
+
+$$
+M=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad M_n=M^{\otimes n},\qquad c=M_n v_f.
+$$
+
+Over $\mathbb F_2$, $M^2=I_2$. The Kronecker mixed-product identity gives
+
+$$
+\boxed{M_n^2=(M^2)^{\otimes n}=I_{2^n}}.
+$$
+
+Two exponentially dimensioned transformations cancel exactly if their composition is known symbolically. This is the rigorous sense of exponential cancellation in this example. Computing one arbitrary transformed truth table is not made polynomial in $n$ by the identity. Nor is the tensor operator automatically the lexicographic blow-up graph; an explicit correspondence must be constructed for any proposed combined operator.
+
+### 9.4 Dual XOR-direction projections
+
+For $u\in\mathbb F_2^n$, write $\tau_u f(x)=f(x\oplus u)$. Define
+
+$$
+\mathcal E_u f=f\lor\tau_u f=f\oplus\tau_u f\oplus f\tau_u f,
+\qquad \mathcal A_u f=f\land\tau_u f=f\tau_u f.
+$$
+
+The operators are idempotent and commute within their respective families:
+
+$$
+\mathcal E_u^2=\mathcal E_u,\quad\mathcal A_u^2=\mathcal A_u,\quad
+\mathcal E_u\mathcal E_v=\mathcal E_v\mathcal E_u,\quad
+\mathcal A_u\mathcal A_v=\mathcal A_v\mathcal A_u.
+$$
+
+For $U=\operatorname{span}(u_1,\ldots,u_r)$ with independent generators,
+
+$$
+\boxed{\mathcal E_U f(x)=\bigvee_{u\in U}f(x\oplus u)},\qquad
+\boxed{\mathcal A_U f(x)=\bigwedge_{u\in U}f(x\oplus u)}.
+$$
+
+Each independent new generator doubles the subspace by a disjoint translate, establishing these formulas by induction. Complementation gives
+
+$$
+\boxed{1\oplus\mathcal E_U f=\mathcal A_U(1\oplus f)}.
+$$
+
+For the full space,
+
+$$
+D(C)=\mathcal E_{\mathbb F_2^n}F_C(x),\quad
+1\oplus D(C)=\mathcal A_{\mathbb F_2^n}(1\oplus F_C)(x).
+$$
+
+The result is constant in $x$. This defines exact SAT and UNSAT grounding in the same algebra, not an efficient implementation of the projection for general $F_C$.
+
+### 9.5 Exponential compensation as a quotient
+
+Both projected functions are constant on cosets of $U$. For $\dim U=r$,
+
+$$
+\boxed{|\mathbb F_2^n/U|=\frac{2^n}{2^r}=2^{n-r}}.
+$$
+
+If $r\ge n-k\log_2 n$, then $2^{n-r}\le n^k$. This makes the intuition of exponential growth compensated by exponential reduction exact at the level of cardinality. Merely dividing exponential quantities does not prove a runtime bound. The class result must itself be constructed and evaluated without hiding the eliminated enumeration.
+
+An exact useful special case is a given factorization $f(x)=g(Bx)$ with $B\in\mathbb F_2^{q\times n}$ of full row rank. Taking $U=\ker B$ gives $f(x\oplus u)=f(x)$ for every $u\in U$ and
+
+$$
+\boxed{\exists x:f(x)=1\iff\exists y\in\mathbb F_2^q:g(y)=1}.
+$$
+
+Each valid $y$ has $2^{n-q}$ preimages; a witness is recovered by Gaussian elimination. If the factorization is efficiently available, $g$ efficiently evaluable and $q=O(\log n)$, the decision is polynomial. The existence of such usable factorizations in general is not established.
+
+The proposed evolutionary grammar investigates compact, verifiable forms of
+
+$$
+\Psi\circ\Phi=\operatorname{id},\qquad H\oplus H=0,\qquad \mathcal E_Uf=h\circ\pi_U,
+$$
+
+alongside saturation and recursive composition. These are explicit targets for exponentially structured compensation, not a universal rule that exponentials cancel.
+
+### 9.6 The one-byte foundation: all local states simultaneously
+
+The starting object is one byte, not a precomputed global decision table. Number the eight assignments by $j=a+2b+4c$, where $a,b,c\in\{0,1\}$. Store the characteristic function of a relation as the mask
+
+$$
+\operatorname{mask}(f)=\sum_{j=0}^{7}2^j f(j).
+$$
+
+Bit $j$ is the value at assignment $j$; display bytes from bit 7 to bit 0. Thus the variable masks and Boolean operations are
+
+| Object | Binary | Hexadecimal |
+|---|---|---|
+| $A$ | `10101010` | `AA` |
+| $B$ | `11001100` | `CC` |
+| $C$ | `11110000` | `F0` |
+| $A\land B\land C$ | `10000000` | `80` |
+| $A\lor B\lor C$ | `11111110` | `FE` |
+| $A\oplus B\oplus C$ | `10010110` | `96` |
+| $E=A\oplus B\oplus C\oplus ABC$ | `00010110` | `16` |
+
+Hence
+
+$$
+\boxed{\operatorname{mask}(E)=\mathtt{0x96}\oplus\mathtt{0x80}=\mathtt{0x16}.}
+$$
+
+The allowed bits are exactly $j\in\{1,2,4\}$. The forbidden mask is `0xE9`. The byte covers the complete local relation and its complement; the three satisfying assignments need not be examined separately.
+
+For two masks on the same variables, AND is intersection, OR is union, and XOR is symmetric difference. In particular
+
+$$
+M\lor N=M\oplus N\oplus(M\land N),\qquad
+M\oplus M=0,\qquad \overline M=M\oplus\mathtt{0xFF}.
+$$
+
+There are exactly $2^8=256$ Boolean functions on three inputs. Every one has a byte representation and an AND–OR–XOR expression with constants. This is finite local functional completeness, not NP-completeness of a single byte. NP-completeness belongs to the unbounded language of instances built from the Exact-One relation. A fixed finite decision table is in P, and proving its correctness does not settle the complexity of that unbounded language.
+
+### 9.7 The byte-to-system lifting theorem
+
+For an instance $F$ with variables $x_1,\ldots,x_n$, let $C$ be its list of positive Exact-One clauses. Each local clause uses precisely the same relation $E$ above. For $c=(i,j,k)$, let $\rho_c(x)=(x_i,x_j,x_k)$ be the restriction map. Then
+
+$$
+\boxed{F(x)=\bigwedge_{c\in C}E(\rho_c(x))=\prod_{c\in C}E(\rho_c(x)).}
+$$
+
+Equivalently, if $M_c$ is the local byte, its lifted bit at global assignment $x$ is $M_c[\rho_c(x)]$. Local masks must be aligned on their shared variables before composition. The complete system can be represented initially by the clause incidence hypergraph and $m=|C|$ occurrences of the constant byte `0x16`; this requires only polynomial encoding size. The expanded global mask has $2^n$ bits, but its local-factor description need not be expanded.
+
+For an arbitrary Boolean predicate $f$ on $d+1$ coordinates, let $f_0,f_1$ be its cofactors along the last coordinate. In the Boolean ring,
+
+$$
+f(x,z)=f_0(x)\oplus z\bigl(f_0(x)\oplus f_1(x)\bigr).
+$$
+
+The exact existential and universal projections are
+
+$$
+\boxed{\exists_z f=f_0\oplus f_1\oplus f_0 f_1,\qquad \forall_z f=f_0 f_1.}
+$$
+
+**Proof.** Substitution gives $f_0$ at $z=0$ and $f_1$ at $z=1$. The first projection is the Boolean OR of these two cofactors, the second is their AND. Repeating the operation eliminates any chosen set of coordinates. The final nullary predicate is the SAT bit; its complement is the UNSAT bit. $\square$
+
+At the byte level, if $P_u$ permutes the bits by $j\mapsto j\oplus u$ for a coordinate direction $u\in\{1,2,4\}$, then the lifted existential projection is
+
+$$
+\operatorname{mask}(\mathcal E_u f)=M\oplus P_uM\oplus(M\land P_uM).
+$$
+
+Its paired bits agree, so one representative per pair suffices for the projected mask. Complementing before and after the operation gives the universal projection. This is the same algebra at every dimension, not a special operation restricted to one byte or three colours.
+
+The growth step and elimination step can be described together:
+
+$$
+\mathcal G_{t+1}=\mathcal G_t\cup\Delta\mathcal G_t,
+\qquad f_{t+1}=\mathcal E_{U_t}f_t.
+$$
+
+The first equation retains and extends the computational substrate. The second removes decision coordinates by an exact projection, where $U_t$ is a subspace of the current coordinate space and the result is represented on its quotient. These are distinct operations. A larger graph can carry a smaller unresolved decision space. A valid derived hyperedge must represent the projected predicate exactly and preserve existential satisfiability. No complexity reduction is inferred merely from writing the projection symbol.
+
+### 9.8 Explicit one-byte grounding of the eight-variable blind core
+
+The earlier PNP-001 XOR/carry investigation produced the positive Exact-One instance
+
+$$
+F_8=\{146,012,036,256,234,045,157\},
+$$
+
+where `146` denotes the clause on variables $x_1,x_4,x_6$ (indices start at zero). The seven parity equations reduce the 256 Boolean assignments to an affine space of dimension three. Enumerating its elements in increasing order of the integer $\sum_{i=0}^7 2^i x_i$ gives
+
+$$
+(7,49,82,100,156,170,201,255).
+$$
+
+In that order, bit $j$ of a violation mask is 1 exactly when the corresponding parity candidate violates the clause's remaining quadratic carry constraint (equivalently, all three clause variables are 1).
+
+| Clause | Violation mask (binary) | Hex |
+|---|---|---|
+| 146 | `10000100` | `84` |
+| 012 | `10000001` | `81` |
+| 036 | `11000000` | `C0` |
+| 256 | `10001000` | `88` |
+| 234 | `10010000` | `90` |
+| 045 | `10000010` | `82` |
+| 157 | `10100000` | `A0` |
+
+Their XOR is
+
+$$
+\boxed{\mathtt{84}\oplus\mathtt{81}\oplus\mathtt{C0}\oplus\mathtt{88}\oplus\mathtt{90}\oplus\mathtt{82}\oplus\mathtt{A0}=\mathtt{FF}.}
+$$
+
+For this particular instance, every parity candidate violates an odd number of constraints. Thus XOR of the seven violation predicates is the constant 1 on the entire affine candidate space. This is a sound UNSAT certificate; the OR of the masks is also `FF`. The XOR identity is sufficient but not necessary for UNSAT in general. For example, identical violation predicates can cancel in XOR while their union remains nonempty.
+
+The original system is unchanged. The additional hyperedge represents a derived identity that grounds the UNSAT decision in one byte. This is a concrete example of an algebraic shortcut; no inference is made that every larger instance has an analogous certificate of polynomial description or derivation cost.
+
+**Reproducibility.** The accompanying revision check recomputes these masks from the original clauses and exhaustively checks the byte projection identity for all 256 masks along all three coordinate directions (768 cases). All checks pass. These are exact finite checks, not an asymptotic proof.
+
+### 9.9 Higher-dimensional XOR evolution: a constructive approximation theorem
+
+Following linear parity elimination, every positive Exact-One clause reduces to a product of two affine forms $q_i(y)=\ell_i(y)\ell'_i(y)=0$ on $\mathbb F_2^d$. For a genuinely quadratic constraint let $P_i=\operatorname{span}(a_i,b_i)$ in the dual space, where $a_i,b_i$ are the independent linear parts of its two factors. A feature subspace $W$ linearizes all these products on each fibre of its feature map if $W\cap P_i\ne\{0\}$ for every such $i$: modulo $W$, the two factors have linearly dependent linear parts, and the Boolean identity $z^2=z$ makes their product affine. Conversely, if the intersection is trivial, the two restrictions have independent linear parts and their product is genuinely quadratic on every fibre.
+
+Construct $W$ greedily from zero. Whenever $W\cap P_i=\{0\}$, adjoin $P_i$ to $W$. Every step adds exactly two independent dimensions. Let $W_*$ have minimum dimension among subspaces satisfying all the intersection conditions. If the greedy procedure adjoins $k$ planes, these form a direct sum. The nonzero vectors chosen by $W_*$ from each of these planes are independent, so $\dim W_*\ge k$. Consequently
+
+$$
+\boxed{\dim W=2k\le 2\dim W_*.}
+$$
+
+The construction is polynomial using Gaussian elimination. Fixing each of the $2^{\dim W}$ feature assignments leaves an affine system, decidable by Gaussian elimination; summing its solution counts gives the exact number of witnesses. Thus
+
+$$
+T(F)\le 2^{\dim W}\operatorname{poly}(N).
+$$
+
+This is a proved conditional acceleration: logarithmic minimum feature dimension is sufficient for polynomial decision. It does not assert logarithmic feature dimension for arbitrary instances. The evolution may search for other exact representations, cancellations and hyperedge operators rather than be restricted to this feature space.
+
+**Recomputed finite results.** The existing `xor_hyperedge_backdoor.py` was rerun for this revision: all 800 seeded random small instances agreed with exhaustive enumeration (453 SAT and 347 UNSAT). On the shared-factor family $\operatorname{EXACT1}(x_0,x_i,x_{m+i})$ for $1\le i\le m$, the number of solutions is $2^m+1$: if $x_0=1$, the other variables are zero; if $x_0=0$, each pair has exactly two choices. At $m=1000$, the parity space has dimension 1001 and the greedy feature dimension is two, leaving four affine cases. This family demonstrates the mechanism at scale but is not a general hardness benchmark.
+
+### 9.10 Affine exclusion hyperedges and exact counting
+
+In the same parity space $A=\{x:Mx=\mathbf1\}$, the forbidden part of clause $i$ is $B_i=A\cap\{x_{a_i}=x_{b_i}=1\}$. Therefore
+
+$$
+W=A\setminus\bigcup_i B_i,\qquad |W|=\sum_{I\subseteq[m]}(-1)^{|I|}\left|\bigcap_{i\in I} B_i\right|,
+$$
+
+where the empty intersection is $A$. Every intersection is an affine space or empty. A consistent affine system of rank $r$ on $n$ variables has $2^{n-r}$ points. Canonicalizing its affine equations permits identical intersection hyperedges to be merged and their integer coefficients summed, deleting zero coefficients. Integer addition is essential here: reducing the count modulo two loses even nonzero witness counts. For each new exclusion $B$, the signed representation is updated by retaining every old term $c[H]$ and adding $-c[H\cap B]$.
+
+If $\kappa$ is the maximum number of distinct nonzero affine terms retained during this procedure, its time is bounded by $m\kappa\operatorname{poly}(N)$, including canonicalization and integer arithmetic. This is an output-sensitive bound for the intermediate representation, not a universal bound on $\kappa$.
+
+The existing `xor_affine_union_check.py` was rerun: all 800 seeded random tests agreed with the exact reference; the eight-variable core had zero witnesses, peak nine retained affine spaces and 33 intersection operations. The shared-factor/selector experiments also exhibit cases in which the number of retained spaces grows exponentially. Evolution must be permitted to discover a different representation for these cases; neither a successful small test nor the failure of this particular representation establishes a general complexity-class result.
+
+### 9.11. Recursive hyperedge contraction
+
+The global feature dimension of Section 9.9 controls the cost of one particular algorithm: enumeration of every joint feature assignment. It need not control a recursive algorithm which contracts local hyperedges and retains only their common interface. The distinction can be made exact without changing the underlying system.
+
+**Proposition 9.11 (Exact recursive contraction).** Let $A$ and $B$ be finite relational subsystems with disjoint internal variables and a shared interface $Y$. Write $X$ and $Z$ for their respective external variables. Let $H_A(x,y)$ and $H_B(y,z)$ be the exact existential projections of the two subsystems onto their interfaces. The projected predicate of their union, after eliminating $Y$, is
+
+$$
+\boxed{H_{A\cup B}(x,z)=\bigvee_{y\in\{0,1\}^{|Y|}}\bigl(H_A(x,y)\land H_B(y,z)\bigr).}
+\tag{RC-1}
+$$
+
+For exact counting, let $C_A(x,y)$ and $C_B(y,z)$ count their compatible internal assignments. Then
+
+$$
+\boxed{C_{A\cup B}(x,z)=\sum_y C_A(x,y)C_B(y,z).}
+\tag{RC-2}
+$$
+
+**Proof.** With fixed interface values, assignments to disjoint internal variable sets are independent and concatenate uniquely. Existence therefore combines by conjunction, and counts multiply. Distinct interface assignments are disjoint cases; existential disjunction or integer summation gives the claimed projected relation or count. The same argument applies when a subsystem is itself the result of earlier contractions. $\square$
+
+A contraction is a new hyperedge on the remaining boundary, and it may represent an entire subgraph. Neither the number of internal assignments nor the number of global feature combinations is its table size. For an explicitly given boundary of size $b$ and eliminated interface of size $s$, direct Boolean or counting contraction takes $O(2^{b+s})$ table operations. The cost of discovering an appropriate interface, obtaining the two input tables, and integer bit arithmetic must also be included. This is the standard relational/dynamic-programming composition law; its purpose here is to integrate exact recursive contraction into the evolutionary architecture, not to claim that variable elimination is new.
+
+**Corollary 9.12 (Recursive interface bound).** Suppose a binary decomposition of the constraints into $L$ leaves is effectively constructed, with every internal combination involving at most $w$ distinct live boundary variables before eliminating their shared internal interface. The live boundary of each subsystem must contain all its variables shared with the rest of the system, so that a variable is eliminated only after all constraints containing it have been included. Given exact leaf tables, contraction evaluates the decision in $O(L2^w\operatorname{poly}(N))$ bit operations, including the cost of bounded-size table indexing. For counting, intermediate integers have at most $n+1$ bits when the original system has $n$ Boolean variables, since each entry counts a subset of assignments on a subset of those variables. Thus integer multiplication and addition add only a polynomial factor. With polynomial construction cost, polynomial $L$ and $w=O(\log N)$, the total cost is polynomial.
+
+This sufficient condition is local, unlike the global feature-space requirement of Section 9.9. It does not assert that every instance admits such a decomposition, or that symbolic boundary representations must be explicit tables.
+
+### 9.12. A connected Exact-One family separating global feature dimension from recursive work
+
+For $r\ge1$, define $F_r$ on $4r-1$ distinct Boolean variables by
+
+$$
+\begin{aligned}
+\operatorname{EXACT1}(a_i,b_i,c_i), &\quad 1\le i\le r,\\
+\operatorname{EXACT1}(c_i,c_{i+1},d_i), &\quad 1\le i<r.
+\end{aligned}
+\tag{RC-3}
+$$
+
+The incidence graph is connected, and there are $2r-1$ clauses. Each block contains a local constraint and consecutive blocks are joined by a connector constraint.
+
+**Theorem 9.13.** For the family $F_r$, the parity space has dimension $2r$, the minimum global linearizing feature dimension is exactly $r$, and the plane-greedy construction of Section 9.9, with local clauses processed before connectors, selects $r$ planes and has feature dimension $2r$. Nevertheless, the complete witness count is obtainable using a two-state recurrence in $O(r)$ integer operations and $O(r^2)$ elementary bit operations. The family and its recurrence are uniform in $r$.
+
+**Proof (parity and global feature dimension).** The free coordinates are $a_i,c_i$ for $1\le i\le r$. The XOR equations uniquely determine
+
+$$
+b_i=1\oplus a_i\oplus c_i,\qquad d_i=1\oplus c_i\oplus c_{i+1}.
+$$
+
+Every local clause has residual product $a_ic_i=0$, and each connector has residual product $c_ic_{i+1}=0$. In the dual of the $2r$-dimensional free-coordinate space, let $\alpha_i$ and $\gamma_i$ be the coordinate functionals on $a_i$ and $c_i$. The local quadratic planes $P_i=\operatorname{span}(\alpha_i,\gamma_i)$ are a direct sum. Any global feature subspace $W$ that linearizes every local product on every fibre must meet each $P_i$ nontrivially. Choosing one nonzero vector in each intersection gives $r$ independent vectors in $W$, so $\dim W\ge r$. Conversely, $W_*=\operatorname{span}(\gamma_1,\ldots,\gamma_r)$ meets all local and connector planes, and $\dim W_*=r$. Hence
+
+$$
+\boxed{\dim W_*=r.}
+$$
+
+The greedy construction adds each independent local plane, reaching the entire dual space before it processes any connector. It therefore selects $k=r$ planes, and $\dim W=2r$. This forces $2^{2r}$ classes for that greedy global enumeration; even an optimal globally linearizing subspace has $2^r$ classes if all fibres are enumerated.
+
+**Proof (recursive contraction).** Let $A_i$ and $B_i$ count assignments to the first $i$ blocks and their $i-1$ connectors conditional on $c_i=0$ and $c_i=1$, respectively. For the first block, $(A_1,B_1)=(2,1)$. A local clause has two extensions when $c_i=0$ and one when $c_i=1$. The connector has exactly one extension for each pair other than $(1,1)$, which has none. Therefore
+
+$$
+\boxed{\begin{aligned}
+A_{i+1}&=2(A_i+B_i),\\
+B_{i+1}&=A_i,
+\end{aligned}}\qquad
+\begin{pmatrix}A_{i+1}\\B_{i+1}\end{pmatrix}
+=\begin{pmatrix}2&2\\1&0\end{pmatrix}
+\begin{pmatrix}A_i\\B_i\end{pmatrix}.
+\tag{RC-4}
+$$
+
+The count is $Z_r=A_r+B_r$. Each step is an instance of (RC-2) on a one-bit interface. At step $i$ the two integers are bounded by $2^{4i-1}$, so additions and multiplication by two cost $O(i)$ bit operations. The total is $O(\sum_{i=1}^r i)=O(r^2)$, with $O(r)$ bits of recurrence working storage apart from input and output. A witness, for example $c_i=0$, $a_i=1$, $b_i=0$, $d_i=1$, is also constructible in linear output work. $\square$
+
+For $r\ge3$, the count itself obeys $Z_r=2Z_{r-1}+2Z_{r-2}$ with $Z_1=3$ and $Z_2=8$. In particular, its magnitude grows exponentially, while its bit length and exact evaluation cost remain polynomial. This is an explicit realization of exponential representational capacity with polynomial evaluation, not a division of formal cardinalities alone.
+
+**Interpretation.** Global linearization dimension is not a necessary condition for efficient exact evaluation of a connected system. The implication “linear $k$ implies that every hypergraph approach is exponentially expensive” is false. The narrower implication “linear $k$ makes enumeration of every greedy global fibre exponential” is correct. The family is a structured path of blocks, and its efficient contraction is consistent with known bounded-width dynamic programming. It does not resolve high-width random or expander-based Exact-One instances, or establish that a suitable local decomposition can always be found.
+
+### 9.13. Reproducible computational results
+
+The script `recursive_hyperedge_test.py`, using the existing `xor_hyperedge_backdoor.py`, was rerun for this revision. It independently enumerates every Boolean assignment for $F_r$ with $1\le r\le5$ and verifies agreement with (RC-4). The larger connected systems verify the parity dimension and greedy selection count; their witness counts are obtained from the proved recurrence, not independent exhaustive enumeration.
+
+| Variables $n$ | Blocks $r$ | Parity dimension | Greedy planes $k$ | Greedy feature dimension | Recursive states | Count bit length |
+|---:|---:|---:|---:|---:|---:|---:|
+| 99 | 25 | 50 | 25 | 50 | 2 | 37 |
+| 199 | 50 | 100 | 50 | 100 | 2 | 73 |
+| 499 | 125 | 250 | 125 | 250 | 2 | 182 |
+| 999 | 250 | 500 | 250 | 500 | 2 | 363 |
+
+For $n=999$, the explicit greedy enumeration would visit $2^{500}$ feature assignments; the recurrence has two scalar states at each of 250 stages.
+
+A separate reproducible diagnostic samples ten random positive Exact-One formulas for each $n$, using `Random(259)` and $m=\operatorname{round}(0.62n)$ independently drawn triples of distinct variables (duplicate clauses across draws are permitted). All ten parity systems at each size were consistent. The experiment measures greedy planes, not the complete decision runtime.
+
+| Variables | Trials | Minimum $k$ | Maximum $k$ | Mean $k/n$ (rounded) |
+|---:|---:|---:|---:|---:|
+| 100 | 10 | 7 | 11 | 0.091 |
+| 200 | 10 | 14 | 24 | 0.093 |
+| 500 | 10 | 44 | 51 | 0.094 |
+| 1000 | 10 | 86 | 98 | 0.092 |
+
+These measurements are compatible with linear growth of $k$ for this sampling protocol; they are not an asymptotic proof, a hardness classification, or a full solver benchmark. The density 0.62 is the experimental setting, not a phase-transition theorem established here. No SAT/UNSAT reference classification, affine-exclusion peak $\kappa$, full evolutionary work $W_g$, or expander benchmark was obtained for these 40 random formulas. No conclusion about H5 or H6 for arbitrary instances is drawn from these measurements.
+
+### 9.14. Author's remark on linear growth of the feature parameter
+
+The author rejects the extrapolation that the effective feature parameter of the evolving hypergraph must grow linearly with input size. The graph can introduce recursively defined hyperedges and change the mathematical operators themselves, rather than merely selecting additional planes in an unchanged dual space. In the author's interpretation, a persistent linear parameter after full algebraic evolution is incompatible with the proposed automatic compensation mechanism.
+
+The original measured parameter $k$ must nevertheless retain its definition from Section 9.9: the number of planes selected by the specified global greedy construction on a given representation. For the connected family of Theorem 9.13,
+
+$$
+ k(F_r)=r=\frac{n+1}{4},\qquad \dim W=2r.
+$$
+
+Thus linear growth is possible for the original parameter, and no finite sampling argument is needed to establish that fact. What is not implied is linear growth of the number of globally enumerated features in a recursively contracted representation. To distinguish these quantities, let $k_{\mathrm{enum}}(F,D)$ count the global feature planes whose joint assignments are explicitly enumerated by a specified decision implementation $D$ (zero when no such enumeration is performed). For the recurrence (RC-4),
+
+$$
+ k_{\mathrm{enum}}(F_r,D_{\mathrm{RC}})=0,\qquad
+ k(F_r)=\Theta(n).
+$$
+
+This separation is exact. The author's stronger assertion concerns the effective representation after evolution, not a denial of the established raw greedy calculation. In particular, the forty random measurements in Section 9.13 cannot establish a representation-independent linear lower bound. Conversely, eliminating explicit global enumeration alone does not bound the cost of the replacement operator; the uniform polynomial attainment assertion in Section 11.2 specifies the full claimed conclusion.
+
+### 9.15. Symbolic hyperedges and the width objection
+
+An explicit interface table has $2^w$ possible entries for $w$ Boolean variables. This is not a necessary storage or evaluation cost for a symbolic relation on those variables. A previously discussed example is the class of perfect-matching interfaces. A matching graph $M$ with labelled ports $B$ attached to its vertices defines
+
+$$
+H_M(x)=\mathbf1[\text{selected ports attach to distinct vertices and }M-S(x)\text{ has a perfect matching}],
+$$
+
+where $S(x)$ is the set of vertices attached to selected ports. Take two vertex-disjoint such graphs and replace each common pair of ports by an internal edge connecting its endpoints. Denote the resulting graph by $M_1\bowtie M_2$; parallel internal edges may be retained. Then
+
+$$
+ H_{M_1\bowtie M_2}(x,z)=\bigvee_y\bigl(H_{M_1}(x,y)\land H_{M_2}(y,z)\bigr).
+$$
+
+Indeed, selected connecting edges of a perfect matching determine a compatible common assignment $y$; deleting their endpoints leaves matchings in the two constituent graphs. Conversely, the constituent matchings and the connecting edges selected by $y$ form a perfect matching of the combined graph after removal of selected external port vertices. Its representation size is additive up to the number of connected ports, and perfect-matching decision is polynomial. This is a closure result for the specified class, not an assertion of novelty for matching or relational contraction.
+
+Consequently neither the raw greedy parameter nor explicit boundary width alone measures the work of all evolved hyperedges. The result does not claim that arbitrary positive Exact-One formulas are matching interfaces: in particular an equality relation on three Boolean ports admits both even and odd weights, whereas a single matching signature has fixed parity. The distinction between the raw structural parameter and actual symbolic evaluation is the point of this remark.
+
+### 9.16. Equality branches and XOR–matching contraction
+
+Write $E(x,y,z)=\operatorname{EXACT1}(x,y,z)$. Over the Boolean ring, the three-port equality relation has the exact representations
+
+$$
+\begin{aligned}
+Q(x,y,z)&=(1\oplus x\oplus y)(1\oplus y\oplus z)\\
+&=1\oplus x\oplus y\oplus z\oplus xy\oplus xz\oplus yz,\\
+Q(x,y,z)&=\exists a,b\,[E(x,a,b)\land E(y,a,b)\land E(z,a,b)].
+\end{aligned}\tag{EQ-1}
+$$
+
+Its byte mask is `81`, in the bit order of Section 9.6. For the second identity, subtract the three integer Exact-One equations pairwise. Conversely, for $x=y=z=t$, choose $(a,b)=(1-t,0)$. Thus equality branches can be constructed within the same relation algebra. This is a decision-preserving gadget, not a parsimonious counting gadget: when $t=0$ there are two possible auxiliary assignments.
+
+**Proposition 9.14 (Occurrence-two decision).** Positive Exact-One formulas in which every variable occurs at most twice admit polynomial-time decision.
+
+*Proof.* Make one vertex per clause, an edge for every variable occurring in two distinct clauses, and one private dummy vertex and incident edge for every variable occurring once. Join all dummy vertices by a clique; if the total vertex count is odd, add one further dummy to that clique. A satisfying assignment chooses disjoint edges covering every clause vertex. The unused dummy vertices have even cardinality, so can be paired within the clique. Conversely, a perfect matching selects exactly one variable at every clause vertex. Isolated unused variables are irrelevant; clauses are assumed to contain distinct variables. Parallel variable edges can retain their labels for witness extraction. The constructed graph has polynomial size and perfect matching is decidable in polynomial time. $\square$
+
+**Theorem 9.15 (Component-parity quotient for branching interfaces).** Consider a closed Exact-One network on $m$ clause vertices, with variables of occurrence two represented by ordinary edges of a graph $M$ and variables of occurrence three represented by sets $S_1,\ldots,S_b$ of three distinct clause vertices. Let $\mathcal C$ be the connected components of $M$ and define
+
+$$
+ A_{Cj}=|C\cap S_j|\bmod2,\qquad c_C=|C|\bmod2.
+$$
+
+If $At=c$ over $\mathbb F_2$ is inconsistent, the network is unsatisfiable. Otherwise, set
+
+$$
+ d=b-\operatorname{rank}_{\mathbb F_2}(A).\tag{EQ-2}
+$$
+
+For $t\in\{0,1\}^b$, define $U(t)=\bigcup_{j:t_j=1}S_j$. Then the exact decision is
+
+$$
+\boxed{D(F)=\bigvee_{t:At=c}
+\left[\mathbf1[\{S_j:t_j=1\}\text{ is pairwise disjoint}]
+\land\operatorname{PM}(M-U(t))\right].}\tag{EQ-3}
+$$
+
+Here $\operatorname{PM}$ is the perfect-matching decision predicate, including the empty graph. The selected family is indexed by $j$, so two selected variables with identical supports are also disallowed. With standard Gaussian elimination and polynomial-time matching, the total decision and witness-construction cost is $2^d\operatorname{poly}(N)$, polynomial when $d=O(\log N)$.
+
+*Proof.* Fix the branch selection $t$. Selected branch variables cover their incident clause vertices; any overlap makes Exact-One impossible. In the disjoint case each remaining vertex must be covered by exactly one ordinary edge, which is precisely a perfect matching of $M-U(t)$. A perfect matching covers an even number of vertices in each original component $C$. Therefore $|C|-\sum_j |C\cap S_j|t_j$ is even, giving the linear system. Solving this system yields an affine space of $2^d$ branch selections; applying the disjointness and matching tests to each is necessary and sufficient. A successful matching together with the selected branches reconstructs a satisfying assignment. The inconsistent linear case requires polynomial work only. $\square$
+
+The component-parity matrix is not in general the full clause-incidence parity matrix. When all variables have occurrence three, $M$ has only singleton components, so the two matrices coincide. For arbitrary mixtures, the component equations are necessary projections of the clause constraints; the matching test accounts for the remaining nonlinear conditions. Higher-arity branches can be treated by the same component-parity proof, with finite explicit incidence sets, but this alone does not bound $d$.
+
+The implementation `pnp001/eq3_xor_matching.py` was rerun for this revision. It uses Gaussian elimination on bit masks and NetworkX maximum-cardinality matching. All 300 small mixed networks (4, 6 and 8 clause vertices; 100 per size) agreed with exhaustive assignment decision. The larger tests use cubic incidence networks with no ordinary edges and equal numbers $n=m=b$ of variables and clause vertices; ten random and ten planted satisfiable networks per size were generated with seed 301.
+
+| $n=b=m$ | Random SAT / trials | Planted SAT / trials | Maximum consistent $d$ | Maximum random / planted candidates tested |
+|---:|---:|---:|---:|---:|
+| 99 | 0 / 10 | 10 / 10 | 2 | 4 / 2 |
+| 198 | 0 / 10 | 10 / 10 | 2 | 4 / 2 |
+| 501 | 0 / 10 | 10 / 10 | 2 | 4 / 2 |
+| 999 | 0 / 10 | 10 / 10 | 2 | 4 / 2 |
+
+All forty random parity systems were consistent. These are outputs of the exact decision algorithm, not independently benchmarked large-instance solver classifications. In these tests the potential $2^b$ branch assignments were reduced to at most four candidates by parity elimination. The observed small nullity is a property of the sampled matrices, not a universal bound. The original greedy plane count $k$, the graph width $w$, and this residual nullity $d$ are distinct parameters.
+
+### 9.17. Occupancy quotients for repeated incidence columns
+
+**Proposition 9.16 (Exact occupancy compression).** Let $J$ be a group of $s\ge1$ variables with identical nonzero clause-incidence columns in a positive Exact-One system with distinct variables in each clause. Replace all occurrences of the group by one occupancy variable
+
+$$
+ u_J=\sum_{j\in J}x_j\in\{0,1\}.\tag{OQ-1}
+$$
+
+The resulting Exact-One system, allowing reduced clause arities, is satisfiable if and only if the original system is satisfiable. Every reduced witness lifts to an original witness by assigning all group variables zero when $u_J=0$, or choosing one of the $s$ variables to be one when $u_J=1$. For disjoint groups of identical columns the exact original count is
+
+$$
+ \#F=\sum_{u\in W(F')}\prod_J |J|^{u_J}.\tag{OQ-2}
+$$
+
+Unconstrained variables, if retained in the input, contribute separate factors of two.
+
+*Proof.* Every clause containing one member of $J$ contains all of them. At least one such clause exists and enforces $\sum_{j\in J}x_j\le1$. In each clause the group's total contribution is therefore exactly its occupancy. Substitution preserves every integer clause equation; the stated lift is independent between groups and accounts for precisely the stated multiplicity. Grouping incidence columns is polynomial in the explicitly encoded input size. $\square$
+
+**Corollary 9.17 (Linear raw nullity with a one-bit occupancy quotient).** For $r\ge3$, consider the cubic family with indices modulo $r$,
+
+$$
+ E(a_i,b_i,c_{i+j}),\qquad 0\le i<r,\quad j=0,1,2.\tag{OQ-3}
+$$
+
+The full parity matrix has rank at most $2r$, because each pair $a_i,b_i$ has identical columns. Its nullity is at least $r$. Yet occupancy compression gives $u_i+c_{i+j}=1$ for each $i,j$. Subtracting the equations yields $c_i=c_{i+1}$ for every $i$, and therefore $c_i=t$ and $u_i=1-t$ for one Boolean $t$. There are exactly two quotient witnesses and $1+2^r$ original witnesses. Both decision and witness reconstruction take polynomial time; the explicit count has $O(r)$ bits. This is a concrete compensation of linear nullity without enumerating its $2^r$ or more parity candidates. It is not a bound for arbitrary rank-deficient networks.
+
+### 9.18. Relation to established symbolic contraction methods
+
+In the Holant formulation, a constraint network has partition function
+
+$$
+ Z(\Omega)=\sum_{\sigma:E\to\{0,1\}}\prod_{v\in V}f_v(\sigma|_{E(v)}).
+$$
+
+For nonnegative Boolean signatures, $Z>0$ is decision. In a signature network with compatible covariant and contravariant ports, inverse basis transformations cancel on contracted edges; this is the established holographic mechanism. The 2026 work on vanishing signatures and orbit closure gives a precise invariance setting, not a general polynomial evaluation theorem. Even delta-matroid edge CSPs provide a broader known tractable class, with explicit constraints in the cited algorithm. Equality saturation and Ruler supply established methods for retaining equivalent representations and deriving rewrite rules. Hypergraph rewriting, tensor-network contraction, knowledge compilation and fractional hypertree decompositions are further relevant precedents. The integration here concerns the original blow-up invariant, exact XOR operators and their evolutionary reuse; none of those established fields is claimed as new. In particular, adding unrestricted $EQ_3$ to a matching-signature grammar does not by itself prove tractable closure: Theorem 9.15 explicitly charges the residual branch search.
+
+## 10. Evolution, adaptation and structural brute force
+
+### 10.1 Evolving the mathematical feature space
+
+The methodological inspiration is TPOT's evolutionary AutoML: mutation, recombination and selection operate over complete candidate pipelines. The proposed architecture transfers these operations to the mathematics of the hypergraph itself, not just to statistical models trained on graph data.
+
+| Evolving object | Mathematical operation |
+|---|---|
+| Nodes | Introduce derived features, algebraic coordinates and encoded subgraphs |
+| Edges | Derive equivalences, dependencies, translations and cancellation rules |
+| Hyperedges | Compose higher-order relations, construct projections and factorize |
+| Subgraphs | Share, canonicalize, recombine or represent through recursive generators |
+| Operators | Compose, transform, generalize and prove reusable mathematical rules |
+| Entry points | Select where adaptation begins and which dependency regions are activated |
+| Evolution rules | Encode and evolve the mechanisms generating subsequent candidates |
+
+Let $\operatorname{Evolve}$ generate candidates and $\operatorname{Adapt}_{\mathcal S}$ specialize them to the mathematical conditions of a system. The proposed generation rule is
+
+$$
+\boxed{\Delta\mathfrak G_t=\operatorname{Verify}\bigl(\operatorname{Adapt}_{\mathcal S}(\operatorname{Evolve}(\mathfrak G_t))\bigr)}.
+$$
+
+The persistent operator repertoire satisfies
+
+$$
+\mathcal L_{t+1}=\mathcal L_t\cup\operatorname{Verified}(\operatorname{Evolve}(\mathcal L_t,\mathfrak G_t)).
+$$
+
+The proposed initial mathematical repertoire contains AND, OR and XOR, affine elimination, the blow-up construction, relational composition, algebraic cancellation, factorization, saturation and the other independently justified laws available from PNP-001. These are building blocks, not an upper bound on the generated operator language.
+
+A candidate can be useful experimentally without being a generally valid theorem. Acceptance into the verified repertoire requires a sound proof of its claimed semantics. A universally applicable rewrite rule must be distinguished from an identity valid only for a particular input system. The search for proofs may itself be incomplete; a fair enumeration of candidate descriptions is not a guarantee of effective verification of every true general statement.
+
+### 10.2 Brute force has two distinct roles
+
+Assignment-level exhaustive computation evaluates the original finite system directly. Structural exhaustive computation explores combinations of nodes, edges, hyperedges, algebraic features, transformations, generators and entire candidate computational paths.
+
+A finite exhaustive experiment can establish an exact identity on a fixed finite domain. It can also discover candidate laws for general domains. To turn the latter into reusable mathematics, a proof covering the claimed parameter range is required.
+
+The research process may spend exponential time discovering a reusable law. This cost does not necessarily recur when applying the law to a new input. But any input-dependent search that is required for an answer is part of the decision algorithm's cost.
+
+In particular, no restriction on the eventual potential graph size is imposed. The relevant unit of useful work is a verified operation on a mathematically represented object, not necessarily an operation on an individual assignment. Its actual evaluation cost must be counted.
+
+### 10.3 Evolutionary reachability and retained expressiveness
+
+Let $\mathcal C(\mathfrak G_t)$ denote the class of constructions expressible using the verified repertoire at stage $t$, retaining their input and output semantics. Conservative, effective extensions imply
+
+$$
+\mathcal C(\mathfrak G_t)\subseteq\mathcal C(\mathfrak G_{t+1}).
+$$
+
+This inclusion is a statement about expressive capability, not a claim that the stage's decision language remains in NP under arbitrary unrestricted evaluation.
+
+A constructive sufficient condition for attaining NP-complete expressiveness is that the grammar can produce the Exact-One relation of Section 4, introduce variables and form arbitrary finite conjunctions with shared variables. The satisfiability language restricted to polynomially encoded such systems is NP-complete. A fair enumeration of finite well-formed constructions will eventually encounter a finite derivation of those capabilities if one exists and its acceptance is guaranteed. Once obtained, their conservative retention avoids rediscovering them at each generation.
+
+General graph growth alone does not imply these conditions. Likewise, the ability to encode any NP-complete instance does not imply the ability to decide its satisfiability efficiently. Unbounded recursive growth may support Turing-universal simulation if a universal simulation is explicitly established; this is a separate expressive milestone.
+
+### 10.4 Self-application and cumulative mathematical capability
+
+If $\operatorname{enc}(\mathfrak G_t)$ effectively encodes the graph's objects and executable rules, evolution may be applied to this description itself:
+
+$$
+\Delta\mathfrak G_t=\operatorname{Verify}\left(
+\operatorname{Adapt}_{\mathcal S,\operatorname{enc}(\mathfrak G_t)}
+(\operatorname{Evolve}(\mathfrak G_t))\right).
+$$
+
+The graph can thus be investigated as both a representation of an external system and an evolving representation of its own mathematical capabilities. This is the hypothesis of recursive self-completeness. It requires a precise self-encoding, executable semantics, and proof-preserving update rules; self-reference alone does not prove completeness or efficient decision.
+
+If $\mathcal L_t$ contains an increasing collection of correct, total decision procedures, the best available cost on a given input is monotonically nonincreasing:
+
+$$
+C_t(\mathcal S)=\min_{A\in\mathcal L_t}T_A(\mathcal S),\qquad C_{t+1}(\mathcal S)\le C_t(\mathcal S).
+$$
+
+This is an envelope, not a selection algorithm: it excludes the work of finding the best procedure. New procedures can improve asymptotic complexity, not just constants. Neither the monotonicity nor the discovery of an asymptotically better procedure on a special family establishes a universal polynomial bound.
+
+## 11. Adaptive growth and computational work
+
+The mathematical purpose of the lightning analogy is to let new connections alter subsequent exploration rather than require a fully specified optimal route in advance.
+
+| Lightning analogy | Proposed mathematical interpretation |
+|---|---|
+| Surrounding field | Fixed system constraints and dependencies |
+| Developing channels | Candidate computational pathways |
+| Branches and connections | New edges, hyperedges and composed subgraphs |
+| Lightning rod | An effectively constructible connection to an exact decision |
+| Grounding | Sound derivation or verified witness establishing the decision |
+
+For an input $\mathcal S$, let $P_t$ be the set of available, semantically grounded candidate decision paths at generation $t$. A path may traverse derived hyperedges connecting entire subgraphs. The objective is to develop new paths, not merely to choose among the initial ones. The cost of discovering, constructing and evaluating a path must be included unless the corresponding discovery was a fixed, input-independent research result.
+
+The proposed development law is
+
+$$
+\boxed{\text{Evolution}\times\text{Adaptation}=\text{Time}}.
+$$
+
+This is a research hypothesis about the interaction of evolution and adaptation. A precise first operationalization counts $g$ generations, with evolutionary search work $e_i$, adaptation work $a_i$ and verification work $v_i$ in generation $i$:
+
+$$
+T_{\mathrm{development}}(g)=\sum_{i=1}^{g}(e_i+a_i+v_i)
+=g\overline c,\qquad \overline c=\frac1g\sum_{i=1}^{g}(e_i+a_i+v_i).
+$$
+
+This accounting identity does not prove an independent universal multiplicative law. Parallel elapsed time and total work also need separate definitions. The point is that time is the common development and resource parameter, not a fixed value of the execution cost; the mathematical truth of a finite input is fixed, while the available mechanisms for establishing it evolve.
+
+For uniform decision, the complete input-dependent work is
+
+$$
+T_D(\mathcal S)=T_{\mathrm{encoding}}+T_{\mathrm{evolution,in}}+T_{\mathrm{adaptation}}+T_{\mathrm{evaluation}}+T_{\mathrm{grounding}}.
+$$
+
+The distinction between discovery and application is essential. A fixed finite library of proven rules may be discovered offline at great cost. Its actual implementation, selection and evaluation must be included in the running-time analysis of the resulting algorithm. A family of separately prepared libraries depending on input length is not automatically a uniform algorithm.
+
+### 11.1 Evolutionary reduction rate: the proposed decisive resource
+
+Let $N$ be encoded input length. Start from an exact predicate with $d_0\le N$ unresolved Boolean coordinates. After generation $t$, an exact residual predicate $f_t$ is represented by the evolved hypergraph, with $d_t$ unresolved coordinates. Each accepted transformation must have a verified semantic grounding
+
+$$
+\exists f_t=\exists f_{t+1}.
+$$
+
+Here $\exists f$ abbreviates existential quantification over all its remaining coordinates. If a projection removes $r_t=d_t-d_{t+1}\ge0$ independent coordinates, define the potential size and total reduction by
+
+$$
+S_t=2^{d_t},\qquad R_g=\sum_{t=0}^{g-1}r_t,
+\qquad \boxed{S_g=2^{d_0-R_g}=\frac{2^{d_0}}{2^{R_g}}.}
+$$
+
+These are counts of the unresolved coordinate space, not necessarily numbers of valid witnesses. The materialized computational graph and its symbolic feature space may grow at the same time. The algebraic cancellation in this formula is exact; it does not pay for constructing or evaluating a projection.
+
+Let $w_t$ count the complete input-dependent work in generation $t$: candidate search, adaptation, selection, construction, normalization, verification when needed, and intermediate representation maintenance. A generation with no reduction still consumes work. Define
+
+$$
+W_g=\sum_{t=0}^{g-1} w_t,\qquad \eta_g=\frac{R_g}{W_g}\quad(W_g>0).
+$$
+
+The units of $\eta_g$ are eliminated dimensions per elementary computational step, not a physical velocity. For a terminal residual of dimension zero, let $w_{\mathrm{out}}$ include obtaining and grounding its value. This last cost is essential: a symbol for an already fully quantified predicate is not itself a computed answer.
+
+**Theorem (conditional evolutionary-rate criterion).** Suppose one uniform deterministic implementation, on every input, reaches a terminal residual after finite work, preserves satisfiability at every step, and there exist fixed constants $C,k$ such that
+
+$$
+W_g\le C N^k(R_g+1),\qquad w_{\mathrm{out}}+w_{\mathrm{init}}\le C N^k.
+$$
+
+If $d_g=0$, then it decides the reference language in time $O(N^{k+1})$.
+
+**Proof.** Exact preservation and terminal grounding establish correctness for both SAT and UNSAT. Since $R_g=d_0\le N$, the total work is at most $CN^k(N+1)+CN^k=O(N^{k+1})$. A uniform polynomial reduction from any language in NP to the reference language then yields $P=NP$. $\square$
+
+A stronger, easier-to-state sufficient condition is that each successful generation eliminates at least one independent coordinate, costs at most $CN^k$ including unsuccessful trials since the preceding success, and the final constant is efficiently obtained. At most $d_0$ such generations are required. If each eliminates exactly one coordinate, the potential halves each time:
+
+$$
+S_t=2^{d_0-t},\qquad S_{d_0}=1.
+$$
+
+The theorem isolates the exact constructive obligation. It is not a proof that the required rate exists. Ordinary quantifier elimination already removes one coordinate symbolically per step, but can create exponentially expensive intermediate predicates; that operation alone does not meet the work hypothesis. The unresolved condition is a work bound for actual evolved hyperedges and their implementations, rather than a count of their number with arbitrary unit costs.
+
+### 11.2 Automatic polynomial attainment and zero repeated evolution
+
+The proposed development is not an externally prescribed polynomial time cap on graph growth. The graph may grow exponentially, generate new hyperedges of arbitrary finite arity, adapt its own operators and retain every verified construction. The central claim to investigate is that **polynomial-time decision is an automatically attainable evolutionary state**, rather than a capability supplied at initialization.
+
+**Author's argument.** Evolution is an intrinsic operation of the hypergraph, not an external search over a fixed set of features. Starting from the byte algebra, recursively generated hyperedges can represent entire subsystems and their operators; the author argues that this self-extension automatically reaches a polynomial decision representation in which the exponential growth and exponential algebraic compensation cancel. Once the required identity has been obtained, its repeated discovery takes zero time. The author considers this argument the basis for the conclusion $P=NP$, rather than a proposal to search indefinitely for additional mechanisms.
+
+The algebraic part of the argument is
+
+$$
+\operatorname{EXACT1}(\mathtt{AA},\mathtt{CC},\mathtt{F0})=\mathtt{16},\qquad
+G^{(t)}=G[K_{2^t}],\qquad
+(M^{\otimes t})^2=I_{2^t}.
+$$
+
+The first identity fixes the local decision relation, the second fixes the recursively generated geometric structure, and the third is an exact cancellation in the tensor algebra. The cancellation applies when the two inverse transformations are actually composed; it does not identify an arbitrary intervening constraint operator with the identity. Zero repeated discovery is likewise distinct from zero execution time. These distinctions record the mathematical scope of the argument without changing the author's proposed conclusion.
+
+Let $\mathcal L_t$ be the cumulative, effectively encoded repertoire after generation $t$. Write $D_t$ for an actual uniform deterministic decision implementation using that repertoire, if such an implementation has been constructed and verified. A single attained implementation must work on inputs of unbounded length. Define the automatic attainment assertion (AA):
+
+$$
+\boxed{\exists t_*<\infty\ \exists C,k\ \forall F:\quad
+D_{t_*}(F)=\mathbf1[W(F)\ne\varnothing],\qquad
+T_{D_{t_*}}(F)\le C N(F)^k.}\tag{AA}
+$$
+
+Here $t_*$ is a fixed generation of a specified effective evolutionary process, not a separate generation chosen after solving each input. A finite, input-independent discovery process need not itself be polynomial. If further evolution is needed on input $F$, its work is included in $T_{D_{t_*}}(F)$. In particular, the graph is not required to materialize its potential exponential size.
+
+**Proposition (zero repeated discovery cost).** Suppose a finite library $\mathcal L_{t_*}$ of executable, verified transformations has been established independently of the input and is fixed in the implementation. For an application that uses this library without generating further rules, the repeated operator-discovery cost is zero:
+
+$$
+T_{\mathrm{evolution,in}}(F)=0.
+$$
+
+Consequently,
+
+$$
+T_D(F)=T_{\mathrm{encoding}}(F)+T_{\mathrm{adaptation}}(F)
++T_{\mathrm{evaluation}}(F)+T_{\mathrm{grounding}}(F).
+$$
+
+*Proof.* The discovery operations are not executed by the fixed application program. All input-dependent rule selection, feature construction and evaluation are still executed and are charged to the remaining terms. This is a distinction between repeated discovery and application, not an assertion of zero total computational time. $\square$
+
+At the level of one byte, the retained identity
+
+$$
+\operatorname{EXACT1}(\mathtt{AA},\mathtt{CC},\mathtt{F0})
+=\mathtt{96}\oplus\mathtt{80}=\mathtt{16}
+$$
+
+illustrates this principle exactly: the rule need not evolve again. Its validity is independent of the time taken to discover it. The same applies to the recursive Möbius involution $M_n^2=I_{2^n}$ and the verified interface-contraction law in Section 9.11. The question is whether a fixed repertoire that evolves from these local laws supplies an efficiently evaluable global decision procedure.
+
+**Theorem (conditional automatic compensation).** If (AA) is attained for Positive Exact-One-SAT, then $P=NP$. In the particular dimension-reduction implementation of Section 11.1, exponential potential growth and effective reduction satisfy
+
+$$
+S_g=\frac{2^{d_0}}{2^{R_g}},\qquad R_g=d_0\ \Longrightarrow\ S_g=1.
+$$
+
+If the evolving graph attains a fixed set of rules that realizes the reduction with at most $CN^k$ work per removed coordinate, including all intervening construction and selection work, and polynomial terminal evaluation, then its total application cost is $O(N^{k+1})$ even if its potential graph size is exponential. The original structural blow-up remains unchanged. Its representational cardinality is not the algorithm's running time.
+
+*Proof.* The cardinality cancellation follows from the dimension identity. The work bound follows from at most $d_0\le N$ removed coordinates and the stated amortized bound, with polynomial initialization and terminal evaluation. This gives one deterministic polynomial-time decider for an NP-complete language. Polynomial many-one reductions therefore place every language in NP in P; $P\subseteq NP$ holds by definition. $\square$
+
+**Bounded-domain automatic attainment theorem.** For every fixed input-length bound $N$, a fair exhaustive evolution that can evaluate finite Boolean systems and store exact decisions can reach a finite graph that decides every encoded reference input of length at most $N$ by a binary trie in $O(N)$ traversal steps on a pointer-machine model. No further discovery is required to answer queries in that fixed domain.
+
+*Proof.* There are at most $2^{N+1}-1$ binary strings of length at most $N$. Enumerate them, reject malformed encodings, decide each well-formed finite formula by exhaustive assignment evaluation, and attach its exact decision to the corresponding terminal trie node. Each string is decided after finitely many operations. Because the domain is finite, all terminal labels are eventually present. A query follows at most $N$ edges and reads its terminal label. $\square$
+
+This gives a rigorous automatic-attainment result on each finite domain, including the byte domain. The trie is a possible mathematical subgraph constructed by exhaustive evolution; it is not proposed as the uniform polynomial-time solution. Its preparation and size can be exponential in $N$. Under a bit-cost model, addresses and traversal overhead must also be charged. The crucial quantifier distinction is
+
+$$
+\underbrace{\forall N\ \exists t_N\ \forall F\ (|F|\le N)}_{\text{bounded-domain attainment}}
+\quad\not\Longrightarrow\quad
+\underbrace{\exists t_*\ \forall N\ \forall F\ (|F|\le N)}_{\text{uniform attainment in (AA)}}.
+$$
+
+The right-hand property additionally requires a uniform polynomial execution bound, not simply the presence of a correct answer or an executable decision operator. For example, an exhaustive reference solver is already correct for unbounded input lengths, without satisfying that bound. The automatic polynomial attainment of the unrestricted evolutionary architecture is the proposed strengthening of the proved finite-domain result; it is not established by the byte computation, retention of capabilities, or a zero repeated discovery term alone.
+
+The mathematical objective is thus not to forbid exponential growth or to assume a fixed library at initialization. It is to derive (AA) from an explicitly specified evolution of the AND–OR–XOR hypergraph, including its recursive construction and cancellation laws. Once (AA) is proved, its consequence is equality of P and NP; NP-completeness of the reference language is retained, not cancelled.
+
+### 11.2.1. The EXPTIME test and explicit-input distinction
+
+The finite-domain theorem, zero repeated discovery and symbolic cardinality identities also apply to arbitrary decidable languages; taken alone they cannot establish a uniform polynomial-time algorithm. Indeed, applying such an inference to an EXPTIME-complete language would imply $P=EXPTIME$, contrary to the deterministic time hierarchy theorem. The assertion (AA), when specialized to a uniform decider for Positive Exact-One, is equivalent to the target polynomial decision statement if no additional restriction on the evolved implementation is imposed. Its conditional consequence is not an independent proof of automatic attainment.
+
+The specific Exact-One operators of Sections 9.15–9.17 have a different scope. Theorem 9.15 uses the explicit clause-component incidence and the perfect-matching characterization; Proposition 9.16 uses the integer Exact-One constraint on repeated nonzero incidence columns. Neither is a general transformation of an arbitrary computation into a polynomial-length representation. If a length-$n$ EXPTIME computation is encoded by an explicit constraint system whose size is $N=2^{\Theta(n)}$, a polynomial bound in $N$ is still exponential in $n$:
+
+$$
+ N^c=2^{\Theta(n)}\qquad(c>0\text{ fixed}).\tag{XT-1}
+$$
+
+In contrast, NP has polynomial-size verification encodings and polynomial reductions to Positive Exact-One. A uniform polynomial decider for the latter would therefore yield $P=NP\subsetneq EXPTIME$, consistent with the deterministic time hierarchy. This is the explicit-input resolution of the alleged implication to EXPTIME, not a proof of the antecedent $P=NP$. The required algorithm must include construction of its symbolic representation and account for adaptation, unsuccessful rule applications, normalization and final decision. A succinct encoding of exponentially many constraints is a different input model and cannot silently be substituted for an explicit input.
+
+The author's automatic-compensation argument can therefore be tested through exact, relation-specific transformations instead of a class-independent finite-table argument. The concrete proved reductions remove particular sources of exponential enumeration. The unrestricted uniform bound on the resulting work, including any residual nonlinear constraints, is not derived by (XT-1).
+
+### 11.3 Quantum extension (separate computation model)
+
+The XOR-phase character transform provides a second exact exponential-dimensional involution:
+
+$$
+\mathcal H_n=(\mathbb C^2)^{\otimes n},\qquad H^{\otimes n}|x\rangle=2^{-n/2}\sum_y(-1)^{x\cdot y}|y\rangle,\qquad (H^{\otimes n})^2=I.
+$$
+
+Here $H$ is the normalized single-qubit Hadamard matrix and $x\cdot y$ is modulo two. This is distinct from the Boolean Möbius transform. Evolved hyperedges may be studied as reversible or unitary constructions, with phase interference as another mechanism of cancellation. Preparation, gate synthesis, oracle implementation, measurement, error and total resource costs must all be included. A polynomial bounded-error quantum algorithm for an NP-complete language would imply $NP\subseteq BQP$, not by itself $P=NP$. The class-level XOR remains exclusive in classical logic; quantum superposition does not make both complementary propositions true. The main proof target in this revision remains classical deterministic polynomial time.
+
+### 11.4. Recursive work and input-relative amortization
+
+The global residual dimension is not the quantity required to be logarithmic. In particular, the proposed condition
+
+$$
+(\star)\qquad d(\Phi(F))\le c\log_2N
+$$
+
+for a uniform polynomial-time satisfiability-preserving map $\Phi$ into the domain of the residual XOR–matching evaluator is sufficient for that evaluator, not a necessary condition on all algorithms. Here $N=\max(2,|F|)$ and the polynomial output size of $\Phi$ must be included in the evaluator cost.
+
+**Proposition 11.4 (Independent and contextual recursive work).** For independent residual factors with dimensions $d_1,\ldots,d_r$, global enumeration considers $2^{\sum_i d_i}$ combinations, whereas separate decisions require at most $\sum_i2^{d_i}$ local enumeration cases, in addition to construction, combination and local processing costs. Indeed, existence of a joint witness is equivalent to existence of a witness in every factor when the residual variable sets are disjoint. With $r=N$ one-bit factors, the respective case counts are $2^N$ and $2N$.
+
+For overlapping factors one must instead compute exact interface relations by RC-1 or another verified symbolic evaluator, preserving shared-variable consistency. Suppose a finite acyclic evaluation plan memoizes exact results indexed by pairs $(H,\gamma)$ of a hyperedge and its evaluation context. Let $q_H$ be the number of distinct contexts actually evaluated at $H$ and $p_H(N)$ an upper bound on its nonrecursive per-context work, including child requests, cache operations, context encoding and combining results. If local enumeration examines at most $2^{d_H}$ residual cases per context, and all nonrecursive work including the outgoing child requests and memoization overhead is at most $2^{d_H}p_H(N)$ per context, then
+
+$$
+T_D(F)\le T_{\rm construction}(F)+T_{\rm output}(F)
++\sum_{H}q_H2^{d_H}p_H(N).
+\tag{UB-3}
+$$
+
+**Proof.** In an acyclic plan, each distinct pair is evaluated at most once. Charge its nonrecursive work to that pair; recursive child computations are charged to their own pairs, with repeated requests charged as cache operations to the calling pair. Summing these charges and adding construction and output yields (UB-3). Soundness follows by Proposition 5.2 when all dependencies implement exact semantics. $\square$
+
+For a symbolic polynomial evaluator, replace $2^{d_H}p_H(N)$ by its actual proved polynomial bound. A linear global dimension, a large abstract interface, and even an unbounded total universe of possible hyperedges are not obstructions to (UB-3). They also do not guarantee that the number of actually evaluated contexts or the cost of constructing their plan is polynomial. Theorem 9.13 supplies a concrete connected example, not merely a disconnected product example.
+
+**Theorem 11.5 (Input-relative amortized termination and work).** Let a uniform deterministic implementation construct a finite initial state $s_0(F)$ in polynomial time. At each nonterminal state it performs an effective transition $s_i\to s_{i+1}$ of positive elementary work $w_i\ge1$, preserving the decision semantics. Transitions may grow the hypergraph, introduce new hyperedges of any finite arity, apply already verified operators, generate new operators, or fail to make immediate structural progress. All such work must be counted; a long transition can equivalently be split into elementary execution steps.
+
+Assume there is a progress counter $u_i\in\{0,\ldots,p(N)\}$, for a fixed polynomial $p$, with $u_{i+1}\le u_i$, and a nonnegative potential $\Psi_i$ on reachable execution states such that, for fixed polynomials $B,Q$,
+
+$$
+\Psi_0\le B(N),\qquad
+w_i+\Psi_{i+1}-\Psi_i\le Q(N)(u_i-u_{i+1}).
+\tag{UB-4}
+$$
+
+Assume every nonterminal state has a next transition, and a terminal state produces the exact decision bit with polynomial output work. Then every execution terminates and
+
+$$
+T_D(F)\le T_{\rm init}(F)+B(N)+Q(N)p(N)+T_{\rm output}(F).
+\tag{UB-5}
+$$
+
+**Proof.** Sum (UB-4) over any finite prefix of length $g$:
+
+$$
+\sum_{i=0}^{g-1}w_i
+\le Q(N)(u_0-u_g)+\Psi_0-\Psi_g
+\le Q(N)p(N)+B(N).
+$$
+
+The bound holds for every prefix, not merely for a completed run. Since each transition consumes at least one unit of work, an infinite run would have arbitrarily large prefix work, a contradiction. Totality at nonterminal states ensures the run reaches a terminal state. Exact semantic preservation and correct terminal evaluation give the decision; adding initialization and output gives (UB-5). $\square$
+
+This criterion permits unsuccessful trials and intermediate graph growth without assigning them zero work. A transition that does not decrease $u$ must pay its work by a decrease in potential. An increase in potential must be paid for by a corresponding progress decrease. No global maximum on the mathematical universe, and no global logarithmic dimension condition, occurs in the proof. Only the finite resources consumed for the particular input occur. The bound also applies to the actual executed finite representation, not the cardinality of its denotation. A concrete useful choice could be $u_0=n$ unresolved original variables, but its validity and the potential inequalities must be derived for the implemented constructors, rather than imposed as a search horizon.
+
+The remaining question is whether the existing Exact-One/XOR, matching, occupancy and recursive contraction operators, including evolved compositions of them, supply an effective uniform strategy satisfying (UB-3) with polynomial total cost or (UB-4) with a polynomial initial potential. The theorem proves what follows from a verified local amortized inequality; it does not assert that such an inequality has been established for all inputs. Substituting an unknown remaining runtime for the potential would not supply an independent proof. This formulation avoids unbounded numerical search and replaces the proposed global geometric boundary by a finite, input-relative induction and local resource argument.
+
+## 12. Open conjectures and the uniform decision problem
+
+**H1 — Evolutionary attainment of expressive completeness.** An effectively enumerable hypergraph grammar, with sufficient construction rules and fair exploration, can attain a finite collection of capabilities sufficient to encode an NP-complete decision language. This must be established for the actual grammar; it is not an assertion that the graph is NP-complete from initialization.
+
+**H2 — Conservation of attained capabilities.** Verified conservative extension preserves the expressible constructions and their correct semantics. The original blow-up scaffold remains available when the original encoding is retained. The persistence of the scaffold does not force all evaluations to use its original support-overlap representation.
+
+**H3 — Recursive self-application.** The hypergraph can encode and evolve its own mathematically valid construction mechanisms and subsequently reuse the resulting operators, provided the effective encoding and correctness rules are established.
+
+**H4 — Algebraic acceleration.** The joint evolution of AND, OR and XOR, unrestricted finite-arity hyperedges, entry points, recursively composed subgraphs and feature transformations can generate reusable mechanisms that simplify exact SAT and UNSAT decision. The strong form asserts such mechanisms suffice for a uniform polynomial-time decision algorithm on the entire NP-complete reference language.
+
+**H5 — Exponential compensation.** The graph may attain exponential potential size through the recursive blow-up and related generators. An evolved collection of exact cancellation, saturation and projection identities may compensate for that growth without full individual enumeration. In the specific quotient-based version, for every Exact-One input $\mathcal S$ of encoded length $N\ge2$, a single uniform procedure constructs a compact, correctly grounded representation $h_{\mathcal S}$ of its existential projection on a quotient space $Y_{\mathcal S}$ satisfying
+
+$$
+\dim Y_{\mathcal S}\le k\log_2N,
+\qquad D(\mathcal S)=\bigvee_{y\in Y_{\mathcal S}}h_{\mathcal S}(y).
+$$
+
+The construction must give the relevant quotient coordinates, its representation and an effective evaluation procedure. For fixed input-independent constants $c,d,k$,
+
+$$
+T_{\mathrm{construction}}(\mathcal S)\le cN^d,
+\qquad \max_{y\in Y_{\mathcal S}}T_{h_{\mathcal S}}(y)\le cN^d.
+$$
+
+Here the cost includes all input-dependent feature generation, evolution, adaptation, the proof or other sound justification of each construction where needed, and quotient evaluation. Enumerating at most $N^k$ quotient points would then yield
+
+$$
+T_D(\mathcal S)=O(N^{d+k}+N^d),
+$$
+
+under standard effective encodings of the operations. This is a sufficient route, not a necessary characterization of polynomial-time SAT algorithms. Proposition 11.4 supplies the alternative contextual recursive-work route, and Theorem 11.5 supplies an input-relative amortized route with no global dimension constraint. A quotient whose one remaining value is the already computed SAT answer is not a constructive achievement unless the cost of obtaining that value has been established.
+
+**H6 — Automatic polynomial attainment and effective evolutionary reduction rate.** The author asserts automatic attainment (AA) of Section 11.2 by the evolving hypergraph; the rate criterion gives a precise sufficient condition for that conclusion. Starting with the one-byte Exact-One relation and the original Universal Blow-Up scaffold, the evolved grammar constructs exact residual predicates at a rate satisfying the theorem in Section 11.1 on every input. This requires a uniform implementation, a well-founded progress measure, polynomial amortized work per eliminated coordinate (or a proved equivalent total-work bound), and polynomial terminal grounding. The graph may represent exponentially many objects and may grow additively without a fixed size cap. Its actual computation must still satisfy the work bound. H6 is an open sufficient proof route, not a consequence of the finite byte algebra. H5 likewise implies P = NP; the converse yields a trivial zero-dimensional answer representation if a polynomial decision algorithm is already known, but does not necessarily yield a nontrivial construction through the proposed grammar.
+
+The ultimate claim to prove is precisely
+
+$$
+\boxed{\exists D\ \exists C,k\ \forall\mathcal S:\quad
+D(\mathcal S)=\mathbf1[W(\mathcal S)\ne\varnothing],\qquad
+T_D(\mathcal S)\le C|\mathcal S|^k.}
+$$
+
+The quantifiers require one uniform deterministic algorithm and fixed constants for every instance. If proved for Positive 1-in-3-SAT, P = NP follows. Eventual completion on every finite input, arbitrary finite expressive growth, favorable empirical scaling or a separately optimized algorithm for each instance do not establish this claim.
+
+## 13. Discussion and limitations
+
+The connected family of Theorem 9.13 separates the complexity of global affine-feature enumeration from that of local recursive contraction. The latter is not required to decrease the raw global feature dimension (see the author’s remark in Section 9.14): it replaces the evaluation of a Cartesian product of local states by successive exact interface operations. This is a concrete reason to permit the evolution of representations and operators rather than optimize one fixed representation.
+
+Sections 9.16–9.17 strengthen this separation: matching-component parity provides an exact residual search parameter, while the occupancy quotient removes a specific source of linear nullity. Neither the sampled nullities nor the cyclic-family quotient establishes a uniform bound on residual nonlinear work.
+
+A further sufficient route is to construct a recursive contraction plan whose live interfaces admit uniformly polynomial-size exact representations and polynomial-time composition, including the work of discovering the plan. The explicit-table case is Corollary 9.12. The symbolic case requires a specified representation class, closure and evaluation bounds; adding a hyperedge that merely denotes an unevaluated projection does not suffice. No such general construction is proved here. H5 and H6 remain open, and the rate criterion of Section 11.1 is conditional on a bound that must be established separately.
+
+Propositions 5.1–5.2 show why no global system boundary is required for a finite correctness proof. Theorem 11.5 shows how local amortized inequalities can establish termination without assuming it or waiting for infinitely many generations. These statements do not prove that the existing operator repertoire satisfies the required inequalities.
+
+The relevant distinction in evaluating future experiments is between (i) a parameter that bounds the work of a specified implementation, (ii) an instance family that defeats that implementation, and (iii) a universal resource bound across all admissible implementations. Neither the local result nor the measured global dimensions determine the third. For phase-transition and expander-based instances, a complete experiment would require an independent reference solver, SAT and UNSAT stratification, independent seeds, complete accounting of evolution, adaptation, construction, normalization and grounding, and the measurement of both global and local intermediate representations. The current random diagnostic does not provide that experiment.
+
+The proposed identity **Evolution × Adaptation = Time** remains a modeling hypothesis; the operational work identity in Section 11 is exact under its definitions. Quantum evolution is a separate resource model. Neither modifies the classical exclusive alternative that motivated the investigation. The original structural theorem remains intact, including its limitations for higher colour counts and its lack of an unrestricted algorithmic lower bound.
+
+## 14. Summary of established and open results
+
+| Statement | Status |
+|---|---|
+| $K_G(\mathbb F)\cong T_{\mathbb F}^{V}$ and dimension $2|V|$ | Established in the original preprint |
+| Every finite spanning family contains $G[K_2]$ in its overlap graph | Original paper proof; canonical basis attains equality |
+| Minimum overlap treewidth over $\mathbb F_3$ | Formalized in Lean 4 according to the preprint |
+| Abstract $G[K_d]$ embedding | Established conditional on rank and support-intersection hypotheses |
+| Direct $q\ge4$ generalization of the colouring-kernel clique blow-up | False; known counterexample retained |
+| Recursive lexicographic blow-up, size and width formulas | Exact graph identities |
+| Additive free-coordinate kernel extension | Exact under the specified encoding and canonical splitting |
+| Class-level XOR: $(P=NP)\oplus(P\ne NP)=\top$ | Classical logical identity; does not decide either side |
+| AND–OR–XOR ring, Exact-One formula, ANF | Exact identities |
+| Conservative hyperedge extensions | Exact semantic preservation |
+| Additive growth, complementary growth and saturated-subspace quotient | Exact under stated hypotheses |
+| Boolean existential projection, UNSAT ring identity | Exact; efficient evaluation not guaranteed |
+| Quadratic XOR radical elimination and witness lifting | Exact under stated hypotheses |
+| Möbius involution and dual subspace projections | Exact identities |
+| Exponential coset cardinality reduction | Exact; efficient realization not automatic |
+| Polynomial decision with an efficiently given logarithmic-dimensional factorization | Conditional theorem |
+| Attainment and retention of NP-complete expressiveness in the actual evolved grammar | To establish constructively |
+| Finite support in an increasing union and structural correctness induction | Propositions 5.1–5.2; proved |
+| Polynomial-size symbolic nullary expression, not necessarily polynomial evaluation | Corollary 5.3; proved |
+| Global enumeration versus contextual recursive work | Proposition 11.4; proved under stated evaluation conditions |
+| Input-relative amortized termination and polynomial-work criterion | Theorem 11.5; conditional on local potential inequalities |
+| Recursive self-completeness of the actual architecture | Open |
+| Evolution × Adaptation as a universal time law | Hypothesis; operational cost identity provided |
+| General efficient hyperedge construction and evaluation (H4/H5) | Open |
+| One-byte Exact-One mask `16` and all 256 local Boolean functions | Exact; finite truth-table algebra |
+| Byte-to-system lifting and dual cofactor projection | Exact; no general work bound implied |
+| F8 one-byte XOR contradiction | Recomputed and verified for this instance |
+| Greedy dual-space linearization dimension bound | Proved under the stated quadratic-factor hypotheses |
+| Affine exclusion counting and coefficient merging | Exact; intermediate term count may be exponential |
+| Recursive hyperedge contraction, RC-1 and RC-2 | Exact, under the stated interface conditions |
+| Connected family: global feature dimension $r$, greedy $2r$, two-state counting | Theorem 9.13; proved; finite checks rerun |
+| Random-instance greedy diagnostic, $n=100,200,500,1000$ | Recomputed, 40 instances; not a full decision benchmark |
+| Raw greedy planes versus explicitly enumerated global planes | Separated by Theorem 9.13 and Section 9.14 |
+| Symbolic matching-interface closure under RC-1 | Established for matching representations |
+| EQ3 XOR identity, Exact-One gadget and occurrence-two decision | Established in Section 9.16 |
+| Component-parity XOR–matching decision | Theorem 9.15; parameterized bound; 300 small checks and 80 larger diagnostic runs |
+| Identical-column occupancy quotient and witness lifting | Proposition 9.16; exact |
+| Cubic cyclic family with linear raw nullity and one-bit quotient | Corollary 9.17; exact |
+| EXPTIME test and explicit-input distinction | Section 11.2.1; does not establish uniform attainment |
+| General efficient recursive interface construction | Open |
+| Evolutionary-rate criterion | Conditional theorem; sufficient rate not established in general |
+| Zero repeated discovery with a fixed executable library | Established cost decomposition |
+| Automatic finite-domain attainment | Established for fixed finite domains |
+| Automatic uniform polynomial attainment (AA/H6) | Author’s asserted conclusion; general uniform derivation not established in the supplied argument |
+| Quantum involution and complexity-class distinction | Exact identity and model distinction; acceleration hypothesis open |
+| $P=NP$ | Author’s claimed conclusion; the present established results imply it conditionally on (AA) |
+
+## 15. References and research provenance
+
+- *Every Basis Sees the Blow-Up: A Universal Subgraph Theorem for Support-Overlap Graphs of a Colouring Kernel*, v4.0, 22 November 2026, research preprint, DOI as recorded in the supplied preprint: `10.5281/zenodo.24438918`. Theorem 4.1 (abstract embedding), Proposition 5.3 (canonical basis), Theorem 5.4 (main theorem), Proposition 5.6 (counterexample), Section 6 (structural consequences), Section 8 (verification scope). The supplied Markdown preprint was consulted for this revision.
+- PNP-001, *Evolutionary Universal Hypergraph Hypothesis*, versions 1 and 2. Version 3 incorporates their mathematical substance, makes the original Universal Blow-Up Graph the explicit starting point, and adds the research narrative and an operational interpretation of the evolution.
+- Schaefer, T. J. (1978), *The Complexity of Satisfiability Problems*, Proceedings of STOC. Background for the established NP-completeness of the positive Exact-One reference problem.
+- PNP-001 XOR/carry research, including the eight-variable core F8; `PNP-001_XOR_Carry_Exact_Results_2026-11-19.json` and the structural-invariants draft, Section 10, as previously recovered in this research conversation.
+- Reproducibility (versions 4–5): `PNP-001_v4_byte_check.py`, `xor_hyperedge_backdoor.py`, and `xor_affine_union_check.py`, and `recursive_hyperedge_test.py` (imports the backdoor script).
+- TPOT evolutionary AutoML is methodological inspiration, not a mathematical theorem on SAT complexity. The proposed graph evolution is not restricted to conventional ML pipelines or their search spaces.
+
+Version 5 retains the mathematical content of version 4, compresses its introduction, and adds Proposition 9.11, Corollary 9.12, Theorem 9.13 and the reproduced diagnostics. The original blow-up theorem is attributed to the supplied preprint; its reported formal verification scope is unchanged. Earlier finite results are retained as previously reported, and the recursive-hyperedge test was rerun for this revision. No independent peer review, full phase-transition benchmark, expander experiment or exhaustive live-proofbook audit was performed. Earlier versions are preserved. No claim is made that standard Boolean algebra, relational contraction or the conditional work criterion is novel, or that either side of $P$ versus $NP$ has been proved.
+
+
+**Additional references (version 8).**
+
+- A. Kazda, V. Kolmogorov and M. Rolínek, *Even Delta-Matroids and the Complexity of Planar Boolean CSPs*, SODA 2017, https://doi.org/10.1137/1.9781611974782.20.
+- *Vanishing Signatures, Orbit Closure, and the Converse of the Holant Theorem*, ITCS 2026, https://doi.org/10.4230/LIPIcs.ITCS.2026.32.
+- *Rewrite Rule Inference Using Equality Saturation*, 2021, https://doi.org/10.1145/3485496.
+- Version 8 computational record: `pnp001/eq3_xor_matching.py`, rerun with seed 301. The reproducible 300 small exhaustive comparisons and 80 larger runs are documented in Section 9.16. Large cases were not independently solved by a second solver.
+
+Version 8 retains the V7 mathematical architecture, replaces the introduction with three paragraphs, and adds Sections 9.16–9.18 and 11.2.1, with corresponding changes to the abstract, discussion and result ledger. Prior experimental results are retained as previously reported. The new EQ3 computation was rerun; no new general proof of (AA), independent formal verification, or live-proofbook audit is claimed.
+
+
+Version 9 integrates the unbounded-system argument in Section 5.1 and recursive work and input-relative amortization in Section 11.4. These additions are deductive; no new benchmarks, FruitStack executions or independent formal checks were performed. V8 remains unchanged.
