@@ -11833,5 +11833,59 @@
   "proved_step": "General displacement-class lemma. Let Q be finite, S>=1, psi:Q->{0,1}^S injective, and delta:Q->Q any function. Let D={q:delta(q)!=q}; for q in D define v(q)=psi(q) XOR psi(delta(q)), and let r be the number of distinct displacement vectors. Given exact singleton indicators z_q for q in D, a total fan-in-two AND/NOT circuit agrees with psi delta psi^{-1} on psi(Q), using at most (|D|-r)+sum_v wt(v)+cS further gates, for an absolute constant c. Proof: for each displacement v, OR its |C_v| indicators into h_v, at cost |C_v|-1; summing costs |D|-r. For each coordinate j, OR the h_v with v_j=1 (using zero if none), costing at most the number of selected classes. Summed over coordinates this is at most sum_v wt(v). XOR each coordinate flag with x_j, implementable with a constant number of AND/NOT gates per coordinate. On a changed encoded state q, only its class flag is active, so output is psi(q) XOR v(q)=psi(delta(q)); on unchanged encoded states all flags vanish and output is psi(q). The circuit is total on the full cube.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797037821.4791381,
+  "session": "pnp-desk/research/R6062",
+  "model": "gpt-6-luna",
+  "id": "S1152",
+  "proved_step": "statement: For every finite set Q of size m>=2, every injective encoding psi:Q->{0,1}^S with S=ceil(log2 m), and every transition delta:Q->Q, there exists a total fan-in-two AND/NOT circuit F:{0,1}^S->{0,1}^S agreeing with psi delta psi^{-1} on psi(Q), with at most O(mS) gates. Proof: Let A=psi(Q). For each q in Q form the equality indicator e_q(x)=[x=psi(q)]. Using shared input negations, each indicator is an AND of S literals and costs at most S-1 fan-in-two AND gates, so all indicators cost at most m(S-1)+S negation gates. For each output coordinate j, define b_j(x)=OR_{q: psi(delta(q))_j=1} e_q(x), with the empty OR equal to 0. Implement each OR as a fan-in-two De Morgan circuit using NOT and AND gates; it costs at most m-1 gates for each j (and at most one final output inversion under the chosen polarity). Thus the total is at most m(S-1)+S+S(m-1)+S = O(mS). For x=psi(q), exactly e_q(x)=1 by injectivity and all other indicators are 0, hence b_j(x)=psi(delta(q))_j for every j. These Boolean circuits define outputs on every x, including unused codes, so F is total. This proves a uniform constructive O(m log m) upper bound for arbitrary stationary encodings and transitions; it makes no lower-bound or P-vs-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797037952.0245302,
+  "session": "pnp-desk/research/R6062",
+  "model": "gpt-6-luna",
+  "id": "S1153",
+  "proved_step": "statement: Explicit gate-count decoder lemma. Let Q have m>=2 elements, S>=1, and let psi:Q->{0,1}^S be injective. For every delta:Q->Q, there is a total fan-in-two AND/NOT circuit with constants agreeing with psi(delta(q)) on psi(q) for every q, using at most m(S-1)+S+2mS gates. Proof: Use at most S NOT gates to make input literals. For each q, conjoin the S literals specifying psi(q), using S-1 binary AND gates, to obtain e_q; this costs m(S-1) gates. For output coordinate j, let I_j={q: psi(delta(q))_j=1}. If I_j is empty, output constant 0. Otherwise output OR_{q in I_j} e_q. Compute it by negating each e_q, conjoining those k_j=|I_j| negations with k_j-1 AND gates, and negating the result. This costs 2k_j<=2m gates. Across S coordinates the total is at most m(S-1)+S+2mS. For input psi(q0), injectivity gives e_q=1 exactly when q=q0, so each output bit is psi(delta(q0))_j. These formulas define outputs on every S-bit input, including unused codes, and thus give a total circuit. Since S=ceil(log2 m), this is O(m log m).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797038043.832623,
+  "session": "pnp-desk/research/R6062",
+  "model": "gpt-6-luna",
+  "id": "S1154",
+  "proved_step": "statement: Pair-tag recoding lemma. For every integer p>=1 and every fixed-point-free involution delta on a set Q of size 2p, there is an injective encoding psi:Q->{0,1}^S, S=ceil(log2(2p)), such that psi(delta(q)) is computed on encoded states by a total fan-in-two AND/NOT circuit with one gate. Proof: The orbits of delta are p disjoint unordered pairs. Enumerate them by i=0,...,p-1, and choose one representative q_i in each pair. Since S-1>=ceil(log2 p), encode q_i as the S-bit string consisting of the (S-1)-bit binary representation of i followed by 0, and encode delta(q_i) by the same prefix followed by 1. Distinct i have distinct prefixes, so psi is injective. Define F on all S-bit strings by preserving the first S-1 bits and negating the final bit. F is total and requires one NOT gate; on either code in each pair it exchanges the two codes, hence F(psi(q))=psi(delta(q)) for every q. Thus every fixed-point-free involution has stationary recoding cost at most one gate in this model.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797038177.5530498,
+  "session": "pnp-desk/research/R6062",
+  "model": "gpt-6-luna",
+  "id": "S1155",
+  "proved_step": "statement: Sparsity-sensitive trie implementation lemma. Let Q be a finite set of m>=2, let S>=ceil(log2 m), let psi:Q->{0,1}^S be injective, and let delta:Q->Q move exactly t>=1 states. Put D={q:delta(q)!=q} and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). Then delta on the encoded states has a total extension F:{0,1}^S->{0,1}^S computable by O(S+t(S-floor(log2 t))+H) fan-in-two AND/NOT gates. Proof: Let A=psi(D), and form its binary prefix trie, with one indicator per nonroot node. Each child indicator is its parent indicator AND the corresponding input literal; input negations are shared, so the indicators cost O(S+T), where T is the number of trie nodes below the root. For output coordinate j, let A_j={psi(q):q in D and psi(q)_j differs from psi(delta(q))_j}. OR the leaf indicators for A_j and XOR that result with input bit x_j. OR and XOR have constant fan-in-two AND/NOT implementations. On input psi(q) with q in D, exactly its leaf indicator is active and output j toggles exactly when required; for q outside D all such indicators vanish and the output is psi(q). This defines F on all bit strings, including unused strings. At depth d the trie has at most min(t,2^d) nodes. Set k=floor(log2 t); then sum_{d=1}^S min(t,2^d) <= (2^{k+1}-2)+t(S-k) <= 2t-2+t(S-k). Also sum_j |A_j|=H, so the output logic costs O(S+H). Combining proves the bound. This is a new presentation of the sparse-trie construction; it does not assert a lower bound or close the recoding question.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797038420.2922406,
+  "session": "pnp-desk/research/R6062",
+  "model": "gpt-6-luna",
+  "id": "S1156",
+  "proved_step": "statement: General transition decoder upper bound. Let Q be a set of m>=2 states, S=ceil(log2 m), psi:Q->{0,1}^S injective, and delta:Q->Q. There exists a total fan-in-two AND/NOT circuit F:{0,1}^S->{0,1}^S with O(mS) gates such that F(psi(q))=psi(delta(q)) for every q in Q. Proof: For each q compute E_q(x)=[x=psi(q)] by ANDing its S coordinate literals; share input negations, so all indicators cost O(mS). For each output coordinate j, OR the E_q for those q whose successor code psi(delta(q)) has jth bit 1. De Morgan implements OR using AND/NOT, and the total cost over S coordinates is O(mS). On a valid encoded input exactly one indicator is active by injectivity, yielding the desired successor code. On unused inputs all indicators vanish, so the circuit is still total (it outputs zero).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797038528.8719695,
+  "session": "pnp-desk/research/R6062",
+  "model": "gpt-6-luna",
+  "id": "S1157",
+  "proved_step": "statement: Sparse perturbation lemma: Let |Q|=m>=2 and let psi:Q->{0,1}^S be injective. For maps rho,delta:Q->Q differing on t states, put H=sum_{delta(q)!=rho(q)} d_H(psi(rho(q)),psi(delta(q))). There is a total fan-in-two AND/NOT circuit agreeing with psi(delta(q)) on every encoded input psi(q), of size O(mS+tS+H). Proof: Implement rho by equality indicators for its m encoded states and ORs for output bits, costing O(mS). For each changed q, build its equality indicator at cost O(S), totaling O(tS). For each output bit j, OR the changed-state indicators whose successor bit differs between rho and delta, then XOR this OR with rho's output bit. OR and XOR have constant-size AND/NOT implementations; the total correction cost is O(H+S). On encoded input psi(q), injectivity activates exactly its indicator, so precisely the required successor bits are flipped. All gates are defined on every input. This is an upper bound for a fixed encoding and reference map.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
