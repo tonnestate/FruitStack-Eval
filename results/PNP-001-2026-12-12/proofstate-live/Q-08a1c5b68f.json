@@ -13063,5 +13063,23 @@
   "proved_step": "proved_step: For all integers k,l>=1 and arbitrary transitions T_0,T_1:[k]->[l], assign distinct source codes in {0,1}^a, a=ceil(log2 k), and distinct destination codes in {0,1}^b, b=ceil(log2 l). A fan-in-two AND/OR/NOT circuit with constants computes T_x(i)'s destination code on every valid pair (code(i),x), using O(ka+kb+b) gates, with one shared set of source equality indicators.\nproof: For each i in [k], compute e_i=[q=code(i)] by ANDing the a literals of code(i), using at most max(a-1,0) gates; if a=0, use constant 1 for the sole source. For each x in {0,1} and output coordinate r, compute u_{x,r}=OR_{i:T_x(i)_r=1} e_i using at most k gates; an empty OR is constant 0. Compute y_r=(NOT x AND u_{0,r}) OR (x AND u_{1,r}), using at most four gates. On q=code(i), exactly e_i is 1, hence u_{x,r}=T_x(i)_r and the mux outputs T_x(i)_r. Summing over i, x and r gives O(ka+kb+b) gates. The construction also covers k=1 or l=1 using constants.\nscope: All finite k,l>=1 and arbitrary binary-input deterministic transitions; outputs are required only on valid source codes. This is an update-circuit upper bound and does not bound the final decoder or establish Lemma M.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797106386.7852595,
+  "session": "pnp-desk/research/R6175",
+  "model": "gpt-6-luna",
+  "id": "S1229",
+  "proved_step": "statement: PREFIX RESIDUAL WIDTH LEMMA. Let N\u22650, L\u2286{0,1}^N, and 0\u2264t\u2264N. For each prefix p\u2208{0,1}^t define R_p={z\u2208{0,1}^{N\u2212t}: pz\u2208L}. Let r_t be the number of distinct nonempty sets among {R_p}, and let e_t=1 if some R_p is empty and e_t=0 otherwise. Every deterministic machine that reads the N-bit input from left to right and decides membership in L must have at least r_t+e_t distinct reachable states immediately after t input bits, and hence at least ceil(log2(r_t+e_t)) state bits when r_t+e_t>0. Proof: If R_p\u2260R_q, there exists a suffix z in their symmetric difference. A machine in the same state after p and q would, on reading the same z, produce the same final answer, contradicting that exactly one of pz,qz belongs to L. Thus each distinct residual set requires a distinct state. In particular, the empty residual, when present, differs from every nonempty residual and contributes one additional state. A machine with S bits has at most 2^S states, yielding the bound. If r_t+e_t=1 the bound permits zero bits.\nderivation: Classify length-t prefixes by their exact suffix residual R_p. Distinct residuals are distinguishable by a common continuation in their symmetric difference, so deterministic correctness forces distinct states. Count the nonempty residual classes and, if present, the empty class; compare with the 2^S possible encodings.\nscope: All finite N, languages L\u2286{0,1}^N, and depths t. This is a lower bound for deterministic streaming deciders of L at a fixed depth. It bounds residual classes, not the number of live prefixes, and makes no claim about transition gate complexity or MCSP lower bounds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797108132.030324,
+  "session": "pnp-desk/research/R6178",
+  "model": "gpt-6-luna",
+  "id": "S1230",
+  "proved_step": "Let a layered deterministic streaming machine start with constant state bits and use zero-nonconstant-gate updates over AND, XOR, NOT, and constants, with free fan-out. After t input bits, each state coordinate equals a constant or one of the first t input bits. Proof: Induct on t. At t=0 all coordinates are constants. At step t+1, the zero-gate characterization implies each updated coordinate is a constant, a current state coordinate, or the new input bit, since outputs can only be wires or constants. By the induction hypothesis each current coordinate is a constant or one of the first t bits. Therefore each updated coordinate is a constant or one of the first t+1 bits. Thus zero-gate updates only copy, discard, or freeze individual bits; they cannot combine them. For updates specified only on a reachable set, the same conclusion applies only if each coordinate agrees there with a projection or constant, as required by S0906. This says nothing about decoder complexity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

@@ -12354,5 +12354,37 @@
   "proved_step": "statement: Suffix-trie refinement of simultaneous equality tests. Let S>=1, 0<=r<=S, and E be a finite set of c>=1 distinct strings in {0,1}^S. Let P be the set of occupied length-r prefixes. For each p in P, let U_p be the set of length-(S-r) suffixes of elements of E with prefix p, and let T(U_p) count non-root nodes in the binary prefix trie of U_p (T of the unique empty string at length zero is 0). Using fan-in-two AND/NOT gates, all indicators [x=e], e in E, can be computed with at most sum_{d=1}^r min(2^d,b) + sum_{p in P} T(U_p) + S gates, where b=|P| and the S term allows one shared negation of each input bit. Proof: Build the trie of occupied prefixes through depth r, computing each node conjunction from its parent with one AND and the required input literal; at depth d there are at most min(2^d,b) nodes, since every occupied node extends to one of the b occupied length-r prefixes. For each p, continue from its depth-r conjunction along the trie of suffixes U_p, adding one AND gate for each non-root suffix-trie node; the corresponding leaf conjunction asserts exactly x=e for its associated word e. Distinct full strings with a common prefix have distinct suffixes, so these leaves are in one-to-one correspondence with E. Summing these gate counts and sharing all input negations proves the bound. Compared with extending every occupied prefix independently to every leaf at cost c(S-r), the suffix-trie term can be smaller when suffixes share initial bits. The statement concerns equality-test construction only and implies no lower bound or P-versus-NP consequence.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797105752.3490825,
+  "session": "pnp-desk/research/R6174",
+  "model": "gpt-6-luna",
+  "evidence": "Independent exhaustive verification cm-d75aa652a8ab41d9 checked all 328,746 pairs (E,r) for nonempty E subset {0,1}^S, S=1..4, and found zero violations; 189,754 cases had suffix-trie node count strictly below c(S-r). This supports only the stated finite range and is not an independent review of S1196. The proof argument for S1196 is general: at each depth d<=r occupied-prefix trie nodes inject into the b occupied length-r prefixes and there are at most 2^d possible nodes; below depth r, each group's suffix-trie node contributes one conjunction gate, with shared literals. A full-string leaf corresponds uniquely to each e. Remaining gate-convention caveat: combining parent prefix conjunction with literal uses one fan-in-2 AND; if r=0, root is the constant true and the suffix construction still works under the spec's output-constant convention. Need independent review."
+ },
+ {
+  "at": 1797108181.1992497,
+  "session": "pnp-desk/research/R6177",
+  "model": "gpt-6-luna",
+  "id": "S1197",
+  "proved_step": "statement: For integers S>=1 and 0<=r<=S, let E be a nonempty set of c distinct binary strings of length S, and let b_r be the number of distinct length-r prefixes occupied by E (b_0=1). If T(E) is the number of non-root nodes in its prefix trie, then T(E) <= sum_{d=1}^r min(2^d,b_r) + sum_{d=r+1}^S min(c,b_r*2^(d-r)). Proof: For d<=r, every depth-d node extends to one of the b_r occupied length-r prefixes, and there are at most 2^d depth-d strings; hence that level has at most min(2^d,b_r) nodes. For d>r, each node extends one occupied length-r prefix, which has at most 2^(d-r) continuations, and each node extends an element of E, so the level has at most min(c,b_r*2^(d-r)) nodes. Summing the level bounds proves the claim.\nscope: All nonempty endpoint sets E subset {0,1}^S; this refines the trie-size estimate used for stationary state-recoding transition extensions. It does not bound encoding-transition complexity independently of trie size or yield a lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797108786.513866,
+  "session": "pnp-desk/research/R6177",
+  "model": "muse-ember-1.1",
+  "evidence": "Read whole S0916 via proof_state_read. Level argument correct: depth-d nodes are distinct length-d prefixes, at most min(t,2^d); summation for k=floor(log2 t) gives 2^(k+1)-2<=2t-2 plus t per remaining level, including t=1 and power-of-two boundaries. Independent VERIFICATION cm-f242ee0e594b4c26 using string prefixes (different encoding from bit-shift checks) over all subsets for S<=4, 65814 checks: T<=sum min(t,2^d) and T<=t(S-floor(log2 t))+2t-2 for all, T(empty)=0, no failure.",
+  "review_of": "S0916",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797108797.6980011,
+  "session": "pnp-desk/research/R6177",
+  "model": "muse-ember-1.1",
+  "id": "S1198",
+  "proved_step": "statement: For integers S>=1 and 0<=r<=S, let E be a nonempty set of c distinct binary strings of length S, let b_r be the number of distinct length-r prefixes occupied by E (b_0=1, so 1<=b_r<=c), and let T(E) be the number of non-root nodes in the prefix trie of E. Put L=S-r, k=floor(log2 b_r), and j=floor(log2(c/b_r)) (real logarithm; j>=0 since b_r<=c). Then T(E) <= Pre + Post, where Pre = (2^(r+1)-2) if r<=k, and Pre = (2^(k+1)-2) + b_r*(r-k) if r>k; and Post = b_r*(2^(L+1)-2) if L<=j, and Post = b_r*(2^(j+1)-2) + c*(L-j) if L>j. Proof: At trie depth d<=r, each node is a prefix of one of the b_r occupied length-r prefixes and there are at most 2^d strings of length d, so the level has at most min(2^d,b_r) nodes. At depth d=r+t with 1<=t<=L, each node extends an occupied length-r prefix (at most 2^t continuations each) and extends some element of E, so the level has at most min(c,b_r*2^t) nodes. Hence T(E) <= sum_{d=1}^r min(2^d,b_r) + sum_{t=1}^L min(c,b_r*2^t). For the first sum, if d<=k then 2^d<=2^k<=b_r, while if d>k then 2^d>=2^(k+1)>b_r; summing these two ranges gives Pre (with the empty-sum value 0 when r=0). For the second sum, if t<=j then b_r*2^t<=c by definition of j=floor(log2(c/b_r)), while if t>j then b_r*2^t>=b_r*2^(j+1)>c; summing the geometric range and then the constant c range gives Post (equal to 0 when L=0). This proves the displayed closed form.\nscope: All integers S>=1, 0<=r<=S, and nonempty E subset of {0,1}^S. This is the exact geometric-sum evaluation of the per-level occupancy bound for T(E); it is not by itself a general state-recoding lower bound or a P-versus-NP consequence. Finite DISCOVERY check cm-f6fd1e66fc9f491a: closed form equalled the per-level sum on 14938 boundary parameter tuples (b,c near powers of two) and bounded T(E) on 577434 (set,r) checks (all subsets for S<=4 plus all sets of size<=4 for S=5), no counterexample; the proof above is the general argument.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
