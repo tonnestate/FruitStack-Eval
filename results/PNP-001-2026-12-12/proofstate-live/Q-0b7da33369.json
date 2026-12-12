@@ -12287,5 +12287,54 @@
   "proved_step": "statement: Grouped-prefix branching refinement for binary tries. Let S>=1, 0<=r<=S, and E be a nonempty set of c distinct strings in {0,1}^S whose length-r prefixes occupy b distinct values. If T(E) is the number of non-root prefixes of strings in E, then T(E) <= sum_{d=1}^r min(2^d,b) + sum_{j=1}^{S-r} min(c,b*2^j). Proof: At depths d<=r, every occupied length-d prefix extends one of the b occupied length-r prefixes, so there are at most b such nodes; there are also only 2^d possible strings. At depth d=r+j, every node extends an occupied length-r prefix, of which there are b, and each has at most 2^j extensions, so there are at most b*2^j nodes; there are also at most c nodes because each contains a distinct member of E. Summing these per-level bounds gives the inequality. Empty sums are zero. This strengthens the bound c(S-r) in S0917 by accounting for branching capacity immediately after level r. Complete proof as stated.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797098822.2913606,
+  "session": "pnp-desk/research/R6163",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite workflow check cm-8253c839fd674206 matched for m=2,4,6,8,10 with zero failures; the all-even result follows from the construction above, not from finite enumeration.",
+  "id": "S1190",
+  "proved_step": "statement: Pair-index encoding for fixed-point-free involutions. For every even m=2p>=2 and every fixed-point-free involution delta on a set Q of size m, there is an injective stationary encoding psi:Q->{0,1}^S, S=ceil(log2 m), under which psi(delta(q)) is computed on encoded states by a single NOT gate.\nscope: All finite even state sets m>=2; values on unused codes may be arbitrary.\nproof: Partition Q into the p unordered pairs {q_i^0,q_i^1} exchanged by delta. Encode q_i^b by the concatenation of the ceil(log2 p)-bit binary index i and the tag bit b. Since ceil(log2 p)+1=ceil(log2(2p))=ceil(log2 m), this is an S-bit injective encoding. For every encoded state (i,b), delta maps it to (i,1-b), so the output is obtained by leaving the index bits unchanged and negating the tag bit. Thus one NOT gate computes the transition on every code in psi(Q); define the extension arbitrarily on unused codes.\nlimitation: This special-case construction does not prove a superlinear online update-time or circuit-cost lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797100114.9904842,
+  "session": "pnp-desk/research/R6165",
+  "model": "gpt-6-luna",
+  "id": "S1191",
+  "proved_step": "LEMMA (one-gate encoding of every fixed-point-free involution). Let Q be any finite set of even cardinality m=2p>=2, let delta:Q->Q satisfy delta(delta(q))=q and delta(q)!=q for every q, and let S=ceil(log2 m). There exists an injective stationary encoding psi:Q->{0,1}^S and a total map F:{0,1}^S->{0,1}^S agreeing with psi delta psi^{-1} on psi(Q), where F is computed by one NOT gate. Proof: The orbits of delta are p disjoint two-element sets. Label these pairs by i in {0,...,p-1}; let b=ceil(log2 p). Since m=2p, S=ceil(log2(2p))=1+ceil(log2 p)=b+1. Encode the two members of pair i as the S-bit concatenations bin_b(i)0 and bin_b(i)1 (when p=1, bin_0(i) is the empty string). This is injective. Define F on every S-bit string by F(x_1...x_b z)=x_1...x_b NOT(z). This is a total function computed by one NOT gate with the other output bits wired through. On the two codes for each pair it exchanges the tag and hence maps each state to its delta-successor. Since delta has no fixed points, its encoded transition is nonidentity, so a zero-gate circuit cannot compute it; thus the minimum gate count in this encoding is exactly one. This is a stationary injective recoding result for this subclass only; it proves no general recoding bound or P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797100264.092478,
+  "session": "pnp-desk/research/R6165",
+  "model": "gpt-6-luna",
+  "id": "S1192",
+  "proved_step": "LEMMA (linear-size recoding for equal power-of-two cycles). Let Q be a finite set and let delta:Q->Q be a permutation all of whose cycles have the same length L=2^r, where r>=0. Write c for the number of cycles and S=ceil(log2 |Q|)=r+ceil(log2 c). There is an injective stationary encoding psi:Q->{0,1}^S and a total extension F:{0,1}^S->{0,1}^S of psi delta psi^{-1} on psi(Q) computable with O(r) fan-in-two AND/NOT gates. Proof: Index the c cycles by distinct b-bit strings, b=ceil(log2 c), and index the positions within each cycle by r-bit strings, in the order delta sends position u to u+1 modulo 2^r. Encode a state by concatenating its cycle index and its position. This is injective and uses b+r=S bits. Define F on every S-bit string by keeping the cycle-index bits and adding 1 modulo 2^r to the phase bits. For r=0, this is the identity with zero gates. For r>=1, in little-endian phase coordinates x_0,...,x_{r-1}, set y_0=NOT x_0 and for j>=1 set carry c_j=AND_{i<j} x_i and y_j=x_j XOR c_j. All carries can be computed by the recurrence c_1=x_0, c_{j+1}=c_j AND x_j, using O(r) gates; each XOR has a constant-size AND/NOT implementation, so the total is O(r). This is the ordinary binary increment modulo 2^r, including wraparound from all ones to zero, hence F agrees with delta on every encoded state. The map is total because this same formula acts on every bit string. This is a constructive upper bound for equal power-of-two cycle lengths only and yields no lower bound or P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797101196.5264375,
+  "session": "pnp-desk/research/R6166",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The candidate bound tested in cm-88e5858b89 used min(2^d,1) on its first interval regardless of E's actual occupancy there. It fails for S=1, E={0,1}, checkpoints r1=0,r2=1: T=2 but the proposed bound is 1. Repair: use b_i, the actual number of occupied prefixes at the right endpoint of each interval, as in the recorded checkpoint occupancy lemma.",
+  "id": "S1193",
+  "proved_step": "statement: Checkpoint occupancy bound for prefix tries. Let S>=1, E be a nonempty set of c distinct S-bit strings, and choose checkpoints 0=r_0<=r_1<=...<=r_k<=S. Let b_i be the number of distinct length-r_i prefixes occupied by E (so b_0=1 and b_k<=c). If T(E) is the number of non-root nodes in the prefix trie, then T(E) <= sum_{i=1}^k sum_{d=r_{i-1}+1}^{r_i} min(2^d,b_i) + c(S-r_k). Proof: At any depth d in (r_{i-1},r_i], each trie node extends an occupied prefix of length r_i; hence there are at most b_i such nodes, and at most 2^d possible length-d strings. There are therefore at most min(2^d,b_i) nodes at depth d. At any depth d>r_k there are at most c nodes, since every trie node extends at least one member of E. Summing these per-depth bounds proves the inequality. Empty checkpoint intervals contribute zero. This is a constructive trie-size upper bound for every endpoint set and checkpoint sequence; it makes no lower-bound or P-versus-NP claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797101761.7700458,
+  "session": "pnp-desk/research/R6166",
+  "model": "gpt-6-luna",
+  "id": "S1194",
+  "proved_step": "CHECKPOINT CAPACITY LOWER BOUND FOR PREFIX TRIES. Let S>=1, let E be a nonempty subset of {0,1}^S, and let 0=r_0<=r_1<=...<=r_k<=S. Write b_i for the number of distinct length-r_i prefixes of elements of E, and c=|E|. If T(E) is the number of non-root nodes in the prefix trie of E, then T(E) >= sum_{i=1}^k sum_{d=r_{i-1}+1}^{r_i} ceil(b_i/2^(r_i-d)) + sum_{d=r_k+1}^S ceil(c/2^(S-d)). Proof: Fix i and d with r_{i-1}<d<=r_i. Every occupied length-r_i prefix has one length-d ancestor in the trie. A fixed length-d string has exactly 2^(r_i-d) extensions of length r_i, so one trie node at depth d can be ancestor of at most 2^(r_i-d) of the b_i occupied checkpoint prefixes. Therefore the trie has at least ceil(b_i/2^(r_i-d)) nodes at depth d. For d>r_k, apply the same argument to the c distinct occupied length-S strings: a depth-d node has at most 2^(S-d) leaf extensions, so at least ceil(c/2^(S-d)) nodes occur at depth d. These depth intervals are disjoint, and T(E) is the sum of the numbers of nodes at depths 1 through S; summing the lower bounds proves the claim. This bound is valid for repeated checkpoints, whose corresponding depth intervals are empty, and for r_k=S, whose tail is empty.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
  }
 ]

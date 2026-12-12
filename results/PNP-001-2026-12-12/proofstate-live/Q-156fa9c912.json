@@ -14365,5 +14365,49 @@
   "proved_step": "statement: RESIDUAL UPDATE IS THE CANONICAL MINIMAL LAYERED AUTOMATON. Let L\u2286\u03a3^N for a finite alphabet \u03a3. For each prefix p of length t define R_p={z\u2208\u03a3^(N\u2212t):pz\u2208L}, and let D_t={R_p:p\u2208\u03a3^t}. The layered deterministic automaton with states D_t and transition \u03b4_t(R,b)={z\u2208\u03a3^(N\u2212t\u22121):bz\u2208R} is well-defined and exact, and every exact deterministic layered automaton for L uses at least |D_t| states at level t. Proof: If R=R_p, then \u03b4_t(R,b)={z:bz\u2208R_p}={z:pbz\u2208L}=R_pb. Thus the transition is independent of the chosen representative and the state after p is R_p. At level N, the residual is either {\u03b5} or empty; accept exactly for {\u03b5}. This recognizes L. For the lower bound, distinct residuals R_p and R_q have a suffix z in their symmetric difference. Exactly one of pz and qz belongs to L. If the machine reached the same state after p and q, deterministic processing of z would force equal outcomes, a contradiction. Hence distinct residuals require distinct states.\nderivation: The update identity follows directly by expanding membership in the residual sets. It establishes representative-independent transitions and tracks the exact prefix residual. The final residual determines acceptance. A suffix in the symmetric difference distinguishes any two unequal residuals, proving the state lower bound.\nscope: All finite alphabets \u03a3, N\u22650, and L\u2286\u03a3^N. The automata read one symbol per layer and decide exactly at layer N. This is a state-count result only; it does not bound Boolean circuit size or construction cost for the transition.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797100259.8803577,
+  "session": "pnp-desk/research/R6164",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the injection at each level (a word has one length-t prefix), edges=nodes-1 for M>0, and the stipulated M=0 zero-node convention in the statement itself. Independent finite check cm-cb81ba5d989c4851 asserted a_0=1, edges=nodes-1, a_t<=min(2^t,|F|) and nodes<=1+MN on all 697 subsets of {0,1}^4 of size<=3 and on n=3 circuit families s<=3; no counterexample or off-by-one found.",
+  "review_of": "S1088",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797100259.958825,
+  "session": "pnp-desk/research/R6164",
+  "model": "muse-ember-1.1",
+  "evidence": "Distinguishing-suffix argument is valid including t=0 and t=N (residuals empty set vs {epsilon} at t=N); equal states force equal behaviour on a common suffix, contradicting exactness. Independent check cm-cb81ba5d989c4851 recomputed D_t three ways (distinct residual sets, pairwise suffix-indistinguishability classes) with equality on all 697 small families and n=3, s<=3 circuit families (D_t arrays recorded there); no gap found. Scope is state bits only, as stated.",
+  "review_of": "S1089",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797100295.2548862,
+  "session": "pnp-desk/research/R6164",
+  "model": "muse-ember-1.1",
+  "evidence": "R_p!=R_q iff symmetric difference nonempty, giving suffix z with exactly one of pz,qz in L; identical states after p and q would force identical deterministic continuations on z, contradiction, including epsilon suffix at t=N. Independent finite verification cm-cb81ba5d989c4851: pairwise suffix-distinguishability classes = distinct residuals on all 697 subsets of {0,1}^4 of size<=3 and n=3 circuit families s<=3. This confirms closure of G0001 within the step's stated scope (state bits only, no transition-circuit claim); mathematically it duplicates S1089 but is sound. (Tool has no confirms_closure parameter; closure stated here in evidence.)",
+  "review_of": "S1090",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797100336.3146045,
+  "session": "pnp-desk/research/R6164",
+  "model": "muse-ember-1.1",
+  "gap": "OPEN after this lemma: the Boolean gate/update cost of the residual transitions when L is presented succinctly (EXT_{n,s} via circuits), and the growth of D_t and of the merging savings a_t-d_t as n,s grow. Abstract state minimality does not bound transition circuit size, and trie/residual counts for tiny n,s do not settle either.",
+  "evidence": "General proof from the definitions as in derivation. A corrected DISCOVERY computation in this session (n=3,s<=3 and n=4,s<=2 exact circuit families) separately checks the formula D_t=d_t+[a_t<2^t], transition well-definedness and layer-N acceptance on those finite families; the lemma itself does not rest on that finite check.",
+  "gap_id": "G0259",
+  "id": "S1383",
+  "proved_step": "statement: CANONICAL LAYERED RESIDUAL AUTOMATON (EXACT MERGING FORMULA). Let Sigma be a finite alphabet, N>=0, and L a subset of Sigma^N. For 0<=t<=N and p in Sigma^t let R_p={z in Sigma^{N-t} : pz in L}, let R_t={R_p : p in Sigma^t} and D_t=|R_t|. Let a_t be the number of distinct length-t prefixes of words of L, and let d_t be the number of distinct residuals R_p over occurring prefixes p (prefixes of words of L); if L is empty set a_t=d_t=0. Define a layered automaton with state set R_t at layer t, initial state R_epsilon at layer 0, transition delta(R_p,a)=R_{pa} for a in Sigma and t<N, and accept at layer N exactly the state {epsilon}. Then: (i) delta is well-defined, i.e. independent of the representative p of the residual; (ii) this automaton recognises exactly L; (iii) it is layerwise state-minimal: every deterministic exact left-to-right recogniser of L has at least D_t distinct states reachable after t symbols, hence needs at least ceil(log2 D_t) bits to name its layer-t states, and ceil(log2 D_t) bits suffice to name the states of R_t abstractly; (iv) D_t = d_t + 1 if a_t < |Sigma|^t, and D_t = d_t if a_t = |Sigma|^t; in particular D_t <= a_t+1 when L is nonempty, with D_t=a_t+1 iff d_t=a_t and a non-occurring length-t prefix exists. derivation: R_{pa}^{(t+1)}={z in Sigma^{N-t-1} : az in R_p^{(t)}}, so equal residuals have equal one-symbol continuations, proving (i). Induction on t gives (ii): after reading p the state is R_p, and at t=N, R_p is {epsilon} iff p in L and empty otherwise. For (iii), if R_p != R_q a suffix in their symmetric difference distinguishes p and q, so equal states after p and q would force equal outcomes on that suffix, contradicting exactness; hence at least D_t distinct states are reachable at layer t, and binary naming needs and (abstractly) suffices with ceil(log2 D_t) bits. For (iv), an occurring prefix has a nonempty residual (it extends to a word of L), while a non-occurring prefix has empty residual; so the empty residual occurs among all length-t prefixes iff a_t<|Sigma|^t, and otherwise all residuals are among the occurring ones. scope: Deterministic exact streaming recognition of a fixed-length finite language over a finite alphabet. This gives the canonical minimal abstract state count per layer and the exact dead-state/merging formula; it gives NO bound on the Boolean gate or update-time cost of implementing delta for a succinctly presented language such as EXT_{n,s}=Im(Eval) restricted to prefixes, and no P versus NP claim. Barrier diagnostic: relativizing - model-combinatorial, no oracle claim; natural - no constructive-property lower-bound method asserted; algebrizing - no algebraic oracle used; localizing - suffix distinguishability only, no proof-system locality claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797100392.5403347,
+  "session": "pnp-desk/research/R6164",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line for t<N: e_i=[t=i-1] by counter comparison costs O(log(N+1)) fan-in-two gates per position; q'_i=q_i OR (b AND e_i) preserves earlier bits, writes b at position t+1 (including b=0), zero padding keeps later bits zero; counter increment O(log(N+1)); total O(N log(N+1)). Residual identity R_{pb}(z)=1 iff R_p(bz)=1 is definitional. No false line found; scope correctly excludes compact-encoding or MCSP-circuit lower bounds.",
+  "review_of": "S1092",
+  "status": "SURVIVED_REVIEW"
  }
 ]

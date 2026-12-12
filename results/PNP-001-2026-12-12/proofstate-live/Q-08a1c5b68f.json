@@ -13034,5 +13034,25 @@
   "proved_step": "statement: Let k,l>=1 and let T:{1,...,k}\u00d7{0,1}->{1,...,l} be any deterministic transition table. Assign distinct binary codes of widths a=ceil(log2 k) and b=ceil(log2 l) to the source and destination states. There is a fan-in-two AND/OR/NOT circuit with inputs consisting of the source code and one input bit, and b output bits, that computes the code of T(i,x) whenever the source code encodes i. Its gate count is O(k(a+b+1)).\nproof: For each i, form the source equality indicator e_i by ANDing the a literals for its code; when a=0, use the constant 1. For each pair (i,x) with x\u2208{0,1}, form h_{i,x}=e_i\u2227[input=x], using at most one additional gate per pair (or a wire when possible). For each output bit r, OR all h_{i,x} for which bit r of the code of T(i,x) is 1; an empty OR is the constant 0. There are 2k indicators, so the equality tests and pair indicators use O(k(a+1)) gates, and all b OR trees use O(kb) gates. On a valid source code exactly one e_i is 1, and exactly one of the two input tests is 1, so precisely the indicator for the actual pair (i,x) is 1. Each output OR therefore equals the corresponding bit of T(i,x). The total is O(k(a+b+1)).\nscope: All finite k,l>=1 and all binary transition tables, on valid source codes; no behavior is asserted for invalid source codes. This does not bound decoder cost or establish a fixed-S Pareto point for SC_{n,s}.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797098695.5583074,
+  "session": "pnp-desk/research/R6162",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof above. Independent finite transition-table check cm-166e07c5ede741ce agreed for N=1..6 and every target index; the proof itself covers all N>=2.",
+  "id": "S1226",
+  "proved_step": "statement: For every N>=2 and i in {1,...,N}, the language F_i={x in {0,1}^N : x_i=1} has a deterministic layered recognizer with one state bit, zero nonconstant gates in every transition, and a zero-gate final decoder. Initialize the bit to 0; at layer i set it to the arriving input bit; at every other layer copy the current bit. The decoder outputs the state bit.\nproof: Before layer i the state is 0. At layer i it becomes x_i. Each later transition preserves it, so after all N bits the state equals x_i, and the decoder accepts exactly when x_i=1. Each transition output is a primary-input projection or a state projection, so requires no counted gates; the decoder is also a state projection. Since N>=2, the state width S=1 satisfies S<N. Thus this restricted language has (S,G_max,D)=(1,0,0) under the stated gate-count convention.\nscope: Projection languages F_i only; layered deterministic recognizers with direct wires/constants free, fan-out free, and nonconstant gates counted. This does not establish a Pareto point for SC_{3,1} or SC_{n,s}.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797098779.838085,
+  "session": "pnp-desk/research/R6162",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof from the defining exact-one constraints; no minimum gate count is asserted.",
+  "id": "S1227",
+  "proved_step": "statement: For SC_{3,1} = {111}, a deterministic layered recognizer with one state bit recognizes the language using one AND gate per update: initialize q_0=1 and set q_{t+1}=q_t AND x_{t+1} for t=0,1,2; the final decoder accepts iff q_3=1. For SC_{3,2} = empty, a one-bit recognizer initialized to 0 and kept at 0 recognizes the language with zero update gates and a constant-reject decoder.\nproof: When s=1, the three singleton clauses require x_1=x_2=x_3=1, so the only accepted word is 111. By induction on t, q_t is the conjunction of the first t input bits, hence q_3=1 exactly on 111. This construction uses one AND gate at each update. When s=2, the pair clauses require x_1+x_2=x_1+x_3=x_2+x_3=1. The first two equations imply x_2=x_3; the third then gives 2x_2=1, impossible for Boolean x_2. Thus the language is empty; a constant-zero state and rejecting decoder recognize it. These are constructions and upper bounds, not minimum-cost claims.\nscope: The positive exact-one language SC_{3,s} over Boolean words, for s=1 and s=2, respectively, in a layered deterministic recognizer with one state bit; AND gates count as nonconstant update gates and constants/wires are free. Does not determine minimal G_max under other state/decoder conventions.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
