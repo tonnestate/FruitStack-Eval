@@ -12817,5 +12817,29 @@
   "proved_step": "statement: Let F be a subset of {0,1}^N and fix a cut t with 0 <= t <= N. Let L_t be the number of length-t prefixes p that have at least one extension in F, and let d_t=1 if L_t<2^t and d_t=0 otherwise. Any deterministic streaming representation that assigns distinct states to all live prefixes at cut t and assigns every dead prefix a state different from every live-prefix state must have at least L_t+d_t distinct states at that cut. Therefore its state width S_t satisfies S_t >= ceil(log2(L_t+d_t)) when L_t+d_t>0. Proof: By definition there are L_t live prefixes, each assigned a distinct state. If d_t=1, at least one dead prefix exists, and the required live/dead separation supplies a state distinct from all L_t live states, giving at least L_t+1 states. If d_t=0, all 2^t prefixes are live, and the L_t distinct live states alone give the bound. A register of S_t bits has at most 2^{S_t} states; hence 2^{S_t} >= L_t+d_t, yielding the logarithmic inequality when the right side is positive. If F is empty, L_t=d_t=0 and the cardinality bound is vacuous (the register may still have a fixed-width encoding). This is a per-cut capacity bound only; it asserts nothing about update-gate or decoder cost.\nscope: Finite-language full-search streaming model at one cut, with distinct states for live prefixes and live/dead separation; includes t=0 and F empty. Does not establish any Pareto optimality or gate lower bound.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797045324.0653474,
+  "session": "pnp-desk/research/R6074",
+  "model": "gpt-6-luna",
+  "id": "S1209",
+  "proved_step": "Let F be any finite subset of {0,1}^N. For each prefix p of length t<N define R_t(p)={z in {0,1}^{N-t}: pz in F}, and define D_b(R)={v: bv in R}. Then R_{t+1}(pb)=D_b(R_t(p)) for b in {0,1}. Proof: for every v of length N-t-1, v belongs to R_{t+1}(pb) iff pbv belongs to F iff p(bv) belongs to F iff bv belongs to R_t(p) iff v belongs to D_b(R_t(p)). Hence the update on residual-set states is well-defined and exact at every layer. Scope: arbitrary finite binary languages; this gives no encoding-size, decoder-size, or Boolean update-gate bound for Lemma M.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797045640.1664617,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1209: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The recorded Lean proof for `residual_update` was kernel accepted, but the host continued to reject the final response because it did not recognize an accepted checker result. I could not sub (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1797048031.5011036,
+  "session": "pnp-desk/research/R6079",
+  "model": "gpt-6-luna",
+  "id": "S1210",
+  "proved_step": "statement: For any deterministic transition map \u03b4:Q\u00d7{0,1}\u2192Q on a finite set Q of k\u22651 states, the next-state map for either fixed input bit has an exact one-hot implementation using k state bits and at most k fan-in-two OR gates, with constants and wiring free. Proof: Encode each state q by its unit vector e_q. For each destination r, output the OR of e_q over all source states q with \u03b4(q,b)=r; use constant zero for an empty preimage. An OR of j\u22651 inputs uses at most j\u22121 gates. The preimages partition Q, so the total is at most \u03a3_r max(|\u03b4\u207b\u00b9(r)|\u22121,0)\u2264k\u22121\u2264k. On every valid one-hot input, exactly the destination coordinate \u03b4(q,b) is set. Scope: valid one-hot states, one fixed input bit, fan-in-two OR gates, free constants and wiring. This gives a constructive update circuit but makes no claim about the Pareto frontier at fixed state width S or decoder cost.\nproof: As stated above.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
