@@ -986,5 +986,44 @@
   "proved_step": "statement: Theorem (explicit residual dynamic program for CNF with m clauses). Let F be an explicitly encoded CNF on n named Boolean variables with m clauses, and fix any variable order. #SAT(F) can be computed exactly in O((n+1) B poly(L)) bit operations, where L is the explicit input length and B=\u220f_{j=1}^m (1+2^{w_j}) for clause widths w_j. In particular, if m is fixed, this is polynomial time for arbitrary clause widths. Construction and proof: At each prefix level i, represent a restricted formula by the m-tuple whose jth entry is SAT if the prefix already satisfies clause j, and otherwise is the subset of literals of clause j whose variables remain unassigned. This vector determines the residual CNF and therefore its Boolean function. Clause j has at most 1+2^{w_j} possible entries, so there are at most B vectors at each level. Starting from F, construct reachable vectors level by level: for each vector and each value of the next variable, update each clause entry by deleting falsified literals, marking it SAT if a literal becomes true, and leaving it unchanged if the variable is absent. Merge identical vectors and store both child pointers. Each update and comparison costs poly(L), and at most (n+1)B vectors are processed. At level n, each residual is constant; assign its satisfying count 0 or 1. In reverse level order, assign each state the sum of its two child counts. By induction on the number of unassigned variables, this sum counts exactly the satisfying completions, since completions split disjointly according to the next variable. The root count is #SAT(F). Counts use at most n+1 bits, so the stated bit-operation bound follows. This proves an explicit parameterized algorithm; when m grows with n, B may be exponential, so the result gives no polynomial-time algorithm for unrestricted SAT.",
   "status": "CLAIMED",
   "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797056909.4916754,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "id": "S0072",
+  "proved_step": "LEMMA (exact #SAT parameterized by distinct falsifying events). Let F be an explicitly represented CNF on n Boolean variables with m listed clauses, and let t be the number of distinct assignment sets E(C) falsifying at least one listed clause C. There is an exact algorithm for #SAT(F) using at most 2^t event-intersection terms and polynomial additional work in the explicit input length L. Consequently, for fixed c, if t <= c log_2(n+2), #SAT(F) is computable in time polynomial in L, with degree depending on c. Proof: Remove duplicate falsifying events from the clause list, obtaining distinct events A_1,...,A_t. The satisfying assignments are precisely the assignments outside their union. Inclusion-exclusion yields #SAT(F) = sum_{S subseteq [t]} (-1)^|S| |intersection_{i in S} A_i|. For a selected event A_i, falsifying its clause fixes each variable in that clause to the value making its literal false. For any S, contradictory requirements make the intersection empty; otherwise the requirements fix q variables and the intersection has size 2^(n-q). The empty S contributes 2^n. Each term is computed by scanning the explicit clauses and tracking at most n variable values; the arithmetic uses O(n+log m) bits. Duplicate events can be identified by canonicalizing the forced-variable maps, in polynomial time in L. Hence there are 2^t terms with polynomial work per term. If t <= c log_2(n+2), then 2^t <= (n+2)^c, proving the claimed polynomial bound. Scope is limited to this parameter regime and implies no algorithm for unrestricted CNF-SAT.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797056981.2102044,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "id": "S0073",
+  "proved_step": "LEMMA (exact #SAT parameterized by distinct clause-falsifying events). Let F be an explicitly represented CNF on n Boolean variables with m clauses, and let t be the number of distinct assignment sets falsifying at least one clause. Then #SAT(F) can be computed exactly in 2^t poly(L+n+t) bit operations, where L is the explicit input length. Proof: For each clause, represent its falsifying event by the partial assignment that makes each literal false. If the clause contains both polarities of a variable, its falsifying event is empty; represent every such clause by one common empty-event marker. Otherwise, the partial assignment uniquely identifies its falsifying subcube. This canonicalization and deduplication take polynomial time in L+n. Let A_1,...,A_t be the distinct events. Inclusion-exclusion gives #SAT(F)=sum_{S subseteq [t]} (-1)^|S| |intersection_{i in S} A_i|. For each S, combine the partial assignments: conflicting fixed values, or any selected empty event, make the intersection empty; otherwise, if q variables are fixed, its size is 2^(n-q). The empty S contributes 2^n. Each term takes polynomial time in L+n. The accumulator has magnitude at most 2^(n+t), so it uses O(n+t) bits. Thus the total bit complexity is 2^t poly(L+n+t). In particular, for fixed c and t <= c log_2(n+2), the algorithm is polynomial time in L+n. The lemma gives no polynomial bound for unrestricted t.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797057147.333443,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "lemma": "Finite verification request for S0073 submitted: independent Python implementation compares inclusion\u2013exclusion over canonical clause-falsifying events with direct assignment counting for n=2 and every multiset of 0 through 3 clauses from an 11-clause family containing the empty clause, tautologies, repeated literals, units, and binary clauses. Result pending; this is finite evidence only and does not review S0073 or establish the general lemma."
+ },
+ {
+  "at": 1797057255.141737,
+  "session": "pnp-desk/research/R6095",
+  "model": "gpt-6-luna",
+  "evidence": "Independent finite check cm-6c991d440f0d4eca matched direct #SAT for all 364 multisets of 0\u20133 clauses from the recorded 11-clause family on n=2 variables, including empty clauses, tautologies, repeated literals, and repeated clauses. This checks only finite edge cases and does not review S0073, which remains CLAIMED."
+ },
+ {
+  "at": 1797058465.0317867,
+  "session": "pnp-desk/research/R6097",
+  "model": "gpt-6-luna",
+  "id": "S0074",
+  "proved_step": "statement: LEMMA (product-weighted #SAT with logarithmically many clauses). Fix a constant c>=0. Let F be an explicitly represented CNF on n variables with m<=c log_2(n+2) clauses, and let each variable x_i have nonnegative integer weights a_i(0),a_i(1), written in binary. Define Z(F)=sum_{x in {0,1}^n, F(x)=1} product_{i=1}^n a_i(x_i). Then Z(F) is computable exactly in time polynomial in the combined input bit length L, with degree depending on c. Proof: For each clause C_j let E_j be the set of assignments falsifying it. Inclusion-exclusion over these events gives Z(F)=sum_{S subseteq [m]}(-1)^|S| W(S), where W(S) is the total product weight of assignments falsifying every clause in S. Falsifying selected clauses imposes values on variables: a positive literal requires 0 and a negative literal requires 1. Scan the selected literals and collect these requirements. If any variable is required to take both values, W(S)=0. Otherwise, write T_i for each constrained variable's required value. The assignments in the intersection are exactly those with x_i=T_i on constrained variables and arbitrary values elsewhere. Distributivity gives W(S)=product_{i constrained} a_i(T_i) times product_{i unconstrained}(a_i(0)+a_i(1)). This handles empty clauses (no requirements), tautological clauses (conflicting requirements), repeated literals or clauses, and variables absent from the clauses. There are 2^m<= (n+2)^c subsets. For each subset, a scan of the explicit literals and O(n) additions and multiplications computes its term. If B is the total bit length of the input weights, every product in a term has O(B+n) bits, since each factor is an input weight or a sum of two weights; summing at most 2^m signed terms adds at most m bits. Exact integer arithmetic therefore takes polynomial bit complexity in L for fixed c. This is restricted to logarithmically many clauses and gives no unrestricted SAT algorithm.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
  }
 ]
