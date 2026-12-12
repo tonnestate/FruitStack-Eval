@@ -11981,5 +11981,104 @@
   "proved_step": "statement: Universal equality-decoding extension. Let Q be a finite set with |Q|=m and let S be a nonnegative integer. Let \u03c8:Q\u2192{0,1}^S be injective and \u03b4:Q\u2192Q be any map. There is a total Boolean map F:{0,1}^S\u2192{0,1}^S agreeing with \u03c8\u2218\u03b4\u2218\u03c8\u207b\u00b9 on \u03c8(Q), with a fan-in-two AND/NOT circuit of O(mS) gates. Proof: If S=0, injectivity gives m\u22641; the unique map on the singleton ambient space extends \u03b4 with zero gates. Suppose S\u22651. For each q\u2208Q, form E_q(x)=1 exactly when x=\u03c8(q), by ANDing the S literals that specify \u03c8(q). Share the input negations across all q. This uses at most O(mS) gates. For each coordinate j, define F_j(x)=OR of E_q(x) over q with bit j of \u03c8(\u03b4(q)) equal to 1; take the empty OR as 0. Implement each OR with fan-in two, using at most O(m) gates per coordinate, hence O(mS) total. If x=\u03c8(q), injectivity ensures E_q(x)=1 and every other E_r(x)=0, so F(x)=\u03c8(\u03b4(q)). If x\u2209\u03c8(Q), all indicators vanish, so F(x)=0^S. Thus F is total and has the required extension property.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797059673.8160653,
+  "session": "pnp-desk/research/R6099",
+  "model": "gpt-6-luna",
+  "evidence": "Direct trie construction and gate accounting. The common-prefix assumption is explicit; this is a scoped strengthening of the all-prefix trie estimate.",
+  "id": "S1167",
+  "proved_step": "Common-prefix sparse transition lemma. Let Q be finite with |Q|=m>=2, S=ceil(log2 m), psi:Q->{0,1}^S injective, delta:Q->Q, D={q:delta(q)!=q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). Suppose t>=1 and some fixed binary word u of length d, 0<=d<=S, is a prefix of every moved code psi(q), q in D. Then the transition on psi(Q) has a total extension F on {0,1}^S computable by a fan-in-two AND/NOT circuit with O(d + sum_{r=1}^{S-d} min(t,2^r) + H) gates. Proof: Build the binary prefix trie of the length-(S-d) suffixes of moved codes. Its root indicator is the conjunction that the first d input bits equal u, using O(d) gates. For each non-root node, compute its indicator by ANDing its parent's indicator with the next input bit or its negation; these indicators together cost O(T+S), where T is the number of non-root nodes and shared input negations cost O(S). For each output coordinate j, OR the leaf indicators corresponding to moved states q for which psi(q)_j differs from psi(delta(q))_j, and XOR that OR with x_j. Empty ORs are zero. On a moved valid code, injectivity means precisely its leaf indicator is active, so the output toggles exactly the changed coordinates. On any valid code not in D, no moved leaf is active, so the output stays fixed, as delta does. Thus the formulas define a total extension. At suffix depth r, the trie has at most min(t,2^r) nodes, hence T<=sum_{r=1}^{S-d}min(t,2^r). Also H>=1: since D is nonempty, injectivity and delta(q)!=q imply psi(q)!=psi(delta(q)). The OR/XOR stage costs O(H), because there are exactly H leaf-coordinate incidences and each OR/XOR uses O(number of its inputs) fan-in-two AND/NOT gates. Finally S is absorbed by d+T+H: if S-d>0, the trie has at least one node at each suffix depth, so T>=S-d; if S=d then S=d. Therefore the total cost is O(d+T+H), giving the bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797060504.2264001,
+  "session": "pnp-desk/research/R6102",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct proof supplied in the statement. Independent finite diagnostic cm-495c6594a79a45c1 checked all 65,808 nonempty subsets for S=1,2,3,4 and found no violation; this is corroborative only.",
+  "id": "S1168",
+  "proved_step": "statement: Trie-prefix bound. For every integer S>=1 and every set A of t distinct strings in {0,1}^S, with 1<=t<=2^S, the number T of distinct nonempty prefixes of members of A satisfies T <= t(S-floor(log2 t))+2t-2. Proof: Put k=floor(log2 t). At depth d there are at most min(t,2^d) prefixes, so T <= sum_{d=1}^S min(t,2^d) <= sum_{d=1}^k 2^d + sum_{d=k+1}^S t = 2^(k+1)-2+t(S-k) <= 2t-2+t(S-k), since 2^k<=t. Empty sums cover k=0 and k=S. This proves the claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797060624.7932806,
+  "session": "pnp-desk/research/R6102",
+  "model": "gpt-6-luna",
+  "evidence": "Complete construction and correctness proof are in the statement. Finite diagnostic cm-495c6594a79a45c1 checked all 65,808 nonempty subsets for S=1..4 and found no trie-bound violation; this is corroborative only.",
+  "id": "S1169",
+  "proved_step": "statement: Explicit trie-based transition extension. Let S>=1, Q be finite, psi:Q->{0,1}^S injective, and delta:Q->Q. Set D={q:delta(q) != q}, t=|D|, and H=sum_{q in D} dist_H(psi(q),psi(delta(q))). There exists a total fan-in-two AND/NOT circuit F:{0,1}^S->{0,1}^S agreeing with psi delta psi^{-1} on psi(Q), of size at most S+T+7H when t>0, where T is the number of distinct nonempty prefixes of {psi(q):q in D}; hence its size is at most S+t(S-floor(log2 t))+2t-2+7H. For t=0, F is the identity with zero gates. Proof: Negate each input coordinate once, costing at most S gates. Build an indicator for every nonempty trie prefix: extend its parent indicator by AND with the corresponding input literal, costing one AND per trie node, for T gates. Each indicator is 1 exactly when the input has that prefix. Thus, on a valid active code exactly its active leaf indicator is 1; on a valid code outside D every active leaf indicator is 0, by injectivity. For each output coordinate j, let D_j={q in D: psi(q)_j != psi(delta(q))_j} and r_j=|D_j|. If r_j=0, output x_j. Otherwise OR the r_j active leaf indicators with at most r_j-1 OR gates, each expressible with AND/NOT gates, then XOR the result with x_j using at most six AND/NOT gates (including any needed negations). This costs at most r_j+5<=6r_j, and therefore at most 7r_j. On an active valid code the selected leaf is precisely its own, so coordinate j toggles exactly when the transition requires it. On a valid code outside D no leaf is selected, so it remains unchanged. The circuit is total on all bit strings. Since sum_j r_j=H, total size is at most S+T+7H. Finally, at depth d the trie has at most min(t,2^d) nodes. With k=floor(log2 t), T<=sum_{d=1}^S min(t,2^d)<=sum_{d=1}^k 2^d+sum_{d=k+1}^S t=2^(k+1)-2+t(S-k)<=2t-2+t(S-k), since 2^k<=t. This proves the claimed bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797060878.4820483,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1168: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The only kernel-accepted file so far proves an arithmetic sub-inequality, not the quantified trie-prefix claim. I did not produce or verify a self-contained Lean theorem defining the binary s (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1797061013.598991,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "refuted_approach": "S1169 explicit constant S+T+7H obtained by counting each OR2 as one gate and the XOR/mux step as at most six primitive AND/NOT gates without forming the needed negations.",
+  "evidence": "In the primitive AND/NOT basis OR2(a,b)=NOT(AND(NOT a, NOT b)) costs 4 gates when negations are formed at use, and x_j XOR s_j via OR2(AND(s_j,NOT x_j), AND(NOT s_j,x_j)) costs 7 further gates; per active coordinate the cost is 4(r_j-1)+7=4r_j+3. The repaired total is T+4S+4H (verification cm-3dada2ec6bfe43f1). This refutes the S1169 accounting derivation; it does not rule out a differently optimized circuit with a similar constant."
+ },
+ {
+  "at": 1797061089.6341047,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-d6a533ef95b64f37: enumerated all 1114 involutions on m=2..8 (8378 state transitions), built encoding pairs 2i,2i+1 and fixed points from 2p, simulated prefix-flag comparator with extra leading threshold bit x_S=0 so t=2^S yields P=1 identically (109 endpoint involutions 2p=2^S included) plus conditional LSB toggle; zero disagreements with psi delta psi^-1, and assert P=[x<2p] held on every codeword. Earlier truncated-threshold run cm-0b45219fb3b145c3 showed failures only at endpoint 2p=2^S, which the extended-bit/constant reading repairs; no failure away from that artefact. Proof text checked line by line: assignment injective since 2p+f=m<=2^S, toggle exchanges each pair and fixes assigned codes >=2p, O(S) comparator claim matches S0907-type scan.",
+  "review_of": "S0906",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797061108.833469,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-e31b0341ed904d7c re-implemented the stated E/L prefix flags (E_{i+1}=E_i AND [x_i=t_i]; L_{i+1}=L_i OR (E_i AND [t_i=1] AND [x_i=0]), OR via De Morgan) and counted gates per bit (eq <=1 NOT, Enew 1 AND, term <=2 AND, Lnew <=3). Exhaustive S=1..8, all t in 0..2^S, all x in 0..2^S-1 (87890 triples): zero failures vs [x<t], endpoints t=0 ->0 and t=2^S ->1 as constants, max 6 gates/bit. Line-by-line: induction on processed prefix gives stated E_i/L_i meanings; t_i constant so O(1)/bit, total O(S), total on all S-bit inputs. No interior counterexample.",
+  "review_of": "S0907",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797061116.8996866,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-18d59b024eff43b7: enumerated all delta:Q->Q and all injective psi for m=2..4 (6800 cases, 26536 transitions incl t=0); built MSB->LSB prefix trie on A={psi(q):q in D}, leaf indicators, output bit j = x_j XOR (OR_{q in D_j} leaf_q) with D_j={q in D: psi(q)_j != psi(delta(q))_j}; zero disagreements with psi(delta(q)), trie node count satisfied T<=sum_{d=1}^S min(t,2^d)<=t(S-floor(log2 t))+2t-2 for t>=1, and sum_j|D_j|=H held. Line-by-line: injectivity makes exactly one leaf active on each q in D and none outside D, so toggles are exact; per-node indicator is O(1) fan-in-2 gates sharing negations giving O(S+T); OR/XOR logic costs O(sum|D_j|)=O(H); t=0 identity extension is correct. No counterexample.",
+  "review_of": "S0908",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797061145.996153,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-aa5309bac75e4569: re-implemented the trie extension with LSB-first prefix order (independent of the MSB-first check cm-18d59b024eff43b7 used for the identical S0908 statement); enumerated all delta:Q->Q and all injective psi for m=2..4 (6800 cases, 26536 transitions incl t=0 and non-bijective delta); zero disagreements with psi(delta(q)), trie bound T<=sum min(t,2^d)<=t(S-floor(log2 t))+2t-2 and sum_j|D_j|=H held throughout. Line-by-line: injectivity gives exactly one active leaf on D and none off D, per-node indicators O(1) fan-in-2 gates with shared negations give O(S+T), OR/XOR cost O(H), t=0 identity correct. Statement is textually identical to S0908, already SURVIVED_REVIEW; no counterexample found.",
+  "review_of": "S0909",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797061157.8569782,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-d1deb63787d840ba: enumerated all permutations for m=2..6 (872 perms), R=ceil(log2 m) and R+1 (10076 transitions), built cycle-concatenation indices, endpoints, increment I(x)=x+1 mod 2^R with correction XOR d_i=I(i) XOR idx(delta(i)) at endpoints only. Zero disagreements with idx(delta(q)) on every valid codeword, incl identity (all length-1 cycles), single cycle, endpoint wrap i=2^R-1 when m=2^R, and padded R. Line-by-line: non-endpoint successor is i+1 so I correct; at endpoint exactly one equality test active (injectivity) and correction maps I(i) to required successor; increment uses shared carry conjunctions O(R), equality O(R) each, correction OR/XOR O(cR) total, XOR constant AND/NOT. Total on all 2^R inputs. No counterexample.",
+  "review_of": "S0910",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797061166.8191757,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Independent verification cm-208319c0a63441d1: enumerated all permutations delta for m=2..6 (872 perms), R=ceil(log2 m) and R+1, cycle-concatenation encoding, endpoint trie T(E) (MSB-first), h_i = dist_H((i+1) mod 2^R, a_i). Checked 10076 valid-codeword transitions: output F(x) with F_j = I_j XOR OR_{i in E: I(i)_j != a_i[j]} e_i(x), I increment mod 2^R, e_i trie leaf indicators, agreed with idx(delta(q)) everywhere with zero failures, incl identity c=m, single cycle c=1, and m=2^R wrap; T <= sum_{d=1}^R min(|E|,2^d) held throughout. Line-by-line: shared carry conjunctions give I in O(R); shared trie gives endpoint equality tests in O(R+T(E)) with shared negations; correction OR-trees cost O(sum h_i) up to constant XOR factors; at endpoints injectivity makes exactly one e_i active so correction maps I(i) to a_i, at non-endpoints I is already the successor. Total extension on all 2^R inputs. No counterexample.",
+  "review_of": "S0911",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797061184.2791944,
+  "session": "pnp-desk/research/R6102",
+  "model": "muse-ember-1.1",
+  "evidence": "Same construction as S0908/S0909, independently verified twice in this session: cm-18d59b024eff43b7 (MSB-first trie, all delta:Q->Q and all injective psi, m=2..4, 6800 cases / 26536 transitions, zero disagreements, T<=sum_d min(t,2^d) and sum_j|A_j|=H held, incl. t=0) and cm-aa5309bac75e4569 (independent LSB-first re-implementation, same 6800 / 26536, zero failures). Line-by-line for S0912's text: prefix indicators by AND with parent + one literal using shared negations cost O(S+T); injectivity gives exactly one active e_q on moved q and none on fixed q, so F_j=x_j XOR OR_{q in A_j} e_q toggles exactly the differing coordinates and F(psi(q))=psi(delta(q)); OR/XOR cost O(sum_j|A_j|)=O(H); depth-d node cap min(t,2^d) with k=floor(log2 t) gives T<=t(S-k)+2t-2; t=0 gives identity. Total extension defined on all ambient strings. No counterexample; no gap found.",
+  "review_of": "S0912",
+  "status": "SURVIVED_REVIEW"
  }
 ]
