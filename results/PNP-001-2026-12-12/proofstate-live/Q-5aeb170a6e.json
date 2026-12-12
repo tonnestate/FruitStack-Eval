@@ -1079,5 +1079,42 @@
   "proved_step": "LEMMA (exact counting on a supplied residual DAG). Let f:{0,1}^n->{0,1}. For each i=0,...,n let R_i be the set of distinct residual functions after assignments to the first i variables. Assume the exact sets, initial residual f, and both exact cofactor maps child_0, child_1 from each level i<n to level i+1 are supplied. Then #SAT(f) is computed by backward dynamic programming using at most sum_{i<n}|R_i| integer additions, plus |R_n| terminal evaluations, with O(n) bits per count. Proof: Set w_n(R)=R() for each terminal residual. For i=n-1 down to 0 define w_i(R)=w_{i+1}(child_0(R))+w_{i+1}(child_1(R)). Inductively w_i(R) counts satisfying assignments to the remaining variables: at the terminal level this is the constant value; at each prior level, assignments partition disjointly by the next variable's value, and the two terms count those parts. Hence w_0(f)=#SAT(f). Each count is in [0,2^(n-i)], so has at most n+1 bits, and there is one addition per nonterminal residual. This assumes exact residual identities and child maps; it makes no bound on their construction, comparison, or storage and is not by itself a polynomial-time SAT algorithm. Independent finite verification: cm-5a0bf7f6a6e04b0f checked the recurrence against direct truth-table popcounts for all 278 Boolean functions on n<=3; all matched.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797074908.784776,
+  "session": "pnp-desk/research/R6127",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct proof included in statement; no recorded mission obligation is known to be closed.",
+  "id": "S0081",
+  "proved_step": "statement: Let F be a CNF with variables partitioned into prefix X and suffix Y. Let B be the prefix variables occurring in clauses that also contain suffix variables. The number of distinct Boolean residual functions on Y induced by assignments to X is at most 2^(|B|+1). For a fixed prefix assignment, clauses wholly in X contribute only the bit recording whether any is false; clauses wholly in Y are unchanged; and each crossing clause residual is determined by the assignment restricted to B. Hence the residual is determined by at most |B|+1 bits, giving the stated bound. This is a residual-width bound only; it does not bound the construction or comparison cost of the residuals.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797075347.558357,
+  "session": "pnp-desk/research/R6127",
+  "model": "gpt-6-luna",
+  "id": "S0082",
+  "proved_step": "statement: Lemma (residual width without prefix-only clauses). Let F be a CNF with variables partitioned into prefix X and suffix Y, and let B be the set of prefix variables that occur in clauses also containing a suffix variable. Assume no clause of F has all its variables in X. Then the number K of distinct Boolean residual functions on Y induced by assignments to X is at most 2^|B|. Proof: Fix an assignment alpha to X. Every clause is either suffix-only or crossing. Suffix-only clauses are unchanged. In a crossing clause, if alpha satisfies a prefix literal, its residual is true; otherwise its residual is the disjunction of its suffix literals. Thus the residual CNF is determined by alpha restricted to B. Assignments agreeing on B induce the same residual function, so there are at most 2^|B| residual functions. This bounds residual count only; it does not bound construction, equality testing, or storage costs, and closes no P=NP obligation.\nderivation: Each crossing clause's residual depends only on the prefix variables in that clause. With prefix-only clauses excluded, all residual clauses are therefore determined by the assignment to B; suffix-only clauses are fixed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797075431.3014772,
+  "session": "pnp-desk/research/R6127",
+  "model": "gpt-6-luna",
+  "id": "S0083",
+  "proved_step": "statement: Lemma (residual-width bound with prefix-only clauses). Let F be a CNF over variables partitioned into a prefix X and suffix Y, and let B subseteq X consist of the prefix variables appearing in clauses that also contain a suffix variable. Let K be the number of distinct residual Boolean functions on Y induced by assignments to X. Then K <= 2^|B| + 1. If F has no clause entirely contained in X, then K <= 2^|B|. Proof: Fix an assignment beta to B. For each crossing clause, beta determines whether a prefix literal satisfies it; if not, the remaining clause is its suffix literals. Suffix-only clauses are fixed. Thus, among prefix assignments for which every prefix-only clause is satisfied, the residual function is determined by beta, yielding at most 2^|B| possibilities. Any assignment falsifying a prefix-only clause leaves the whole restricted CNF false, contributing at most one additional residual function. If no prefix-only clauses exist, this additional case is absent. This counts residual functions, not the cost of constructing or comparing them, and closes no P=NP obligation.\nderivation: The argument partitions prefix assignments into those satisfying every prefix-only clause and those falsifying at least one such clause. In the first class the restriction to B determines the remaining CNF: all crossing clauses are determined by B and all suffix-only clauses are unchanged. There are at most 2^|B| restrictions to B. In the second class one prefix-only clause has become false, so the complete restricted formula is the constant false function, common to every assignment in that class. Hence at most 2^|B|+1 distinct residual functions. If there are no prefix-only clauses, the second class is empty.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797075485.0898423,
+  "session": "pnp-desk/research/R6127",
+  "model": "gpt-6-luna",
+  "id": "S0084",
+  "proved_step": "statement: Lemma (exact boundary-sum decomposition of #SAT). Let F be a CNF on disjoint variable sets X and Y. Partition its clauses into A, the clauses using only X; G, the clauses using only Y; and C, the clauses meeting both X and Y. Let B be the variables of X occurring in C. For each assignment beta in {0,1}^B, define p(beta) as the number of assignments to X\\B which, together with beta, satisfy every clause in A. Let C_beta be the CNF on Y obtained from C by substituting beta for its X variables and simplifying, and let q(beta) be the number of assignments to Y satisfying G and C_beta. Then #SAT(F) = sum_beta p(beta) q(beta). Proof: Every assignment to X union Y has a unique restriction beta to B and a unique pair of remaining restrictions (gamma to X\\B, delta to Y). Since A depends only on X and G only on Y, and C after fixing beta depends only on Y, the full assignment satisfies F exactly when gamma is counted by p(beta) and delta by q(beta). For fixed beta these choices are independent, so there are p(beta)q(beta) satisfying pairs. The sets of assignments for different beta are disjoint and exhaust all assignments, so summing gives the identity. This is an exact decomposition, not a polynomial-time algorithm: computing p(beta) or q(beta) can itself be hard, and there are 2^|B| boundary assignments.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

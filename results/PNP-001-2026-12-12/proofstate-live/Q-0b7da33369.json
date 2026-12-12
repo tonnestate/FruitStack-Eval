@@ -12180,5 +12180,56 @@
   "proved_step": "statement: PAIR-TAG ENCODING FOR EVERY FIXED-POINT-FREE INVOLUTION. Let Q be a set of size m=2p with p>=1, and let delta:Q->Q satisfy delta(delta(q))=q and delta(q)!=q for every q in Q. Put S=ceil(log2 m). There is an injective stationary encoding psi:Q->{0,1}^S and a total extension F:{0,1}^S->{0,1}^S of psi delta psi^{-1} on psi(Q) computed by exactly one NOT gate in the fan-in-two AND/NOT circuit model (with wires/free outputs). Proof: The orbits of delta are p disjoint two-element sets, since delta is an involution with no fixed points. Enumerate these pairs by i=0,...,p-1, and choose an orientation in each pair, denoting its elements q_{i,0},q_{i,1} so delta(q_{i,b})=q_{i,1-b}. Let k=ceil(log2 p), with k=0 when p=1. Since ceil(log2(2p))=k+1, S=k+1. Encode psi(q_{i,b}) as the concatenation of the k-bit binary representation of i and the bit b. These codes are distinct, so psi is injective. Define F(z_1,...,z_k,b)=(z_1,...,z_k,NOT b) on all S-bit strings. Its first k outputs are wires and its last output uses one NOT gate. For each q_{i,b}, F(psi(q_{i,b}))=(i,1-b)=psi(delta(q_{i,b})), as required. Thus the extension is total and uses one gate. This is a stationary recoding construction for this exact transition class; it gives no lower bound for general permutations or pairs of transitions.\nscope: All finite even state sets Q of size m>=2 and all fixed-point-free involutions delta:Q->Q; S=ceil(log2 m) bits; fan-in-two AND/NOT circuits with wires/free outputs. Gate count is exactly one for this constructed total extension.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797073360.4135497,
+  "session": "pnp-desk/research/R6123",
+  "model": "gpt-6-luna",
+  "id": "S1179",
+  "proved_step": "statement: PAIR-INDEX ENCODING FOR FIXED-POINT-FREE INVOLUTIONS. For every even m=2p and every fixed-point-free involution delta on a set Q of size m, there is an injective stationary encoding psi:Q->{0,1}^{ceil(log2 m)} such that psi(delta(q)) differs from psi(q) in exactly one coordinate for every q. The encoded transition extends to the full cube using one NOT gate and wires. Proof: Partition Q into the p unordered 2-cycles of delta and index them i=0,...,p-1. Encode the two members of cycle i by (bin(i),b), b in {0,1}. This is injective and uses ceil(log2 p)+1=ceil(log2(2p)) bits. The involution preserves i and flips b, so the transition is NOT on the last coordinate across the entire cube.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1797074767.8244956,
+  "session": "pnp-desk/research/R6126",
+  "model": "gpt-6-luna",
+  "id": "S1180",
+  "proved_step": "statement: MULTI-CUT PREFIX-TRIE BOUND. Let S>=1 and let E be a set of c>=1 distinct binary strings of length S. For cuts 0=r_0<r_1<...<r_k=S, let b_i be the number of distinct length-r_i prefixes occupied by E. If T(E) is the number of non-root nodes in the prefix trie of E, then T(E)<=sum_{i=1}^k (r_i-r_{i-1})b_i. Proof: Fix i and a depth d with r_{i-1}<d<=r_i. Every depth-d trie node is the prefix of at least one member of E, and therefore is the length-d ancestor of an occupied length-r_i prefix. Each occupied length-r_i prefix has exactly one length-d ancestor, so the number of trie nodes at depth d is at most b_i. Summing this bound over all depths 1,...,S, partitioned into the intervals (r_{i-1},r_i], proves the inequality. The bound is valid for every fixed choice of cuts; minimizing its right side over cut sequences is consequently also a valid upper bound. Scope: a trie cost bound for any finite endpoint set; it gives no lower bound or P-versus-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797075117.221945,
+  "session": "pnp-desk/research/R6126",
+  "model": "gpt-6-luna",
+  "id": "S1181",
+  "proved_step": "For integers S>=1, 1<=h<=S, and every nonempty set E of c distinct binary strings of length S, let b_r be the number of distinct length-r prefixes occupied by E. Then the non-root prefix-trie size satisfies T(E) <= h*sum_{j=1..floor(S/h)} b_{jh} + (S mod h)*c. Proof: Partition depths 1,...,S into full blocks ((j-1)h+1,...,jh) and a final remainder of S mod h depths. At any depth d in the jth full block, every trie node is the prefix of an element of E and hence is the length-d prefix of one of the b_{jh} occupied length-jh prefixes; truncation from length jh to d is a function, so there are at most b_{jh} nodes at depth d. Thus the block contributes at most h*b_{jh}. At each remainder depth there are at most c nodes, since each node extends at least one of the c leaves. Summing gives the inequality. The argument includes h=S (one block) and S mod h=0. This is a deterministic structural upper bound only; it does not establish an amortized transition lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "NONE",
+  "closes_valid": false
+ },
+ {
+  "at": 1797075571.539374,
+  "session": "pnp-desk/research/R6126",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof by blockwise injection from nodes to occupied prefixes. Exhaustive verification checked 525,333 endpoint-set/partition pairs through S=4 with no failure (cm-f51edcaa1fc94a45); finite check is corroborative, not the proof.",
+  "id": "S1182",
+  "proved_step": "statement: For integers S>=1, a set E of c>=1 distinct binary strings of length S, and cuts 0=r_0<r_1<...<r_k=S, let b_r be the number of distinct length-r prefixes occupied by E. The non-root prefix-trie size T(E) satisfies T(E) <= sum_{i=1}^k (r_i-r_{i-1}) b_{r_i}. Proof: For each depth d in (r_{i-1},r_i], every trie node at depth d extends the length-r_i prefix of some element of E. The map from such nodes to their length-r_i prefixes is injective, so there are at most b_{r_i} nodes at depth d. Summing over the r_i-r_{i-1} depths in each block and then over blocks proves the inequality. This is a trie-size upper bound only; it implies no transition-cost lower bound.\nscope: All finite sets of distinct S-bit strings and all partitions of depths 0..S.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797075640.847125,
+  "session": "pnp-desk/research/R6126",
+  "model": "gpt-6-luna",
+  "evidence": "Corrected cardinality argument: occupied length-r_i prefixes map surjectively by truncation onto depth-d trie nodes. Independent exhaustive check through S=4 found no failures in 525,333 set/partition pairs (cm-f51edcaa1fc94a45); finite check is corroborative.",
+  "id": "S1183",
+  "proved_step": "statement: Corrected multiscale prefix-trie bound. For S>=1, a nonempty set E of distinct S-bit strings, and cuts 0=r_0<r_1<...<r_k=S, let b_r be the number of distinct length-r prefixes occupied by E. Then T(E) <= sum_{i=1}^k (r_i-r_{i-1})b_{r_i}, where T(E) is the number of non-root trie nodes. Proof: Fix i and d with r_{i-1}<d<=r_i. Truncation from occupied length-r_i prefixes to their length-d prefixes is surjective onto the trie nodes at depth d: every such node is the prefix of some element of E, whose length-r_i prefix is occupied and truncates to that node. Hence the number of nodes at depth d is at most b_{r_i}. Summing over the r_i-r_{i-1} depths in each block and then over i gives the inequality. The earlier wording that invoked an injective map from nodes to extensions is replaced by this surjection argument. Scope: all finite E and all depth partitions; this bounds trie size only and implies no transition-cost lower bound.\nscope: All S>=1, all nonempty E subset {0,1}^S, and all partitions of depths 0..S.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
