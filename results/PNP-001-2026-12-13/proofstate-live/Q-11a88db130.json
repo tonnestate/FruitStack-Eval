@@ -1,0 +1,112 @@
+[
+ {
+  "at": 1795710921.584382,
+  "session": "pnp-desk/research/R4391",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "statement: Let X,Y be finite sets, \u03c6:X\u2192Y, and f:Y\u2192{0,1}. Then |{x\u2208X:f(\u03c6(x))=1}| = \u03a3_{y\u2208Y}|\u03c6\u207b\u00b9(y)|f(y). Thus bijective substitutions preserve the accepting count and fraction. If \u03c6(x)=Ax+b is an affine map F\u2082\u1d4f\u2192F\u2082\u1d4f of rank r, the substituted accepting count is 2^(k\u2212r)|{y\u2208im(\u03c6):f(y)=1}|.\nproof: Partition X into the disjoint fibers \u03c6\u207b\u00b9(y), for y\u2208Y. The accepting inputs are the disjoint union of \u03c6\u207b\u00b9(y) over those y for which f(y)=1, so their count is the sum of the fiber sizes shown. For a bijection every fiber has size one, and |X|=|Y|, giving preservation of both count and fraction. For \u03c6(x)=Ax+b with rank(A)=r, each y in the image has a nonempty fiber that is a coset of ker(A), hence has size 2^(k\u2212r); points outside the image have empty fibers. Substitution in the sum gives the affine-map formula.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795710966.4615753,
+  "session": "pnp-desk/research/R4391",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "statement: Let k>=1, let phi(x)=Ax+b be an affine bijection F_2^k -> F_2^k, and let f:{0,1}^k->{0,1} be computed by a fan-in-2 Boolean circuit of size s over {AND, OR, NOT}. Then f\u2218phi has the same number and fraction of accepting inputs as f, and has a circuit of size at most s+4k(k-1)+k. This bound applies to the specified affine substitution; it makes no claim about arbitrary bijections or a decrease in the W-C potential.\nproof: Since phi is a bijection, it permutes the 2^k inputs. Thus x\u21a6f(phi(x)) accepts exactly the preimages under phi of f's accepting inputs, so its accepting count and density equal f's. To implement phi, compute each coordinate (Ax+b)_i as the XOR of the variables whose coefficients in row i of A are 1, optionally complemented when b_i=1. A parity of t variables uses t-1 two-input XOR gates when t>=1; the empty parity is a constant. Implement each XOR with four gates over {AND, OR, NOT}, using (u OR v) AND NOT(u AND v). Across k output coordinates this uses at most 4k(k-1) gates; complementing coordinates costs at most k NOT gates. Feed these k outputs into the original circuit for f, adding its s gates. The total is at most s+4k(k-1)+k. Invertibility is used for density preservation; the circuit-size upper bound itself does not require it.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795711732.397538,
+  "session": "pnp-desk/research/R4397",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: Let k>=1, A in F_2^{k x k} have rank r, b in F_2^k, phi(x)=Ax+b, and f:F_2^k->{0,1}. Then |{x in F_2^k:f(phi(x))=1}| = 2^(k-r)|{y in b+im(A):f(y)=1}|. Proof: The image of phi is b+im(A). For each y in this image, phi^{-1}(y) is a coset of ker(A), hence has 2^(k-r) elements by rank-nullity; outside the image the fiber is empty. Partition the accepting x by y=phi(x) and sum the fiber sizes over accepting y to obtain the identity.\nproof: The image of phi is b+im(A). For each y in this image, phi^{-1}(y) is a coset of ker(A), hence has 2^(k-r) elements by rank-nullity; outside the image the fiber is empty. Partition the accepting x by y=phi(x) and sum the fiber sizes over accepting y to obtain the identity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795711766.8367517,
+  "session": "pnp-desk/research/R4397",
+  "model": "gpt-6-luna",
+  "gap": "The exact affine fiber-counting identity is recorded as S0003, but no proved statement yet connects affine reparameterisation to a decrease of the W-C potential or gate elimination. The required Closure-C source materials and prior iterations have not been recovered in this session. Continue by establishing a strictly scoped constructive statement about parameter substitutions, with shared-gate and fan-out effects explicit; do not infer a general elimination bound from affine density preservation.",
+  "gap_id": "G0001"
+ },
+ {
+  "at": 1795893532.3143032,
+  "session": "pnp-desk/research/R4891",
+  "model": "gpt-6-luna",
+  "gap": "G0001",
+  "refuted_approach": "Do not infer a decrease of the Mishra-Santhanam W potential from affine fiber counting or arbitrary circuit gate elimination: this lemma applies only to affine-form XOR gates satisfying w\u1d40U=0, and does not bound changes in q or I.",
+  "evidence": "Direct substitution characterizes when an affine-form gate collapses under an affine-subspace parameter substitution; topological constant propagation handles arbitrary fan-out. This only shrinks the gap to finding applicable gates and relating removals to W.",
+  "gap_note_on": [
+   "G0001"
+  ],
+  "id": "S0004",
+  "proved_step": "statement: Let C be a fan-in-2 circuit over {AND, OR, NOT, XOR} whose designated gate g computes an affine Boolean form g(x)=c+\u27e8w,x\u27e9 over F\u2082. Let H={a+Uz:z\u2208F\u2082\u1d48} be an affine input subspace, with U\u2208F\u2082^{k\u00d7d}. Then g is constant on H iff w\u1d40U=0; its value there is c+\u27e8w,a\u27e9. Replacing g by that constant and simplifying all gates reachable from g preserves C's function on H and yields a circuit with at least one fewer gate, regardless of fan-out.\nproof: For x=a+Uz, g(x)=c+\u27e8w,a+Uz\u27e9=c+\u27e8w,a\u27e9+\u27e8w\u1d40U,z\u27e9 over F\u2082. This is independent of z exactly when w\u1d40U=0, and then equals c+\u27e8w,a\u27e9. Evaluate each successor of g in topological order using the substituted constant and its other predecessor values. This constructs a circuit computing the same output on every x\u2208H. Delete g and any successor gates that become constant; retain every other gate and its original fan-out connections. Since g is removed and no new gates are added, size decreases by at least one. The argument does not imply such a g exists for a given H, and gives no bound on W=s+4q+6I.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795893818.3012164,
+  "session": "pnp-desk/research/R4891",
+  "model": "gpt-6-luna",
+  "gap": "G0001",
+  "refuted_approach": "Do not infer that the kernel restriction preserves the original promise or decreases W=s+4q+6I. The lemma only characterizes the largest affine subspace freezing the specified affine gates; those broader effects remain open.",
+  "evidence": "Direct evaluation of each affine form on a+v shows that simultaneous constancy is equivalent to every direction vector lying in ker(W); rank\u2013nullity gives the exact maximal dimension. This narrows the gate-freezing part of G0001 for a fixed family of affine gates, but does not control the other gates, promise, or potential terms.",
+  "gap_note_on": [
+   "G0001"
+  ],
+  "id": "S0005",
+  "proved_step": "statement: Let W be an r\u00d7k matrix over F\u2082 whose rows w\u2081,\u2026,w\u1d63 specify affine Boolean gates g\u1d62(x)=c\u1d62+\u27e8w\u1d62,x\u27e9. For any a\u2208F\u2082\u1d4f, the largest affine subspace H containing a on which every g\u1d62 is constant is H=a+ker(W), and its dimension is k\u2212rank(W). On H, gate g\u1d62 has constant value c\u1d62+\u27e8w\u1d62,a\u27e9. This conclusion concerns only the specified affine gates and does not assert promise preservation or a decrease in W=s+4q+6I.\nproof: Write an affine subspace containing a as H=a+V, where V is a linear subspace of F\u2082\u1d4f. For each i and v\u2208V, g\u1d62(a+v)=c\u1d62+\u27e8w\u1d62,a\u27e9+\u27e8w\u1d62,v\u27e9. Thus every g\u1d62 is constant on H exactly when \u27e8w\u1d62,v\u27e9=0 for every i and every v\u2208V, equivalently V\u2286ker(W). Therefore ker(W) is the unique largest possible direction space, and H=a+ker(W) attains it. Rank\u2013nullity gives dim(H)=dim ker(W)=k\u2212rank(W). Substitution of v=0 gives the stated constant values.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795913772.486109,
+  "session": "pnp-desk/research/R4929",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "statement: Let W be an r\u00d7k matrix over F\u2082 of rank \u03c1, and let g_i(x)=c_i+\u27e8w_i,x\u27e9 be the corresponding affine Boolean forms. Let U\u2208F\u2082^{k\u00d7d} have rank \u03b4 and fix a\u2208F\u2082^k. Among affine restrictions x=a+Uz obtained by further restricting z to an affine subspace z\u2080+T\u2286F\u2082^d, all g_i are constant exactly when T\u2286ker(WU). Hence the largest such parameter subspace has dimension d\u2212rank(WU); its image in x-space has dimension rank(U|ker(WU)). In particular, if im(U)\u2229ker(W)={0}, then rank(WU)=\u03b4 and freezing the forms removes all \u03b4 available input directions.\nproof: For each i and z=z\u2080+t with t\u2208T, g_i(a+U(z\u2080+t))=c_i+\u27e8w_i,a+Uz\u2080\u27e9+\u27e8w_i,Ut\u27e9. This is independent of t for every i exactly when WUt=0 for every t\u2208T, equivalently T\u2286ker(WU). Thus ker(WU) is the unique largest direction space, of dimension d\u2212rank(WU) by rank\u2013nullity. The image of this space under U has dimension dim ker(WU)\u2212dim(ker(U)\u2229ker(WU)); since ker(U)\u2286ker(WU), this equals dim ker(WU)\u2212(d\u2212\u03b4)=\u03b4\u2212rank(WU), which is rank(U|ker(WU)). If im(U)\u2229ker(W)={0}, then the restriction W|im(U) is injective, so rank(WU)=rank(U)=\u03b4.\ngap: This narrows the affine gate-freezing part of G0001 for restrictions parameterized by U. It does not establish preservation of the original promise, eliminate non-affine gates, or prove any decrease in W=s+4q+6I for the full circuit.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1795924400.0158696,
+  "session": "pnp-desk/research/R4947",
+  "model": "gpt-6-luna",
+  "refuted_approach": "Do not infer global potential decrease from this restriction: it removes r input dimensions, may alter promise densities, and says nothing about non-affine gates or the encoding cost of the remaining coordinates.",
+  "evidence": "The proof directly establishes simultaneous constancy and DAG substitution for the stated affine-gate subclass. A finite exhaustive check was requested for matrices of dimensions at most 3, all basepoints, and affine constants; its result should be treated only as a sanity check, not as the proof. This shrinks the gate-freezing part of G0001 but does not prove promise preservation or quantitative potential decrease.",
+  "id": "S0007",
+  "proved_step": "statement: Affine-gate freezing lemma (restricted circuit model). Let C be a finite fan-in-2 circuit on inputs x in F_2^k, and let q designated gate nodes compute affine forms g_i(x)=c_i+<w_i,x> over F_2. Let W have rows w_i and rank r. For any a in F_2^k, on H=a+ker(W), all q designated gates are constant. Replacing those nodes by their constants yields a circuit computing C restricted to H with at least q fewer gates, regardless of fan-out. A basis parameterization of H has k-r free bits. This lemma makes no claim about an external promise or a W-potential.\nproof: For each v in ker(W), every row w_i satisfies <w_i,v>=0. Thus g_i(a+v)=c_i+<w_i,a> for every i, so each designated node has a fixed constant value on H. Substitute these q constants simultaneously into the circuit DAG. In topological order, keep every other gate and its operation, using the substituted constants on outgoing wires. The resulting circuit agrees with C at every input in H. No gates are added and the q distinct designated nodes are removed, so the size decreases by at least q. By rank-nullity, dim ker(W)=k-r, giving a parameterization with k-r free bits. Fan-out does not obstruct substitution because each outgoing wire carries the same fixed value.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1795924516.9629152,
+  "session": "pnp-desk/research/R4947",
+  "model": "gpt-6-luna",
+  "id": "S0008",
+  "proved_step": "statement: Affine freezing with charged reparameterization. Let C be a fan-in-2 Boolean circuit of size s on k input bits, and let q distinct designated nodes compute affine forms g_i(x)=c_i+<w_i,x> over F_2. Let W have rank r, d=k-r, and H=a+ker(W). Fix any basis matrix B in F_2^{k x d} for ker(W). There is a fan-in-2 circuit C_H on d input bits that computes C(a+Bz) for every z in F_2^d and has size at most s-q+kd. Here NOT and XOR are gates of fan-in at most two counted as one; wires and constants are free. The bound concerns the restricted function only and implies no promise preservation.\nproof: The affine freezing lemma gives that each designated node g_i is constant on H, so substitute its value and delete all q distinct nodes. This leaves at most s-q gates. Under x=a+Bz, each original input x_j is the affine form a_j + sum_{t:B_{jt}=1} z_t. Build each form using at most d gates: at most d-1 XOR gates to combine multiple variables, plus at most one NOT for a constant 1 (or fewer when the form is a single variable or constant). For d=0 every coordinate is constant and costs zero. Feed these k forms into the remaining DAG. Its output is C(a+Bz) by substitution, and size is at most s-q+kd. This proof does not establish that H intersects or preserves any external promise, nor that a potential involving promise densities decreases.\nevidence: Constructive symbolic gate accounting extending S0007; no finite table is used as proof. The independent finite accounting experiment cm-8c55d152fc0946ed covered 7,848 small parameter cases and matched the predicted bound, but did not test promise preservation.\nrefuted_approach: Do not claim a W-potential decrease from gate savings alone: reparameterization costs up to kd gates, and restriction can change promise densities. This lemma only resolves the syntactic re-encoding charge for one affine restriction.\nbarrier_labels: {'relativizing': 'diagnostic only: Boolean circuit substitution; no oracle separation or nonrelativizing ingredient claimed', 'natural': 'diagnostic only: no truth-table property or largeness/usefulness argument involved', 'algebrizing': 'diagnostic only: F_2 linear algebra chooses coordinates, but no algebraic-oracle extension or lower-bound argument claimed', 'localizing': 'diagnostic only: no locality or proof-complexity method claimed', 'circumvention_tests': 'Not assessed pending the required cross-field specification'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1795924715.9390545,
+  "session": "pnp-desk/research/R4947",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: Let P\u2286F\u2082^k have density \u03b4, and let W\u2208F\u2082^{r\u00d7k} have rank r. Some coset H=a+ker(W) satisfies |P\u2229H|/|H|\u2265\u03b4. If q distinct circuit nodes compute affine forms whose coefficient rows are rows of W, all q nodes are constant on H. For a size-s circuit with fan-in-two XOR and NOT at unit cost, the restricted function on d=k\u2212r variables has a circuit of size at most s\u2212q+kd.\nproof: The 2^r cosets of ker(W) partition F\u2082^k into equal sets of size 2^{k\u2212r}. Their relative P-densities average to |P|/2^k=\u03b4, so one coset H has density at least \u03b4. Write H=a+ker(W) and choose a basis matrix B for ker(W). For each designated affine form with coefficient row w, wv=0 for every v\u2208ker(W), so its value on H is constant. Substitute these q constants and delete the q distinct nodes, leaving at most s\u2212q gates. Parameterize H by x=a+Bz. Each old input coordinate is an affine form in d variables and can be implemented with at most d fan-in-two XOR/NOT gates (zero gates if d=0). Thus the reparameterized circuit has at most s\u2212q+kd gates and computes the restriction exactly.\nevidence: Exact equal-coset averaging, the kernel identity, and explicit circuit gate accounting.\nrefuted_approach: This does not show s\u2212q+kd<s or a decrease of the full potential; density preservation is relative, not an absolute-count guarantee.\nbarrier_labels: {'relativizing': 'No lower-bound ingredient; finite averaging and substitution only.', 'natural': 'No natural-property argument.', 'algebrizing': 'F\u2082 linear algebra is used only for coordinates; no algebrizing lower bound.', 'localizing': 'No locality-based lower-bound argument.', 'circumvention_tests': 'Reversible computing: erasure is uncharged. Strassen: arithmetic cancellation is irrelevant. Barrington: no width lower bound. Catalytic space: not modeled. Mass production: sharing may reduce the upper bound.'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ }
+]

@@ -1,0 +1,136 @@
+[
+ {
+  "at": 1795737046.3238144,
+  "session": "pnp-desk/research/R4537",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "statement: Unique-witness selector lemma. Let R be a relation on inputs x and b-bit strings w, and suppose the prefix-extension predicate E(x,p) = 1 iff there exists w in {0,1}^b extending p with R(x,w) holds is decidable by a deterministic algorithm in time T. If for a given x there is exactly one w with R(x,w), that witness can be found using at most b calls to E and O(b) additional work. At prefix p, query E(x,p0); append 0 if the answer is 1, and otherwise append 1. Proof: initially the empty prefix has an extension by existence. Inductively, the maintained prefix p has an extension w*. If E(x,p0)=1, choosing p0 retains an extension. Otherwise no extension starts with 0, so w* starts with 1 and p1 retains it. After b steps the prefix has length b, so its only extension is itself and R(x,p) holds. Uniqueness identifies it as the unique witness. Thus uniqueness removes any need to choose among multiple completed witnesses, but does not provide an algorithm for E; a resource improvement still requires a bound for prefix extendibility.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795737113.2848098,
+  "session": "pnp-desk/research/R4537",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "statement: Lexicographic selector lemma. Let R(x,w) be any relation with witnesses w in {0,1}^b, and suppose at least one witness exists for a fixed x. Define E(x,p)=1 exactly when some R-witness extends prefix p. The lexicographically least R-witness can be found using at most b queries to E and O(b) additional bit operations. Start with the empty prefix p. At each position query E(x,p0); append 0 if it is 1, and append 1 otherwise. Proof: Inductively, p has at least one witness extension. If E(x,p0)=1, every witness extending p0 precedes every witness extending p1, so the least witness extending p also extends p0. If E(x,p0)=0, all witness extensions of p extend p1, so the least one does too. Thus after each query p remains a prefix of the lexicographically least witness. After b queries p has length b and equals that witness. Consequently, if E is decidable in time T per query, canonical witness search takes at most bT+O(b) time, excluding the cost of supplying x and any cost not included in E. This gives a precise search-to-extension reduction but alone gives no bound on E for canonical Search-MCSP witnesses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795890463.3642826,
+  "session": "pnp-desk/research/R4885",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "Resource accounting for canonical decoding. Let R(x,w) be a relation with witness strings w of length b, and let E(x,p) decide whether some R-witness extends prefix p. Suppose each E-query on the fixed input x takes at most T steps, including all costs charged to that query, and each prefix update takes at most c steps. A procedure that constructs a witness by making one E-query per bit and then outputs the resulting b-bit string uses at most b(T+c)+O(b) steps, in addition to any input preparation not included in T. In particular, if this procedure is part of a streaming algorithm whose per-symbol update budget is U, the decoding can be charged to that budget only if the decoding work is actually performed during those updates and its charged work per symbol is at most U; a total-time bound b(T+c)+O(b) by itself gives no per-symbol update-time bound. Proof: There are exactly b query rounds. Each costs at most T for the query and c for processing its answer and updating the prefix, so the rounds cost at most b(T+c). Writing the b output bits and fixed loop overhead costs O(b). The streaming conclusion follows from the definition of a worst-case per-symbol update bound: total work over b rounds does not imply that any individual round respects U unless the work is scheduled and bounded per round. Thus uniqueness or canonicality alone supplies no update-time saving; the extension-query implementation and its schedule must be accounted for separately.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795890562.3794599,
+  "session": "pnp-desk/research/R4885",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "Decoder scheduling lemma (unit-work jobs). Let J be a finite set of jobs, each requiring one indivisible unit of work and having an integer release slot r_j and deadline d_j, where 0 <= r_j <= d_j < H. A schedule assigns each job to a distinct slot t_j in [r_j,d_j]. Such a schedule exists iff for every integer interval [a,b] subseteq {0,...,H-1}, the number of jobs with r_j >= a and d_j <= b is at most b-a+1. Proof: Necessity follows because every such job must be assigned a slot in [a,b]. For sufficiency, form a bipartite graph from jobs to eligible slots. By Hall's theorem, a matching covering all jobs exists iff every subset X of jobs has at least |X| neighbors. Suppose the interval condition holds. For any X, let N(X) be its eligible slots, a union of disjoint maximal integer intervals I_1,...,I_k. Every job in X has its entire eligible window contained in one I_i: its window is an interval and is contained in N(X). Assign each job to that component. For each I_i=[a_i,b_i], the interval condition bounds the number of jobs assigned to it by |I_i|. Summing gives |X| <= sum_i |I_i| = |N(X)|. Hall's condition follows, proving a matching and hence a feasible schedule. Scope: discrete, unit, nonpreemptive jobs with release times and deadlines. Decoder computations of unequal lengths require splitting into unit tasks with precedence constraints; this lemma alone does not certify such schedules or bound prefix-extension query cost.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795899357.6418002,
+  "session": "pnp-desk/research/R4903",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "statement: Preemptive integer-work scheduling criterion. Let H be a positive integer and let J be a finite set of independent jobs. Job j has integer processing requirement p_j >= 0 and an integer release slot r_j and deadline d_j with 0 <= r_j <= d_j < H. A schedule assigns each job's work, in integer unit pieces, to eligible slots, with at most one unit of work per slot; pieces of a job may occupy any subset of its eligible slots. A feasible schedule exists if and only if for every interval [a,b] contained in {0,...,H-1}, sum_{j:r_j>=a and d_j<=b} p_j <= b-a+1. Necessity: every job in the sum can be processed only in [a,b], whose capacity is b-a+1. Sufficiency: form a bipartite graph with p_j distinct unit tasks for each job j and H slot vertices; connect each task of j to every slot in [r_j,d_j]. A matching covering all tasks is exactly a feasible schedule. For any task subset X, its neighbor set N(X) is a union of disjoint maximal intervals I_1,...,I_k. Each task in X has its full eligible window contained in N(X), since its window is a subset of the neighbors of that task; being an interval, that window lies in one component I_i. Assign tasks to that component. For I_i=[a_i,b_i], the jobs whose windows are contained in I_i satisfy r_j>=a_i and d_j<=b_i. The assumed interval inequality therefore bounds the number of tasks assigned to I_i by |I_i|. Summing over components yields |X|<=sum_i |I_i|=|N(X)|. Hall's theorem gives a matching covering all tasks. This proof uses independence and preemption into integer unit pieces; it does not cover precedence-constrained decoder computations or bound prefix-extension query work.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795912033.330743,
+  "session": "pnp-desk/research/R4925",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "Precedence counterexample to the independent-job interval criterion. In horizon H=3, let A have release 1 and deadline 2, let B have release 0 and deadline 1, and require A before B. The independent-job interval-demand inequalities hold: for [0,1] only B is forced wholly inside; for [1,2] only A; for [0,2] there are two jobs and three slots; singleton intervals contain at most one. Yet no precedence-feasible schedule exists. If A is at slot 1 then B must be later but its window ends at 1; if A is at slot 2 then B must be earlier but its window ends at 1, also impossible. Thus interval demand alone is insufficient once precedence constraints are added. This repairs the modeling gap by supplying an exact obstruction, while leaving open what precedence-aware condition bounds canonical decoder update work.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795912164.888195,
+  "session": "pnp-desk/research/R4925",
+  "model": "gpt-6-luna",
+  "id": "S0007",
+  "proved_step": "Chain scheduling by earliest feasible placement. Let k be a positive integer. For i=1,...,k, let unit job J_i have integer release r_i and deadline d_i with r_i<=d_i, and impose precedence J_1 before J_2 before ... before J_k. Define t_1=r_1 and t_i=max(r_i,t_{i-1}+1) for i>=2. A feasible schedule exists if and only if t_i<=d_i for every i. Proof: The schedule assigning J_i to t_i is feasible when all inequalities hold, by the recurrence and deadline check. Conversely, for any feasible schedule with times u_i, u_1>=r_1=t_1. If u_{i-1}>=t_{i-1}, precedence and integrality give u_i>=u_{i-1}+1>=t_{i-1}+1; release gives u_i>=r_i; hence u_i>=max(r_i,t_{i-1}+1)=t_i. Thus t_i<=u_i<=d_i for every i. The test and schedule take O(k) arithmetic operations. Scope is a single chain of unit jobs, not branching precedence DAGs or canonical decoder update-time bounds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795912258.9771702,
+  "session": "pnp-desk/research/R4925",
+  "model": "gpt-6-luna",
+  "id": "S0008",
+  "proved_step": "Chain scheduling by earliest feasible placement. Let k be a positive integer. For each i=1,...,k, let unit job J_i have integer release r_i and deadline d_i with r_i<=d_i, and impose J_1 before J_2 before ... before J_k. Define t_1=r_1 and t_i=max(r_i,t_{i-1}+1) for i>=2. A feasible schedule exists if and only if t_i<=d_i for every i. Proof: The schedule assigning J_i to t_i is feasible when all inequalities hold, by the recurrence and deadline check. Conversely, for any feasible schedule with times u_i, u_1>=r_1=t_1. If u_{i-1}>=t_{i-1}, precedence and integrality give u_i>=u_{i-1}+1>=t_{i-1}+1; release gives u_i>=r_i; hence u_i>=max(r_i,t_{i-1}+1)=t_i. Thus t_i<=u_i<=d_i for every i. The test and schedule take O(k) arithmetic operations. Scope is a single chain of unit jobs, not branching precedence DAGs or canonical decoder update-time bounds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "No prior independently recorded gap id supplied; this is a new constructive chain-only lemma that sharpens the scheduling model and leaves branching precedence/update scheduling open.",
+  "closes_valid": false
+ },
+ {
+  "at": 1795921358.5540187,
+  "session": "pnp-desk/research/R4941",
+  "model": "gpt-6-luna",
+  "id": "S0009",
+  "proved_step": "statement: Minimum hitting-set canonical selector lemma. For every finite hypergraph H=(V,E) with |V|=n and minimum hitting-set size k, let F(p) hold iff some size-k hitting set has incidence string extending p. Starting from the empty prefix, querying F(p0) and appending 0 when true, 1 otherwise, yields the lexicographically least minimum hitting set after n queries.\nproof: Initially the empty prefix extends to a size-k hitting set by definition of k. Assume the current prefix p has such an extension. If F(p0) holds, choosing p0 preserves the invariant and is lexicographically preferable to any extension through p1. If F(p0) fails, every size-k hitting-set extension of p must extend p1, so choosing p1 preserves the invariant. After n steps the prefix specifies a size-k hitting set; at each position the algorithm chose the lexicographically smallest branch admitting such an extension, so the result is lexicographically least among minimum hitting sets. This is a selector using n calls to F; it asserts no complexity bound for computing F.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795921561.1754327,
+  "session": "pnp-desk/research/R4941",
+  "model": "gpt-6-luna",
+  "id": "S0010",
+  "proved_step": "statement: Unique witnesses do not make prefix extension easy. For every language L subseteq {0,1}*, define the witness relation R_L(x,w) on one-bit witnesses by R_L(x,1) iff x is in L and R_L(x,0) iff x is not in L. For every input x this relation has exactly one witness. Its prefix-extension predicate E_L(x,epsilon) is always 1, while E_L(x,0)=1 iff x is not in L. Therefore, if E_L(x,0) were computable in polynomial time for all x, then L would be decidable in polynomial time by negating that answer. Proof: The two possible witnesses are the one-bit strings 0 and 1. By definition exactly one satisfies R_L, so uniqueness holds. The empty prefix extends to that witness. The prefix 0 extends to an R_L witness exactly when R_L(x,0), which by definition holds exactly when x is not in L. A polynomial-time algorithm for this extension query, followed by negating its output, decides L in polynomial time. This is a uniform construction for each fixed L; it establishes that uniqueness alone supplies no general complexity bound for prefix extension. It makes no claim that the particular canonical-witness relation in W-FG is hard, and does not establish a streaming lower bound.\nevidence: Direct proof from the defined relation; no earlier claimed selector lemma is used. The implication is exact for every language L.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-aea782b366: the open question whether uniqueness/canonicalization alone makes an existing state/update bound apply",
+  "closes_valid": true
+ },
+ {
+  "at": 1795977758.8053262,
+  "session": "pnp-desk/research/R5021",
+  "model": "gpt-6-luna",
+  "id": "S0011",
+  "proved_step": "statement: Oracle query lower bound for singleton witness search. For every b >= 1, let the input be promised to be an unknown singleton set R={w*} subseteq {0,1}^b. A deterministic algorithm whose only access to R is membership queries 'is w in R?' and which must output w* on every promised input requires at least 2^b-1 queries in the worst case. Proof: Answer 'no' to each query. If the algorithm stops before 2^b-1 distinct strings have been queried, at least two strings u,v remain unqueried; the promised inputs R={u} and R={v} produce the same all-negative transcript, so the algorithm has the same output on both and is wrong on at least one. Thus it cannot stop earlier in the worst case. This bound is attained by querying any 2^b-1 strings and returning the unique positive answer, or the sole unqueried string if all answers are negative. Hence the exact deterministic worst-case query complexity is 2^b-1. The result shows that uniqueness alone gives no efficient membership-oracle search; the prefix-extension oracle used by the selector lemma is a stronger interface.\nproof: For the lower bound, answer no to every query. If an algorithm stops with two unqueried strings u and v, both singleton inputs {u} and {v} are consistent with the transcript, so its output cannot be correct on both. It must therefore query at least 2^b-1 distinct strings in the worst case. For the upper bound, query any 2^b-1 distinct strings; return the unique positive answer if one occurs, and otherwise return the sole unqueried string. This succeeds on every promised singleton input.\nevidence: Transcript indistinguishability argument. The separate b=3 experiment cm-f4e82a3bde8d4df2 checked prefix-extension decoding, not membership-query complexity.\nscope: Deterministic query complexity for an unknown singleton subset of {0,1}^b with membership-oracle access only. It gives no lower bound for explicit relations or streaming update time.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795977861.6405957,
+  "session": "pnp-desk/research/R5021",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "statement: Cost-sensitive prefix decoding. Let R(x,w) be a relation with witnesses w in {0,1}^b, and let E(x,p) decide whether some witness extends p. Suppose a deterministic decoder makes the standard b prefix queries, with query i costing at most T_i steps on every execution, and spends at most c steps per bit to update its prefix. Then it outputs a witness in at most sum_{i=1}^b(T_i+c)+O(b) steps. If the decoder is required to emit bit i within one streaming update after query i becomes available, and that update permits at most U steps of decoder work, then necessarily T_i+c<=U for every i whose query work is performed in that update. Proof: There are exactly b query rounds; charge query i its worst-case T_i and its prefix update at most c, and charge output and loop overhead O(b), giving the total bound. Under the stated one-update emission rule, query i and its associated update must fit in that update's work budget; if T_i+c>U, that round exceeds the budget. Scope: this is a resource-accounting lemma for sequential prefix decoders under the explicitly stated query-cost and emission-schedule assumptions. It does not bound T_i for canonical Search-MCSP or show that its query work is performed during streaming updates.\nproof: For each i, the decoder performs one E query and one prefix update. Summing their stated worst-case costs over i=1,...,b gives at most sum_i(T_i+c). Writing b output bits and executing the fixed loop overhead costs O(b), proving the total bound. In the one-update emission model, query i's work and its associated prefix update must be completed in the single update preceding emission of bit i. If T_i+c>U, that update necessarily exceeds its budget U. This proves the necessary per-query condition. The assumptions do not assert that canonical prefix queries have bounded T_i or that the W-FG streaming system uses this emission schedule.\nevidence: Direct cost accounting from the specified sequential decoder; no experimental claim.\nscope: Deterministic sequential prefix decoding with per-query worst-case costs T_i and the stated one-update emission condition.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796001046.6392622,
+  "session": "pnp-desk/research/R5061",
+  "model": "gpt-6-luna",
+  "id": "S0013",
+  "proved_step": "statement: Precedence obstruction for decoder jobs. Let two unit jobs u,v have integer time windows [r_u,d_u] and [r_v,d_v], and require u to finish strictly before v starts, with one job per integer slot. If r_u >= d_v, no feasible schedule exists, even when the independent-job interval-demand inequalities hold. Proof: every eligible slot for u is at least r_u, and every eligible slot for v is at most d_v. The assumption r_u >= d_v implies every eligible slot of u is at least every eligible slot of v, contradicting the required strict order. For the instance H=2, window(u)=[1,1], window(v)=[0,0], and precedence u\u227av, each interval-demand inequality holds: each singleton interval contains at most one job whose full window lies inside it, and the full horizon has demand 2 equal to capacity 2. Yet the precedence makes the schedule impossible. This identifies a missing hypothesis in applying the independent-job criterion to decoder computations: interval demand alone does not account for precedence. It does not characterize feasibility for general precedence DAGs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "OBL-W-FG",
+  "closes_valid": false
+ },
+ {
+  "at": 1796001197.8859005,
+  "session": "pnp-desk/research/R5061",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "statement: Chain scheduling lemma (unit jobs with release times and deadlines). Let J=(j_1,...,j_k) be a chain of unit jobs that must execute in this order, in integer slots. Job j_i may use any slot in its integer window [r_i,d_i], where 0 <= r_i <= d_i. Define g_1=r_1 and g_i=max(r_i,g_{i-1}+1) for 2<=i<=k. A feasible schedule exists if and only if g_i<=d_i for every i. When feasible, assigning j_i to slot g_i is a feasible schedule. Proof: The recurrence gives g_i>=r_i and g_i>=g_{i-1}+1, so if every g_i<=d_i, the assignments lie in their windows and are strictly increasing, hence feasible. Conversely, let (t_1,...,t_k) be any feasible schedule. By induction, g_i<=t_i: for i=1, g_1=r_1<=t_1; and if g_{i-1}<=t_{i-1}, then g_i=max(r_i,g_{i-1}+1)<=max(t_i,t_{i-1}+1)=t_i, since t_i>=r_i and t_i>=t_{i-1}+1. Thus g_i<=t_i<=d_i for all i. This proves necessity and sufficiency, and the recurrence computes the test and schedule in O(k) arithmetic operations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-aea782b366",
+  "closes_valid": true
+ }
+]

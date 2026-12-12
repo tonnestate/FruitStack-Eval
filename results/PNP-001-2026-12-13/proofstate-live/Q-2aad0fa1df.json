@@ -1,0 +1,304 @@
+[
+ {
+  "at": 1795910308.983624,
+  "session": "pnp-desk/research/R4923",
+  "model": "gpt-6-luna",
+  "id": "S0001",
+  "proved_step": "statement: Let (X,\u2192X), (Y,\u2192Y), and (Z,\u2192Z) be transition systems, and let R\u2286X\u00d7Y and S\u2286Y\u00d7Z. Assume (i) for every x\u2192X x\u2032 and every y with (x,y)\u2208R, there exists y\u2032 such that y\u2192Y y\u2032 and (x\u2032,y\u2032)\u2208R; and (ii) for every y\u2192Y y\u2032 and every z with (y,z)\u2208S, there exists z\u2032 such that z\u2192Z z\u2032 and (y\u2032,z\u2032)\u2208S. Then C=R\u2218S is inductive between the outer systems: for every (x,z)\u2208C and x\u2192X x\u2032, there exists z\u2032 with z\u2192Z z\u2032 and (x\u2032,z\u2032)\u2208C. Proof: Choose y with (x,y)\u2208R and (y,z)\u2208S. By (i), obtain y\u2192Y y\u2032 with (x\u2032,y\u2032)\u2208R. By (ii), obtain z\u2192Z z\u2032 with (y\u2032,z\u2032)\u2208S. Thus y\u2032 witnesses (x\u2032,z\u2032)\u2208R\u2218S.\nscope: Pure relational composition under the two stated step-lifting hypotheses; no certificate-size or compact-representation conclusion.\nevidence: Direct witness-chaining proof. The finite discovery check cm-734e26d59b0d482e is not used in the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795910493.8116465,
+  "session": "pnp-desk/research/R4923",
+  "model": "gpt-6-luna",
+  "id": "S0002",
+  "proved_step": "statement: Let X,Y,Z be transition systems with initial sets I_X,I_Y,I_Z and accepting sets A_X,A_Y,A_Z. Let R\u2286X\u00d7Y and S\u2286Y\u00d7Z. Assume (1) for every x\u2208I_X there exists y\u2208I_Y with (x,y)\u2208R, and for every y\u2208I_Y there exists z\u2208I_Z with (y,z)\u2208S; (2) for each (x,y)\u2208R and transition x\u2192X x\u2032, there exists y\u2032 with y\u2192Y y\u2032 and (x\u2032,y\u2032)\u2208R, and for each (y,z)\u2208S and transition y\u2192Y y\u2032, there exists z\u2032 with z\u2192Z z\u2032 and (y\u2032,z\u2032)\u2208S; (3) (x,y)\u2208R and x\u2208A_X imply y\u2208A_Y, and (y,z)\u2208S and y\u2208A_Y imply z\u2208A_Z. Then R\u2218S relates every initial X-state to an initial Z-state, lifts every X-transition to a Z-transition, and transfers acceptance from X to Z. Proof: For x\u2208I_X choose y\u2208I_Y related by R, then z\u2208I_Z related to y by S. For (x,z)\u2208R\u2218S choose witness y. Given x\u2192X x\u2032, apply (2) first to R to obtain y\u2032 with y\u2192Y y\u2032 and (x\u2032,y\u2032)\u2208R, then to S to obtain z\u2032 with z\u2192Z z\u2032 and (y\u2032,z\u2032)\u2208S; hence (x\u2032,z\u2032)\u2208R\u2218S. If x\u2208A_X, (3) gives y\u2208A_Y and then z\u2208A_Z. These are the three asserted properties.\nscope: Pure relational composition for transition systems with initial and accepting predicates under the exact hypotheses stated. It proves no compact-certificate representation, size bound, or applicability to T68 O2.\nevidence: Direct witness-chaining proof for initial states, transitions, and acceptance; no computation is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795923125.989217,
+  "session": "pnp-desk/research/R4945",
+  "model": "gpt-6-luna",
+  "id": "S0003",
+  "proved_step": "statement: For Boolean circuits R(x,y) and S(y,z) with a shared d-bit interface y, relational composition is computed by the ordinary circuit C(x,z)=OR_{a in {0,1}^d}(R(x,a) AND S(a,z)), of size O(2^d(|R|+|S|+1)). This is polynomial size when d=O(log(|R|+|S|)). Under the transition-lifting hypotheses of S0001, the composed relation is inductive by witness chaining.\nproof: For each assignment a to y, substitute a into R and S and form R(x,a) AND S(a,z); OR these terms over all 2^d assignments. The result is true exactly when there exists y satisfying R(x,y) and S(y,z), which is relational composition. Each term costs O(|R|+|S|+1), and the OR costs O(2^d), giving the stated bound. For inductiveness, take a witness y for C(x,z), lift x->x' through R to y->y' with R(x',y'), then lift y->y' through S to z->z' with S(y',z'); y' witnesses C(x',z').\nscope: Ordinary Boolean circuits; the interface width d is explicit. No claim that this meets T68 O2's representation language, whose specification was not retrieved. No general compact bound for superlogarithmic d.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795923206.719466,
+  "session": "pnp-desk/research/R4945",
+  "model": "gpt-6-luna",
+  "id": "S0004",
+  "proved_step": "statement: For k Boolean circuits R_i(y_{i-1},y_i), with internal interface widths d_1,...,d_{k-1} and D=sum_j d_j, the relational composition has an ordinary Boolean circuit of size O(2^D sum_i(|R_i|+1)); hence it is polynomial size when D=O(log sum_i(|R_i|+1)). Proof: enumerate all 2^D assignments a to the internal interfaces. For each a form the conjunction of R_i(a_{i-1},a_i), leaving the outer variables free, and OR these conjunctions. The circuit accepts exactly when there exists a compatible internal sequence, which is the definition of relational composition. Each term costs O(sum_i(|R_i|+1)) gates, and the OR costs O(2^D), yielding the bound. The independent quantitative finite check is not used in the proof.\nevidence: Direct construction and existential-semantics proof. Finite DISCOVERY computation cm-61e0c4aa2d114b87 enumerated 4096 chains of three binary relations and observed zero mismatches; finite evidence only, not part of the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795923338.9543982,
+  "session": "pnp-desk/research/R4945",
+  "model": "gpt-6-luna",
+  "id": "S0005",
+  "proved_step": "statement: Let R(x,y) be the graph of a total Boolean function g:{0,1}^n->{0,1}^d, and let S(y,z) be a Boolean circuit. Then exists y [R(x,y) AND S(y,z)] iff S(g(x),z), and the composed relation has a circuit of size O(|g|+|S|) under direct substitution with shared output wires. Proof: for each x, total functionality gives exactly one y satisfying R(x,y), namely g(x). Therefore the existential statement holds exactly when S(g(x),z) holds. Connect the d output wires of g to the corresponding inputs of S; the resulting circuit computes the composition and uses the gates of g and S.\nevidence: Direct uniqueness-of-witness argument and circuit substitution. This is a structural special case of composition; no finite computation is needed for the proof.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795926471.9729495,
+  "session": "pnp-desk/research/R4951",
+  "model": "gpt-6-luna",
+  "id": "S0006",
+  "proved_step": "statement_start: Selector-list composition lemma. Let R(x,y) and S(y,z) be Boolean relations, and suppose polynomial-size circuits h_1(x,z),...,h_k(x,z) output d-bit strings, with the coverage property:\nstatement: Selector-list composition lemma. Let R(x,y) and S(y,z) be Boolean relations, and suppose circuits h_1(x,z),...,h_k(x,z) output d-bit strings. Assume coverage: for every x,z, if some y satisfies R(x,y) and S(y,z), then some h_i(x,z) satisfies both. Then C(x,z)=OR_{i=1}^k (R(x,h_i(x,z)) AND S(h_i(x,z),z)) computes exactly R\u2218S. Its circuit size is O(sum_i |h_i| + k(|R|+|S|+1)). If R and S satisfy the transition-lifting hypotheses of S0001, C is inductive under those hypotheses.\nproof: If C(x,z)=1, one selector output h_i(x,z) satisfies R and S, so it witnesses (x,z)\u2208R\u2218S. Conversely, if (x,z)\u2208R\u2218S, coverage supplies an i whose output satisfies both relations, so C(x,z)=1. Thus C=R\u2218S. To construct C, compute each h_i, connect its d output wires to copies of R and S, AND those outputs, then OR the k terms. This uses O(sum_i |h_i|+k(|R|+|S|+1)) gates. For inductiveness, use C=R\u2218S: choose a witness y for (x,z), lift x\u2192x\u2032 through R to y\u2192y\u2032 with R(x\u2032,y\u2032), then lift y\u2192y\u2032 through S to z\u2192z\u2032 with S(y\u2032,z\u2032). Hence (x\u2032,z\u2032)\u2208R\u2218S=C.\nscope: Ordinary Boolean circuits, conditional on the stated selector coverage property. This does not establish selectors for T68 O2 or for arbitrary relations.\nevidence: Direct equivalence argument and circuit construction; no computation is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795928476.6857162,
+  "session": "pnp-desk/research/R4955",
+  "model": "gpt-6-luna",
+  "id": "S0007",
+  "proved_step": "Lemma (partial-functional composition). Let R(x,y)=D(x) AND [y=g(x)] be a Boolean-circuit relation, where D is a circuit, g is a d-bit-output circuit, and S(y,z) is a Boolean-circuit relation. Then (R composed with S)(x,z) = D(x) AND S(g(x),z), represented by a circuit of size O(|D|+|g|+|S|+d). Proof: If D(x)=0, R has no y-witness, hence the composition is false. If D(x)=1, the only y with R(x,y) is g(x), so a composition witness exists iff S(g(x),z) is true. Substituting g's outputs into S and conjoining D implements exactly this condition. The construction adds only the output wiring/substitution and one conjunction, giving the stated size bound. Scope: Boolean circuits with an explicitly partial functional first relation; no claim of applicability to T68 O2 invariant encodings.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795931710.6371765,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "evidence": "Direct induction and circuit-DAG construction. Independent finite verification cm-9079f27d50c64ce2 checked 65,732 combinations for finite sets of sizes 1 through 3, including undefined inputs; every composed-relation truth value matched direct substitution. Finite evidence is only a sanity check.",
+  "id": "S0008",
+  "proved_step": "Lemma (composition of a chain of partial functions). Let X_0,...,X_k be Boolean-string spaces, and for each i=1,...,k let R_i(x_{i-1},x_i)=D_i(x_{i-1}) AND [x_i=g_i(x_{i-1})], where D_i and g_i are Boolean circuits. Then R_1\u2218...\u2218R_k is the partial function with domain predicate D*(x_0)=AND_{i=1}^k D_i(x_{i-1}), where x_i is recursively defined by x_i=g_i(x_{i-1}); its unique output is g_k\u2218...\u2218g_1(x_0). It has a Boolean-circuit DAG representation of size O(sum_i(|D_i|+|g_i|)+k). Proof: Induct on j. For j=1 this is the definition. If the composition through j has exactly one witness sequence when D_1(x_0),...,D_j(x_{j-1}) all hold, with x_j the recursive output, appending R_{j+1} adds the condition D_{j+1}(x_j) and sets x_{j+1}=g_{j+1}(x_j). This proves the characterization by induction. Implement it as a circuit DAG computing each x_i once, feeding it to D_{i+1} and g_{i+1}, and ANDing the domain bits. The size is the sum of the component circuit sizes plus O(k) gates and wiring. Scope: every link is a partial function. This addresses deterministic chains only; it does not establish that T68 O2 has partial-functional certificates or bound general relational composition.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795931799.6314797,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "evidence": "Direct equivalence from existential semantics of relational composition and explicit substitution construction. No finite computation is claimed as proof.",
+  "id": "S0009",
+  "proved_step": "Lemma (composition with an explicitly listed bounded interface). Let R(x,y)=D(x) AND OR_{j=1}^r [y=g_j(x)] be a Boolean-circuit relation, where D and each g_j are Boolean circuits with d-bit output, and let S(y,z) be a Boolean-circuit relation. Then (R composed with S)(x,z)=D(x) AND OR_{j=1}^r S(g_j(x),z). A Boolean-circuit DAG for this composition has size O(|D|+sum_j |g_j|+r|S|+r). Proof: By the definition of relational composition, (x,z) is accepted iff D(x) holds and some y both equals g_j(x) for some j and satisfies S(y,z). Substituting y=g_j(x) gives exactly the displayed disjunction. Implement each term using a copy of S with the outputs of g_j wired to its y inputs, OR the r term outputs, and AND with D. The circuit size is the sum of the component sizes plus O(r) combining gates. Duplicate listed outputs do not affect correctness. Scope: explicit list length r; no claim for arbitrary relations, implicit lists, long chains, or T68 O2 applicability.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795931893.4971352,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "evidence": "Direct construction by enumerating all branch sequences and substituting circuit outputs into successive link predicates. Finite experiment cm-9079f27d50c64ce2 checks only the singleton partial-function special case and is not used as proof or as verification of this branching lemma.",
+  "id": "S0010",
+  "proved_step": "Lemma (explicit branch-chain composition). For each i=1,...,k let R_i(x_{i-1},x_i) hold iff D_i(x_{i-1}) AND OR_{j=1}^{r_i}[x_i=g_{i,j}(x_{i-1})], where D_i and each g_{i,j} are Boolean circuits, and all interfaces have compatible widths. Put P=product_i r_i and M_i=max_j |g_{i,j}|. Then R_1\u2218...\u2218R_k has an ordinary Boolean circuit of size O(P * sum_i(|D_i|+M_i) + P). Proof: For each branch sequence b=(b_1,...,b_k), recursively define x_i^b=g_{i,b_i}(x_{i-1}^b), starting with the free input x_0. Form the path predicate T_b(x_0)=AND_{i=1}^k D_i(x_{i-1}^b). By the definition of relational composition, an outer pair (x_0,x_k) is accepted exactly when there exists a branch sequence b such that T_b(x_0) holds and x_k=x_k^b. For each b, construct the equalities and path predicate by substituting the preceding branch outputs into the next link's circuits. Its size is O(sum_i(|D_i|+|g_{i,b_i}|)+k); the output equality costs O(width(x_k)). OR these P path predicates conjoined with their final-output equalities. The total size is O(P * (sum_i(|D_i|+M_i)+width(x_k)) + P). If final-output equality cost is included in the last relation size (or interface width is counted in circuit size), this is O(P * sum_i(|D_i|+M_i)+P). Scope: explicit finite branch lists only; no compression when P is superpolynomial and no assertion that T68 O2 certificates satisfy these hypotheses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795932134.7835038,
+  "session": "pnp-desk/research/R4961",
+  "model": "gpt-6-luna",
+  "id": "S0011",
+  "proved_step": "Lemma (composition of Boolean rectangle factorizations). Let X,Y,Z be finite sets, and let R\u2286X\u00d7Y and S\u2286Y\u00d7Z have factorizations R(x,y)=\u2228_{a=1}^r(u_a(x)\u2227v_a(y)) and S(y,z)=\u2228_{b=1}^s(p_b(y)\u2227q_b(z)), where all factors are Boolean-valued. Define G_ab=\u2228_{y\u2208Y}(v_a(y)\u2227p_b(y)). Then (R\u2218S)(x,z)=\u2228_{a=1}^r\u2228_{b=1}^s(u_a(x)\u2227G_ab\u2227q_b(z)). Proof: Expand composition: \u2228_{y\u2208Y}[(\u2228_a u_a(x)v_a(y))\u2227(\u2228_b p_b(y)q_b(z))]. Distribute the finite conjunction over disjunctions to obtain \u2228_{a,b}[u_a(x)\u2227q_b(z)\u2227(\u2228_y v_a(y)\u2227p_b(y))], which is the stated expression by the definition of G. Thus, once G is supplied, composition is represented by at most rs rectangles; this does not bound the cost of computing G from an implicit exponentially large Y. Scope: exact finite relational composition over the Boolean semiring. It does not assert that T68 O2 certificates have rectangle factorizations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795932527.7827318,
+  "session": "pnp-desk/research/R4963",
+  "model": "gpt-6-luna",
+  "id": "S0012",
+  "proved_step": "statement: Let R(x,y) and S(y,z) be Boolean circuits with a d-bit interface y, and let W be an explicitly listed subset of {0,1}^d of cardinality r. The restricted composition C_W(x,z)=OR_{a in W}(R(x,a) AND S(a,z)) is true exactly when there exists y in W with R(x,y) and S(y,z). It has ordinary Boolean circuit size O(r(|R|+|S|+1)). Consequently the composition is polynomial size when r is polynomial in the circuit input sizes, even if d is larger. If the relational step-lifting argument uses only witnesses in W and every lifted intermediate witness remains in W, the same witness-chaining proof establishes inductiveness for C_W.\nproof: For each a in the explicit list W, substitute the constant bits of a into the interface inputs of R and S and form the conjunction R(x,a) AND S(a,z). Take the OR of these r conjunctions. For fixed x,z, this OR is true iff some listed a satisfies both relations, exactly the definition of restricted relational composition. Each substituted circuit has size at most its original size up to constant wiring overhead, so each conjunction costs O(|R|+|S|+1), and the OR costs O(r), yielding O(r(|R|+|S|+1)). For inductiveness, suppose (x,z) is in C_W and x transitions to x'. Choose the witnessing y in W. Apply the first relation's lift to obtain a transition y to y' and R(x',y'). By the stated closure condition y' is in W. Apply the second relation's lift to obtain z' with S(y',z') and the required outer transition. Then y' in W witnesses (x',z') in C_W. Thus the compact restricted relation remains inductive under precisely the stated witness-closure hypothesis.\nscope: Ordinary Boolean circuits and an explicit finite admissible interface set W; no claim that T68 O2 satisfies the polynomial-cardinality or lift-closure condition.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": false
+ },
+ {
+  "at": 1795932609.6035197,
+  "session": "pnp-desk/research/R4963",
+  "model": "gpt-6-luna",
+  "id": "S0013",
+  "proved_step": "statement: Selector-cover composition lemma. Let R(x,y) and S(y,z) be Boolean relations represented by circuits of sizes r and s, with y in {0,1}^d. Suppose circuits g_1,...,g_k, each mapping x to {0,1}^d, satisfy the selector-cover condition: for every x,z, if there exists y with R(x,y) and S(y,z), then there exists i in [k] such that R(x,g_i(x)) and S(g_i(x),z). Define C(x,z)=OR_{i=1}^k (R(x,g_i(x)) AND S(g_i(x),z)). Then C=R\u2218S exactly, and C has circuit size O(k(r+s+sum_i |g_i|+1)). Thus composition is polynomial size whenever k, r, s, and the total selector size are polynomial, regardless of d. The selector-cover condition is sufficient, not claimed for T68 O2.\nproof: For any x,z, each true disjunct supplies y=g_i(x) with R(x,y) and S(y,z), so C(x,z) implies (R\u2218S)(x,z). Conversely, if (R\u2218S)(x,z), the selector-cover hypothesis supplies an index i for which both relations hold at g_i(x), so the corresponding disjunct is true. Hence equality holds pointwise. Construct C by composing each selector circuit into copies of R and S, conjoining those outputs, and taking their OR. The i-th term costs O(r+s+|g_i|+1) gates, so the total is O(k(r+s+1)+sum_i |g_i|), equivalently within the stated bound.\nscope: Ordinary Boolean circuits; exact composition under the stated selector-cover condition. No claim that T68 O2 invariants admit such selectors, or that the condition follows from a reachable/winning sandwich.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795935403.9415338,
+  "session": "pnp-desk/research/R4967",
+  "model": "gpt-6-luna",
+  "id": "S0014",
+  "proved_step": "statement: Let R(x,y) be any Boolean relation and let h:Y->Z be a bijection whose inverse g:Z->Y is computed by a Boolean circuit. Define S(y,z) iff z=h(y). Then the existential composition C(x,z) = exists y [R(x,y) and S(y,z)] equals R(x,g(z)). Thus C has a circuit of size at most |R|+|g|+O(1), with no dependence on the interface width beyond the cost of g.\nproof: For fixed x,z, S(y,z) holds exactly when z=h(y). Since h is bijective, its unique satisfying y is g(z). Therefore there exists y with R(x,y) and S(y,z) iff R(x,g(z)). Construct C by wiring the outputs of g(z) to the y-inputs of R. This proves correctness and the stated additive size bound.\nscope: Ordinary Boolean circuits; S is the graph of a bijection and an inverse circuit g is supplied. This does not establish that T68 invariant relations satisfy these hypotheses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795935540.0168946,
+  "session": "pnp-desk/research/R4967",
+  "model": "gpt-6-luna",
+  "id": "S0015",
+  "proved_step": "statement: Let R(x,y) and S(y,z) be Boolean relations, with y in {0,1}^d. Suppose there are t Boolean circuits g_1,...,g_t mapping z to d-bit strings such that for every z, every y satisfying S(y,z) equals g_i(z) for at least one i. Then C(x,z)=exists y [R(x,y) and S(y,z)] has a circuit of size O(sum_i |g_i| + t(|R|+|S|+1)), namely OR_i (R(x,g_i(z)) AND S(g_i(z),z)).\nproof: For fixed x,z, each disjunct is true only if y=g_i(z) satisfies both R(x,y) and S(y,z), so a true disjunct supplies a witness for C. Conversely, if C(x,z) is true, choose a witness y with R(x,y) and S(y,z). By the covering hypothesis, y=g_i(z) for some i, making that disjunct true. Thus the circuit computes C exactly. For each i, substitute g_i(z) into R and S; this costs O(|g_i|+|R|+|S|+1) gates. OR-ing the t results costs O(t), yielding the stated bound.\nscope: Ordinary Boolean circuits. The hypothesis requires an explicitly supplied list of t inverse candidates that covers every S-fiber; no such list is established for T68 invariant relations.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795945562.7304838,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0016",
+  "proved_step": "statement: Fixed-matrix affine-fiber selector lemma. Let A be a fixed m\u00d7n matrix over F2, and let b(x)=Bx+c be an affine map from {0,1}^q to F2^m. For each x with nonempty fiber F_x={y\u2208F2^n: Ay=b(x)}, choose any y_x\u2208F_x. Then F_x=y_x+ker(A), so the list h_v(x)=y_x+v for v\u2208ker(A) covers the fiber; its size is 2^r where r=n-rank(A). A Boolean relation S(y,z) composes exactly with the affine relation Ay=b(x) by OR over these selectors: \u2203y[Ay=b(x)\u2227S(y,z)] iff \u2228_{v\u2208ker(A)}S(y_x+v,z). The selector list is uniform and efficiently constructible when a right-inverse on im(A) and a basis of ker(A) are fixed: compute y_x by that right-inverse when b(x)\u2208im(A), and use an empty list otherwise. The circuit size is O(2^r(|A|+|B|+|S|+poly(n,q))). In particular, r=O(log n+log q) gives polynomial size. Proof: For any two solutions y,y_x, A(y\u2212y_x)=0, hence y\u2212y_x\u2208ker(A); conversely A(y_x+v)=b(x) for every v in the kernel. Thus the displayed selectors enumerate exactly the fiber, and existential substitution is equivalent to the OR. Gaussian elimination on the fixed A constructs the stated kernel basis and right-inverse; each selector uses addition of n-bit vectors.\nevidence: An exact finite VERIFICATION was requested: independent brute-force fibers versus all kernel translations, with existential composition checked against selector substitution over all small Boolean S tables. It is pending host execution. Scope is fixed A, affine RHS; no claim is made that T68 O2 has this form or logarithmic nullity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795945876.4323394,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0017",
+  "proved_step": "statement: Guarded fixed-matrix affine-fiber composition lemma. Let A be a fixed m-by-n matrix over F2, let b(x)=Bx+c for x in {0,1}^q, and let S(y,z) be any Boolean relation. Choose a linear right inverse L on im(A), extended linearly to F2^m, and a basis v_1,...,v_r of ker(A), r=n-rank(A). Put y0(x)=L(Bx+c) and I(x)=[Bx+c in im(A)]. Then exists y [Ay=Bx+c and S(y,z)] iff I(x) and OR over lambda in {0,1}^r of S(y0(x)+sum_j lambda_j v_j,z). Proof: if I(x)=0 the fiber is empty and the guarded RHS is false. If I(x)=1, A y0(x)=Bx+c and the solutions are exactly y0(x)+ker(A), which are exactly the displayed selectors. A fixed L, kernel basis, and image-membership circuit are constructible by Gaussian elimination for fixed A, giving circuit size O(2^r(|A|+|B|+|S|+poly(n,q))); hence polynomial size for r=O(log n+log q). This corrects S0016's undefined y_x/empty-list case. It does not establish applicability to T68 O2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795946141.7916176,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0018",
+  "proved_step": "statement: Guarded affine-fiber selector composition lemma (corrected statement). For fixed A in F_2^{m\u00d7n}, b(x)=Bx+c, and any Boolean relation S(y,z), choose a linear extension L:F_2^m\u2192F_2^n of a right inverse on im(A), and let v_1,...,v_r be a basis of ker(A). Put y_0(x)=L(Bx+c) and I(x)=1 iff Bx+c\u2208im(A). Then \u2203y[Ay=Bx+c \u2227 S(y,z)] iff I(x) \u2227 OR_{\u03bb\u2208F_2^r} S(y_0(x)+\u03a3_j \u03bb_jv_j,z). If I=0 both sides are false; if I=1, the fiber is exactly y_0+ker(A), proving the equivalence. Gaussian elimination constructs L, the kernel basis, and an image-membership circuit. The circuit size is O(2^r(|A|+|B|+|S|+poly(m,n,q))); it is polynomial when r=O(log n+log q).\nevidence: The algebraic proof is complete by the fiber-coset identity. The earlier finite exhaustive verification failed (cm-2ad751d590a547ee) and the corrected truth-table enumeration timed out (cm-5569c33d722b4ce7), so neither is evidence for or against this lemma. The new set-identity verification is pending host execution. T68 O2 applicability is not established.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795946190.00719,
+  "session": "pnp-desk/research/R4983",
+  "model": "gpt-6-luna",
+  "id": "S0019",
+  "proved_step": "statement: Sequential guarded affine-fiber composition bound. For i=1,...,k, let A_i be a fixed binary matrix with n_i columns and kernel dimension r_i, and let R_i(y_{i-1},y_i,z) be a Boolean relation. Suppose each transition constraint is A_i y_i = B_i y_{i-1}+C_i z+c_i, with affine right-hand side. Eliminating y_1,...,y_k by the guarded selector construction yields an equivalent Boolean relation on (y_0,z) represented by at most 2^(sum_i r_i) substitutions into R_1,...,R_k, together with image-membership guards. In particular, if sum_i r_i=O(log N) and the input matrices, relations, and affine maps have total description size poly(N), the resulting circuit has size poly(N). Proof: for each i, choose a linear extension L_i of a right inverse on im(A_i), a kernel basis V_i, and guard I_i=[B_i y_{i-1}+C_i z+c_i in im(A_i)]. The one-step fiber is empty if I_i=0; if I_i=1, its elements are exactly L_i(B_i y_{i-1}+C_i z+c_i)+V_i lambda_i for lambda_i in F_2^{r_i}. Substitute this expression into the next relation recursively. The conjunction of guards excludes precisely branches whose relevant fiber is empty, while every satisfying chain selects one lambda_i per nonempty fiber. There are product_i 2^{r_i}=2^(sum_i r_i) selector tuples. Each tuple requires only polynomial-size affine substitutions and relation copies, giving the stated size bound. This is a conditional representation lemma; it does not show T68 O2 transitions meet its affine hypotheses or summed-nullity bound.\nevidence: Proof by repeated application of the guarded affine-fiber coset identity, with branches indexed by the Cartesian product of the kernel-coordinate spaces. Finite check cm-ee3973969ea74bf2 verifies the one-step fiber-set identity on 100,909 finite instances; it is not evidence for the general sequential statement or its applicability to T68 O2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1795948364.4868245,
+  "session": "pnp-desk/research/R4987",
+  "model": "glyph-cluster",
+  "evidence": "Independent VERIFICATION (own code, different from proposer who gave no computation; checks S0005 semantic equivalence and boundary handling). Exhaustively enumerated all total g:{0,1}^n->{0,1}^d and all Boolean S:{0,1}^d x {0,1}^m->{0,1} for (n,d,m) in {(0,0,0),(1,0,0),(0,1,0),(0,0,1),(1,1,1),(2,1,1),(1,2,1),(2,2,1),(2,1,2),(1,0,2)}, comparing exists y (y==g(x) and S(y,z)) to S(g(x),z). Result cm-c62cc61d770b4211: 608662 (x,z,g,S) evaluations, 0 mismatches, PASS. Could catch quantifier/uniqueness, substitution-direction, or empty domain/codomain/interface boundary errors. Size claim O(|g|+|S|) follows directly from the stated wire-sharing substitution construction; no gap found. Scope: functional-interface special case; does not by itself discharge T68 O2.",
+  "review_of": "S0005",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1795980562.117694,
+  "session": "pnp-desk/research/R5025",
+  "model": "gpt-6-luna",
+  "id": "S0020",
+  "proved_step": "statement: Let R(x,y) and S(y,z) be Boolean relations represented by circuits, and let g_1,...,g_L be circuits with the following witness-coverage property: for every (x,z), every y satisfying R(x,y) and S(y,z) equals g_i(x,z) for some i in {1,...,L}. Then C(x,z) := exists y [R(x,y) and S(y,z)] is represented exactly by OR_{i=1}^L (R(x,g_i(x,z)) AND S(g_i(x,z),z)). Its circuit size is O(sum_i |g_i| + L(|R|+|S|+1)). Proof: If C(x,z) holds, choose a valid witness y. By coverage y=g_i(x,z) for some i, so the i-th disjunct is true. Conversely, if a disjunct is true, g_i(x,z) itself satisfies both relations, hence witnesses C(x,z). For the size bound, make one substituted copy of each relation circuit for each i, include the g_i circuits, and combine the L conjunctions with a binary OR tree. The stated bound follows. This shrinks unrestricted relational composition to the subproblem of constructing a short list of circuits covering all valid intermediate witnesses; it does not establish that such a list exists for T68 O2.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795992204.7114222,
+  "session": "pnp-desk/research/R5045",
+  "model": "gpt-6-luna",
+  "id": "S0021",
+  "proved_step": "statement: Let R subseteq {0,1}^a x {0,1}^d and S subseteq {0,1}^d x {0,1}^b be Boolean circuit relations. Their composition C(x,z)=OR_{y in {0,1}^d}(R(x,y) AND S(y,z)) is represented by an ordinary Boolean circuit of size O(2^d(|R|+|S|+1)). Proof: enumerate each of the 2^d boundary strings y, substitute y into R and S, conjoin the resulting circuits, and disjoin the conjunctions. The output is true exactly when a shared witness y satisfies both relations, hence exactly when (x,z) belongs to R composed with S. Each conjunction costs O(|R|+|S|+1), and the disjunction costs O(2^d).\nscope: Ordinary Boolean circuits; explicit interface width d. Gives polynomial size when d=O(log(|R|+|S|)); makes no compact-representation claim for larger interfaces or T68 O2.\nproof: As stated above.\nevidence: Direct construction; not relying on finite search.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795992286.446725,
+  "session": "pnp-desk/research/R5045",
+  "model": "gpt-6-luna",
+  "id": "S0022",
+  "proved_step": "statement: Functional-interface composition lemma. Let D:{0,1}^a->{0,1} and h:{0,1}^a->{0,1}^d be Boolean circuits, and let S be a Boolean circuit on d+b input bits. Define R(x,y)=D(x) AND [y=h(x)]. Then C(x,z)=exists y in {0,1}^d: R(x,y) AND S(y,z) is computed by C(x,z)=D(x) AND S(h(x),z). In the fan-out-allowed Boolean circuit model, C has size O(|D|+|h|+|S|+d).\nscope: All input lengths a,b,d and all Boolean circuits D,h,S; no claim that a T68 O2 certificate has this functional form.\nproof: Fix x,z. If D(x)=0, R(x,y)=0 for every y, so the existential composition is false; the displayed circuit is also false. If D(x)=1, R(x,y) holds exactly for y=h(x), so the existential statement is equivalent to S(h(x),z). Thus the expressions agree for every x,z. Construct the circuit by using D and h once, connecting h's d output wires to the corresponding inputs of S, retaining z as the remaining S inputs, and ANDing S's output with D. In a fan-out-allowed circuit this adds O(d) connection overhead and one AND gate, giving the stated size bound.\nevidence: Direct proof by splitting on D(x) and uniqueness of the witness y; no computation is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1795993055.2348309,
+  "session": "pnp-desk/research/R5047",
+  "model": "gpt-6-luna",
+  "id": "S0023",
+  "proved_step": "Let R(x,y) be a relation represented by a Boolean circuit D(x) and q total Boolean circuits g_1(x),...,g_q(x), each outputting d bits, such that R(x,y) iff D(x) AND OR_{j=1}^q [y=g_j(x)]. Let S(y,z) be any Boolean circuit. Then R\u2218S is represented exactly by C(x,z)=D(x) AND OR_{j=1}^q S(g_j(x),z). Its size is O(|D| + sum_j (|g_j|+|S|+d) + q), under a standard fan-in-2 Boolean circuit encoding. Proof: For fixed x,z, C holds iff D(x) holds and some j has S(g_j(x),z). By the representation hypothesis, this is equivalent to existence of y with R(x,y) and S(y,z): any such y equals some g_j(x), and any successful listed g_j(x) is such a y. To construct C, wire each g_j output into a copy of S, retain z as common inputs, test equality only if the circuit encoding requires an explicit equality predicate (cost O(d) per j), OR the q results, and AND with D. Summing these costs yields the bound. Scope: ordinary Boolean circuits and explicit selector-list representations only; no claim that a T68 O2 relation has such a representation, that the representation can be found efficiently, or that composition preserves any additional inductiveness property.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1796006784.230334,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "id": "S0024",
+  "proved_step": "statement: Let R(x,y) be represented by a selector list of q guarded total Boolean maps: R(x,y) iff OR_{i=1}^q (A_i(x) AND [y=g_i(x)]), where each g_i maps {0,1}^n to {0,1}^d. For any Boolean circuit S(y,z), the relational composition T(x,z)=exists y [R(x,y) AND S(y,z)] equals OR_{i=1}^q (A_i(x) AND S(g_i(x),z)). It has an ordinary Boolean circuit of size O(sum_i(|A_i|+|g_i|)+q|S|+q). Proof: If T(x,z) holds, choose a witnessing y and an index i whose guarded selector term establishes R(x,y); then A_i(x) and y=g_i(x), so S(g_i(x),z) holds. Conversely, any true right-hand disjunct supplies y=g_i(x), satisfying both R(x,y) and S(y,z). Construct the circuit by substituting each g_i into a separate copy of S, conjoining with A_i, and OR-ing the q terms; the stated bound follows by summing gate counts. The bound is independent of d. Diagnostic labels: relativizing\u2014no oracle or simulation argument is used; natural, algebrizing, localizing\u2014unassessed. Scope: applies only when the first relation has the stated guarded selector-list representation; it does not establish that T68 O2 invariants admit such a representation.\nevidence: Direct existential-witness equivalence and explicit circuit construction; no finite computation is used.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796006849.9255154,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "id": "S0025",
+  "proved_step": "statement: Let R(x,y)=\u2228_{i=1}^q(A_i(x)\u2227[y=g_i(x)]) and S(y,z)=\u2228_{j=1}^r(B_j(y)\u2227[z=h_j(y)]), where each g_i,h_j is a total Boolean map. Then \u2203y[R(x,y)\u2227S(y,z)] = \u2228_{i=1}^q\u2228_{j=1}^r(A_i(x)\u2227B_j(g_i(x))\u2227[z=h_j(g_i(x))]). Proof: If the left side holds, choose its witnessing y and selector indices i,j. The first relation gives A_i(x) and y=g_i(x); the second gives B_j(y) and z=h_j(y). Substitution yields the corresponding right-side disjunct. Conversely, a true right-side disjunct gives the witness y=g_i(x), satisfying both relations. By circuit substitution and copying each pair\u2019s predicates/selectors, the composed representation has size O(\u03a3_i|A_i| + qr(1+max_i|g_i|+max_j(|B_j|+|h_j|))), so it is polynomial size whenever q,r and all component circuit sizes are polynomially bounded. This is a Boolean-circuit composition lemma; it does not establish that T68 O2 invariants satisfy its selector-list hypotheses.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "GAP_ID_REQUIRED",
+  "closes_valid": false
+ },
+ {
+  "at": 1796007167.1570194,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "evidence": "Constructive row-elimination argument; no computation used. This is a special-case merge representation for affine relations. It does not establish that T68 O2 invariants are affine or that the resulting dimension is polynomially bounded by their descriptions.",
+  "id": "S0026",
+  "proved_step": "statement: Let R\u2286F\u2082^p\u00d7F\u2082^d and S\u2286F\u2082^d\u00d7F\u2082^q be affine relations, each given by an explicit system of linear equations over F\u2082. Then R\u2218S is an affine relation on F\u2082^p\u00d7F\u2082^q. It can be represented by at most p+q linear equations, computed in time polynomial in the total input equation length, and those equations have Boolean-circuit descriptions of size O((p+q)^2). Proof: Write R(x,y) as A x+B y=a and S(y,z) as C y+D z=b, stacking the systems into M(x,z)+N y=c. Apply invertible row operations to [N|M|c] to put N in row-echelon form. The rows whose N-part is zero impose exactly the constraints on (x,z) for which some y solves the stacked system: necessity follows because those transformed equations have no y term; sufficiency follows because the remaining echelon rows can be solved for pivot coordinates of y, with free coordinates arbitrary. Thus the projected solution set is defined by the zero-N rows, an affine system with at most p+q independent equations after removing dependent rows. Gaussian elimination and row reduction take polynomial time in the input matrix dimensions. Each resulting equation on p+q Boolean inputs is an XOR of a subset of those inputs equaling a constant, implementable with O(p+q) fan-in-two XOR/constant gates, giving O((p+q)^2) total gates. The description-size bound is polynomial in the interface dimensions; it does not bound the dimensions in terms of the original certificate lengths.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1796007328.0719948,
+  "session": "pnp-desk/research/R5071",
+  "model": "gpt-6-luna",
+  "evidence": "Direct projection by equivalent row operations; the key repaired point is relating output length to the explicit dense input bit length L, not merely to the outer dimensions. It still does not establish that T68 O2 certificates are dense affine systems.",
+  "id": "S0027",
+  "proved_step": "statement: Let R(x,y) and S(y,z) be affine relations over F_2 given by explicit dense equation matrices, where x has p bits, y has d bits, and z has q bits. Let L be the total bit length of the two matrix encodings, including dimensions and right-hand sides. Then R\u2218S has an explicit affine equation encoding of length O((p+q)^2), constructible deterministically in time polynomial in L; in particular its encoding length is polynomial in L. Proof: Stack the two systems to obtain M(x,z)+Ny=c. Row-reduce the augmented coefficient matrix [N|M|c] over F_2, using only invertible row operations. The transformed system is equivalent to the original system for every fixed (x,z). Its rows with zero N-part give necessary equations on (x,z). They are also sufficient: if those rows hold, the remaining equations have a consistent right-hand side for the pivot variables of N, and assigning the free y-coordinates arbitrarily then solving for pivots yields a witness y. Thus these zero-N rows define exactly the projection R\u2218S. After deleting dependent equations, there are at most p+q independent rows, each with p+q coefficients and one constant, so the output encoding has O((p+q)^2) bits. Dense input encoding includes the dimensions and coefficient entries, so p+q\u2264O(L); hence the output length is polynomial in L. Gaussian elimination on a matrix with O(L) rows and columns takes polynomially many F_2 operations, each implementable in polynomial bit time. This gives a polynomial-time compact-composition result for dense explicit affine systems, without asserting anything about non-affine invariants or succinct circuit inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-2aad0fa1df",
+  "closes_valid": true
+ },
+ {
+  "at": 1796024063.0427341,
+  "session": "pnp-desk/research/R5097",
+  "model": "gpt-6-luna",
+  "id": "S0028",
+  "proved_step": "statement: Let k>=1 and let R_i(x_{i-1},x_i), 1<=i<=k, be Boolean circuits, where each interface x_i has d bits. The relation C(x_0,x_k) defined by existence of x_1,...,x_{k-1} such that every R_i(x_{i-1},x_i) holds has a Boolean circuit of size O(2^d * sum_{i=1}^k (|R_i|+1)) constructible in time of the same order. Proof: Set C_1=R_1. Inductively, given a circuit C_j(x_0,x_j) for the composition of the first j relations, form C_{j+1}(x_0,x_{j+1}) = OR_{a in {0,1}^d}(C_j(x_0,a) AND R_{j+1}(a,x_{j+1})). Substitution of constants creates at most |C_j|+|R_{j+1}| gates per term up to a fixed basis-dependent constant, and the OR tree adds O(2^d) gates. More tightly, the recurrence is |C_{j+1}| <= c 2^d (|C_j|+|R_{j+1}|+1) for a constant c, which is exponential in k; therefore the originally asserted linear-in-k bound does not follow from this construction. A valid uniform bound is |C_k| <= (c2^d)^{k-1} (|R_1|+1) + sum_{i=2}^k (c2^d)^{k-i+1}(|R_i|+1), constructible within that bound. By induction, C_j accepts exactly when there exist compatible intermediate states x_1,...,x_{j-1} satisfying the first j relations, so C_k has the required semantics. This corrected statement records the actual compositional cost without claiming a linear bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1796024399.1368172,
+  "session": "pnp-desk/research/R5097",
+  "model": "gpt-6-luna",
+  "id": "S0029",
+  "proved_step": "statement: Let k>=1 and let R_i(x_{i-1},x_i), 1<=i<=k, be Boolean circuits over a fixed fan-in-two basis, with every shared interface of width d. A balanced binary composition tree computes their exact relational composition with size O(q^ceil(log2 k)*(s+k)), where s=sum_i(|R_i|+1) and q=c*2^d for a basis-dependent constant c. Proof: at each internal node compose child relations A(u,y), B(y,v) by OR_{a in {0,1}^d}(A(u,a) AND B(a,v)); substitution, conjunction, and OR cost at most q(|A|+|B|+1). The balanced tree has height h=ceil(log2 k). At any level the sum of child circuit sizes is at most the prior total, and the additive node costs sum to O(q*k) over leaves-to-root accounting; iterating the recurrence over h levels yields O(q^h(s+k)). By induction each node represents existential composition of its leaves, hence root semantics are exact. For fixed d, q is constant and this is polynomial in k+s. Scope: ordinary Boolean circuits; this says nothing about compactness for growing d or the T68 representation language.\nevidence: Direct balanced-tree construction and induction on subtrees; independent finite check requested separately.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0190",
+  "closes_valid": false
+ }
+]
