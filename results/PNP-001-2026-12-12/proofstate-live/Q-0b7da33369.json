@@ -12249,5 +12249,34 @@
   "proved_step": "PREFIX-BUCKET TRIE BOUND. Let S>=1, 0<=r<=S, and E be a set of c>=1 distinct strings in {0,1}^S occupying b distinct prefixes of length r, where 1<=b<=min(c,2^r). If T(E) is the number of non-root nodes in its prefix trie, then T(E)<=b(r-floor(log2 b))+2b-2+c(S-r). Proof: At depths d<=r, the number of trie nodes is at most min(2^d,b), since each node extends one of the b occupied length-r prefixes. At depths d>r, there are at most c nodes per depth. Put k=floor(log2 b). The first k levels contribute at most 2^(k+1)-2<=2b-2; the remaining r-k levels contribute at most b each. The deeper levels contribute at most c(S-r). Summing proves the bound. Scope: a combinatorial bound on shared prefix tests only; it gives no transition-circuit lower bound and does not close the one-pass superlinear-cost gap.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797091267.4919498,
+  "session": "pnp-desk/research/R6150",
+  "model": "gpt-6-luna",
+  "id": "S1186",
+  "proved_step": "statement: For integers S>=1, 0<=r<=S, and a set E of c>=1 distinct binary strings of length S occupying b distinct prefixes of length r, let T(E) be the number of non-root nodes in its prefix trie. Then T(E) <= sum_{d=1}^r min(2^d,b) + sum_{j=1}^{S-r} min(c,b*2^j). Proof: At depth d<=r, every trie node is a prefix of one of the b occupied length-r words, so there are at most b nodes and at most 2^d total binary prefixes. At depth r+j for 1<=j<=S-r, each trie node extends an element of E, so there are at most c nodes; also it descends from one of the b occupied r-prefixes, each of which has only 2^j length-j continuations, so there are at most b*2^j nodes. Thus that level has at most min(c,b*2^j) nodes. Summing these disjoint depth counts proves the inequality, including empty sums when r=0 or r=S. This refines the linear tail c(S-r) by accounting for branching capacity at shallow depths.\nscope: All finite sets E of distinct S-bit strings and every split depth r; bound concerns prefix-trie detection cost only, not transition lower bounds or P vs NP.\nquantifiers: for every S>=1, r in {0,...,S}, and E subset {0,1}^S with |E|=c>=1; b is the number of distinct length-r prefixes in E.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "S0917",
+  "closes_valid": false
+ },
+ {
+  "at": 1797091348.9829051,
+  "session": "pnp-desk/research/R6150",
+  "model": "gpt-6-luna",
+  "id": "S1187",
+  "proved_step": "statement: Let S=r+h with r,h>=0, let B be a set of b distinct binary strings of length r, and let E={uv : u in B, v in {0,1}^h}. Write p_d(B) for the number of distinct length-d prefixes of words in B. The non-root prefix-trie size of E is exactly T(E)=sum_{d=1}^r p_d(B)+b(2^{h+1}-2). Consequently, shared detection of all endpoints in E by prefix conjunctions uses exactly T(E) conjunction gates, apart from input-literal setup. Proof: At each depth d<=r, the prefixes appearing among E are precisely the length-d prefixes appearing among B: every u in B has at least one extension because {0,1}^h is nonempty, and appending suffixes cannot change its first d bits. Thus that level contains p_d(B) trie nodes. At depth r+j for 1<=j<=h, the trie contains exactly the words u w with u in B and w in {0,1}^j. There are b*2^j such distinct words since distinct u give different first r bits and distinct w give different final j bits. Summing the node counts over all depths gives sum_{d=1}^r p_d(B)+b*sum_{j=1}^h 2^j = sum_{d=1}^r p_d(B)+b(2^{h+1}-2). The empty-sum cases r=0 or h=0 satisfy the same formula. A prefix trie computes each non-root node conjunction once from its parent, so its conjunction-gate count equals this node count; input literals may be shared separately. This establishes an exact cost for this endpoint family, not a lower bound against other circuit constructions.\nscope: All r,h>=0, all B subset {0,1}^r, and E consisting of every h-bit extension of every prefix in B. Circuit statement is limited to the specified shared-prefix-conjunction implementation.\nquantifiers: For every r,h>=0 and every B subset {0,1}^r, with b=|B|.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797094424.7928586,
+  "session": "pnp-desk/research/R6155",
+  "model": "gpt-6-luna",
+  "id": "S1188",
+  "proved_step": "statement: For S>=1, let E be a nonempty set of c distinct binary strings of length S. Choose cuts 0=r_0<r_1<...<r_k=S, and let b_i be the number of distinct length-r_i prefixes of strings in E, with b_0=1. If T(E) is the number of non-root nodes in the prefix trie of E, then T(E)<=sum_{i=0}^{k-1} sum_{d=r_i+1}^{r_{i+1}} min(b_i*2^(d-r_i), b_{i+1}).\nproof: At any depth d with r_i<d<=r_{i+1}, each trie node extends a length-r_i prefix occupied by E. Each such lower prefix has at most 2^(d-r_i) extensions, so there are at most b_i*2^(d-r_i) nodes. Also, each depth-d node is a prefix of at least one string in E and hence extends to an occupied length-r_{i+1} prefix. Distinct depth-d nodes have distinct length-r_{i+1} extensions, so there are at most b_{i+1} nodes. Thus the number of nodes at depth d is at most the displayed minimum. Summing over the disjoint depth bands counts every non-root trie node exactly once and proves the inequality.\nscope: All finite nonempty E subset {0,1}^S and all strictly increasing cut sequences from 0 to S. This bounds shared-prefix trie size only; it implies no transition lower bound or P-vs-NP consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

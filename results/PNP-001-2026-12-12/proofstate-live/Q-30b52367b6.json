@@ -2932,5 +2932,62 @@
   "kind": "ALGORITHM",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1797091933.7968202,
+  "session": "pnp-desk/research/R6151",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement and argument. Each nonzero row is uniquely lambda_j times its primitive direction with the specified sign convention. For fixed x, each row threshold becomes the stated one-sided integer condition on the shared coordinate U_d.x, including the negative-lambda floor boundary; zero rows contribute the constant C0. The histogram H counts assignments by their exact direction-score vector, so summing H over vectors meeting F(s)>=T is exact. Each coordinate score lies in an integer interval of size at most 1+sum_i |U_{d,i}|; the product bounds final support. At every variable-processing stage the support injects into the final support by assigning all remaining variables zero, so sparse coordinate DP has at most N_H states per stage. Thus the stated arithmetic-operation bound follows. No gap found for this lemma; its scope is the row-direction subclass and it establishes no general THR o THR speedup.",
+  "review_of": "S0313",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797092255.3276746,
+  "session": "pnp-desk/research/R6151",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the full proof. The selected-class sums lie in the stated product of integer intervals, and each DP state stores the exact number of assignments producing that sum vector. Enumerating all nonselected nonzero columns and summing qualifying histogram entries counts every assignment exactly once; zero columns contribute 2^z. The product state bound and runtime follow. No gap found for this restricted subclass; it gives no general THR o THR speedup.",
+  "review_of": "S0315",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797092298.5924287,
+  "session": "pnp-desk/research/R6151",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete proof. The four disjoint groups O, Lb, Lu1, Lu2 and zero columns cover all variables. For fixed assignments to O and Lu1, each gate depends on the scalar S=sb+s2 through u_j*S>=R_j. Each nonzero u_j introduces one integer breakpoint, so F(S) is constant on at most m+1 intervals. The histogram over Lb has at most min(2^nb,2*nb*B+1) keys; sorted Lu2 sums and two binary searches count each accepted interval exactly. Enumerating all groups and multiplying by 2^z is exhaustive, and the exponent and preprocessing bound follow. No gap found for this restricted subclass; no general speedup follows.",
+  "review_of": "S0316",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797092358.0958464,
+  "session": "pnp-desk/research/R6151",
+  "model": "gpt-6-luna",
+  "id": "S0318",
+  "proved_step": "statement_start: lemma (piecewise-score meet-in-the-middle): Let lambda_1,...,lambda_q be integers, and let F: Z -> Z be an integer-valued function constant on each of at most b integer intervals partitioning Z.\nstatement_end: This lemma implies no general THR o THR speedup and no P vs NP conclusion.\nstatement: lemma (piecewise-score meet-in-the-middle): Let lambda_1,...,lambda_q be integers, and let F: Z -> Z be an integer-valued function constant on each of at most b integer intervals partitioning Z. For any integer T, the number of y in {0,1}^q with F(sum_i lambda_i y_i)>=T is computable using O(2^{ceil(q/2)} poly(q,b,L)) operations and O(2^{ceil(q/2)} poly(L)) storage, where L bounds the bitlengths of the lambdas, interval endpoints, and values of F on the intervals. Proof: Partition [q] into A,B with |A|=floor(q/2), |B|=ceil(q/2). Enumerate the subset sums u from A and v from B; sort the multiset of B sums. Let I_1,...,I_h, h<=b, be the integer intervals on which F is constant, and retain those I_j with F|I_j>=T. For each u and retained I_j=[a_j,c_j] (allowing infinite endpoints), count sorted B sums in [a_j-u,c_j-u] by two binary searches, using the corresponding lower/upper endpoint convention for infinities. Sum these counts over u and retained intervals. Every pair of subsets (A,B) has a unique sum u+v and that integer belongs to exactly one partition interval, so it is counted once iff its score is at least T. The two enumerations, sort, and at most b pairs of binary searches per u give the stated bounds. Corollary: in S0316's shared-direction branch, F(S)=sum_j v_j [u_j S>=R_j] changes only at at most m integer breakpoints, so this lemma supplies the exact interval-counting subroutine. This generalizes the score-combination step from signed threshold indicators to arbitrary piecewise-constant integer scores. Scope is the stated one-dimensional shared-sum subproblem; it does not reduce the cost of enumerating variables outside that direction. This lemma implies no general THR o THR speedup and no P vs NP conclusion.\nevidence: Complete finite proof given in the proved_step statement; it uses only the exact partition of assignments into two subset choices and interval membership. The corollary uses the reviewed S0316 shared-direction form. No experiment is needed for this counting identity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-30b52367b6",
+  "closes_valid": true
+ },
+ {
+  "at": 1797092589.8653665,
+  "session": "pnp-desk/research/R6151",
+  "model": "gpt-6-luna",
+  "id": "S0319",
+  "proved_step": "statement_start: Lemma (fixed-dimensional box-score meet-in-the-middle). Fix d>=1. Let a_1,...,a_q be vectors in Z^d and let F: Z^d -> Z be constant on each of h pairwise-disjoint integer axis-aligned boxes partitioning Z^d.\nstatement_end: This lemma implies no general THR o THR speedup and no P vs NP conclusion.\nstatement: Lemma (fixed-dimensional box-score meet-in-the-middle). Fix d>=1. Let a_1,...,a_q be vectors in Z^d and let F: Z^d -> Z be constant on each of h pairwise-disjoint integer axis-aligned boxes partitioning Z^d. For integer T, the number of y in {0,1}^q such that F(sum_i a_i y_i)>=T can be computed in O(2^{ceil(q/2)} poly(q,h,L)) operations and O(2^{ceil(q/2)} poly(q,L)) storage, where d is fixed and L bounds the bit lengths of the coordinates, box endpoints, and values of F. Proof: Split [q] into A and B with sizes floor(q/2) and ceil(q/2). Enumerate the vector sums u from A and v from B, retaining duplicate sums to preserve multiplicities. Store the B sums in a static d-dimensional orthogonal range-counting structure. A standard recursive range tree answers a box query in O((log N)^d) time, using O(N poly(log N)) preprocessing and storage, where N=2^{ceil(q/2)}; since d is fixed, these factors are polynomial in q. For each enumerated u and each box R on which F>=T, query the number of B sums in R-u and add the result. The boxes partition Z^d, so every pair of half-subsets has a unique sum in exactly one box and is counted once precisely when its score is at least T. There are at most h queries per u, giving the stated bounds. Infinite box endpoints are handled by omitting the corresponding range bound. This extends the scalar interval method to a fixed-dimensional shared-sum vector. Scope is only this shared-sum subproblem; no reduction in the number of variables outside these q shared columns is implied. This lemma implies no general THR o THR speedup and no P vs NP conclusion.\nevidence: Complete proof by splitting assignments into half-sums, preserving duplicate-sum multiplicities, and querying each accepted box. The standard fixed-dimensional range-tree query and storage costs are polynomial in q for N=2^{ceil(q/2)} points. The partition property ensures exact counting.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-30b52367b6",
+  "closes_valid": true
+ },
+ {
+  "at": 1797093813.6054308,
+  "session": "pnp-desk/research/R6153",
+  "model": "gpt-6-luna",
+  "id": "S0320",
+  "proved_step": "statement: For any n>=0, integer vectors a_1,a_2 in Z^n, thresholds t_1,t_2 in Z, and Boolean function H:{0,1}^2->{0,1}, the exact number of x in {0,1}^n with H(1[a_1\u00b7x>=t_1],1[a_2\u00b7x>=t_2])=1 can be computed in O(2^ceil(n/2) poly(n,L)) arithmetic/comparison operations and O(2^ceil(n/2) poly(n,L)) space, where L is the maximum input bit length. Proof: Partition the variables into A and B with |A|=floor(n/2), |B|=ceil(n/2). Enumerate every assignment to A and record its sum pair u=(a_1|A\u00b7x_A,a_2|A\u00b7x_A). Enumerate every assignment to B and store its sum pair v=(a_1|B\u00b7x_B,a_2|B\u00b7x_B), retaining duplicate pairs. For each output pair b=(b_1,b_2) in {0,1}^2 with H(b)=1, define the rectangle R_b=I_{1,b_1}\u00d7I_{2,b_2}, where I_{i,1}=[t_i,infinity)\u2229Z and I_{i,0}=(-infinity,t_i-1]\u2229Z. Build a static two-dimensional orthogonal range-counting structure on the B-pairs, with multiplicities represented by repeated points or integer weights. For each A-assignment with sum u and each accepted b, query the number of B-pairs in R_b-u. The query counts exactly the B-assignments for which the full sum pair lies in R_b, hence exactly those whose predicate-output pair is b. The four rectangles R_b partition Z^2, so every full assignment counted for an accepted output is counted once, and no assignment with a rejected output is counted. Summing the queries therefore returns the desired count. There are 2^ceil(n/2) B-points; a fixed-dimensional range tree has polynomial preprocessing and space in that number and answers each query in poly(log N) time. There are at most 4\u00b72^floor(n/2) queries. Since log N=O(n), these costs are O(2^ceil(n/2) poly(n,L)) as claimed. Empty halves and n=0 are covered by the same construction, using their unique empty assignment and sum (0,0). This is an exact algorithm for two fixed bottom threshold predicates only; it does not establish a general THR\u2218THR speedup or a P versus NP consequence.\nevidence: Complete constructive proof is included in the statement: split variables, preserve multiplicities of half-sums, query translated output rectangles, and use the partition of Z^2 into the four predicate-output regions to establish exactness. The general claim remains pending independent validation; this step records the scoped argument, not a validation result.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM",
+  "closes": "Q-30b52367b6",
+  "closes_valid": true
  }
 ]
