@@ -13957,5 +13957,23 @@
   "proved_step": "statement: CORRECTED EXISTENTIAL-PROJECTION CIRCUIT FOR EXT TRANSITIONS. Let H:{0,1}^N->{0,1} be computed by a fan-in-2 Boolean circuit of size h. For each 0<=t<N define T_t(p,a)=1 iff there exists z in {0,1}^{N-t-1} such that H(p||a||z)=1. Then T_t as a Boolean function of (p,a) has a fan-in-2 circuit of size at most 2^{N-t-1}h+2^{N-t-1}-1. Proof: Let q=2^{N-t-1}. For each z, copy the circuit H, wire its first t inputs to the shared p inputs, its next input to a, and its remaining inputs to the constants z. Each copy uses at most h gates. OR the q outputs with a binary tree using q-1 gates. The result is one iff some suffix completion is accepted by H, exactly T_t. This is an explicit existential projection upper bound, exponential in the remaining truth-table length; it gives no bounded-operation transition representation and no implication for arbitrary MCSP decision circuits.\nderivation: For every fixed suffix z, specialize a copy of H on z and preserve p,a as shared inputs; OR all specialized circuit outputs. Count q copies of size h and q-1 binary OR gates.\nscope: Boolean circuit H on N input bits; fan-in two; fixed t in [0,N-1]; shared inputs and unrestricted fan-out.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797031888.3046362,
+  "session": "pnp-desk/research/R6052",
+  "model": "gpt-6-luna",
+  "id": "S1342",
+  "proved_step": "FINITE-CANDIDATE PREFIX UPDATE. Let F={C_1,...,C_M} be a fixed finite family of Boolean functions on an ordered finite input set x_1,...,x_N. After reading the first j truth-table bits y_1,...,y_j, let v_i=1 exactly when C_i(x_k)=y_k for every k\u2264j. For each layer j<N and bit b, define the hardwired mask a_i^{(j,b)}=1 iff C_i(x_{j+1})=b. Then the next candidate vector is exactly v'_i=v_i AND a_i^{(j,b)} for all i, so the layered transition is implemented with at most M fan-in-two AND gates. The prefix is extendible by a member of F exactly when OR_i v_i=1 (with the empty-family case always false). Proof: For each i, consistency with the extended prefix is equivalent to consistency with the old prefix and C_i(x_{j+1})=b; this is precisely the stated conjunction. Induction on j gives that the maintained vector represents exactly the consistent candidates at every layer. The OR test is true exactly when at least one such candidate exists. This yields an exact layered implementation, but its M-gate-per-layer bound may be exponential in the circuit-size parameter s when F is the family of all size-at-most-s circuits; it does not establish a poly(s) transition for EXT.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797032103.9451747,
+  "session": "pnp-desk/research/R6052",
+  "model": "gpt-6-luna",
+  "id": "S1343",
+  "proved_step": "statement: LAYERED TRIE TRANSITION CIRCUIT. Let F be a finite set of M distinct binary words of length N, and let T be its prefix trie, with one state for each occurring prefix (including the empty prefix when M>0). Encode a trie state by its one-hot vector over V(T). For each layer t<N and each prefix-node u at depth t, let ub be its child when that extension occurs in F. On input bit b, the next-state vector selects exactly the child ub of the selected node u when it exists; if no such child exists, it selects no trie node. This transition is exact on reachable one-hot states. Across both input labels, the layered transition circuit uses O(|V(T)|+|E(T)|) fan-in-two Boolean gates, hence O(1+MN) gates; the state encoding uses O(1+MN) bits. At depth N, accept exactly the nodes corresponding to words in F. For F empty, use a single rejecting sink. Proof: Initially select the root. Inductively, if the selected node is the prefix u read so far, the next bit b selects ub exactly when ub is an occurring prefix, since a trie node has a unique parent. Otherwise no node is selected. Thus after t bits the selected node exists exactly when that prefix extends to a word of F. At depth N this is equivalent to membership in F. Each trie edge needs a constant-size guarded transfer, and each node a constant amount of wiring and acceptance logic, giving the gate bound. This explicit-family construction does not give a poly(s) transition bound for the exponentially large circuit family defining EXT.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

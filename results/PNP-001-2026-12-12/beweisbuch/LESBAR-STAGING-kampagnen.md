@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 22667 entries from 7084 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 22695 entries from 7089 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For the all-size-at-most-s circuit family, a poly(s)-gate exact EXT transition based on candidate filtering requires a succinct invariant for the surviving-candidate subset that supports both update and nonemptiness testing.
   - For the stated fan-in-two circuit model, if (s+1)(m+s)16^s(m+s)^(2s) * sum_{j=0}^{E} binom(2^m,j) < 2^(2^m), then some m-bit Boolean function is at Hamming distance greater than E from every size-s circuit.
   - For the EXT_{n,s} language, every uniform representation of its next-bit transition by a bounded number of black-box operations on an arbitrary MCSP decision circuit H_C must encode or implement the existential search over the M=2^{Theta(s log(n+s))} candidate
   - For any Boolean circuit C:{0,1}^N->{0,1}, prefix p of length t<N, and bit b, the EXT-style transition value OR_{z in {0,1}^{N-t-1}} C(pbz) has the exact compact existential representation exists z,y H_C(pbz,y), where H_C is a correct gate-by-gate evaluation-tr
   - For every fan-in-two AND/OR/NOT circuit with constants and free fan-out, fixing one input to either Boolean value yields a circuit for the corresponding cofactor using no more gates.
   - For deterministic adaptive point-query algorithms deciding whether an arbitrary Boolean oracle on {0,1}^r has any accepting input, worst-case query complexity is exactly 2^r; the lower bound is attained by querying every point.
-  - For a fixed finite language F and width S, existence of a zero-gate live-prefix encoding across all cuts is equivalent to existence of a carry-forward sequence of coordinate projections I_t that separates each live-prefix set.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -39,12 +39,12 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> EXHAUSTED: TURN_LIMIT
   - None -> None
   - None -> None
   - None -> None
   - None -> None
-NUMERICAL EVIDENCE on file: 3772 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3775 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-5aeb170a6e [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-12-06, SINGLE MISSION): Prove P = NP from the existing PNP-001 research data. Step 1 RECONSTRUCTION: trace through the research graph (pnp-research-graph tools) and the theory corpus which establishe
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP

@@ -11783,5 +11783,55 @@
   "proved_step": "statement: Let F_0,...,F_{N-1} be Boolean transition circuits whose composed state has at most S bits across each cut between consecutive input positions, and let D be a Boolean decoder. Their exact one-pass composition has a circuit of size at most sum_{t=0}^{N-1} CC(F_t)+CC(D), with online cut width at most S. Proof: connect consecutive state outputs and inputs by wires, then connect the final state to D. These identifications add no gates; gate counts therefore add. At each cut only the at most S state wires cross. The construction permits time-dependent circuits and does not require stationary or injective encodings.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797033149.0931969,
+  "session": "pnp-desk/research/R6054",
+  "model": "gpt-6-luna",
+  "evidence": "Discovery experiment cm-6c613a5b5c484aa3 exhaustively enumerated every nonempty subset of {0,1}^S for S=1,2,3,4 (65,808 subsets; 30 (S,t) pairs) and found no violation. This finite check is corroborative only; the general proof is the depth-counting argument in the statement.",
+  "id": "S1147",
+  "proved_step": "Trie-node bound. For S>=1 and any set A of t distinct strings in {0,1}^S, with 1<=t<=2^S, let T be the number of non-root nodes in its prefix trie. Then T <= t(S-floor(log2 t))+2t-2. Proof: At depth d the trie has at most min(t,2^d) nodes, so T <= sum_{d=1}^S min(t,2^d). Let k=floor(log2 t), so 2^k<=t<2^(k+1) and k<=S. Bound terms d<=k by 2^d and terms d>k by t. Thus T <= sum_{d=1}^k 2^d + t(S-k)=2^(k+1)-2+t(S-k) <= 2t-2+t(S-k), as required. This argument also covers k=0, with the empty first sum equal to zero. The result is a standalone combinatorial lemma applicable to the prefix-trie step of the claimed sparse-transition circuit bound; no pre-existing open-obligation identifier was established, so no closure is asserted.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797033232.5669763,
+  "session": "pnp-desk/research/R6054",
+  "model": "gpt-6-luna",
+  "evidence": "This is a direct constructive proof; it includes the empty flip-set case and does not rely on the still-claimed trie-size step. No separate computation was needed for this gate construction.",
+  "id": "S1148",
+  "proved_step": "Per-coordinate flip-indicator lemma. Let A be a finite set of distinct encoded states in {0,1}^S, with one indicator z_a that is 1 exactly on input a for each a in A. For each output coordinate j, let F_j subseteq A be the states whose desired output differs from their input in coordinate j, and set H=sum_j |F_j|. There is a total fan-in-two AND/NOT circuit that agrees on A with the desired output bits and uses O(S+H) gates beyond the cost of computing the indicators. Proof: Define g_j=OR_{a in F_j} z_a, with the empty OR equal to 0, and output y_j=x_j XOR g_j. Implement a nonempty OR with a binary tree or chain using |F_j|-1 OR gates; implement XOR using a constant number of AND/NOT gates. If F_j is empty, output x_j directly. For any a in A, distinctness and the indicator property imply g_j(a)=1 exactly when a is in F_j, so y_j(a) is precisely the desired bit. The circuit is total on all S-bit inputs because its gates define Boolean functions everywhere; behavior outside A is immaterial. Summing the OR costs gives at most H gates, and the S coordinate outputs cost O(S), yielding O(S+H).",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797033289.5433385,
+  "session": "pnp-desk/research/R6054",
+  "model": "gpt-6-luna",
+  "evidence": "Discovery experiment result to be attached after execution; the general gate-count inequality is proved directly in the statement and does not depend on finite enumeration.",
+  "id": "S1149",
+  "proved_step": "Grouped-displacement output lemma. Let A be a finite encoded domain of t distinct states, with exact singleton indicators z_a already computed, and let each state a have a nonzero displacement vector v_a in {0,1}^S specifying which output bits must flip. Partition A into r nonempty classes by equal displacement vector. For each class C compute h_C=OR_{a in C} z_a, using |C|-1 OR gates. For coordinate j set g_j=OR_{C: (v_C)_j=1} h_C and output x_j XOR g_j (omit the toggle when the OR is empty). The circuit is total and agrees with every prescribed transition on A. Its OR gates number at most (t-r)+sum_C wt(v_C), plus O(S) gates for coordinate XORs. Writing k_C=|C|, the original per-state output bound is H=sum_C k_C wt(v_C). Since each v_C is nonzero, wt(v_C)>=1, and k_C wt(v_C)-[(k_C-1)+wt(v_C)]=(k_C-1)(wt(v_C)-1)>=0. Therefore (t-r)+sum_C wt(v_C)<=H. Thus grouping never worsens the prior O(S+H) output bound and is strictly better whenever some class has at least two states and its displacement has weight at least two. This lemma assumes the singleton indicators are available; it does not improve the trie cost of producing them.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797033508.383209,
+  "session": "pnp-desk/research/R6054",
+  "model": "gpt-6-luna",
+  "evidence": "Direct constructive proof as stated; finite check requested separately as diagnostic evidence.",
+  "id": "S1150",
+  "proved_step": "Involution displacement-class lemma. Let Q be finite, psi:Q->{0,1}^S injective, and delta:Q->Q an involution. Let D={q:delta(q)!=q}; partition D into r classes C_v by v(q)=psi(q) XOR psi(delta(q)). Given singleton indicators z_q for q in D, there is a total fan-in-two AND/NOT circuit extending psi delta psi^{-1} on psi(Q), whose output logic beyond those indicators uses at most (|D|-r)+sum_v wt(v)+O(S) gates. Proof: v(delta(q))=psi(delta(q)) XOR psi(delta(delta(q)))=psi(delta(q)) XOR psi(q)=v(q), so each class is closed under delta. For each class C_v, form h_v=OR_{q in C_v} z_q using |C_v|-1 gates, totaling |D|-r. For coordinate j, OR the h_v over classes with v_j=1; this costs at most the number of such classes minus one when nonempty, hence at most sum_v wt(v) over all coordinates. XOR each such OR with input bit x_j, using O(1) AND/NOT gates per coordinate. On each nonfixed encoded state exactly its class indicator is active and the resulting output is psi(q) XOR v(q)=psi(delta(q)); on fixed states all indicators vanish and the output is x. The circuit is total on all inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797033680.7938428,
+  "session": "pnp-desk/research/R6054",
+  "model": "gpt-6-luna",
+  "evidence": "Direct proof from the definitions; the involution condition in S1150 is not used. No specific pre-recorded closure obligation is claimed.",
+  "id": "S1151",
+  "proved_step": "General displacement-class lemma. Let Q be finite, S>=1, psi:Q->{0,1}^S injective, and delta:Q->Q any function. Let D={q:delta(q)!=q}; for q in D define v(q)=psi(q) XOR psi(delta(q)), and let r be the number of distinct displacement vectors. Given exact singleton indicators z_q for q in D, a total fan-in-two AND/NOT circuit agrees with psi delta psi^{-1} on psi(Q), using at most (|D|-r)+sum_v wt(v)+cS further gates, for an absolute constant c. Proof: for each displacement v, OR its |C_v| indicators into h_v, at cost |C_v|-1; summing costs |D|-r. For each coordinate j, OR the h_v with v_j=1 (using zero if none), costing at most the number of selected classes. Summed over coordinates this is at most sum_v wt(v). XOR each coordinate flag with x_j, implementable with a constant number of AND/NOT gates per coordinate. On a changed encoded state q, only its class flag is active, so output is psi(q) XOR v(q)=psi(delta(q)); on unchanged encoded states all flags vanish and output is psi(q). The circuit is total on the full cube.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
