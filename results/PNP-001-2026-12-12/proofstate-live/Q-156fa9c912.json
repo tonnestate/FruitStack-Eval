@@ -14420,5 +14420,31 @@
   "kind": "LEMMA",
   "closes": "G0001",
   "closes_valid": true
+ },
+ {
+  "at": 1797109761.1298504,
+  "session": "pnp-desk/research/R6180",
+  "model": "gpt-6-luna",
+  "id": "S1385",
+  "proved_step": "statement: RESIDUAL DISTINGUISHABILITY LOWER BOUND FOR EXACT STREAMING STATES. Let N>=1, L subseteq {0,1}^N, and fix t in {0,...,N}. For each prefix p of length t define R_p={z in {0,1}^{N-t}: pz in L}, and let w_t be the number of distinct R_p, including the empty residual if present. Any deterministic one-pass machine that decides L exactly from its state after t input bits must have at least w_t reachable states at depth t. Conversely, an exact machine can use the distinct residuals as its depth-t states, transition R_p on bit b to {z: bz in R_p}, and accept at depth N exactly when epsilon belongs to the residual. It then has exactly w_t reachable states at depth t. Proof: If R_p and R_q differ, some suffix z belongs to exactly one. Equal machine states after p and q would evolve identically on z and produce the same answer, contradicting exactness. Thus distinct residuals require distinct states. For the construction, the transition is well-defined because equal residuals have equal left quotients by b; the quotient is R_{pb}. Terminal acceptance is membership of the empty string. Every reachable residual is R_p, giving exactly w_t states. Scope: deterministic exact one-pass streaming, fixed input order and length N. This characterizes state count only; it gives no fan-in-two transition bound and no relation to arbitrary MCSP decision circuits H_C.\nderivation: Distinct residual languages have a continuation that distinguishes them, forcing distinct deterministic states. Conversely, residual languages themselves form a state representation; appending a bit takes a well-defined left quotient, and terminal membership decides acceptance.\nscope: All finite N and L subseteq {0,1}^N, at every fixed depth t. State complexity only; transition implementation cost is unanalysed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797109932.4418232,
+  "session": "pnp-desk/research/R6180",
+  "model": "gpt-6-luna",
+  "id": "S1386",
+  "proved_step": "statement: BINARY-INTEGER PREFIX APPEND TRANSITION LEMMA. Fix N>=1. For each t in {0,...,N}, encode a prefix p in {0,1}^t by the pair (t,P), where P is the integer whose length-t binary expansion is p (with P=0 when t=0); retain t so leading zeroes are unambiguous. For t<N, update P'=2P+b and t'=t+1. The updated pair encodes exactly the child prefix pb. This transition has O(log N) non-wire gates in a standard fan-in-two Boolean next-state circuit: updating the N-bit prefix register is fixed shift wiring with b placed in the new low-order position, and updating the ceil(log2(N+1))-bit depth register is binary increment in O(log N) gates. The total state is N+ceil(log2(N+1)) bits. Proof: If p=p_1...p_t, P=sum_{i=1}^t p_i 2^{t-i}; hence 2P+b=sum_{i=1}^t p_i 2^{t+1-i}+b, whose (t+1)-bit expansion is p_1...p_t b. Storing t distinguishes prefixes with different lengths and resolves leading zeros. The data update is a fixed shift of register wires; the length increment uses a ripple carry with O(log N) fan-in-two gates (XOR has constant-size fan-in-two implementation). This works for every L because it does not inspect L. It is an exact-prefix encoding/update lemma only: it gives no efficient test that the prefix has an extension in L, so it does not bound EXT membership, candidate filtering, or arbitrary MCSP circuits.\nderivation: For any length-t bit string p, its t-bit padded binary expansion represents P uniquely. Multiplication by two shifts that expansion left one place, and adding b appends b at the low-order end. Store t separately to disambiguate leading zeroes. Increment the depth field with a ripple-carry circuit using linearly many gates in its bit width.\nscope: All N>=1 and every prefix at every depth t<N, for every L subset {0,1}^N. Standard fan-in-two Boolean circuits with fixed wiring; state size N+ceil(log2(N+1)) bits and O(log N) non-wire gates. No assertion about acceptance/extraction or MCSP decision complexity.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797111164.8355088,
+  "session": "pnp-desk/research/R6180",
+  "model": "nemotron-3.5-super-vl",
+  "gap": "Prove the EXT prefix-automaton state bound O(log N + s log(n+s)) and its connection to H_C. Next step: repair the row-update gate accounting (NOT counted separately/free, or one AND + one NOT-b per row, i.e. <= 2M gates; or restructure so the needed polarity is a wire), then prove the state count. Do not reuse the refuted M1 single-AND/shared-counted-NOT claim as a premise.",
+  "refuted_approach": "M1 gate accounting for the EXT prefix-filter row update: claimed one AND per label plus one shared NOT suffices (total M gates, counted-NOT basis). Exact enumeration over all 256 subsets L of {0,1}^3 at depths t=0..2 both polarities plus all 16 singleton labels at N=4 (3584 filter cases) gives ZERO formula mismatches, but shows the gate bound fails: whenever some label has f[t]=0, need_not=1 so counted total is M+1 > M; smallest case M=1 with label bit 0 and b=1 needs AND+NOT = 2 gates. No single AND over inputs {a,b,0,1} computes a AND NOT b (all 16 input-pair choices checked, none works). Evidence: lab run cm-77594d23ecf444ab (M1_one_AND_wire_or_constant_works=false, candidates=[]). Separately verified with ZERO mismatches: S1091 register write, S1093 query+shift, S1386 register shift on 240 transition cases N=1..6, and the filter update formula a_trans == a_direct on all 3584 N=3/4 cases (same run).",
+  "gap_id": "G0260"
  }
 ]
