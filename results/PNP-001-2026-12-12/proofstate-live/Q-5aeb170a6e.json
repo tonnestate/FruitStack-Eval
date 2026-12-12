@@ -1125,5 +1125,23 @@
   "proved_step": "statement: LEMMA (weight-polynomial factorization over incidence components). Let F be a CNF with no empty clause, on named variable set V, and let (V_j,C_j), j=1,...,r, be the connected components of its variable-clause incidence graph. Let F_j be the conjunction of clauses in C_j, on all variables V_j, and define W_{F_j}(z)=sum_{a in {0,1}^{V_j}: a satisfies F_j} z^{|a|}. Define W_F(z) analogously over V. Then W_F(z)=product_{j=1}^r W_{F_j}(z). An isolated variable is a singleton component with polynomial 1+z. Proof: The component variable sets partition V, and each clause belongs to exactly one component. Restriction gives a bijection from assignments on V to tuples of assignments on the V_j; under this bijection an assignment satisfies F exactly when every component assignment satisfies its F_j. Also |a|=sum_j |a restricted to V_j|, so z^{|a|}=product_j z^{|a restricted to V_j|}. Summing this product over the Cartesian product of component satisfying-assignment sets factors into the product of their sums, giving the identity. If F has an empty clause, W_F=0 separately. Scope: this is an exact algebraic decomposition; it does not supply an efficient method for a connected component or imply a P=NP result.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797088547.074836,
+  "session": "pnp-desk/research/R6145",
+  "model": "gpt-6-luna",
+  "id": "S0086",
+  "proved_step": "Theorem (exact #SAT for logarithmically many clauses). Fix any constant c\u22650. Given an explicitly represented CNF F on n variables with m\u2264c log\u2082(n+2) clauses, #SAT(F) is computable in polynomial time in its explicit input length. For S\u2286[m], let E_j be the assignments falsifying clause C_j. Inclusion\u2013exclusion gives #SAT(F)=\u03a3_{S\u2286[m]}(-1)^|S| |\u2229_{j\u2208S}E_j|. For each S, falsifying every selected clause imposes a required value on each variable appearing in those clauses: positive literals require 0 and negative literals require 1. If requirements conflict, the intersection is empty; otherwise, if r variables are fixed, its size is 2^(n\u2212r). An empty selected clause imposes no requirements, and a tautological selected clause forces a conflict. Thus each summand is computable by scanning the explicit clauses and using O(n)-bit integer arithmetic. There are 2^m\u2264(n+2)^c summands; hence the total bit complexity is polynomial in the explicit input length (with degree depending on c). This is an exact algorithm for this subclass only. Proof: inclusion\u2013exclusion applied to the union of falsifying events gives the formula. The description above computes each intersection exactly by checking consistency of its forced variable values, and the number and bit cost of summands give the stated runtime.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797088662.1542606,
+  "session": "pnp-desk/research/R6145",
+  "model": "gpt-6-luna",
+  "id": "S0087",
+  "proved_step": "Theorem (exact #SAT parameterized by a supplied primal-graph vertex cover). Let F be an explicitly represented CNF on n variables, let L be its encoding length, and let X be a supplied vertex cover of size k in the primal graph of F (variables are adjacent when they occur together in a clause). Then #SAT(F) can be computed exactly in O(2^k poly(L)) bit operations. Proof: Enumerate the 2^k assignments alpha to X. For each clause, if a literal on X is true, discard the clause. Otherwise, after substituting alpha, the clause is either empty, a unit literal on a variable outside X, or a clause with no remaining literals: since X is a vertex cover, each clause contains at most one distinct variable outside X. If any clause becomes empty, alpha has no extensions. Otherwise, for each outside variable y, collect the unit requirements imposed on y. Conflicting requirements make this alpha contribute zero; a consistent set fixes y to one value; and a variable with no requirement is free and contributes a factor 2. Clauses containing only variables of X were already checked when substituting alpha. Thus the number of extensions for alpha is either zero or 2^q, where q is the number of free outside variables. Sum these contributions over alpha. Every satisfying assignment has exactly one restriction alpha to X, so the sum counts every satisfying assignment exactly once. For each alpha, one scan of the formula and O(n)-bit integer arithmetic suffice; there are 2^k assignments and all accumulated counts have at most n+1 bits, giving O(2^k poly(L)) bit complexity. The vertex-cover condition is essential to this proof; this does not yield polynomial time for unrestricted CNF-SAT when k can grow linearly with n.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
  }
 ]
