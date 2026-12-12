@@ -12850,5 +12850,28 @@
   "proved_step": "statement: For every q>=1 and every residual language R subseteq {0,1}^q, encode R by its truth-table bits x_u=1 iff u in R, indexed by u in {0,1}^q. On input bit b, the exact next residual D_b(R)={v in {0,1}^{q-1}:bv in R} has truth-table bits y_v=(NOT b AND x_{0v}) OR (b AND x_{1v}). Therefore the transition map on this representation is implementable by at most 4*2^{q-1} fan-in-two AND/OR/NOT gates (one shared NOT for b, and at most one AND per product and one OR per output), with correctness for every R and b. Proof: Fix v. If b=0, the displayed expression equals x_{0v}; if b=1, it equals x_{1v}. In either case it equals 1 exactly when bv belongs to R, which is the defining membership bit of D_b(R). Applying this coordinatewise gives the whole next residual. The stated gate bound follows by building the two products and their OR for each of the 2^{q-1} coordinates; constants and shared inversion can only reduce the count. Scope: q>=1, truth-table residual representation, fan-in-two Boolean gates, fan-out free. This does not bound the cost of initializing/decoding the representation or improve the size/update/decoder Pareto frontier for SC_{n,s}.\nderivation: As in statement; coordinatewise verification for b=0 and b=1, then sum at most three gates per output plus one shared NOT, hence at most 3*2^{q-1}+1 <= 4*2^{q-1}.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797052800.0996234,
+  "session": "pnp-desk/research/R6089",
+  "model": "gpt-6-luna",
+  "evidence": "For any live prefix p, choose a suffix u with pu in F. If q_t(p')=q_t(p), determinism gives q_N(p'u)=q_N(pu), so the decoder has identical behavior on both strings. Since pu is accepted, p'u is accepted with the same circuit. If p' differs from p, then pu and p'u are distinct truth tables, so one circuit cannot compute both. Therefore p'=p. This proves live prefixes have distinct states. A dead prefix cannot share a live prefix\u2019s state: using the live prefix\u2019s accepting completion would make the dead completion accepted. If any dead prefix exists, at least one additional state is needed. The recorded counterexample does not refute this: its proposed same-state live prefixes share a completion, contradicting the decoder condition. S0009 survives in its stated model and does not establish a decoder-size or update-gate bound.",
+  "review_of": "S0009",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797054336.0280244,
+  "session": "pnp-desk/research/R6090",
+  "model": "gpt-6-luna",
+  "refuted_approach": "The discovery run cm-f28aeef790274e77 is invalid for Lemma M: its code generated only constants and literals (8 functions), not the specified SC_{3,1} family of 38 functions, and the constructed prefix transitions were empty. Its output provides no evidence about update costs or recoding."
+ },
+ {
+  "at": 1797054422.3981118,
+  "session": "pnp-desk/research/R6090",
+  "model": "gpt-6-luna",
+  "id": "S1212",
+  "proved_step": "Let N>=1 and let F be a nonempty finite set of binary words of length N. Write P_t={f[1..t]: f in F} for 0<=t<=N. For b in {0,1}, define E_{t,b}={(p,pb): p in P_t and pb in P_{t+1}}. Then |E_{t,0}|+|E_{t,1}|=|P_{t+1}|, and |P_t|<=|P_{t+1}|<=min(2|P_t|,|F|). Proof: The map from P_{t+1} to P_t deleting its last bit is surjective, since every prefix in P_t extends to a word of F; it has at most two preimages per element. Thus |P_t|<=|P_{t+1}|<=2|P_t|. Also every element of P_{t+1} is the prefix of at least one member of F, so |P_{t+1}|<=|F|. Partition P_{t+1} by its last bit. For each b, appending b gives a bijection from the class ending in b to E_{t,b}; summing the two class sizes yields |P_{t+1}|. In particular, for the measured SC_{3,1} table, where |F|=38, the reported profiles 1,2,4,8,16,22,30,38 satisfy these necessary bounds at every adjacent cut. This lemma concerns prefix combinatorics only; it gives no circuit-gate lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
