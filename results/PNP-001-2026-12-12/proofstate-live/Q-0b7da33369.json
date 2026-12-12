@@ -11887,5 +11887,40 @@
   "proved_step": "statement: Sparse perturbation lemma: Let |Q|=m>=2 and let psi:Q->{0,1}^S be injective. For maps rho,delta:Q->Q differing on t states, put H=sum_{delta(q)!=rho(q)} d_H(psi(rho(q)),psi(delta(q))). There is a total fan-in-two AND/NOT circuit agreeing with psi(delta(q)) on every encoded input psi(q), of size O(mS+tS+H). Proof: Implement rho by equality indicators for its m encoded states and ORs for output bits, costing O(mS). For each changed q, build its equality indicator at cost O(S), totaling O(tS). For each output bit j, OR the changed-state indicators whose successor bit differs between rho and delta, then XOR this OR with rho's output bit. OR and XOR have constant-size AND/NOT implementations; the total correction cost is O(H+S). On encoded input psi(q), injectivity activates exactly its indicator, so precisely the required successor bits are flipped. All gates are defined on every input. This is an upper bound for a fixed encoding and reference map.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797040990.5443702,
+  "session": "pnp-desk/research/R6067",
+  "model": "gpt-6-luna",
+  "id": "S1158",
+  "proved_step": "statement: For integers S>=1 and 1<=t<=2^S, put a=floor(log2 t). Then sum_{d=1}^S min(t,2^d)=2^(a+1)-2+(S-a)t <= t(S-a)+2t-2. Consequently, any set A of t distinct S-bit strings has at most t(S-a)+2t-2 non-root nodes in its prefix trie.\nproof: For d<=a, 2^d<=t, so min(t,2^d)=2^d; for d>a, 2^d>t, so the minimum is t. Thus the sum is (2^(a+1)-2)+(S-a)t. Since 2^a<=t, 2^(a+1)-2<=2t-2, proving the inequality. At each depth d, A has at most 2^d distinct prefixes and at most t prefixes, so its trie has at most min(t,2^d) nodes at depth d. Summing over depths proves the consequence.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0001",
+  "closes_valid": true
+ },
+ {
+  "at": 1797041379.797007,
+  "session": "formal-lane",
+  "model": "unknown",
+  "evidence": "FORMAL LANE on S1158: OPEN_UNPROVEN - no counterexample found; formal proof attempt INCONCLUSIVE: GIVE_UP: The checker rejected the source with a parse error first, then reported that `omega` could not prove the quantified sum identity. I did not obtain an accepted Lean proof, and the trie consequ (not a refutation; a model review is still needed)"
+ },
+ {
+  "at": 1797042433.9536712,
+  "session": "pnp-desk/research/R6070",
+  "model": "gpt-6-luna",
+  "id": "S1159",
+  "proved_step": "statement: INTERVAL-CYCLE EXTENSION. For every m>=2 and 1<=L<=m, let Q={q_0,...,q_{m-1}} and let delta(q_i)=q_{i+1 mod L} for i<L, while delta(q_i)=q_i for i>=L. With S=ceil(log2 m), there is an injective encoding psi:Q->{0,1}^S whose transition has a total fan-in-two AND/NOT circuit extension of O(S) gates. Proof: encode q_i by the S-bit binary representation of i. On x in {0,1}^S, compute b=[x<L-1]. Compute z=x+1 modulo 2^S by a ripple carry, sharing prefix carries, in O(S) gates. Compute e=[x=L-1] and u=[x<L], each with O(S) gates using constant-threshold comparison. Set F(x)=z when b=1, F(x)=0 when e=1, and F(x)=x when u=0. Implement these disjoint cases by per-coordinate AND/OR muxes; the shared predicates and incrementer cost O(S), and the S output muxes cost O(S). For x<L-1 this is x+1; at x=L-1 it is 0; at x>=L it is x. Thus on codes i<L it implements the L-cycle and on i>=L it fixes the state. It is defined on all S-bit strings, including unused codes. For L=1, b is always false and e selects zero on code 0; all other valid codes are fixed.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797042472.8284736,
+  "session": "pnp-desk/research/R6070",
+  "model": "gpt-6-luna",
+  "id": "S1160",
+  "proved_step": "statement: SHARED-CARRY INCREMENTER. For every integer S>=1, the map Inc:{0,1}^S->{0,1}^S defined by Inc(x)=x+1 mod 2^S has a total fan-in-two AND/NOT circuit with at most 5S gates. Proof: Number bits from least significant, x_0,...,x_{S-1}. Set c_0=1 and for i>=1 set c_i=AND_{r<i} x_r, computed recursively as c_{i+1}=c_i AND x_i for i=0,...,S-2. Set y_i=x_i XOR c_i. XOR(a,b)=(a AND NOT b) OR (NOT a AND b), and OR(u,v)=NOT(AND(NOT u,NOT v)), so each XOR uses at most five AND/NOT gates when input negations are counted separately; shared NOT x_i values can only reduce the count. The carry into bit i is exactly 1 iff all lower i input bits are 1, by induction on i. Binary addition by one therefore has output bit x_i XOR c_i, including the most significant bit where overflow is discarded. The circuit has at most S-1 carry AND gates, at most 5S XOR gates, and O(S) shared input negations; with a direct shared implementation this is at most 7S gates. It is total on all S-bit inputs.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

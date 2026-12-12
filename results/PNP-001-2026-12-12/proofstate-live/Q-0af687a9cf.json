@@ -743,5 +743,30 @@
   "proved_step": "statement: AVERAGED REPRESENTATIVE RESIDUAL LEMMA. Let f(x,y)=[sum_{j=1}^m g_j(x,y)>=T] satisfy S0067's integer-weight hypotheses, with beta_j=C(r_j,floor(r_j/2))/2^r_j for r_j>=1 and beta_j=1 for r_j=0. For any map c:{0,1}^k->{0,1}^k and independent uniform x in {0,1}^k, y in {0,1}^{n-k}, Pr[f(x,y)!=f(c(x),y)] <= 2^-k sum_{x in {0,1}^k} sum_{j=1}^m |a_j.(x-c(x))| beta_j.\nderivation: Fix x. By reviewed S0067 applied to the pair x,c(x), the probability over uniform y of f(x,y)!=f(c(x),y) is at most sum_j |a_j.(x-c(x))| beta_j. Average this inequality over the uniform 2^k choices of x. The average of the left side is the stated joint probability, yielding the bound.\nbarrier_diagnostic: {'relativizing': 'not assessed; no lower bound or P-vs-NP claim', 'natural': 'not assessed; no lower bound or P-vs-NP claim', 'algebrizing': 'not assessed; no lower bound or P-vs-NP claim', 'localizing': 'not assessed; no lower bound or P-vs-NP claim', 'circumvention_tests': 'not assessed; no P-vs-NP progress claimed'}",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797043512.222909,
+  "session": "pnp-desk/research/R6071",
+  "model": "gpt-6-luna",
+  "lemma": "REPAIRED INTEGER-WEIGHT SINGLE-GATE BOUND. Let g(x,y)=[a\u00b7x+v\u00b7y\u2265t], where a\u2208Z^k, v\u2208Z^\u2113, t\u2208Z, and every nonzero coordinate of v has absolute value at least 1. Let r=|supp(v)|, and take x,x'\u2208{0,1}^k and uniform y\u2208{0,1}^\u2113. If r\u22651, then Pr_y[g(x,y)\u2260g(x',y)] \u2264 |\u0394| C(r,\u230ar/2\u230b)/2^r, where \u0394=a\u00b7(x\u2212x'). If r=0, the probability is at most 1, and is zero if \u0394=0. Proof: Put A=a\u00b7x and A'=a\u00b7x'. If \u0394=0 the gate values agree. Otherwise their thresholds for the integer-valued quantity v\u00b7y differ by |\u0394|, so disagreement is possible at at most |\u0394| integer values. For r\u22651, complement each y-coordinate whose v-coordinate is negative. This expresses v\u00b7y as a constant plus \u03a3_i w_i z_i, with r positive integer weights w_i\u22651 and a bijective change of Boolean coordinates. For each integer s, the subsets I\u2286[r] with \u03a3_{i\u2208I}w_i=s form an antichain: if I\u228aJ, positivity gives the sum for J strictly larger. Sperner's theorem bounds each fibre by C(r,\u230ar/2\u230b); hence Pr[v\u00b7y=s]\u2264C(r,\u230ar/2\u230b)/2^r. Summing over the at most |\u0394| possible values proves the inequality. If r=0, v\u00b7y is constant and the two gate outputs are deterministic. This repairs S0010's single-gate assertion; by a union bound it repairs its threshold-of-gates residual-distance conclusion, with the r=0 term equal to 1 only when that gate differs. Barrier diagnostic: relativizing\u2014no lower bound or oracle separation is proved; natural\u2014no lower-bound property is claimed; algebrizing\u2014not assessed as a lower-bound method; localizing\u2014not assessed as a lower-bound method. Circumvention tests\u2014no P\u2260NP claim, so they are not applicable to this lemma.",
+  "refuted_approach": "S0010's interval anti-concentration argument is false: the interval (0,2) contains 10 subset-sum subsets for four unit weights, exceeding C(4,2)=6. Repair the single-gate component using point masses at integer sums and count the exact threshold interval; retain integer-weight hypotheses.",
+  "id": "S0071",
+  "proved_step": "statement: Repaired integer-weight single-gate residual disagreement bound: for g(x,y)=[a\u00b7x+v\u00b7y\u2265t] with integer coefficients, integer threshold, and all nonzero |v_i|\u22651, if r=|supp(v)|\u22651 then Pr_y[g(x,y)\u2260g(x',y)]\u2264|a\u00b7(x\u2212x')| C(r,\u230ar/2\u230b)/2^r for uniform y; for r=0 the disagreement probability is at most 1 and is zero when a\u00b7(x\u2212x')=0.\nderivation: Let \u0394=a\u00b7(x\u2212x'). If \u0394=0 the outputs agree. If \u0394\u22600, the two integer thresholds differ by |\u0394|, so at most |\u0394| integer values of v\u00b7y cause disagreement. For r\u22651, flip coordinates with negative coefficients to write v\u00b7y as a constant plus a sum of r positive integer weights times Boolean variables. Every fixed-sum fibre is an antichain, since strict set inclusion strictly increases the sum. Sperner's theorem bounds each fibre by C(r,\u230ar/2\u230b), so each point probability is at most that quantity divided by 2^r. Summing over the threshold interval proves the bound. For r=0 the linear form is constant, and gate outputs are deterministic.\nbarrier_diagnostic: {'relativizing': 'No lower bound or oracle separation is proved.', 'natural': 'No lower-bound property is claimed.', 'algebrizing': 'No lower-bound method is claimed.', 'localizing': 'No lower-bound method is claimed.', 'circumvention_tests': 'Not applicable; this is a scoped combinatorial lemma, not P!=NP progress.'}",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-0af687a9cf",
+  "closes_valid": true
+ },
+ {
+  "at": 1797043995.4315264,
+  "session": "pnp-desk/research/R6071",
+  "model": "gpt-6-luna",
+  "evidence": "Complete direct proof included in the statement. This is a general single-gate structural bound; it does not establish compression for a sum of many gates or provide an efficient construction for that case.",
+  "id": "S0072",
+  "proved_step": "statement: Single-gate residual-count bound. Let g(x,y)=[a\u00b7x+v\u00b7y\u2265t], where x\u2208{0,1}^k, y\u2208{0,1}^\u2113, a\u2208Z^k, v\u2208Z^\u2113, and t\u2208Z. Define A={a\u00b7x:x\u2208{0,1}^k} and B={v\u00b7y:y\u2208{0,1}^\u2113}. The number of distinct residual functions y\u21a6g(x,y), as x varies, is at most min(|A|,|B|+1). Proof: The residual for x depends on x only through q=a\u00b7x, so there are at most |A| residuals. For each q, the residual is the indicator of v\u00b7y\u2265t\u2212q. As q varies, the integer cutoff t\u2212q induces a cut of the finite ordered set B. A finite ordered set of |B| values has at most |B|+1 distinct threshold cuts, so there are at most |B|+1 residuals. Combining the two bounds proves the claim.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "O-R",
+  "closes_valid": false
  }
 ]
