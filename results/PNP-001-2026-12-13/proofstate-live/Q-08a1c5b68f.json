@@ -13090,5 +13090,35 @@
   "proved_step": "statement: Let F be any subset of {0,1}^N and fix a cut t. Let L_t be the number of length-t prefixes p that extend to at least one word of F, and let d_t=1 if some length-t prefix does not extend to F, otherwise d_t=0. Under SEARCH semantics requiring distinct states for distinct live prefixes and a state distinct from all live states for dead prefixes whenever any dead prefix exists, the minimum number of state bits at cut t is exactly ceil(log2(L_t+d_t)). Proof: Any valid encoding must assign L_t pairwise distinct codes to the live prefixes, and, if d_t=1, at least one additional code to a dead prefix, so it needs at least L_t+d_t distinct codes and hence S>=ceil(log2(L_t+d_t)). Conversely, assign distinct binary strings of that width to the L_t live prefixes and one additional string to all dead prefixes if they exist. This uses exactly L_t+d_t required labels and the width has enough labels, so the bound is attained. If F is empty, the unique dead-prefix class needs one code and zero bits; if F is full, all prefixes are live and no dead code is required. This is a per-cut exact state-width characterization; it makes no claim about transition gate cost or decoder size.\nscope: Finite binary language F subseteq {0,1}^N, fixed cut 0<=t<=N; exact SEARCH state semantics only. Does not resolve G_max or the joint (S,G_max,D) Pareto frontier.\nproof: Complete lower-bound and matching coding argument included in statement.\nevidence: Exhaustive N=3 verification requested: all 256 languages and 4 cuts each; result pending.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797118173.1839426,
+  "session": "pnp-desk/research/R6194",
+  "model": "gpt-6-luna",
+  "id": "S1232",
+  "proved_step": "For any finite deterministic layered transition system with k_t reachable source states at layer t and k_{t+1} reachable destination states, each transition on one input bit can be implemented exactly on the reachable source codes using at most O(k_t log(k_t+1) + k_t log(k_{t+1}+1)) fan-in-two AND/XOR/NOT gates, when the source and destination states have distinct binary codes of widths ceil(log2 k_t) and ceil(log2 k_{t+1}). Proof: For each source code, form its equality indicator by ANDing its literals, using O(log(k_t+1)) gates (the zero-bit case is constant). For each output-code bit, XOR the indicators of source states whose prescribed successor has that bit set. Exactly one equality indicator is 1 on every valid source code, so these XORs equal the required successor bits. Each indicator is used in at most ceil(log2 k_{t+1}) output XORs, and each XOR tree costs linear gates in its number of inputs. Summing gives O(k_t log(k_t+1)+k_t log(k_{t+1}+1)); empty XORs are constants. This establishes an exact constructive upper bound for a single transition, not a lower bound or a useful fixed-width Pareto bound for the Lemma M families.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797118530.0449636,
+  "session": "pnp-desk/research/R6194",
+  "model": "gpt-6-luna",
+  "evidence": "Direct coordinate-by-coordinate construction; each update coordinate copies the old residual bit selected by the newly read input bit. No claim about optimality or P vs NP.",
+  "id": "S1233",
+  "proved_step": "For every N>=1 and every language F subseteq {0,1}^N, there is an exact deterministic streaming recognizer using S=2^N state bits whose transition at time t has at most 3*2^(N-t-1) AND/OR gates for 0<=t<N, with the final state deciding membership in F. Proof: At time t, store the residual membership vector r_t indexed by suffixes z in {0,1}^{N-t}, where r_t[z]=1 iff pz is in F for the prefix p read so far. On reading b, the next vector has coordinates r_{t+1}[v]=r_t[bv]. Implement each coordinate as a 2:1 selector using the input bit b and the two old coordinates r_t[0v], r_t[1v]: (NOT b AND r_t[0v]) OR (b AND r_t[1v]). This uses two AND gates and one OR gate per coordinate, with NOT b shared across all coordinates. Thus the transition cost is at most 3*2^(N-t-1). Pad each layer's vector to 2^N bits with unused constants, so the state width is fixed. At t=N the sole coordinate is 1 exactly when the full input belongs to F, and the decoder outputs that bit. Scope: arbitrary finite binary languages, fixed-width state, time-dependent transition circuits over AND/NOT (OR via AND/NOT); this is only an exponential upper bound and does not determine the minimum G_max for SC_{n,s} or affine controls.",
+  "status": "CLAIMED",
+  "kind": "ALGORITHM"
+ },
+ {
+  "at": 1797119679.0026457,
+  "session": "pnp-desk/research/R6195",
+  "model": "gpt-6-luna",
+  "id": "S1234",
+  "proved_step": "statement: Let F be any subset of {0,1}^N and fix a cut t. For each length-t prefix p, define its residual R_t(p)={z in {0,1}^{N-t}: pz in F}. Every deterministic streaming recognizer that accepts exactly F must assign different states at cut t to any two prefixes with different residuals. Hence its number of states at that cut is at least the number of distinct residuals R_t(p).\nproof: Suppose prefixes p and q at cut t have different residuals. Then their symmetric difference contains some suffix z of length N-t. After reading p, appending z must lead to acceptance exactly when pz is in F; after reading q, appending the same z must lead to acceptance exactly when qz is in F. These two answers differ by the choice of z. If p and q had the same state at cut t, determinism and the identical remaining input z would force the same final state and acceptance answer, a contradiction. Thus distinct residuals require distinct states. Counting the residual classes gives the stated lower bound.\nscope: All finite binary languages F subseteq {0,1}^N, all cuts 0<=t<=N, and deterministic streaming recognizers with exact acceptance semantics. This is a state-count lower bound only; it gives no update-gate or decoder lower bound.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0015",
+  "closes_valid": true
  }
 ]
