@@ -14633,5 +14633,55 @@
   "proved_step": "statement: PROJECTION-COFACTOR COMMUTATION LEMMA. Let H:{0,1}^{t+r+q}-> {0,1}, with variables partitioned as prefix bits x_1,...,x_t, remaining prefix-stream bits u_1,...,u_r, and suffix bits y in {0,1}^q. For p in {0,1}^t define D_p(u,y)=1 iff there exists z in {0,1}^r with H(p,u,z,y)=1. Then for every b in {0,1}, D_{pb}(u',y)=D_p(b,u',y), where the left side means the residual after fixing the next streamed bit to b and existentially projecting all later streamed bits. In particular, if a circuit for D_p is already stored, the next residual circuit is obtained by substituting b for its first remaining streamed input, with no increase in Boolean gate count. Proof: D_{pb}(u',y)=1 iff exists z' with H(p,b,u',z',y)=1. By the definition of D_p, this is equivalent to D_p(b,u',y)=1. Circuit restriction by a constant is implemented by wiring that input to the constant and simplifying, which does not add gates. Scope: arbitrary finite Boolean H and stated variable partition; says nothing about the cost or size of constructing/storing D_p, which may require enumerating all 2^r assignments. It therefore isolates projection construction/storage as the unresolved part of G0224 and is not P!=NP progress.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797136986.3132303,
+  "session": "pnp-desk/research/R6220",
+  "model": "gpt-6-luna",
+  "id": "S1397",
+  "proved_step": "statement: CANONICAL RESIDUAL AUTOMATON COMPILATION LEMMA. Let L be any finite subset of {0,1}^N. For each prefix p of length at most N define its residual R_p={z in {0,1}^{N-|p|}: pz in L}. Let K be the number of distinct residual sets among all prefixes, including the empty residuals at every depth. There is a deterministic depth-dependent one-pass automaton recognizing L with at most ceil(log2 K) state bits and, at every nonterminal depth, a fan-in-two AND/OR/NOT transition circuit with O(K(log(K+1))^2) gates. Proof: Assign each distinct residual set R a distinct integer code in {0,...,K-1}; the current state is the code of R_p. On input b, map R_p to R_{pb}={z: bz in R_p}, which is well-defined from R_p and b, so each transition has a unique destination code. Acceptance at depth N is determined by whether epsilon belongs to R_p. For a fixed depth, each next-state bit is a Boolean function of the current code bits and b. Its truth table has at most 2K relevant input rows. Implement each output bit as a disjunction of at most 2K minterms, each a conjunction of O(log(K+1)) literals; with fan-in-two gates this costs O(K log(K+1)) gates per output bit, and there are O(log(K+1)) output bits. Invalid codes may map to any fixed valid residual. Thus each transition costs O(K(log(K+1))^2) gates. This reduces a real-gate transition question to bounding K and constructing the destination maps; it makes no polynomial bound claim for EXT_{n,s}.\nderivation: Canonical residuals are sufficient states because appending b maps R_p to its b-section {z:bz in R_p}. Encode these K states by binary codes. At each depth, the transition is a finite Boolean function on log K state bits and one input bit; a DNF using at most 2K valid input rows per output bit gives O(K log^2(K+1)) fan-in-two gates. Terminal acceptance checks whether epsilon is in the residual.\nscope: All finite fixed-length binary languages L subseteq {0,1}^N; nonuniform depth-dependent transitions; fan-in-two AND/OR/NOT basis; state bound ceil(log2 K), transition bound O(K(log(K+1))^2). It does not bound K for circuit-image EXT languages or derive transitions from arbitrary MCSP decision circuits H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797137104.2944238,
+  "session": "pnp-desk/research/R6220",
+  "model": "gpt-6-luna",
+  "gap": "For EXT_{n,s}, the residual compilation lemma leaves two concrete quantities unbounded: the number K of distinct residuals across prefix depths, and the cost of constructing the depth-specific successor maps from the supplied MCSP decision circuit H_C. The canonical-state argument only establishes an upper bound parameterized by K; it does not show polynomial state or update complexity.",
+  "evidence": "S1397 proves only the generic finite-language compilation. The previous recurrence check cm-c04ba20c5bc94189 concerns EXT(p)=EXT(p0) OR EXT(p1) and has no bearing on K or H_C construction.",
+  "gap_id": "G0262"
+ },
+ {
+  "at": 1797137539.0745595,
+  "session": "pnp-desk/research/R6220",
+  "model": "gpt-6-luna",
+  "id": "S1398",
+  "proved_step": "statement: EXPLICIT-TRIE BINARY-STATE COMPILATION LEMMA. Let N>=1 and let F be an explicitly listed nonempty subset of {0,1}^N. For each t let P_t be the set of length-t prefixes of strings in F, and put W=max_{0<=t<=N}|P_t|. There is a deterministic depth-dependent one-pass automaton recognizing F exactly, using ceil(log2(W+1)) state bits and O(W(log(W+1))^2) fan-in-two AND/OR/NOT gates per transition. At depth t encode each trie node in P_t by a distinct code in {0,...,|P_t|-1}; reserve code |P_t| as dead. For each input bit b, define the next-state function on valid node codes by sending u to its child ub if ub is in P_{t+1}, and otherwise to the dead code; send the dead code to itself. This table is well-defined and has at most |P_t|+1<=W+1 valid rows. Each output bit is implementable as a disjunction of at most W+1 minterms, each with O(log(W+1)) literals, using O(W log(W+1)) fan-in-two gates; over O(log(W+1)) output bits this is O(W(log(W+1))^2). Invalid bit strings can be mapped to the dead code, with at most another O(W log^2(W+1)) gates by the same truth-table construction. Initialize at the empty trie node. Induction on t shows the state is the current prefix node exactly while the prefix extends to a member of F, and dead otherwise. At depth N, a trie node exists exactly for strings in F, so acceptance is exact. The construction uses the explicit trie table; it supplies no bound on constructing transition tables for an implicitly specified family such as Im(Eval_{n,s}).\nderivation: Build the finite prefix trie of the listed set. Encode each layer's nodes and one dead state using ceil(log2(W+1)) bits. For each depth and input symbol, the trie specifies the destination of every valid node, while dead is absorbing. A Boolean truth table on O(log(W+1)) state bits plus one input bit can be compiled output-bitwise by a DNF with O(W) rows and O(log(W+1)) literals per row, yielding O(W log^2(W+1)) total gates. Induction over input positions proves the state invariant and terminal recognition.\nscope: All N>=1 and explicitly listed nonempty F subseteq {0,1}^N; nonuniform depth-dependent transitions; fan-in-two AND/OR/NOT basis. The list/trie construction cost is not included in the per-transition gate count, and no result is claimed for an implicit exponentially large language.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797137931.206811,
+  "session": "pnp-desk/research/R6220",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked independently: each P_t vertex has at least one child, so absent edges k<=|P_t|<=W. Live child updates cost |P_{t+1}|<=W AND gates; guarded absent edges cost k AND gates plus k OR gates with dead bit; one shared NOT gives total <=|P_{t+1}|+2k+1<=3W+1. Live/dead invariant by induction over prefixes is exact for explicitly listed F. No implicit-family construction is claimed.",
+  "review_of": "S1099",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797137966.0532935,
+  "session": "pnp-desk/research/R6220",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked definitionally: v_{pb}[z']=1 iff pbz' in L iff v_p[bz']=1, so the child residual is exactly the b-indexed half of v_p reindexed. State size 2^{N-t} bits as stated; zero-gate claim is explicitly conditioned on free coordinate selection/reindexing. No polynomial-workspace or implicit EXT transition bound is claimed, and the stated scope excludes that.",
+  "review_of": "S1096",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797137966.112476,
+  "session": "pnp-desk/research/R6220",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked the invariant by induction: initially all u_j=1 for the empty prefix; u_j'=u_j AND [f_j[t+1]=b] holds exactly when f_j[1..t+1]=pb, and OR_j u_j is 1 iff some listed f_j has prefix p. O(k) gates per transition given hardwired next-symbol constants, as scoped. No bound for the implicit unrestricted circuit image is claimed.",
+  "review_of": "S1097",
+  "status": "SURVIVED_REVIEW"
  }
 ]
