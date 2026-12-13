@@ -13213,5 +13213,34 @@
   "evidence": "Checked the complete argument. For live p choose u with pu in F. If q_t(p')=q_t(p), determinism gives q_N(p'u)=q_N(pu), so the decoder has identical behavior. Since pu is accepted, p'u must be accepted with a circuit computing pu; if p' differs from p, the two truth tables differ, so that circuit cannot compute both. Thus distinct live prefixes have distinct states. A dead prefix cannot share a live prefix's state by the same accepting-suffix argument. The disputed example assigned one state to live prefixes sharing an accepting suffix, contradicting the decoder's correctness. This proves only the state-count bound; it gives no bound on D or G.",
   "review_of": "S0009",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797141332.1713903,
+  "session": "pnp-desk/research/R6226",
+  "model": "gpt-6-luna",
+  "evidence": "Direct pigeonhole proof from the full-search injectivity and live/dead separation conditions stated in the binding Lemma M specification. This step does not use or review S0908\u2013S0911.",
+  "id": "S1240",
+  "proved_step": "statement: For a finite language F subseteq {0,1}^N and a cut t, let P_t={p in {0,1}^t: there exists z with pz in F}, and L_t=|P_t|. Suppose a deterministic streaming search system assigns distinct states to all prefixes in P_t and assigns every dead prefix a state outside those live states. If there is at least one dead prefix at cut t, then its state width S satisfies S >= ceil(log2(L_t+1)); if there are no dead prefixes, S >= ceil(log2 L_t). Proof: There are exactly 2^S available states. In the first case, the L_t live prefixes occupy L_t distinct states and a dead prefix must occupy another state, so 2^S >= L_t+1. Taking base-two logarithms and using that S is an integer gives S >= ceil(log2(L_t+1)). In the second case, the live-prefix injection alone gives 2^S >= L_t, hence S >= ceil(log2 L_t). Scope: one fixed cut of any finite binary language under the stated full-search injectivity and live/dead separation requirements; this is a state-count lower bound and gives no update-gate lower bound.\nproof: At the specified cut, injectivity gives one distinct state for each of the L_t live prefixes. If any dead prefix exists, separation requires its state to be outside the set of live states, so at least L_t+1 states are used. A system with S bits has only 2^S states. Therefore 2^S >= L_t+1 when a dead prefix exists, and 2^S >= L_t otherwise. Taking logarithms and rounding up proves both bounds.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797141397.235663,
+  "session": "pnp-desk/research/R6225",
+  "model": "gpt-6-luna",
+  "id": "S1241",
+  "proved_step": "statement: For every Boolean function f on d>=2 inputs, let T be its number of satisfying input strings. There is a circuit over AND, XOR, NOT, and constants computing f with at most (d+1)2^d gates. Proof: If T=0, output constant 0. Otherwise create each input complement once, at cost d NOT gates. For each of the T satisfying strings, form its minterm by ANDing its d literals using d-1 AND gates. Distinct minterms have disjoint satisfying assignments, so their XOR equals their OR and computes f; combine them using T-1 XOR gates. Total cost is d+T(d-1)+(T-1)=d+Td-1. Since T<=2^d and d-1<=2^d, this is at most (d+1)2^d. For a layered recognizer transition with S state bits and one input bit, d=S+1; since S>=1, the lemma gives at most (S+2)2^(S+1) gates per output bit, hence at most S(S+2)2^(S+1) for S output bits. This repairs the omitted literal-negation accounting in S0910; it is an upper-bound construction for membership transitions only and makes no claim about witness-output update costs.\nscope: All Boolean functions on d>=2 inputs over the stated gate basis; application to each transition output of S0910 when S>=1.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797141431.4150972,
+  "session": "pnp-desk/research/R6226",
+  "model": "gpt-6-luna",
+  "evidence": "Direct circuit-model argument from the stated zero-gate restriction. No residual-recognizer claim is used; gate-free wires and fan-out are explicitly treated as free.",
+  "id": "S1242",
+  "proved_step": "statement: In the streaming model whose update circuit has inputs (q_1,...,q_S,b), outputs (q'_1,...,q'_S), and whose gate basis is AND, XOR, NOT, and constants, a zero-gate update circuit can only set each q'_i to one of q_1,...,q_S,b or a constant. Consequently, in any deterministic run from a fixed initial state through bits x_1,...,x_t, each state coordinate is either a constant or equal to one of x_1,...,x_t. Proof: A circuit with no gates has no computed internal wire; each output can therefore only be connected to an available input wire or a constant. For the consequence, at t=0 each coordinate is fixed by the initial state. Inductively, if every coordinate before step t is a constant or one of x_1,...,x_{t-1}, the zero-gate update copies one of those coordinates, copies the new input x_t, or outputs a constant. This proves the assertion for every t. Thus any zero-gate system's state at a cut is a coordinate projection of the input prefix, with possible constant coordinates; it cannot implement an encoding that requires a state bit to be a nontrivial Boolean combination of prefix bits. Scope: deterministic synchronous streaming systems with fixed initial state and exactly zero AND/XOR/NOT/constant gates per update; gate-free wires and fan-out are free. This does not imply a lower bound for positive gate counts or for systems whose decoder performs the computation.\nproof: A zero-gate circuit has no internal gate outputs. Its only available signals are its input wires and any allowed constants, so each output wire is one of those signals. At time zero all state coordinates are fixed constants. Suppose after t-1 steps every coordinate is a constant or one of the first t-1 stream bits. At step t, each output is either a previous coordinate, the new bit x_t, or a constant; hence it is a constant or one of x_1,...,x_t. Induction proves the claim at every cut. Since the state vector consists of these coordinates, its value is a coordinate projection (possibly with repeated or constant coordinates) of the prefix.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
