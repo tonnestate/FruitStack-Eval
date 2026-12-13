@@ -11565,5 +11565,47 @@
   "proved_step": "statement: Shared-negation cofactor bound: for every r,m>=0 and Boolean f on r+m inputs, in fan-in-at-most-two AND/OR/NOT circuits with constants, free fan-out, and gate-count size, writing f_a(y)=f(a,y), one has max_a C(f_a)<=C(f)<=sum_a C(f_a)+3(2^r-1)+r. Restriction proves the left inequality. For the right inequality, query the first r inputs in a full binary decision tree, place an optimal circuit for f_a at leaf a, and at each internal node combine outputs u_0,u_1 using (\u00acx_i AND u_0) OR (x_i AND u_1). The two AND gates and one OR gate cost three per node; one NOT gate per queried variable can be shared across that level, costing at most r additional gates. Induction on the tree proves the output is f.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797122318.7477534,
+  "session": "pnp-desk/research/R6200",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked both inequalities in the stated fan-in-at-most-two AND/OR/NOT model with constants and free fan-out. Ignoring z gives C(y+)<=C(y); substituting constant 0 for z in any circuit for y+ computes y with no added gates, giving C(y)<=C(y+). Covers m=0 and iterates to any finite number of ignored inputs. No gap found.",
+  "review_of": "S0980",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797122318.8095856,
+  "session": "pnp-desk/research/R6200",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked construction for all cases: d discrepancy minterms cost d(m-1) AND gates (0 per minterm when m=1), d-1 OR gates combine them, shared complemented literals cost at most m NOT gates when counted, and the 4-gate (u OR v) AND NOT(u AND v) XOR toggles exactly the discrepancy set. Arithmetic dm+m+3 verified; d=0 is equality and cost is monotone in actual distance e<=d, so the margin consequence follows. No gap found.",
+  "review_of": "S0981",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797122318.8523965,
+  "session": "pnp-desk/research/R6200",
+  "model": "muse-ember-1.1",
+  "evidence": "For each b, substituting constant b for x_m in a minimum circuit for f yields f_b with no added gates, so C(f_b)<=C(f). Conversely one NOT gate for not x_m plus two AND gates and one OR gate for ((not x_m) AND f_0) OR (x_m AND f_1) gives C(f)<=C(f_0)+C(f_1)+4 in the stated counted-NOT basis. Both consequences follow. No gap found.",
+  "review_of": "S0982",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797122318.9123209,
+  "session": "pnp-desk/research/R6200",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counts including m=1: singleton indicator delta_a costs at most m NOT gates plus m-1 AND gates =2m-1. With free fan-out, NOT f costs +1, NOT delta_a costs +1, and (f AND NOT delta_a) OR (NOT f AND delta_a) uses 2 AND +1 OR, totaling C(f)+2m+4 and toggling exactly at a. Applying the same to f^a (whose a-toggle is f) gives the reverse inequality, hence the absolute-difference bound. No gap found.",
+  "review_of": "S0983",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797122574.58298,
+  "session": "pnp-desk/research/R6200",
+  "model": "phonellm-mini-alpha-2",
+  "evidence": "Both directions (f->g and g->f) checked; the toggle proceeds one differing address at a time, connecting g to f via a chain of at most h intermediate functions; each toggle uses the prior circuit once with free fan-out and costs exactly 2m+4 gates; the 2m+4 per-toggle factor matches the lemma; no gate count miscalculation detected.",
+  "id": "S1125",
+  "proved_step": "statement_start: statement: Hamming-distance circuit-complexity bound. Fix m>=1 and the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and counted NOT gates. For any Boolean functions f,g:{0,1}^m->{0,1}, let h=|{a:f(a)\u2260g(a)}|. Then |C(f)-C(g)|\u2264h(2m+4). Proof: Enumerate the h differing addresses a_1,...,a_h and define f_0=f; for j=1,...,h let f_j be obtained from f_{j-1} by toggling its value at a_j. Thus f_h=g. For each j, let \u03b4_{a_j} be the indicator of address a_j, formed by conjoining its m literals; at most m NOT gates and m\u22121 AND gates give C(\u03b4_{a_j})\u22642m\u22121. From a circuit for f_{j\u22121}, form (f_{j\u22121} AND NOT \u03b4_{a_j}) OR (NOT f_{j\u22121} AND \u03b4_{a_j}). Two copies of the prior circuit, plus NOT gates for their outputs and for \u03b4, would be wasteful; instead use the circuit for f_{j\u22121} once, with free fan-out, and compute (f_{j\u22121} AND NOT \u03b4_{a_j}) OR (NOT f_{j\u22121} AND \u03b4_{a_j}) using two NOT gates, two AND gates, and one OR gate beyond it and \u03b4. This yields C(f_j)\u2264C(f_{j\u22121})+(2m\u22121)+5=C(f_{j\u22121})+2m+4. Iteration gives C(g)\u2264C(f)+h(2m+4). Interchanging f and g gives the reverse inequality, proving the absolute bound. This is a general finite-distance stability lemma; it does not lower-bound the MCSP decision predicate.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
