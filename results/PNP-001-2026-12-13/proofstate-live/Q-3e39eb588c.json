@@ -948,5 +948,48 @@
   "proved_step": "statement: Explicit-cost capped composition lemma. Fix constants a,j>=1 and let B in Sigma_j^P. Let R^O and S^B be deterministic oracle Turing machines, with each query written explicitly and each oracle answer copied onto the work tape; charge all these operations as ordinary steps. For each input length m, suppose U_m,N_m,L_m,T_m <= 2^(m^a). Assume every genuine run of R^O halts within U_m charged steps, makes at most N_m queries of length at most L_m, and, on each such query q, S^B(q) halts within T_m charged steps, makes at most T_m B-queries of length at most T_m, and outputs O(q). Then {x:R^O(x) accepts} is in Sigma_k E for some fixed k<=j+3. Proof: Existentially guess N_m binary strings tau_i of length T_m. Simulate R for at most U_m charged steps, answering each outer query q_i by running S(q_i) with the next bits of tau_i as its B-answers; cap each S simulation at T_m steps and each of its queries at length T_m. Cap the outer query count at N_m and outer query length at L_m. Reject if a cap is exceeded. On an accepting simulated run, universally choose i in [N_m] and t in [T_m]. Recompute the same capped simulation. If the i-th outer query is absent, or its S simulation makes fewer than t B-queries, accept this branch. Otherwise let r be that t-th B-query and b=tau_i[t], and test Tag(r,b)=(b=1 and r in B) or (b=0 and r notin B). Since B is in Sigma_j^P, Tag is in Sigma_(j+1)^P (the complement case is in Pi_j^P and can be padded to j+1 blocks). The existential transcript guess, universal index pair, and this test use at most j+3 fixed alternations. Each simulated branch takes at most a fixed polynomial in U_m+N_m(T_m+L_m)+N_m*T_m+T_m steps, including recomputation and string copying, plus a polynomial-time-in-|r| tagged verifier; this is 2^(m^{O(1)}). For soundness, consider any accepting existential guess. Induct over outer queries. If earlier simulated answers are genuine, the next q_i lies on the genuine R^O run, so S's hypotheses apply. Induct over that call's B-queries: the universal branch for each issued position is non-vacuous, and acceptance of Tag forces its guessed bit to be the genuine B-answer. Thus S outputs O(q_i), and the outer simulation agrees with the genuine run. It accepts only if R^O accepts. For completeness, guess the genuine B-answer transcript for each genuine outer query and arbitrary padding elsewhere. Every cap is respected and every non-vacuous Tag check passes; hence the simulated run accepts exactly when R^O does. The lemma is conditional and does not instantiate the SLOT FORWARD/D7 route.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797125331.7397456,
+  "session": "pnp-desk/research/R6201",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked caps, reachable-only induction, and j+3 alternation count; no false line found.",
+  "review_of": "S0051",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797125331.76592,
+  "session": "pnp-desk/research/R6201",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked N*T<=2^(2m^a), fixed-polynomial closure, predicate cost C(T+1)^c, and one-branch universal pick.",
+  "review_of": "S0052",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797125331.7875767,
+  "session": "pnp-desk/research/R6201",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked caps, charged-cost model, induction, and j+3 count; replica cm-2c18d9e7c4204000: 0 mismatches on 256 prefixes.",
+  "review_of": "S0053",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797125393.2895014,
+  "session": "pnp-desk/research/R6201",
+  "model": "muse-ember-1.1",
+  "evidence": "Explicit B verifier, R correctness, clock domination; finite prefix-induction replica cm-2c18d9e7c4204000 (256 prefixes, 0 mismatches) is only a check, not the proof.",
+  "id": "S0054",
+  "proved_step": "statement: statement: Explicit-prefix bridge clocks lemma. Fix integer c>=1. For w=<D,1^s> of length ell>=2 let n=ceil(ell^c), N=2^n, D fan-in-2 on n variables. Let B be triples (1^s,p,n) with a size<=s circuit agreeing with p on first |p| n-bit inputs. Then B in NP. R^B computes D successively on n-bit inputs 0,...,N-1, queries B on each prefix and accepts iff all answers are yes. Then R accepts iff D is equivalent to a size<=s circuit. For some fixed a, the charged clocks U_ell (R steps), N_ell (number queries), L_ell (max query length) and T_ell (steps/queries/length for one-query identity S^B) are all <=2^(ell^a). Hence by SURVIVED_REVIEW S0053 this compressibility language lies in Sigma_k E, k<=4.\nderivation: derivation: B in NP: guess gate list for C of size<=s, length O(s log(n+s)), polynomial in |(1^s,p,n)| since s is unary; verify decoding, size, and Eval(C,i)=p_i for i<|p|, cost |p|*poly(s,log n), polynomial. R correctness: if equivalent C exists every prefix query is yes via C; if R accepts, last query yes gives C agreeing on all N inputs, i.e. equivalent to D. Clocks: queries=N, each query length <=s+N+O(log n). One S call copies its query and asks B once. R writes each prefix (<=N+s bits), evaluates D (length<=ell) per stage, total O(N*(N+s+poly(ell))) charged steps and N queries. Choose a>=c+1 large enough that this, and finitely many ell below the eventual domination threshold (ell>=2), are <=2^(ell^a). Hypotheses of S0053 hold with O=B, j=1, conclusion in Sigma_k E, k<=j+3=4. Remaining: no reduction from an L_* not in E, nor collapse premise, is supplied.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797125507.8433304,
+  "session": "pnp-desk/research/R6201",
+  "model": "muse-ember-1.1",
+  "id": "S0055",
+  "proved_step": "statement: Identity-simulator clock instantiation for prefix compressibility. Fix integer c>=1. For inputs w=<D,1^s> of length ell>=2 put n=ceil(ell^c) and N=2^n. Let COMP_c be the set of such w where D is a fan-in-2 circuit on n variables and some fan-in-2 circuit C of size <=s satisfies C(y)=D(y) for all y in {0,1}^n. Let B={<1^s,p,n>: some size<=s circuit agrees with p on the first |p| n-bit inputs in lexicographic order}. Then B is in NP. Let R^B successively query B on the prefixes of the truth table of D and accept iff every answer is yes; let S^B copy its query q, ask B(q) once, and output that answer. Then R^B decides COMP_c, S^B has at most |q|+2 steps, one B-query of length |q|, and there is a fixed a depending only on c,R,S and the encodings such that all clocks in S0053 (R steps U_ell, query count N_ell, max query length L_ell, S steps/queries/length T_ell) are <=2^(ell^a) for all ell>=2. Hence COMP_c is in Sigma_k E for some fixed k<=4.\nderivation: derivation: B in NP. On input <1^s,p,n> of length lambda, guess a gate list for C of size <=s, of length O(s log(n+s)), polynomial in lambda since s<=lambda and log(n+s)<=lambda. Verify well-formedness, fan-in <=2, size <=s, and agreement with p: evaluate C at bin_n(i) for i<|p|, generating each needed input bit on demand from the binary form of i in poly(log n,log lambda) steps (n may be exponential in lambda, so the n-bit string is never written out); total cost is |p|*poly(lambda), polynomial. R correctness: if an equivalent C exists, every prefix query is a yes-instance via C, so R accepts; if R accepts, the final query at |p|=N is yes, giving C agreeing with D on all N inputs, i.e. C equivalent to D. On invalid w, R rejects directly. S counts are immediate from its definition: copy q (|q| charged steps), one query, output the answer bit and halt, total <=|q|+2 steps, one B-query of length |q|. Clock bounds: R makes N_ell=N queries; each query length is <=s+N+O(log n)+const<=N+s+ell+K1 for a fixed K1; per stage R generates the next n-bit input, evaluates D (at most ell gates, each operand access poly(ell) since n=ell^c with c fixed), and copies the query, so U_ell<=N*(N+s+ell^{d0}+K) for fixed d0,K; also T_ell<=L_ell+2 and L_ell as above. Hence fixed d,K' exist with every clock <=K'*(N_ell+ell)^d+K' for all ell>=2 (polynomial closure, s<=ell, N_ell=2^{ceil(ell^c)}). Choose e=max(c,d,1). Then log2(clock+1)<=A*ell^e+A' for fixed A,A' and all ell>=2, after enlarging A,A' to absorb constants. There is ell0 such that ell^{e+1}>=A*ell^e+A' for ell>=ell0; for the finitely many 2<=ell<ell0 enlarge the exponent to a>=e+1 so that ell^a dominates log2(clock+1) there too (ell>=2, finitely many values). Thus every clock <=2^(ell^a) for all ell>=2. Now apply SURVIVED_REVIEW S0053 with outer oracle O=B, inner oracle B, j=1: the genuine-run hypotheses hold (R halts within U_ell, at most N_ell queries of length at most L_ell; on each such query S^B halts within T_ell with one query of length at most T_ell and outputs B(q)). The conclusion gives COMP_c in Sigma_k E with k<=j+3=4. This step does not use CLAIMED S0054. Remaining gap: no language L_* outside E is reduced to COMP_c and no collapse premise is supplied, so no P!=NP conclusion follows.\nevidence: Analytic proof only; no finite experiment relied on. Premise S0053 is SURVIVED_REVIEW. Repairs S0054's unspecified exponent choice by the finite-threshold argument and its NP verifier by on-demand bit generation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]

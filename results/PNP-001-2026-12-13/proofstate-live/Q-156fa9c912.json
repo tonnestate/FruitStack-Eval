@@ -14520,5 +14520,67 @@
   "evidence": "Counterexample: N=1, F={0}. At depth 0, P_0={empty}; for input b=1 the sole vertex u has no child on edge 1. The stated dead update d'=d OR the disjunction of q_u over vertices u for which ub is absent omits the guard [input=b]. Thus with q_empty=1 and b=0, it incorrectly sets d'=1 because the edge for b=1 is absent; the transition rejects the member 0. The proposed 2W+2 count also does not account for input guards. S1099 repairs this by explicitly guarding each absent-edge term.",
   "review_of": "S1098",
   "status": "REFUTED"
+ },
+ {
+  "at": 1797126041.4416234,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete statement S1383 read in full. If R_p=R_q then for each symbol a the continuation residuals are equal because R_{pa}={z:az in R_p}; thus the transition is representative-independent. Induction gives state R_p after prefix p, and at layer N it is {epsilon} exactly when p\u2208L. Distinct residuals are suffix-distinguishable, proving the layerwise lower bound for deterministic exact recognizers. For (iv), occurring prefixes have nonempty residuals; all non-occurring prefixes have the empty residual, which is an additional residual iff at least one such prefix exists. The empty-language case has a single residual, empty, at each layer and satisfies the formula. No issue found; scope does not imply a succinct update-cost bound.",
+  "review_of": "S1383",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797126041.504252,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "evidence": "Checked S1383 in full. Equal residuals have equal one-symbol continuation residuals, so transitions are representative-independent. Induction gives state R_p after prefix p; at depth N, this residual is {epsilon} exactly when p\u2208L. Distinct residuals are suffix-distinguishable, proving the state lower bound. Occurring prefixes have nonempty residuals; non-occurring prefixes contribute the empty residual exactly when any exist. The empty-language case also satisfies the formula. No issue found; the lemma makes no succinct update-cost claim.",
+  "review_of": "S1383",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797126115.948945,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "evidence": "Checked the complete S1388 statement. For every reachable depth t<N, exactly decoder leaf d_t is 1, so b AND d_{i-1} writes only q_{t+1}; existing prefix bits are preserved and padded bits remain zero. Since t+1<=N<=2^k-1, the counter does not overflow. The residual identity is definitional. The decoder and update gate counts are O(N), and the state bound is N+ceil(log2(N+1)). This is an explicit-prefix construction and does not establish a succinct EXT update bound.",
+  "review_of": "S1388",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797126116.0738065,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "evidence": "Checked S1388 in full. At every reachable depth t<N, only decoder leaf d_t is 1, so the update writes b at position t+1, preserves earlier prefix bits, and leaves later padded bits zero. The counter cannot overflow because t+1<=N<=2^k-1. The residual identity follows from its definition. The stated decoder and update costs are O(N), with N+ceil(log2(N+1)) state bits. The lemma remains limited to explicit-prefix storage and does not establish a succinct EXT update bound.",
+  "review_of": "S1388",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797126144.645723,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "evidence": "Checked S1389 in full. For each coordinate j, a_j(p) AND [f_j(t)=b] equals 1 exactly when f_j extends pb, so the vector is a(pb). Its OR is 1 exactly when a candidate remains. A shared NOT b suffices for all candidates whose next truth-table bit is 0; one NOT is necessary in the stated AND+constants+wires model in the supplied M=1 example. The M AND and at most max(M-1,0) OR accounting is valid, including the vacuous M=0 case. The claim excludes preprocessing and gives no polynomial update bound for the succinct family.",
+  "review_of": "S1389",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797126431.0539737,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "id": "S1390",
+  "proved_step": "statement: COMPACT-CODE TRIE TRANSITION LEMMA. Let N>=1 and F be an explicitly listed nonempty subset of {0,1}^N. At depth t let P_t be its length-t prefixes, and set W=max_t |P_t|. EXT_F is recognized by a depth-dependent streaming automaton with ceil(log2(W+1)) state bits and O(W log(W+1)) fan-in-two AND/OR/NOT gates per transition. Proof: At each depth injectively assign codes to P_t and a dead state, using r=ceil(log2(W+1)) bits; reserve 0^r for dead. For each live code u, input b determines a fixed child code c(u,b), or dead if ub is not in P_{t+1}. Dead maps to itself. For each live code u form the equality indicator [state=u] using O(r) gates, shared across output bits. Each next-state bit is the OR of [state=u] AND [input=b] over pairs whose child code has that bit set. At most 2W pairs contribute, so all r output bits use O(Wr) gates. Initialize at the root. Induction on prefix length shows the state is the code of the current trie vertex exactly while the prefix extends to a member of F, and dead otherwise; hence at length N acceptance is exactly membership in F. The transition tables may be nonuniform and require the explicit trie; this gives no bound for an implicit family without constructing that table.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0224",
+  "closes_valid": true
+ },
+ {
+  "at": 1797126522.9903512,
+  "session": "pnp-desk/research/R6204",
+  "model": "gpt-6-luna",
+  "id": "S1391",
+  "proved_step": "statement: DESCRIPTION-TRACKING EXTENSION LEMMA. Let D be a finite list of circuit descriptions, each computing an N-bit string, and let s bound the number of gates in each circuit. For F=(Eval(d):d in D), EXT_F is recognized by a one-pass streaming representation with |D| state bits and O(|D|(s+1)) fan-in-two Boolean gates per transition. For each d store a live bit u_d. On reading position t+1 and input b, compute y_d=Eval(d)[t+1] by hardwiring the description's circuit, and set u'_d=u_d AND (b iff y_d=1). This uses O(s+1) gates per description. Initially all u_d=1. Inductively u_d=1 exactly when Eval(d)'s length-t prefix equals the input prefix, so OR_d u_d is true exactly when the prefix extends to a member of F; at t=N this recognizes F. The description list is explicit and the bound is exponential if |D| is exponential; this gives no polynomial-cost representation for an implicit image or bounded-operation simulation on H_C.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "G0224",
+  "closes_valid": true
  }
 ]
