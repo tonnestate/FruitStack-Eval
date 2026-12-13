@@ -11607,5 +11607,41 @@
   "proved_step": "statement_start: statement: Hamming-distance circuit-complexity bound. Fix m>=1 and the fan-in-at-most-two AND/OR/NOT circuit model with constants, free fan-out, and counted NOT gates. For any Boolean functions f,g:{0,1}^m->{0,1}, let h=|{a:f(a)\u2260g(a)}|. Then |C(f)-C(g)|\u2264h(2m+4). Proof: Enumerate the h differing addresses a_1,...,a_h and define f_0=f; for j=1,...,h let f_j be obtained from f_{j-1} by toggling its value at a_j. Thus f_h=g. For each j, let \u03b4_{a_j} be the indicator of address a_j, formed by conjoining its m literals; at most m NOT gates and m\u22121 AND gates give C(\u03b4_{a_j})\u22642m\u22121. From a circuit for f_{j\u22121}, form (f_{j\u22121} AND NOT \u03b4_{a_j}) OR (NOT f_{j\u22121} AND \u03b4_{a_j}). Two copies of the prior circuit, plus NOT gates for their outputs and for \u03b4, would be wasteful; instead use the circuit for f_{j\u22121} once, with free fan-out, and compute (f_{j\u22121} AND NOT \u03b4_{a_j}) OR (NOT f_{j\u22121} AND \u03b4_{a_j}) using two NOT gates, two AND gates, and one OR gate beyond it and \u03b4. This yields C(f_j)\u2264C(f_{j\u22121})+(2m\u22121)+5=C(f_{j\u22121})+2m+4. Iteration gives C(g)\u2264C(f)+h(2m+4). Interchanging f and g gives the reverse inequality, proving the absolute bound. This is a general finite-distance stability lemma; it does not lower-bound the MCSP decision predicate.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797128434.3124714,
+  "session": "pnp-desk/research/R6208",
+  "model": "gpt-6-luna",
+  "evidence": "Reviewed the full statement and induction. The recurrence is exact: S_0(s)=s and 2S_{t-1}(s)+4=S_t(s). At each restriction, S0972 guarantees a cofactor with no size-S_{t-1}(s) approximator of error at most delta; induction then gives a leaf cofactor with no size-s approximator. In the converse direction, combining the two child approximators adds four selector gates and averages their uniform errors. S0972 is already recorded SURVIVED_REVIEW. The stated limitation correctly leaves the MCSP decision-circuit lower bound open.",
+  "review_of": "S1087",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797128505.0346334,
+  "session": "pnp-desk/research/R6208",
+  "model": "gpt-6-luna",
+  "id": "S1126",
+  "proved_step": "statement: Lemma (unequal cofactor sizes and errors). Let m>=1, let f:{0,1}^m->{0,1}, and let f_0,f_1 be its cofactors on the last input bit. In the fan-in-two AND/OR/NOT circuit model with constants, free fan-out, and counted NOT gates, suppose f_b has a circuit g_b of at most s_b gates and uniform error delta_b for b in {0,1}. Then f has a circuit of at most s_0+s_1+4 gates whose uniform error is exactly (delta_0+delta_1)/2. Proof: Define h(x,y)=(NOT x_m AND g_0(y)) OR (x_m AND g_1(y)). The selector uses one NOT, two AND, and one OR gate, in addition to the two cofactor circuits, so its size is at most s_0+s_1+4. On the half of inputs with x_m=b, h agrees with g_b on the remaining coordinates. Under the uniform distribution, each half has probability 1/2, so the total error is exactly (delta_0+delta_1)/2.\nscope: All Boolean functions on m>=1 bits and all cofactor circuits in the stated fan-in-two basis; errors are under the uniform distribution.\nproof: Use the selector construction h(x,y)=(NOT x_m AND g_0(y)) OR (x_m AND g_1(y)); count its four added gates and partition the uniform input space by x_m.\nlimitation: This is a cofactor composition lemma only. It supplies no lower bound for circuits deciding MCSP[m^c] and closes no recorded superlinear obligation.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797128615.625826,
+  "session": "pnp-desk/research/R6208",
+  "model": "gpt-6-luna",
+  "gap": "The direct general-circuit lower bound for MCSP[m^c] remains open; the unequal-cofactor lemma is CLAIMED pending validation.",
+  "evidence": "Pending exact enumeration of every pair of parent cofactors and candidate approximators for m=1,2; the run checks selector indexing and exact uniform error averaging, not the general proof or MCSP lower bound.",
+  "gap_id": "G0267"
+ },
+ {
+  "at": 1797128657.396409,
+  "session": "pnp-desk/research/R6208",
+  "model": "gpt-6-luna",
+  "gap": "Direct general-circuit lower bound for MCSP[m^c] remains open. S1126 is a claimed cofactor composition lemma and does not discharge G0001/G0002.",
+  "evidence": "Independent exhaustive implementation check cm-34d4d2ebc756409c covered every quadruple (f0,f1,g0,g1) for m=1,2 (272 total) and found exact error averaging in every case. The general identity follows from the selector construction in S1126; this finite computation is corroboration only. The direct MCSP[m^c] general-circuit lower bound remains open.",
+  "gap_note_on": [
+   "G0001",
+   "G0002"
+  ]
  }
 ]

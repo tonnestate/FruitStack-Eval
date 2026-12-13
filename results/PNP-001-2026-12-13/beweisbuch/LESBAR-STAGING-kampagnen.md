@@ -1,4 +1,4 @@
-PROOF LEDGER of this problem (kept across missions; 23184 entries from 7247 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
+PROOF LEDGER of this problem (kept across missions; 23205 entries from 7254 missions). It records what is PROVED, what is only observed and what is open. RULE: a statement that is not PROVED or CITED here must never be used as an established premise. You may use it as an explicitly named OPEN ASSUMPTION - your result is then conditional on it.
 PROVED (the proof tool supported them over their whole domain):
   - statement: Let L_* be a language with L_* notin E. If for some fixed k, L_* belongs to Sigma_k E, and P=NP implies Sigma_k E=E, then P != NP.
 derivation: Assume P=NP. By the stated collapse, Sigma_k E=E. The assumed membership L_* in Sigma_k E therefore implie
@@ -24,12 +24,12 @@ CITED from the literature (not machine-checked here):
   - OPS21 (ToC v017a011, abstract-page theorem, numbering as Thm 1.4 unconfirmed): exists c>=1; if exists eps>0 such that for every small enough beta>0 Gap-MCSP[2^{beta n}/(cn), 2^{beta n}] notin Circuit[N^{1+eps}] then NP notsubset Circuit[poly] (hence P != NP) (
   - Thm 4.1, Thm 5.4, Cor 6.2 of the owner's paper (as stated there). PAPER SETTING: G=(V,E) finite graph, F field, K subspace of F^I, blocks I_v; pi_X: K -> prod_{v in X} F^{I_v}. (R) rank pi_X >= d|X| for all X subset V; (L) z,z' in K with z|v != 0 != z'|v => su
 HYPOTHESES on file, not proved:
+  - For a THR∘THR circuit split x|y, the product bound ∏_j min{|A_j|,|B_j|+1} can be exponentially loose even when D, the actual number of residual functions, is subexponential for structured weight families; exploiting dependencies among gate residuals may improv
   - For MCSP truth tables, the cofactor-tree upper bound is sharp up to sublinear additive error for a positive fraction of random tables when r grows slowly with m.
   - For supplied path decompositions used in residual #SAT dynamic programs, preprocessing absent declared variables by removing them from the decomposition and recording their count as a multiplicative factor preserves the exact count and does not increase the wi
   - For every E and cut depth r, the suffix-trie refinement is no larger than the flat suffix cost c(S-r), with strict improvement whenever some occupied-prefix group has suffixes sharing a nonempty prefix.
   - For prefixes of length t close to N, the completion-disjunction formula may yield an efficient EXT transition circuit from a correct H_C: if N−t=O(log N) and H_C has g gates, the direct construction has polynomially many gates in N and g. For shorter prefixes 
   - For the EXT_{n,s} prefix automaton, direct Boolean compilation of the next-state table from state and next-symbol bits has cost exponential in the state encoding width under generic truth-table synthesis. This generic method alone does not provide a transition
-  - For EXT with F=Im(Eval_{n,s}), explicit candidate tracking has per-bit update size linear in |F|; a polynomial transition-cost improvement must exploit a succinct representation or structure of F beyond this bitmap.
 REFUTED:
   - Proposed coupling 'gate-ideal saturation / canonical selector structure forces small space for the selector' is refuted as a route.
   - T59 s7 R3 'no bound better than s*N'; T59 s10(1) 'affine selector => cost-free projection'; T59 s5 'equivalent forms MT/E.4/kappa~1'; T59 s10(4) 'single term'.
@@ -39,12 +39,12 @@ APPROACHES already examined (do not repeat one without a new idea):
   - None -> None
   - None -> None
   - None -> None
-  - None -> None
-  - None -> None
-  - None -> None
-  - None -> None
   - None -> EXHAUSTED: TURN_LIMIT
-NUMERICAL EVIDENCE on file: 3824 entries (finite cases; they prove nothing about all cases). Latest: None
+  - None -> None
+  - None -> None
+  - None -> None
+  - None -> None
+NUMERICAL EVIDENCE on file: 3828 entries (finite cases; they prove nothing about all cases). Latest: None
 OPEN RESEARCH QUESTIONS (derived from this ledger; questions, not facts):
   - Q-5aeb170a6e [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-12-06, SINGLE MISSION): Prove P = NP from the existing PNP-001 research data. Step 1 RECONSTRUCTION: trace through the research graph (pnp-research-graph tools) and the theory corpus which establishe
   - Q-3e39eb588c [MISSING_PROOF, PURSUED] PRIORITY (owner 2026-11-30, PROOF-SPACE SLOT BRIDGE): Bridge both fronts and the direct routes: take statements produced by SLOT BACKWARD (needed) and SLOT FORWARD (derivable) and the D7 direct routes outside Search-MCSP
