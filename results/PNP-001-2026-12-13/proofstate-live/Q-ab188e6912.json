@@ -1124,5 +1124,115 @@
   "proved_step": "statement: Let M be a deterministic one-pass transducer, X a finite set of prefixes, Z a set of suffixes, and O an output set. Assume the final output on each xz is determined entirely by the state immediately after reading x and the subsequent suffix z. For each x in X define its residual map R_x: Z -> O by R_x(z) = output of M on xz. Then the number of distinct states reached after prefixes in X is at least |{R_x : x in X}|.\nproof: For any two prefixes x,x' that reach the same state, determinism implies that, for every suffix z in Z, the continuation from that state on z produces the same output. Hence R_x(z)=R_x'(z) for every z in Z, so R_x=R_x'. Thus all prefixes reaching one state have the same residual map. Each distinct residual map therefore requires a distinct reached state, proving the inequality.\nevidence: Direct deterministic-state argument; no finite computation or unreviewed proof-state step is used.",
   "status": "CLAIMED",
   "kind": "LEMMA"
+ },
+ {
+  "at": 1797143940.7141395,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample cm-e47da01561ce48dc: V={1,2}, X1={x1}, X2={x2}, Y1=Y2={y}, a_v=b_v=1, both x1,x2 reach same state q and on fixed suffix z output y. All hypotheses in the statement as written hold, sum bound predicts >=2 distinct states, actual distinct states=1. The proof itself admits state sets need not be disjoint and smuggles in an extra output-to-block uniqueness hypothesis not present in the stated suppositions. Per-block max bound is not violated, sum bound is.",
+  "review_of": "S0058",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1797143940.7431211,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: under stated hypothesis that output on xz is determined by q(x) and fixed z, each state class inside a block X_v yields one output y_q in Y_v; fiber of y_q has <=a_v members, so <=a_v members of X_v per state; hence >=ceil(|X_v|/a_v)>=ceil(|X_v|/(a_v b_v)) states for each v, and global count >= max. Shared-state test cm-e47da01561ce48dc satisfies this max bound (1>=1) while refuting any sum version. b_v>=1 forced for nonempty X_v. No gap found.",
+  "review_of": "S0059",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797143985.445997,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample cm-b2410534ca824a45: X={'0','1'}, B=1, transducer emits the prefix bit itself, then enters single state q; suffix z emits nothing. Total lists L('0')=['0'], L('1')=['1'], each R-fiber has size 1, |L|<=1, premises as literally written (L(x)=output on xz) hold, bound predicts >=2 states, actual distinct states=1. Proof line 'determinism and common suffix give same output list' is false for total output because prefix emissions before the cut can differ inside one state class; unlike S0059, no no-output-before-cut / suffix-output hypothesis is stated. Repair requires L to be suffix output from q(x) only.",
+  "review_of": "S0060",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1797143985.4738784,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked counts for general B>=1: X=[B]x[B] has B^2 elements, Y=[B] has B, x=(i,j) R y iff y=i, so i in Y=L(x), each fiber {(y,j)} has exactly B elements, |L(x)|=B. A deterministic transducer ignoring prefixes (single state q after every x) and emitting Y on the fixed suffix is a valid one-state construction. Hence ceil(|X|/B^2)=1 is attained and the stronger ceil(|X|/B)=B>1 bound is refuted for B>1. Scope caveat in the step (sharpness example only, not a proof of S0060) is honoured; no gap in the construction itself.",
+  "review_of": "S0061",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797143985.4919102,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "id": "S0069",
+  "proved_step": "LEMMA (repair of refuted S0058, conditional sum form; statement). Let X be a finite set partitioned into nonempty blocks X_v (v in V), M a deterministic one-pass transducer, z a fixed suffix, q(x) the state after prefix x, and assume the output on xz is determined by q(x) and z (no relevant output before the cut). For each v suppose every x in X_v produces an output in Y_v on xz and each y in Y_v is produced by at most a_v elements of X_v, with b_v>=1 and |Y_v|<=b_v. Assume additionally that the state sets Q_v={q(x):x in X_v} are pairwise disjoint across v. Then the number of distinct states q(x), x in X, is at least sum_v ceil(|X_v|/a_v) >= sum_v ceil(|X_v|/(a_v b_v)). Proof: Fix v. Each state q in Q_v reached from X_v yields one output y_q in Y_v by determinism and fixed z; at most a_v members of X_v produce y_q, so at most a_v members of X_v reach q. Summing over Q_v gives |X_v|<=a_v|Q_v|, i.e. |Q_v|>=ceil(|X_v|/a_v)>=ceil(|X_v|/(a_v b_v)). By the added disjointness hypothesis the Q_v are pairwise disjoint, so the global distinct-state count is sum_v|Q_v|, giving the sum bound. Scope: disjointness is an explicit extra hypothesis, not derived; without it only the max bound holds (counterexample cm-e47da01561ce48dc to S0058, and SURVIVED S0059). This composes the survived per-block mechanism S0059 with an explicit disjointness premise.",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-ab188e6912",
+  "closes_valid": true
+ },
+ {
+  "at": 1797143985.514422,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "id": "S0070",
+  "proved_step": "LEMMA (repair of refuted S0060, suffix-output form; statement). Let X be a finite set, z a fixed suffix, M a deterministic one-pass transducer, q(x) the state after prefix x. For each state q let L(q) be the output produced while reading the suffix z starting from q (suffix output only; output emitted before the cut is not counted in L). Suppose |L(q)|<=B for positive integer B and every reached q, R relates inputs to outputs, every x in X is R-related to at least one y in L(q(x)), and each y is R-related to at most B elements of X. Then the number of distinct states q(x) is at least ceil(|X|/B^2). Proof: Partition X by q(x). Within one state class q, determinism and common suffix z give every member the same suffix list L(q), |L(q)|<=B. Every member is R-related to some y in L(q), so the class is contained in the union over y in L(q) of the R-fibers, each of size at most B; hence class size <=B*B=B^2. If t states occur, |X|<=tB^2, so t>=ceil(|X|/B^2). Scope: the suffix-output-only definition is essential; for total output on xz including prefix emissions the bound is false (counterexample cm-b2410534ca824a45 to S0060 as written).",
+  "status": "CLAIMED",
+  "kind": "LEMMA",
+  "closes": "Q-ab188e6912",
+  "closes_valid": true
+ },
+ {
+  "at": 1797144033.5675037,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample cm-7b4af192c06d4621: X={'0','1'}, both prefixes reach the same state q, suffix emits nothing, total outputs M(xz) are '0' and '1' (prefix emissions), identity decoders give f(x)=x, so literal premise d_i(M(xz))=f_i(x) holds with tuple image size 2 but distinct states =1, refuting the product bound. First proof line ('q(x)=q(x') implies same output on xz') is false for total output including prefix emissions; unlike S0059/S0063 no hypothesis that output is determined by q(x) and z is stated. Repair: restrict M(xz) to suffix output read from q(x) only.",
+  "review_of": "S0062",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1797144033.5869107,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: output is explicitly assumed determined by q(x) and fixed z, so all members of X_v reaching one state produce one output y in Y_v; at most a_v members of X_v produce y, hence at most a_v reach that state; summing over states reached by X_v gives >=ceil(|X_v|/a_v) states, all among global states, hence the max bound for every v. No disjointness or additivity claimed; a_v>=1 forced wherever X_v produces an output. Matches survived S0059 mechanism. No gap found.",
+  "review_of": "S0063",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797144033.6035192,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: nonempty blocks and positive integer a_v stated; output on xz assumed determined by q(x) and z. Partitioning X_v by q(x), each class produces one y in Y_v with at most a_v producers in X_v, so class size <=a_v, r_v>=ceil(|X_v|/a_v), and global distinct states >=r_v for every v, giving max bound. Shared-state example (two singleton blocks, one state) satisfies this bound and correctly is not summed. No gap found.",
+  "review_of": "S0064",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797144033.625616,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Counterexample to statement as written: V={1,2}, X1={x1}, X2={x2}, Y1={y1}, Y2={y2} disjoint, a_v=b_v=1, x1 R y1, x2 R y2, both prefixes reach one state q and on fixed suffix M emits the list [y1,y2]. All stated list hypotheses hold (each |Y_v|<=1, each x_v related to an emitted output in Y_v, each fiber size 1), sum bound predicts >=ceil(1/1)+ceil(1/1)=2 states, actual distinct states=1. The step's own proof admits disjoint lists do not force disjoint state sets and adds a single-valued-output hypothesis absent from the statement; that repaired single-valued version is different from the claim as written.",
+  "review_of": "S0065",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1797144067.47499,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: relevant output is assumed determined by q(x) with fixed z, so L(x)=L_q is constant on each state class C_q. Each x in C_q is related to some y in L_q, so C_q is contained in the union of R^{-1}(y) over y in L_q; each fibre has size at most A and |L_q|<=B, giving |C_q|<=AB. The classes partition X, so |X|<=tAB and t>=ceil(|X|/(AB)); for nonempty X the coverage hypotheses force A,B>=1. No gap found.",
+  "review_of": "S0066",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797144067.493599,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: output is state-determined, so each state class C_q has one common list L_q, and coverage gives C_q contained in the union of fibres R^{-1}(y) for y in L_q, hence |C_q|<=sum_{y in L_q} c_y with c_y>=0 by definition. Summing the disjoint classes gives |X|<=sum_q sum_{y in L_q} c_y. Each list has at most B elements, so its c_y-sum is at most W_B, the sum of the B largest c_y (all values if |Y|<B), giving |X|<=tW_B. No gap found.",
+  "review_of": "S0067",
+  "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797144067.5453343,
+  "session": "pnp-desk/research/R6231",
+  "model": "muse-ember-1.1",
+  "evidence": "Checked line by line: the hypothesis explicitly assumes the final output on xz is determined entirely by the state after x and the suffix z, excluding dependence on prefix emissions. Hence x,x' reaching the same state have R_x(z)=R_x'(z) for every z in Z, so the residual map is constant on state classes and distinct residual maps require distinct states. No gap found.",
+  "review_of": "S0068",
+  "status": "SURVIVED_REVIEW"
  }
 ]

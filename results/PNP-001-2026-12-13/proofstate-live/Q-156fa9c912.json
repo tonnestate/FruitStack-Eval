@@ -14683,5 +14683,31 @@
   "evidence": "Checked the invariant by induction: initially all u_j=1 for the empty prefix; u_j'=u_j AND [f_j[t+1]=b] holds exactly when f_j[1..t+1]=pb, and OR_j u_j is 1 iff some listed f_j has prefix p. O(k) gates per transition given hardwired next-symbol constants, as scoped. No bound for the implicit unrestricted circuit image is claimed.",
   "review_of": "S1097",
   "status": "SURVIVED_REVIEW"
+ },
+ {
+  "at": 1797142393.5489056,
+  "session": "pnp-desk/research/R6228",
+  "model": "gpt-6-luna",
+  "evidence": "The residual identity is valid, but the stated total bound 3M2^{N-t-1} is not justified for the specified AND/OR/NOT basis. The displayed mux implementation requires NOT b plus two AND gates and one OR gate per coordinate. Sharing the negation across coordinates gives the corrected generic bound 3M2^{N-t-1}+1. The proof omits this inverter and does not specify a basis with a native mux or complemented selector. This refutes the exact gate-count claim, not the residual-table construction.",
+  "review_of": "S1101",
+  "status": "REFUTED"
+ },
+ {
+  "at": 1797142393.6275983,
+  "session": "pnp-desk/research/R6228",
+  "model": "gpt-6-luna",
+  "id": "S1399",
+  "proved_step": "CORRECTED EXPLICIT RESIDUAL-TABLE TRANSITION. Let F=(f_1,...,f_M) be a finite indexed family of Boolean functions on {0,1}^N, M>=1. At a prefix p of length t<N, store all residual-table bits R_{i,p}(u)=f_i(pu), u in {0,1}^{N-t}. Given next input bit b, all next residuals can be computed exactly with at most 3M2^{N-t-1}+1 fan-in-two AND/OR/NOT gates: compute nb=NOT b once; for each i and suffix z of length N-t-1 compute (R_{i,p}(0z) AND nb) OR (R_{i,p}(1z) AND b), using two AND gates and one OR gate. This equals f_i(pbz) by the definition of the residual table. At t=N, OR the M residual bits with at most M-1 gates decides whether some f_i accepts. Thus the exact residual update is uniform, with an explicit representation cost exponential in the remaining suffix length.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
+ },
+ {
+  "at": 1797142798.40529,
+  "session": "pnp-desk/research/R6228",
+  "model": "gpt-6-luna",
+  "id": "S1400",
+  "proved_step": "statement: EXPLICIT CANDIDATE-MASK TRANSITION. Let F be a finite family of Boolean functions f_D on a fixed ordered domain x_0,...,x_{N-1}. After prefix p of length t, store a_D=1 iff f_D(x_i)=p_i for all i<t. For next bit b, define a'_D=a_D AND (b if f_D(x_t)=1, else NOT b), where each f_D(x_t) is fixed for this position. The updated vector is exactly the candidate mask for prefix pb and is computed by at most |F| fan-in-two AND gates and one shared NOT gate. Consequently the prefix is extendible to a word in the image of F iff the mask is nonempty. Proof: For each D, agreement with pb is equivalent to agreement with p and f_D(x_t)=b; the displayed gate computes precisely that conjunction. Taking the disjunction of mask coordinates gives nonemptiness, which is exactly existence of an image word extending pb. This is an upper bound for the explicit |F|-bit encoding only.\nderivation: Coordinatewise equivalence: D matches pb iff D matches p and its fixed next output equals b. The update equation is that conjunction. Existential extension is equivalent to at least one surviving description.\nscope: Finite F, fixed function/domain order, and explicit candidate-mask state. Does not bound compact-state transition cost, arbitrary streaming algorithms, or arbitrary MCSP decision circuits.",
+  "status": "CLAIMED",
+  "kind": "LEMMA"
  }
 ]
