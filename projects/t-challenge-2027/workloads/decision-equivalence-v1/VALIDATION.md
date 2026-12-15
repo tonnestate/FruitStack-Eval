@@ -1,0 +1,15 @@
+# TC-04 / TC-05 — activation witness validation
+
+Date: 2026-12-16. Public synthetic test, no production implementation.
+
+The existing setup.sql and check.sql were executed unchanged using SQLite 3.46.1 as an auxiliary SQL correctness check. The input and query Git blob SHA-1 values were checked against main at 80bb5b5 before execution (83423fb7f44bb89f263a5ff0cab9b0578bb50812 and d97113cf9d8459c1c139c23881cf1a94096d463a respectively). Both result rows matched expected.csv exactly. This is not a DuckDB or RustedDuck result.
+
+The new check-plan.sql adds two fixed reference activation plans for scenario 1. Plan 1 uses (0,1,1,1) in the first slot of each four-slot block and (1,1,1,1) otherwise. Its trajectory was reconstructed from an exact count-state Bellman reference with fixed initial state (2,2,2,2). Plan 2 intentionally changes slot 2 to (0,0,2,2). No new production solver is introduced.
+
+For both plans and both original/edited traces, construct a concrete allocation for each slot and contingency: allocate local capacity first, then shared site C, then site D. Check demand conservation, nonnegative allocations, local and shared capacity, and transfer limits. The verification uses explicit site capacities and a constructive allocation, not the V12 bitmap equality test. This is a fixed synthetic witness checker; arbitrary candidate ingestion, completeness, identity and freshness checks are not yet implemented. Physical routing, latency, boot timing and actual failure recovery are outside this model.
+
+Run after setup.sql using the same session and CSV/header settings as check.sql. Compare to expected-plan.csv. Both result rows were obtained by executing the query in SQLite 3.46.1. Plan 1 has 4,000 successful checks (400 slots * 5 contingency states * 2 traces). Its original/edited objectives are 217,095 and 215,895 Wh, with identical switching costs of 4,095 Wh, matching the V12 exact optima. The cost difference is lower demand, not energy savings at equivalent work. Plan 2 fails two site-loss checks on each trace (loss of C and loss of D in slot 2); reject the whole plan regardless of its computed cost. Its objective columns are diagnostic only and not admissible results.
+
+Remaining TC-05 gate: execute these exact SQL workloads on the existing RustedDuck and DuckDB builds, confirm feature flags and source revisions, then collect end-to-end measurements under equal conditions. No local Rust compiler, DuckDB binary or Python DuckDB package was available. No database runtime performance or energy result is claimed, no CI, no source changes to either engine. SQLite is an auxiliary test engine only, not a production dependency or a proposed competitive baseline.
+
+Next integration step: feed an actual database-produced candidate into the independent verifier after validating completeness, counts, snapshot/policy version and original constraints. Do not copy the fixed reference plan into the production decision path or create another optimizer to pass this test.
