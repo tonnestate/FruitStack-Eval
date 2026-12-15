@@ -60,6 +60,12 @@ JSP-000070 / PR #5060 is reference-only: LICENSE could not be retrieved at the p
 
 - [Polynomial bound audit](methods/SEP-009-polynomial-bound-audit.md): tighter Schinzel–Zannier sparsity bound, 2026 high-power deterministic PIT/reconstruction, updated output-sensitive sparse multiplication literature, elementary hitting certificates and complexity barriers. Literature review only; no new source import.
 
+## Domain research
+
+- [Physics](physics/README.md): mathematical physics and rigorous transfer bounds.
+- [YM-001 mass-gap frontier](physics/yang-mills/STATUS.md): public source-pinned snapshot through D270; no new research cycle.
+- [Prime numbers](number-theory/primes/README.md): exact arithmetic, prime-counting bounds and polynomial/subexponential complexity audit.
+
 ## Existing screening evidence
 
 - [Competition/PR index](../JSP-001/open-pr-screen-2026-12-15.csv): title screening of 555 open PRs against 293 JSP candidates.
