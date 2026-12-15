@@ -4,7 +4,7 @@ Project initialized 2026-12-15. SEP is a separate public mathematical learning a
 
 ## Imported source assets
 
-196 upstream files plus ten SOURCE.json provenance manifests. All 196 copied Git blob SHA values were compared with the original pinned blobs and matched exactly. This is a byte-identity check, not a Lean kernel check.
+231 upstream files plus eleven SOURCE.json provenance manifests. All 231 copied Git blob SHA values were compared with the original pinned blobs and matched exactly. This is a byte-identity check, not a Lean kernel check.
 
 | Source | Imported files | Scope | License | Learning target |
 |---|---:|---|---|---|
@@ -18,6 +18,7 @@ Project initialized 2026-12-15. SEP is a separate public mathematical learning a
 | [JSP-000429](upstream/jsp-000429/) | 17 | Earlier credited problem-specific Lean sources, build metadata, original audit logs and reference statement | Apache-2.0 | Prime-power incidence, GCD lattice, divisor aggregation |
 | [JSP-000270](upstream/jsp-000270/) | 15 | Local proof sources, build metadata and OAI dependency provenance; external OAI Lean closure not copied | Apache-2.0 | Conditional height-bound transfer and collision-free moment encoding |
 | [JSP-000847](upstream/jsp-000847/) | 39 | Complete pinned text source tree, including original logs, attribution and build metadata | Apache-2.0 | Cyclic matching classes, exact clique partition and graph join contraction |
+| [JSP-000237](upstream/jsp-000237/) | 35 | Earlier Onishi formalization, complete problem-specific Lean modules and pinned build metadata; paper and scripts excluded | MIT | Interaction-modulus compression, coprime components, sparse separation-mask DP and exact coverage histogram |
 
 The original repository, full commit SHA, original blob SHAs, award PR and scope are recorded in each SOURCE.json. All original licenses and attribution/NOTICE files selected for these imports are retained. The source files are unmodified. Two imports remain reference collections rather than standalone verified builds: JSP-000399 now contains all problem-specific modules but not the full parent-project build configuration; JSP-000266 retains selected modules rather than the complete asymptotic proof. Fetch missing dependencies from the pinned upstream repository under its terms. The JSP-000653 package includes the main proof and audit files plus build metadata, not every upstream ancillary file. JSP-000513 includes all project Lean modules and build metadata but not all auxiliary audit scripts. None of the builds has been executed in SEP. JSP-000429 retains original verification logs but not external dependencies or ancillary scripts. JSP-000270 is a partial reference collection: 850 OAI Lean dependency files are not included; Challenge.lean is a statement placeholder. Its external height theorem has not been independently validated in SEP.
 
@@ -51,10 +52,12 @@ JSP-000070 / PR #5060 is reference-only: LICENSE could not be retrieved at the p
 
 - [Exact clique factorization and edge ownership](methods/SEP-006-exact-clique-factorization.md): cyclic matching classes, certified triangle packing, and exact bilinear graph join contraction.
 
+- [Interaction moduli and exact residue histograms](methods/SEP-007-interaction-moduli-and-residue-histograms.md): interaction-modulus compression, coprime component factorization, sparse separation-mask DP and binomial histogram inversion.
+
 ## Existing screening evidence
 
 - [Competition/PR index](../JSP-001/open-pr-screen-2026-12-15.csv): title screening of 555 open PRs against 293 JSP candidates.
 - [Initial reuse audit](../JSP-001/pr-reuse-audit-2026-12-15.md): license/priority review of the five initial PRs.
 - [Proof reconstruction](../JSP-001/competition-audit-and-proof-653-2026-12-15.md): known lower-bound construction and remaining asymptotic obligation.
 
-Status: expanded import completed and byte-identity verified (196/196 source files). No Lean compilation, new mathematical prize result, or Rust integration claimed. The other PRs have not all been individually audited.
+Status: expanded import completed and byte-identity verified (231/231 source files). No Lean compilation, new mathematical prize result, or Rust integration claimed. The other PRs have not all been individually audited.
