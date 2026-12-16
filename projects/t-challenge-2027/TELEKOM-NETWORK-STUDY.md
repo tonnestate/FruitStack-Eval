@@ -180,6 +180,105 @@ This is an analytical sequence consistent with the announced direction; it is no
 
 Group-level reuse of methods does not imply shared production state. European national networks and T-Mobile US have different physical assets, subscriptions, regulatory requirements and management deployments. The US operator's September 2026 announcement [12] describes AutoPilot and Dynamic CX as developments in its own network. The joint 6G Innovation Hub [13] demonstrates collaboration in future architecture, not a merger of production control planes. A global reference model should therefore keep national operational boundaries, cross-border interconnection and delegated authority separate.
 
+### 7.4 Research extension (TC-004): decision-preserving information processing
+
+Added 16 December 2026. **Status: public-source technology identification and proposed research program; no production access, implementation or measured improvement.** The descriptive findings in Sections 7.1–7.3 remain unchanged.
+
+#### 7.4.1 Documented operational technology
+
+Deutsche Telekom's 11 November 2025 RAN Guardian announcement [21] establishes four concrete operational input categories: network monitoring, inventory, performance and coverage data. Public event information supplies additional context. The operator describes Gemini 2.5, Cloud Run, BigQuery and Firestore as components of the solution. Its February 2026 MINDR announcement [11] describes Gemini on Vertex AI and Google Cloud's Autonomous Network Operations framework, with intended A2A coordination subject to availability.
+
+The same February announcement reports more than 100 autonomous remediation actions during Christmas-market events in the first month of RAN Guardian operation, approximately one minute for the reported major-event management workflow (more than 95% improvement), and 237,000 identified events for 2026. These operator-reported results establish a useful application context, not a comparable energy baseline, inference count, data volume or independently reproduced measurement.
+
+The October 2026 AI Investor Day material [22] describes MINDR as a platform for analysis and reasoning spanning network domains. The accompanying diagram was available as extracted text, but rendered-page retrieval failed; no additional visual findings are inferred. The October industry coverage [23] reports an initial German MINDR MVP targeted for the end of 2026. A confirmed subsequent production release was not established by this investigation. The February HTC automation whitepaper [24] documents production-validated Kubernetes operator-based automation (OCAS), including a preliminary operator-estimated 30% reduction in automation-solution cost per network function over a five-year TCO comparison. This figure is not a measured energy saving.
+
+These sources support a research distinction between the observation/data path, analytical queries, agent reasoning and authorized execution. They do not establish the private API schemas, database division of responsibility, exact model usage per incident, source code, deployed permissions, or current system-wide performance.
+
+#### 7.4.2 Optimization boundary for each information class
+
+| Plane | Proposed research scope | Preservation boundary |
+|---|---|---|
+| User plane | Initially excluded; use service-level synthetic counters only | No customer payload collection, inference or inspection |
+| Control plane | Authorized state summaries in a laboratory; exact encoding of protocol-relevant state | Session, authentication, reachability, ordering and protocol semantics unchanged |
+| Management plane | Primary target: lossless telemetry encoding, incremental state queries, graph-based event correlation and selective model invocation | Critical events, timestamps, provenance, uncertainty, detection quality and operational obligations preserved |
+| Service/business plane | Minimal authorized intent and service constraints for decision evaluation | Contractual and policy semantics, privacy, accountability and access separation preserved |
+
+The selected initial target is management-plane data processing, not replacing the RAN Guardian or MINDR agent platform. FruitStack and RustedDuck are candidate research components, not installed Telekom systems. Their current APIs, query support, fault handling and performance must be audited before integration. No new database is selected.
+
+#### 7.4.3 Public technical reference implementations
+
+| Reference | Use in research |
+|---|---|
+| Telekom Sparrow [25] | Actual operator-published network health-check project, Go, Prometheus-style metrics and OTLP export; inspect schemas and use synthetic fixtures |
+| Telekom Das Schiff [20] | Public container-management reference; laboratory orchestration context |
+| OpenConfig gNMI [26] | Generic configuration/state and streaming telemetry interface reference, not evidence of Telekom deployment |
+| OpenTelemetry Arrow / OTAP [27] | Rust-based column-oriented telemetry pipeline, Arrow representation and compression; primary existing comparison for telemetry processing |
+| Vector [28] | Rust telemetry collection, transformation and routing reference |
+| OpenTelemetry Rust [29] | Instrumentation and export reference |
+
+OTel-Arrow already investigates column-oriented telemetry compression and reports implementation-specific performance improvements. Columnar encoding alone therefore cannot be claimed as a novel contribution. The selected research comparison must include a capable existing compressed pipeline, not merely a verbose JSON baseline. These repositories are research references; no dependency, replacement or license approval is implied.
+
+### 7.5 Mathematical information reduction
+
+#### 7.5.1 Exact, decision-preserving representation
+
+Let h be a timestamped history of authorized observations, p the current applicable policy and v a versioned dependency graph. Define A_safe(h,p,v) as the set of actions admissible under the declared reference model, and L(a,h,p,v) as the declared service loss of action a.
+
+A reduced representation z = C(h) is decision-preserving for that reference model if there exist functions A_hat and L_hat such that, for every admissible history and policy/graph context,
+
+    A_safe(h,p,v) = A_hat(C(h),p,v)
+    L(a,h,p,v) = L_hat(a,C(h),p,v) for every admissible action a.
+
+This is a sufficient criterion for equality of the optimal action sets when the same optimization objective and action universe are used. It is not a claim that the real Telekom system has a known sufficient representation. For an approximate loss estimate with uniform absolute error at most epsilon over an identical safe action set, the action minimizing the approximate loss has true loss at most 2*epsilon above the true optimum: apply the error bound first to the selected action, then the approximate minimization inequality, then the error bound to the true optimum. This elementary bound does not establish safety if the admissible action set itself is approximate or if the reference model is wrong.
+
+If two admissible histories have the same encoded value but require incompatible safety decisions, the encoding is unsuitable for autonomous decision-making without additional information. Such collisions must be detected in replay and adversarially constructed synthetic cases. Exact source data can be retained or retrieved subject to policy; a decision summary is not a replacement for required audit records.
+
+#### 7.5.2 Candidate computational mechanisms
+
+- Lossless time-series and event encoding: delta/delta-of-delta timestamps where applicable, integer bit packing, dictionaries, run-length encoding and columnar representations. Preserve exact counter resets, gaps, quality flags, identities and event times. Compare against standard codecs and OTAP.
+- Incremental statistics: for an exact integer-valued window with n elements, maintain S = sum(x_i) and Q = sum(x_i^2). Upon replacing outgoing x_old by incoming x_new, S' = S - x_old + x_new and Q' = Q - x_old^2 + x_new^2. The mean is S'/n and population variance Q'/n - (S'/n)^2. This changes per-window maintenance from scanning n elements to a bounded number of arithmetic operations, assuming fixed window membership and adequate exact accumulator widths. Floating-point variants require separate numerical-stability checks. This is established incremental arithmetic, not novel mathematics.
+- Incremental service dependency evaluation: represent authorized dependency relations as a directed graph; reverse-reachable nodes from a changed dependency identify a conservative recomputation set under a complete, correctly versioned dependency model. Full-graph recomputation remains the reference. Incomplete topology, cycles, graph changes and shared failure domains must be tested. Reachability alone is not causal diagnosis.
+- Agent-context reduction: form typed incident summaries from exact queries, affected-service relationships, evidence provenance and uncertainty. Compare full authorized context with reduced context using the same model and decision tasks. Preserve a means to retrieve supporting evidence; do not silently discard anomalies or allow an LLM-generated summary to establish facts.
+- Deterministic-first processing: use verified predicates and numerical/graph operations for tasks they can solve, with model calls reserved for unresolved semantic or diagnostic questions. Escalate when evidence is incomplete or conflicting. No model output confers execution authority.
+
+The research novelty candidate is the composition of verified information reduction, incremental computation and uncertainty-aware agent escalation under a common service-equivalence criterion, rather than any standard compression or graph algorithm individually.
+
+#### 7.5.3 Quantitative objectives and first experiment
+
+For the same authorized observation trace and incident tasks, let B be transmitted bytes, C consumed CPU-seconds, T_in and T_out model input and output tokens, M number of model calls, E electrical energy in a declared measurement boundary, and D detection/decision latency. For positive baselines define eta_X = 1 - X_candidate / X_baseline separately for each resource X. Tokens and bytes are not interchangeable with joules. Remote-model energy is unknown unless separately measured or supported by provider data; report token and request counts without fabricating electricity estimates.
+
+First experiment: a Rust-only local laboratory replay of versioned synthetic management-plane telemetry and labeled incidents. Compare (A) a conventional lossless reference pipeline with standard compression, (B) an existing column-oriented reference where applicable, (C) a RustedDuck-based candidate with incremental computation, and (D) the same candidate with selective agent escalation if model access is available within the evaluation budget. Keep workload, incident labels, policy, source data, error handling and service requirements constant. Where equivalent implementation or model access cannot be established, report only the supported comparisons. No paid cloud or production access is necessary for the initial deterministic experiment.
+
+Record bytes before/after encoding, ingestion and query throughput, CPU time, memory, p95/p99 decision latency, missed critical incidents, false alarms, action-set disagreements, reproducibility, and energy only where physically measurable. Report all outcomes, including negative results. The deterministic phase must preserve exact replay outputs and declared critical predicates; the agent phase must separately measure evidence fidelity, diagnosis quality and policy compliance. Compare model invocations under an equal model/version/configuration wherever possible. All action proposals remain in simulation; a verified authorization gate is mandatory for any later approved integration.
+
+### 7.6 Federated operation and integration boundaries
+
+A national domain retains its own raw state, authority, policy and operational constraints. Cross-domain summaries must be explicitly permitted, versioned and accompanied by provenance and uncertainty. No shared production database, customer-level identity linkage or common actuation interface is assumed. The first experiment remains single-domain; any later federated study requires separate tests for stale observations, unavailable domains, contradictory summaries and authority boundaries.
+
+Candidate functional allocation: RustedDuck for exact analytical state and incremental query research; FruitStack for bounded reasoning and verified decision proposals; existing operator interfaces (such as the documented OCAS architecture for applicable CNFs) remain responsible for authorized execution. This allocation is a proposal, not a deployment. Existing project capabilities and other branches must be inspected before writing new components.
+
+**Next gate (TC-004.1):** audit public telemetry schemas and existing RustedDuck capabilities, then define a fixed synthetic replay and implement only the missing management-plane computation needed to establish an independently reproducible information-reduction result. The public data path is the first target; replacing an operational agent system is not the first experiment.
+
+#### Additional references for Section 7
+
+[21] Deutsche Telekom. AI agents for mobile network, 11 November 2025. https://www.telekom.com/en/newsroom/latest-updates/media-information/2025/11/deutsche-telekom-ai-agents-for-mobile-network
+
+[22] Deutsche Telekom. AI Investor Day 2026, October 2026, MINDR platform slide, PDF p. 53; extracted description inspected, rendered-page retrieval unavailable. https://corporate-media.telekom.com/adobe/assets/urn%3Aaaid%3Aaem%3A7a80c5a4-783a-49ca-8728-1e7910e843e1/original/as/DTAG-AI_Investor_Day-2026_%20All-in-One.pdf?attachment=true#page=53
+
+[23] RCR Wireless News. Deutsche Telekom expands agentic AI from RAN to network-wide automation, 21 October 2026. Secondary report of Investor Day target. https://rcrwireless.com/20261021/carriers/deutsche-telekom-ai-ran
+
+[24] Deutsche Telekom. Cloud Automation and Orchestration based on the Kubernetes Operator Pattern, February 2026, executive summary, printed p. 2 (PDF p. 4). Text and rendered page inspected. https://www.telekom.com/resource/blob/1102562/4751becd7d636c4824ca874e94057383/dl-260223-whitepaper-cloud-automation-data.pdf
+
+[25] Deutsche Telekom. Sparrow repository. https://github.com/telekom/sparrow
+
+[26] OpenConfig. gNMI reference and implementation. https://www.openconfig.net/rpc/ and https://github.com/openconfig/gnmi
+
+[27] OpenTelemetry. OTel-Arrow repository and project phases. https://github.com/open-telemetry/otel-arrow and https://github.com/open-telemetry/otel-arrow/blob/main/docs/project-phases.md
+
+[28] Vector. Observability pipeline. https://github.com/vectordotdev/vector
+
+[29] OpenTelemetry. Rust implementation. https://github.com/open-telemetry/opentelemetry-rust
+
 ## 8. Physical energy and resource consumption
 
 Energy is consumed by radio equipment, active optical and packet equipment, core hosting, power conversion, site environmental systems and supporting operations. The exact allocation of total electrical demand depends on measurement scope. Network growth, replacement of equipment, traffic patterns and energy-aware state changes can influence different components differently.
