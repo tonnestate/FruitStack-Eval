@@ -27,6 +27,18 @@ ROLLBACK;
 .print TC_BEGIN_CANDIDATES
 .read verify-candidate.sql
 .print TC_END_CANDIDATES
+-- Reproduce the malformed horizon accepted by the former verifier.
+-- Isolate plan 1, move the last slot in both inputs, and adjust its cost.
+BEGIN;
+DELETE FROM tc_action WHERE plan_id<>1;
+DELETE FROM tc_submission WHERE plan_id<>1;
+UPDATE tc_demand SET slot=401 WHERE scenario=1 AND slot=400;
+UPDATE tc_action SET slot=401 WHERE plan_id=1 AND slot=400;
+UPDATE tc_submission SET claimed_wh=217190 WHERE plan_id=1;
+.print TC_BEGIN_CANDIDATE_HORIZON
+.read verify-candidate.sql
+.print TC_END_CANDIDATE_HORIZON
+ROLLBACK;
 .read load-bound.sql
 .print TC_BEGIN_BOUND
 .read verify-bound.sql

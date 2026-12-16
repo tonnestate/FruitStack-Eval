@@ -57,6 +57,7 @@ fn suite(dir: &Path, scale: bool) -> Res<Vec<Section>> {
         ("HANDOFF".into(), expected(dir, "expected-handoff.csv")?),
         ("HANDOFF_BINDING".into(), expected(dir, "expected-handoff-binding.csv")?),
         ("CANDIDATES".into(), candidates),
+        ("CANDIDATE_HORIZON".into(), expected(dir, "expected-horizon.csv")?),
         ("BOUND".into(), bound.clone()),
     ];
     for (r, case) in negatives.into_iter().skip(1)

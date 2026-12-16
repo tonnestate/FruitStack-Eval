@@ -20,15 +20,21 @@ WITH faults AS (
  LEFT JOIN tc_demand t ON t.scenario=h.scenario AND t.slot=a.slot
  LEFT JOIN tc_counts k ON k.a=a.a AND k.b=a.b AND k.c=a.c AND k.d=a.d
  GROUP BY h.plan_id
+), input_quality AS (
+ SELECT scenario,COUNT(*) AS demand_rows,COUNT(DISTINCT slot) AS distinct_slots,
+ SUM(CASE WHEN slot<1 OR slot>400 OR slot<>CAST(slot AS INTEGER) THEN 1 ELSE 0 END) AS invalid_slots
+ FROM tc_demand GROUP BY scenario
 ), structural AS (
  SELECT h.plan_id,h.scenario,h.phase,h.claimed_wh,
  CASE WHEN c.snapshot_id IS NULL OR c.snapshot_id<>h.snapshot_id OR c.policy_id<>h.policy_id THEN 1 ELSE 0 END AS bad_version,
+ CASE WHEN q.demand_rows=400 AND q.distinct_slots=400 AND q.invalid_slots=0 THEN 0 ELSE 1 END AS bad_input,
  COALESCE(v.slots,0) AS slots,COALESCE(v.missing,0) AS missing,
  COALESCE(v.duplicates,0) AS duplicates,COALESCE(i.extra,0) AS extra,COALESCE(i.bad_state,0) AS bad_state
  FROM tc_submission h LEFT JOIN tc_context c ON c.scenario=h.scenario AND c.phase=h.phase
+ LEFT JOIN input_quality q ON q.scenario=h.scenario
  LEFT JOIN coverage v ON v.plan_id=h.plan_id LEFT JOIN invalid_actions i ON i.plan_id=h.plan_id
 ), ready AS (
- SELECT * FROM structural WHERE bad_version=0 AND slots=400 AND missing=0 AND duplicates=0 AND extra=0 AND bad_state=0
+ SELECT * FROM structural WHERE bad_version=0 AND bad_input=0 AND slots=400 AND missing=0 AND duplicates=0 AND extra=0 AND bad_state=0
 ), actions AS (
  SELECT h.plan_id,a.slot,a.a,a.b,a.c,a.d,
  CASE WHEN h.phase=0 THEN t.east_old ELSE t.east_new END AS e,
@@ -66,6 +72,7 @@ WITH faults AS (
 )
 SELECT s.plan_id,s.bad_version,s.missing,s.duplicates,s.extra,s.bad_state,c.checks,c.invalid,o.actual_wh,s.claimed_wh,
  CASE WHEN s.bad_version<>0 THEN 'REJECT_VERSION'
+ WHEN s.bad_input<>0 THEN 'REJECT_INPUT'
  WHEN s.slots<>400 OR s.missing<>0 OR s.duplicates<>0 OR s.extra<>0 OR s.bad_state<>0 THEN 'REJECT_STRUCTURE'
  WHEN c.checks IS NULL OR c.checks<>2000 OR c.invalid<>0 THEN 'REJECT_FEASIBILITY'
  WHEN o.actual_wh IS NULL OR o.actual_wh<>s.claimed_wh THEN 'REJECT_COST'
