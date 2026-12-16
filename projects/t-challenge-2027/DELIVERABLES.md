@@ -1,14 +1,17 @@
 # Deliverables
 
 ## Initial application (only after approval)
-- Non-confidential outline of the selected problem, proposed innovation and expected benefit.
+- Complete English-language non-confidential online proposal of the selected problem, innovation, practical customer/network benefit, strategic alignment, feasible deployment and development-phase objective. Verify actual portal fields; saved proposals are automatically submitted at deadline.
 - Eligibility and rights checks.
 
 ## Finalist stage (conditional)
-- Tangible concept, prototype or solution customized to Telekom, as specified by the rules.
-- Mentor cooperation and final presentation.
+- Tangible Telekom/T-Mobile US-tailored MVP (the FAQ's stricter expectation, alongside the rules' design/concept/prototype/solution wording).
+- Mentor-agreed deliverables, documented progress, cooperation and benefits (part of evaluation).
+- English pitch deck, live solution demonstration and exhibition in Bonn, 11–12 May 2027; final artifact deadline communicated by organizer.
 - Proposed internal evidence: reproducible evaluation against a baseline and credible integration path.
 
 Confirm the precise final-stage artifact, demo environment, source access requirements and submission formats with the organizer before committing to implementation. A complete production network, peer-reviewed paper or code handover is not expressly specified in the published eligibility clause.
 
 Source: https://t-challenge.com/rules/
+
+Sources: https://t-challenge.com/faq/ ; https://t-challenge.com/ . Organizer's criteria include concept clarity, customer/network impact, strategic alignment, practical benefits, feasibility, innovation and economic interest. No official scoring weights identified.

@@ -1,16 +1,35 @@
-# Requirements register — v0.2 (foundation gate)
+# Requirements register — v0.3 (competition compliance and selection first)
 
 16 December 2026. Authoritative requirements and acceptance order for the selected Energy-Adaptable Networks contribution. Official sources rechecked today: https://t-challenge.com/ and https://t-challenge.com/rules/. The focus page describes alternative capabilities, not a mandatory checklist of every telecom layer or technology. The first submission is an outline; a tangible Telekom-tailored result is required in the development/final stage if selected.
 
-## Organizer requirements (unchanged IDs)
+## Organizer requirements (existing IDs retained; expanded after FAQ/rules audit)
 
 | ID | Requirement | Acceptance evidence | Status |
 |---|---|---|---|
-| C-01 | Initial outline by 2027-01-09 23:59 CET | Submission receipt, after explicit approval | Draft available; not submitted |
+| C-01 | Complete English-language initial proposal through the official portal by 2027-01-09 23:59 CET | All mandatory fields and applicant approval; confirm submission | English offline draft available; portal fields unverified; not submitted |
 | C-02 | Eligibility and third-party rights | Applicant confirms all applicable declarations | Open |
 | C-03 | Non-confidential original proposal | Disclosure and rights review | Draft available; approval open |
-| C-04 | If selected, tangible Telekom-tailored result and mentor cooperation | Demonstrator/concept and final presentation | Development open |
+| C-04 | If selected, Telekom/T-Mobile US-tailored tangible MVP, mentor cooperation, pitch deck, live demonstration and exhibition | Working MVP and mentor-confirmed deliverables; final format/deadline to be communicated | Development open |
+| C-05 | Team declarations, confidentiality, publicity, personal-data processing, liability and applicable terms | Applicant/owner review of full terms, consent and authority, not assumed | Open / blocking before portal submission |
+| C-06 | Award acceptance, financial/tax paperwork, accounting, no conflict, notification of inaccurate declarations | If awarded, timely approved paperwork; verify payout conditions | Conditional |
+| C-07 | Finalist travel and presentation eligibility | Confirm adult/legal-capacity presenters, organizer booking and travel-data deadlines; resolve timing ambiguity | Conditional |
 | I-01 | No unauthorized disclosure or transfer of proprietary code or IP (internal restriction) | Terms review and owner approval | Open |
+
+## Selection criteria — independent from formal eligibility
+
+Official FAQ and Rules, checked 2026-12-16: https://t-challenge.com/faq/ and https://t-challenge.com/rules/. There is no published numeric scoring rubric or guaranteed selection threshold. The following internal evidence register maps the stated selection criteria rather than inventing jury weights.
+
+| ID | Criterion | Current position | Necessary next evidence |
+|---|---|---|---|
+| J-01 | Clear concept and strategic fit | One energy-adaptive edge use case and English draft | Concise submission narrative connecting the problem to both operators' goals |
+| J-02 | Innovation | Mathematical decision-preserving reduction hypothesis; exact finite reference | Differentiation against existing resource orchestration and incremental/analytical processing; avoid claiming routine autoscaling is novel |
+| J-03 | Network and customer impact | Service constraints and bounded model | Operator-relevant workload, customer outcome and low/high-load adaptation; distinguish modeled from measured results |
+| J-04 | Practical benefit, feasibility and deployability | Local test adapter source and architecture | Realistic integration into existing multi-vendor infrastructure, with explicit dependencies, data needs and implementation burden |
+| J-05 | Commercial/economic interest | Cost accounting design; no validated commercial outcome | Defensible TCO scenario with stated inputs, adoption case, accountable buyer/operator and competing alternatives |
+| J-06 | Scalability, energy impact and safe adaptation | Auxiliary SQLite checks, synthetic objective | Matched comparison including decision overhead, utilization, service and scale; no fabricated physical savings |
+| J-07 | Mentor cooperation, progress and benefit (finalist evaluation) | Not applicable before selection | Agree milestones and success metrics, capture feedback, decisions, progress and resulting benefits throughout development |
+
+A complete technical acceptance checklist does not establish eligibility, jury merit or readiness. The public focus welcomes one or more capabilities, not implementation of all ten. AI is explicitly optional in the selected energy track. No need to expand into other tracks.
 
 ## Technical goals — selected scope
 
@@ -50,3 +69,5 @@ The local SQLite 3.46.1 SQL run in fresh memory reconfirmed:
 No native compiler or DuckDB executable/package was found in the current local environment. The above is reference correctness, not a RustedDuck benchmark or test of the new Rust code. The current native execution task remains [NATIVE-INTEGRATION-TASK.md](NATIVE-INTEGRATION-TASK.md). Do not report a passed foundation until native execution and integration evidence exist.
 
 Application readiness remains separate: the initial outline does not require the complete controller, but actual portal fields, eligibility, disclosure and owner approval still apply. No external submission, IP commitment, CI, extra production database or new implementation in this revision.
+
+Competition-priority override (2026-12-16): complete submission compliance, selection narrative and deployment/economic case before further narrow implementation refinements. F0–F5 remain necessary engineering evidence for our proposed MVP, not first-stage organizer prerequisites. The public rules permit a tangible concept/design/prototype/solution at finalist stage; the FAQ is more specific about a working MVP and exhibition, so plan to meet the stricter expectation. Do not treat portal draft saving as harmless: the FAQ describes automatic submission at the closing time. No portal entry or acceptance until authorized. See SUBMISSION-READINESS.md and DELIVERABLES.md.

@@ -2,19 +2,20 @@
 
 Decision: prioritize qualification entry over completing the final product. No submission or acceptance of legal terms authorized.
 
-Official sources: https://t-challenge.com/rules/ ; https://t-challenge.com/ ; https://t-challenge.com/t-challenge-2027-applications-now-open/ . Rechecked 16 December 2026. Initial outline due 9 January 2027 23:59 CET. Finalist announcement 17 February; development 22 February–10 May; pitch 11–12 May.
+Official sources: https://t-challenge.com/rules/ ; https://t-challenge.com/ ; https://t-challenge.com/faq/ ; https://t-challenge.com/t-challenge-2027-applications-now-open/ . Rechecked 16 December 2026. Initial outline due 9 January 2027 23:59 CET. Finalist announcement 17 February; development 22 February–10 May; pitch 11–12 May.
 
 | Gate | Status | Required evidence |
 |---|---|---|
 | A1 Competition track and scope | Draft complete | Energy-Adaptable Networks; one telecom edge contribution |
 | A2 Non-confidential proposal | Draft complete | APPLICATION-DRAFT.md; applicant review and portal adaptation |
 | A3 Technical evidence | Reference evidence available | Clearly distinguish executed auxiliary tests, mathematical proof and untested native integration |
-| A4 Development deliverable | Draft complete | Local controlled demonstrator, equal-information comparison and independent verifier |
+| A4 Development deliverable | Draft complete; agreement open | Telekom/T-Mobile US-specific MVP, mentor work plan, pitch deck, live demonstration and exhibition; controlled executable format not yet agreed |
 | A5 Portal requirements | Open | Official portal link verified: https://apply.t-challenge.com/ ; authenticated field structure not accessible |
 | A6 Applicant eligibility | Open / blocking | Applicant confirms age, status, relevant 36-month employment/contractor and household restrictions, employer/third-party rights, conflict-of-interest and purchasing authority declarations; verify all rules |
 | A7 IP and demonstration | Open / blocking | Written organizer clarification and owner review of licensing, first-refusal, proposal disclosure and background IP treatment |
 | A8 Final disclosure and terms review | Open / blocking | Review actual submitted text and attachments, confirm legal authority, approve terms explicitly |
-| A9 Submission | Not authorized | Applicant submits or explicitly authorizes action after all blocking gates close |
+| A9 Submission | Not authorized | Applicant approves before entering/saving any proposal in portal; complete English fields; confirm submission at closing time; no automatic submission of unapproved draft |
+| A10 Jury readiness | Partial / open | Address J-01–J-06 from REQUIREMENTS.md in concise proposal; no unsupported technical or financial claims |
 
 The initial phase requests a concise proposal; a fully integrated prototype is not an established first-stage prerequisite. Native tests remain useful evidence and the existing NATIVE-INTEGRATION-TASK.md stays open, but do not delay proposal drafting for an unrelated engineering milestone.
 
@@ -28,3 +29,14 @@ The initial phase requests a concise proposal; a fully integrated prototype is n
 If rights or eligibility remain unresolved, do not submit merely to meet the deadline. The organizer's public rules do not guarantee confidentiality of proposals. A written clarification must be evaluated before accepting terms; no implied source-disclosure exemption.
 
 Documents: [Application draft](APPLICATION-DRAFT.md), [Organizer clarification](ORGANIZER-CLARIFICATION.md), [competition concept](COMPETITION-CONCEPT.md), [native integration](NATIVE-INTEGRATION-TASK.md). No external transmission, portal account creation, personal declarations, source release, legal commitment or CI in this revision.
+
+## Binding review checklist (no applicant declarations made)
+
+- Participation form: individual or authorized entity/team; team leader distributes rules before work and obtains team acceptance/authority; any requested NDA reviewed. Confirm adult participants and presentation eligibility; government-role exception, Telekom-affiliate restrictions, 36-month role history and immediate family/household restrictions from Rules.
+- Rights and ethics: verify original work, indicated affected third-party patents, all ownership/licenses, employment obligations, eligibility to accept prize, no conflicts, no procurement authority involving organizers, applicable law and accounting; report inaccuracies immediately. No declaration inferred from technical work.
+- Terms: non-confidential application, organizer's independent development rights, conditional IP license/first refusal, organizer confidentiality obligations imposed on participant for five years after award, privacy/retention, broad publicity consent, liability limitations, amendment/cancellation and participant investment risk; review full official text before acceptance. Written clarification on owner-controlled demo and background IP still open; no assumed exception.
+- Portal: English required, complete mandatory fields, saved entries automatically submitted and locked at deadline according to FAQ. Public portal returned no readable field structure on 2026-12-16. Keep draft offline until approval; if an unapproved draft were ever saved, remove it before deadline. No portal registration, saved draft, or submission performed here.
+- Finalist: comply with mentor assessment, agreed development milestones, live pitch/deck and exhibition; exact final submission deadline is communicated later. Travel booked only by Telekom; up to five travelers/four hotel nights, restrictions and uncovered costs apply. Rules request travel information 12 weeks before ceremony (approximately 16–17 February 2027), potentially overlapping the 17 February nomination date; clarify with organizers if selected. Keep personal travel and identity data out of public repository.
+- Award: first EUR 150,000, second EUR 75,000, third EUR 50,000, special up to EUR 25,000. EUR 450,000 headline includes non-cash experience package up to EUR 150,000; not all cash. Payment within three months after ceremony subject to requested documents; missing administrative details within three months of request may forfeit payment. Taxes and other costs remain participant responsibilities; no guaranteed award or payout.
+
+These are organizer requirements and review gates, not a finding of personal eligibility or legal clearance. The FAQ states at least an MVP for nominees, while rules also mention a tangible design/concept; meet the more demanding MVP expectation. No mandatory source handover identified in public text, but no exemption or guarantee established either.
