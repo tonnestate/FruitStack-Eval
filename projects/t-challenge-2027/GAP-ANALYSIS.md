@@ -1,11 +1,11 @@
 # Gap analysis — V7 scientific foundation and competition readiness
 
-16 December 2026. Canonical requirements: REQUIREMENTS.md v0.6; canonical solution: COMPETITION-CONCEPT.md V7. The concept is prepared for owner review, not complete technical or submission acceptance. Historical source comparison is not private application access.
+16 December 2026. Canonical requirements: REQUIREMENTS.md v0.6; canonical solution: COMPETITION-CONCEPT.md, with TC-004 network study section 7.7 controlling current research alignment and standalone architecture. The concept is prepared for owner review, not complete technical or submission acceptance. Historical source comparison is not private application access.
 
 | Priority / requirement | Gap | Closed at design level now | Still required and responsible |
 |---|---|---|---|
 | P0 C-02/C-05 | Personal/entity eligibility, employer/third-party rights | Checklist and phase distinction | Applicant privately confirms declarations and terms |
-| P0 I-01/C-03 | Background IP, source/demo boundary and disclosure | Competition-facing component boundary excludes internal development technology and unpublished research | Owner and organizer agree rights/conditions before submission; public historical files remain review issue |
+| P0 I-01/C-03 | Background IP, source/demo boundary and disclosure | Binding standalone RustedDuck boundary excludes internal allocation, verification, authority and orchestration services, including transitive runtime dependencies | Verify actual dependency inventory and presentation package; owner and organizer agree rights/conditions before submission; historical public files remain a review issue |
 | P0 C-01 | Actual English portal fields/limits | Modular application draft | Applicant obtains fields, reviews text and authorizes before saving |
 | P1 J-01/J-02 | Previous comparison lacked primary Stanford technical study and methodological mapping | Memento paper section-by-section analysis; all 2026 finalists and earlier comparators; V7 scientific structure | No original applications/private jury evidence; compare actual operator alternatives and privately audit mathematical capability |
 | P1 J-02/F2 | Useful operator contribution not demonstrated | Operator strategy mapped; provisional energy/capacity assessment hypothesis | Confirm actual operator task, existing method and added value; database viability only, no optimization objective |
