@@ -56,7 +56,7 @@ These are publicly stated problem directions, not proof of missing features. The
 | Data integration | Confirm read-only export/contract with data owners; assess one compatible analytical path, not enterprise migration | Requires prohibited data/source access, duplicative platform or unaffordable integration |
 | Adoption | Identify owner of the actual decision and acceptance metric; evaluate workflow usefulness with n8n and documented outputs | No operator-relevant improvement or integration cost outweighs benefit |
 
-The primary area remains Energy-Adaptable Networks; the trusted-decision topic is complementary, not a second entry. The chosen assessment may only be retained if operator needs and the contest's demand-adaptation criteria are met. Merely producing a dashboard or validating synthetic data is insufficient for the final adaptation claim. No new product, benchmark tuning, hardware or deployment in this review.
+The controlling TC-004 research alignment is AI-Native & Resilient Networks, with Energy-Adaptable Networks as complementary research; see [network study section 7.7](TELEKOM-NETWORK-STUDY.md#77-economic-and-intelligent-network-optimization--consolidated-tc-004-research-direction). The edge energy assessment is retained as a bounded reference and potential complementary experiment only if operator needs and demand-adaptation criteria are met. Standalone RustedDuck, rather than an internal agent platform, is the competition-facing technology. Merely producing a dashboard or validating synthetic data is insufficient for the final adaptation claim. No new product, benchmark tuning, hardware or deployment in this review.
 
 ## 5. Research sequence (controlling)
 
