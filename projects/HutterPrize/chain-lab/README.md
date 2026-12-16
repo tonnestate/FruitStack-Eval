@@ -1,0 +1,24 @@
+# Chain Lab
+
+Standalone Rust experimental integration under HutterPrize. The project's eventual research objective is not defined by this module. The current imported codecs are existing reversible algorithms; their inverse is exercised to validate the adapters.
+
+## Upstream reuse
+Pinned Cargo source dependencies, not a physical copy of every upstream file. No GPU crate or GPU feature is selected.
+- compression-zoo commit dcd6a9f2e30b225cb6fb7afb9c137f5a413576af (cmix-rs-orchestrator): CMIX tiny and medium, libbsc (BWT/LZP/QLFC), ZPAQ, PPMd8 from sevenz-rs. The selected CMIX profile is encoded by its stage name. ZPAQ uses method 1; PPMd8 uses order 6 and 1 MiB memory.
+- compcol commit 4c6d887b1b59bfa33ed1f5c4ccddad6094cddbee: standalone BWT, MTF, RLE, delta, Huffman, range coding, LZ-family and other paired codecs. Runtime names are obtained from its factory. Decoder-only algorithms are not deliberately enabled as candidates.
+- The other previously identified repositories (RePair/MR-RePair/RLZ-RePair, constriction, OxiArc, etc.) are not integrated in this first commit.
+
+Upstream licenses remain applicable. compcol MIT; bsc Apache-2.0; ZPAQ upstream public domain with wrapper notices; sevenz has mixed LGPL/public-domain source despite its Cargo manifest; CMIX GPL-3.0-or-later. Review exact component notices and satisfy redistribution obligations before distributing linked binaries. No RustedDuck proprietary source included.
+
+## Use
+```sh
+cargo run --release -- list
+cargo run --release -- encode input.bin output.hcl bwt,mtf,rle,huffman 100000000
+cargo run --release -- decode output.hcl restored.bin 100000000
+cargo run --release -- search input.bin bwt,mtf,rle,huffman 4 340 100000000
+cargo test --release -- --test-threads=1
+```
+
+A chain can repeat algorithms. Decode reverses their order. The frame carries codec identifiers and each stage's lengths; the reported candidate size includes this frame, but not executable bytes. All intermediate stages, including expansions, remain eligible up to the caller's explicit stage cap. Search is deterministic depth-first with a caller-provided attempt budget; budget-limited results are not a global optimum. Individual inverse failures are recorded, not silently counted as valid. No claim of optimal compression, Hutter eligibility, or performance is made.
+
+Local research inputs and archives only: the stage cap bounds output in several adapters but does not bound every upstream internal allocation or CPU cost, and the frame has no cryptographic integrity check. Do not feed untrusted archives. All inputs and intermediate buffers are in memory. The dependency revisions and APIs were inspected remotely; compilation and tests have not been run in the current environment (Rust toolchain and network unavailable). No CI added.
