@@ -1,6 +1,31 @@
-# Project plan — foundation-first execution
+# Project plan — concept-led, competition-first execution
 
 16 December 2026. Supersedes the initialization plan. Scope: one energy-adaptive edge control contribution, [COMPETITION-CONCEPT.md](COMPETITION-CONCEPT.md). Acceptance authority: [REQUIREMENTS.md](REQUIREMENTS.md).
+
+## 1. Method and document structure
+
+Use COMPETITION-CONCEPT.md V3 as the current methodological reference, not an irrevocable technical design. Retain the sequence problem → requirements → operational use case → mathematical specification → architecture and interfaces → evidence → economic benefit → competition acceptance. Keep the scope stable at the level of the operator problem and official criteria while allowing owner-directed changes in methods, architecture and implementation. Do not equate document completeness with technical readiness.
+
+| Method step | Question to resolve | Canonical artifact | Exit evidence |
+|---|---|---|---|
+| M1 Scope and eligibility | What does the competition require, what is our selected contribution, and may we participate under acceptable terms? | REQUIREMENTS.md; SUBMISSION-READINESS.md; IP-PROTECTION.md | Official source traceability; approved applicant declarations and disclosure boundary before submission |
+| M2 Problem and objectives | Which operator problem is worth solving and who benefits? | COMPETITION-CONCEPT.md sections 1–2; APPLICATION-DRAFT.md | One coherent use case, affected service, measurable objective and explicit exclusions |
+| M3 Method and solution | How do data, mathematical decisions, independent checks and controlled effects address that problem? | COMPETITION-CONCEPT.md sections 2–4; CONTROL-LOOP-CONTRACT.md | Logical inputs/outputs, assumptions, invariants, failure handling and rationale; alternatives evaluated only when needed |
+| M4 Evidence and assessment | How can we distinguish feasibility, novelty and actual net benefit? | COMPETITION-CONCEPT.md sections 5–8; existing evidence and acceptance registers | Claims tied to existing references or a specific reproducible test; unknowns remain open |
+| M5 Delivery and economics | How does the result enter existing operator infrastructure and justify adoption? | COMPETITION-CONCEPT.md sections 5–7, 9; APPLICATION-DRAFT.md; DELIVERABLES.md | Bounded deliverable, realistic integration dependencies, explicit cost assumptions and development milestones |
+| M6 Competition review | Does the approved English application cover formal rules and stated jury criteria? | SUBMISSION-READINESS.md; APPLICATION-DRAFT.md | Every applicable C/I/J requirement mapped; exact portal fields confirmed; owner approval and no unresolved blocking condition |
+
+These method steps are an internal work structure, not official additional selection requirements. M1 can identify conditional finalist obligations without treating them as current submission prerequisites. M6 is not authorization to submit.
+
+## 2. Completeness and change control
+
+Every substantive concept decision should be traceable to a requirement ID, a problem or evidence gap, the selected method, the relevant concept section, and the acceptance evidence. Use the existing C-01–C-07, I-01, J-01–J-07, A-01/A-02, E-01–E-04 and F0–F5 identifiers rather than creating duplicate registers. Separate requirement applicability (initial submission, finalist, technical internal) from evidence status (proposed, source-reviewed, mathematically established under stated assumptions, auxiliary executed, native executed, operator-confirmed). A proposed change is not a passed test. Do not infer completion percentages or jury scores.
+
+When an owner-directed idea arrives, first identify its requirement impact, assumptions and expected benefit. Preserve the existing problem statement, approved constraints and evidence unless the change explicitly supersedes them. Update the canonical concept and affected acceptance criteria before implementation; retain earlier evidence with its actual scope and invalidate any results whose assumptions changed. A materially different contribution requires renewed fit, rights and disclosure review. Internal mathematical or implementation details remain private.
+
+For the next review, use M1–M6 rather than accumulating additional low-level features. Prioritize unconfirmed participation/rights/portal requirements, the jury-facing problem and differentiation, and the credible benefit/integration argument. Unknown applicant facts and organizer agreements are blockers, not inferred answers. No code change is necessary just to elaborate the method.
+
+## 3. Work stages and evidence gates
 
 | Work stage | Required deliverable | Status |
 |---|---|---|
@@ -16,3 +41,9 @@
 Immediate project priority is G6: formal participation eligibility, approved IP boundary, complete English application and jury-facing value case. Pause further fine-grained engineering refinements unless necessary to substantiate an actual application claim. The immediate engineering priority when implementation resumes is G2, not more simulator features. G3 starts with existing main/relevant branch and semantic caller audit, no duplicate solver. First-stage application readiness is not conditional on finishing G5. G7 must plan a Telekom-tailored MVP, pitch deck, live demonstration, exhibition and evaluated mentor cooperation. Before any portal entry/saving, obtain approval because the FAQ specifies automatic submission when the deadline closes. Deadline 9 January 2027 23:59 CET per official rules. Existing native execution brief is the next developer handoff; report actual results or precise blockers, not predicted performance. No CI, no paid cloud, no source handover without approval.
 
 Existing artifacts are retained and not declared complete: [native checker](workloads/decision-equivalence-v1/NATIVE-CHECK.md), [timed test adapter](workloads/timed-lifecycle-v1/README.md), [control loop contract](CONTROL-LOOP-CONTRACT.md), [application draft](APPLICATION-DRAFT.md), [submission gates](SUBMISSION-READINESS.md). The decision to freeze feature expansion until native verification is an internal engineering priority, not an organizer requirement.
+
+## 4. Review cadence and completion rule
+
+At each substantive iteration: identify the specific gap → assess whether it matters to competition eligibility, selection or the agreed foundation → reuse existing concept/evidence → close the gap in the appropriate canonical artifact → record remaining blockers and next gate. Do not start a parallel research or implementation strand without a requirement-driven reason. A completed methodological review means every applicable requirement has a defined response, owner, evidence expectation and honest status. Initial submission readiness, finalist MVP readiness and measured competitive advantage remain separate decisions.
+
+This revision changes the project method only. No official rules were independently rechecked in this step; it relies on the existing requirements register and its recorded source reviews. No engineering change, new test execution, portal interaction, external submission, legal acceptance or source disclosure occurred.
