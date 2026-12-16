@@ -248,7 +248,7 @@ pub fn encode_report(data:&[u8],cap:usize)->Result<(Vec<u8>,Report)>{
     append(&mut out,tiles.remainder(),cap)?;
     report.output_bytes=out.len();Ok((out,report))
 }
-fn decode_tile(src:&mut &[u8],out:&mut Vec<u8>)->Result<()>{
+pub(crate) fn decode_tile(src:&mut &[u8],out:&mut Vec<u8>)->Result<()>{
     let mode=*src.first().ok_or("missing QICE tile")?;
     if mode<=3{return gf::decode_tile(src,out);}
     take(src,1)?;

@@ -43,3 +43,6 @@ See [GF2_BITMAP_COMPILER.md](../GF2_BITMAP_COMPILER.md). The `gf2-bitmap` stage 
 
 ## QICE combined bitmap compiler
 See [QICE.md](../QICE.md). The qice stage combines existing GF2, Walsh phase/residual, previous-row prediction and Kronecker factors. Run `cargo run --release -- qice-ablation input.bin zoo-cmix-tiny,zoo-ppmd8,zoo-zpaq,zoo-bsc 100000000`. Not yet compiled or benchmarked.
+
+## GF3 extension
+See [GF3_QICE.md](../GF3_QICE.md). `qice-gf3` adds six ternary factor candidates while preserving QICE as incumbent. `gf3-ablation INPUT CAP` compares the stage payloads. Not yet compiled or benchmarked.

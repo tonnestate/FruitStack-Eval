@@ -54,7 +54,7 @@ fn run() -> Result<(),String> {
                 let base=encode_chain(&data,&[name],cap)?;
                 if decode_chain(&base.archive,cap)?!=data{return Err(format!("{name}: inverse mismatch"));}
                 println!("{}\tnone\t{}\t0",name,base.archive.len());
-                for transform in ["nibble-escape","nibble-bitmap","rank-bitplanes","gf2-bitmap","qice"]{
+                for transform in ["nibble-escape","nibble-bitmap","rank-bitplanes","gf2-bitmap","qice","qice-gf3"]{
                     match encode_chain(&data,&[transform,name],cap).and_then(|a|{
                         if decode_chain(&a.archive,cap)?!=data{return Err("inverse mismatch".into());}
                         Ok(a.archive.len())
@@ -98,7 +98,7 @@ fn run() -> Result<(),String> {
             println!("raw\t{}\t0",data.len());
             println!("qice-payload\t{}\t{}",qice.len(),qice_ms);
             for name in get(2)?.split(','){
-                for path in [vec![name],vec!["gf2-bitmap",name],vec!["qice",name],vec!["rank-bitplanes","qice",name],vec!["recursive-grammar","qice",name]]{
+                for path in [vec![name],vec!["gf2-bitmap",name],vec!["qice",name],vec!["qice-gf3",name],vec!["rank-bitplanes","qice",name],vec!["rank-bitplanes","qice-gf3",name],vec!["recursive-grammar","qice",name]]{
                     match encode_chain(&data,&path,cap).and_then(|a|{
                         if decode_chain(&a.archive,cap)?!=data{return Err("inverse mismatch".into());}
                         Ok((a.archive.len(),a.stages.iter().map(|s|s.elapsed.as_millis()).sum::<u128>()))
@@ -108,6 +108,23 @@ fn run() -> Result<(),String> {
                     }
                 }
             }
+        }
+        "gf3-ablation" => {
+            let data=read(get(1)?)?;let cap=number(get(2)?)?;
+            let start=std::time::Instant::now();
+            let (a,r)=hutter_chain_lab::gf3_bitmap::encode_report(&data,cap)?;
+            let ms=start.elapsed().as_millis();
+            if hutter_chain_lab::gf3_bitmap::decode(&a,data.len())?!=data{return Err("GF3 inverse mismatch".into());}
+            eprintln!("{r:#?}");
+            println!("representation\tpayload_bytes\tencode_ms");
+            for name in ["gf2-bitmap","qice"]{
+                let start=std::time::Instant::now();
+                let b=hutter_chain_lab::encode_stage(name,&data,cap)?;
+                let ms=start.elapsed().as_millis();
+                if hutter_chain_lab::decode_stage(name,&b,data.len())?!=data{return Err(format!("{name}: inverse mismatch"));}
+                println!("{}\t{}\t{}",name,b.len(),ms);
+            }
+            println!("qice-gf3\t{}\t{}",a.len(),ms);
         }
         "list" => { for name in algorithms(){println!("{name}");} }
         "encode" => {
@@ -125,7 +142,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: qice-ablation INPUT COMMA_CODECS CAP | gf2-ablation INPUT CAP | bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: gf3-ablation INPUT CAP | qice-ablation INPUT COMMA_CODECS CAP | gf2-ablation INPUT CAP | bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }
