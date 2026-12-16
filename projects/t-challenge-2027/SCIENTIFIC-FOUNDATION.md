@@ -1,7 +1,7 @@
 # Telecommunications as a Coupled Physical, Information and Decision System
 ## Foundations for a scientific investigation of connected intelligence
 
-Working manuscript 0.1 — 16 December 2026  
+Working manuscript 0.2 — 16 December 2026  
 Status: non-confidential research foundation for project-lead review. No completed research, final solution architecture or submission is claimed. The research question, scope of subsequent investigation and any implementation require approval. Earlier concepts V1–V7, the competition requirements, historical contribution review and operator strategy remain supporting material; this manuscript does not replace them or authorize new development.
 
 ### Abstract
@@ -48,6 +48,14 @@ Its 2026 MINDR announcement builds on the deployed RAN Guardian agent [8]. The A
 
 The official interview with the 2026 Stanford T Challenge winner and the later Memento preprint describe an investigation of redundant sensor observations and the trade-off between communication, local computation and storage [10, 11]. The important lesson for the present work is methodological: identify a physical/system cost, state the mechanism that might change it, account for the additional costs, and evaluate under bounded conditions. Their results concern particular recurrent sensing workloads and cannot be transferred directly to a different network or database. The preprint was submitted after the competition; the original contest proposal is not available for comparison. HISTORICAL-CONTRIBUTIONS.md remains the broader review of finalists.
 
+### 2.5 Literature-search method and evidence limits
+
+A targeted interdisciplinary literature search on 16 December 2026 extended the preliminary references [1–12]. Search concepts included energy proportionality, site and end-to-end network power, information-theoretic energy limits, finite-blocklength communication, dynamic energy-delay trade-offs, age of information, network resilience, digital twin networks, data-center energy, mobile traffic prediction, post-quantum migration and telecommunications economics. Selection emphasized foundational publications, peer-reviewed studies, operator measurements and standards with explicit relevance to the eight perspectives. Sources include research from Europe, North America, China and Australia, including academia, industry and international standardization.
+
+The review is narrative and purposive, not systematic or exhaustive. Search-engine discovery was followed by examination of available abstracts, publication records, selected paper sections and standards descriptions. For Verdú, Neely and Polyanskiy et al., the opening pages of the original papers were also visually checked, including the displayed equations in [15] and [16]. Where only abstracts or catalogue entries were accessible, the synthesis is restricted to what they support. No independent replication, full-text audit of every work, citation-network completeness or novelty search is claimed. Numerical claims are retained only with their stated source and scope. The additional references [13–36] are 24 distinct publications or standards; they are not 24 independently verified experimental data sets. The next review should retrieve complete texts where necessary and record page-level assumptions, measurement details and limitations before reusing quantitative results.
+
+The literature is interpreted on five distinct evidence levels: physical or mathematical relationship under specified assumptions; proposed model or method; simulation result; instrumented experimental or field observation; and standard/architectural requirement. A standard is not proof of field performance. Model fitting and simulation on realistic inputs do not independently validate the model against the actual physical network. Results from older technologies remain useful for mechanisms and methodology but require new calibration before quantitative application to present networks.
+
 ## 3. System boundary and operation of a telecommunications network
 
 For the initial descriptive model, follow a representative mobile data service from a user device through the radio access network, transport and core functions to an application service. The return direction and the network's management processes are also part of the system. This is a reference model, not an asserted Telekom-specific topology.
@@ -88,6 +96,18 @@ A useful descriptive quantity is the relation between delivered service and the 
 
 **Question:** Which parts of the energy demand follow useful work, and which arise from necessary readiness, environmental constraints, signaling or avoidable activity?
 
+#### Research synthesis: the physical power boundary
+
+Auer et al. [13] connect the RF power delivered by radio equipment with electrical supply power at the site, and include geographic and temporal traffic variation. This is a more appropriate methodological starting point than assuming that a reduction in transmitted bits necessarily produces the same fractional reduction in site power. Their 2011 equipment parameters are not contemporary 5G measurements. Baliga et al. [14] compare access technologies through component-level power models, demonstrating the importance of separating access equipment, customer equipment and shared infrastructure. Their historical technology comparisons must not be used as current equipment rankings.
+
+Energy proportionality in servers was formulated as a design objective by Barroso and Hölzle [17], who identify the poor efficiency of lightly utilized equipment. Masanet et al. [18] show why data-center electricity estimates need to account for changing hardware, infrastructure efficiency and workload distribution rather than extrapolating demand alone. These studies connect the radio and computing perspectives without implying that their load-power curves are identical.
+
+Mytton, Lundén and Malmodin [19] explicitly challenge linear conversion from transmitted volume to network energy. A companion analysis [20] distinguishes energy intensity used to allocate historical consumption from estimates of the physical consequences of changed traffic. This distinction is essential for an intervention study: an average joules-per-bit value describes an allocation under particular conditions, whereas marginal energy depends on the state and response of the infrastructure. The European operator study [21] reports that aggregate electricity consumption of its reporting group changed little from 2015 to 2018 while data traffic grew substantially. That historical aggregate is not a causal estimate for any one technology or operator intervention.
+
+A simplified local power model may be written as P_i(t)=P_idle,i(s_i)+P_variable,i(s_i,l_i,z_i), with confirmed equipment state s_i, load l_i and environmental or channel conditions z_i. The expression is a bookkeeping decomposition, not a fitted law. Even if variable power is affine in load over one operating region, idle power, transitions, nonlinear thermal response, interference and shared equipment can invalidate the relationship outside that region. Measurements must distinguish RF output, equipment electrical input, site electrical input and facility-level energy. In particular, PUE-like facility ratios cannot be treated as an independent additive energy term if the facility meter already contains IT load.
+
+The physical research question remains open: which state-dependent energy changes are actually available while preserving service and resilience? Quantitative work requires contemporary component measurements and declared accounting boundaries, not only theoretical information limits.
+
 ### 4.2 Information theory — communication, redundancy and meaning
 
 Information is generated, encoded, carried, decoded, stored and transformed. A useful distinction is between the statistical information of a source, the volume of transmitted symbols or bytes, and the information relevant to a particular operational task. These are not interchangeable.
@@ -97,6 +117,18 @@ For a discrete source X with probabilities p(x), Shannon entropy is H(X) = -sum_
 Redundancy may be removed by appropriate coding or references, but repetition can also be deliberate: error correction, retransmission, availability and security all introduce additional communication. Some messages carry little payload while being operationally indispensable. Task-specific relevance cannot be inferred merely from a smaller representation or approximate similarity.
 
 **Question:** What information is necessary to deliver the service and operate the network, and what are the costs and consequences of transmitting, storing or reconstructing it differently?
+
+#### Research synthesis: three different limits on information and energy
+
+Verdú [15, p. 1319, equations (1)–(3)] examines the power-bandwidth trade-off for reliable communication. For the ideal band-limited AWGN channel, with received power P_r and one-sided noise spectral density N_0, C(B)=B log2(1+P_r/(B N_0)). In the infinite-bandwidth limit, C tends to P_r/(N_0 ln 2); therefore the limiting received signal energy per information bit is E_b/N_0=ln 2, approximately -1.59 dB. This limit assumes ideal coding and vanishing spectral efficiency. It is not the electrical energy consumed by a radio transmitter, base station or network, and is not generally attainable with a finite latency and bandwidth budget.
+
+Polyanskiy, Poor and Verdú [16, p. 2307, equation (1)] characterize coding under finite blocklength and a specified error probability. In the applicable normal approximation, the achievable rate per channel use is approximately C-sqrt(V/n) Q^{-1}(epsilon), where V is channel dispersion, n blocklength, epsilon target error probability and Q the Gaussian tail function. The approximation is not a general exact equality. Short messages, strict reliability requirements and deadlines therefore cannot be evaluated with asymptotic capacity alone.
+
+Landauer [22] relates logically irreversible information erasure to thermodynamic dissipation, and Bérut et al. [23] experimentally examined the bound in a controlled physical system. For ideal isothermal erasure of an unbiased classical bit, k_B T ln 2 is the minimum associated average heat under the relevant assumptions. It is not a universal energy cost per database operation or transmitted bit. The channel limit above concerns received signal energy relative to noise, while the erasure bound concerns a thermodynamic process; these are not interchangeable bounds. Neither predicts the electrical cost of current equipment without a physical model.
+
+A separate information question is temporal validity. Yates et al. [24] synthesize Age of Information (AoI) research. For time t and generation timestamp u(t) of the most recently received status update in generation order, Delta(t)=t-u(t). This distinguishes freshness from the latency of a single successfully transmitted message and from statistical entropy. A network may transmit many bytes while its decision-maker lacks sufficiently current state. Conversely, suppressing updates may save communication while increasing the age of evidence. A valid future study should identify the information relevant to service and control, the freshness required by that decision, and the physical cost of maintaining it.
+
+No new compression method is proposed. The cited results establish distinct limits and observables which prevent invalid conversions between bits, energy, computation and decision quality.
 
 ### 4.3 Network engineering — topology, capacity and service
 
@@ -108,6 +140,14 @@ A local improvement may shift a bottleneck to another link, function or facility
 
 **Question:** How do local changes propagate through the network and affect the actual service delivered to its users?
 
+#### Research synthesis: topology and service as physical constraints
+
+The 2011 component models [13,14] and the 2026 end-to-end modeling study [25] motivate examination of energy across RAN, transport and core rather than assigning the entire effect to one node. The recent study compares three RAN arrangements under rural and urban assumptions using simulated deployments and parameterized power models. It is useful for study design, but Monte Carlo variation in modeled geometry is not an independent field validation of power models or a demonstration of a universal architecture advantage.
+
+Vallero et al. [26] examine base-station deactivation across frequencies and radio technologies, explicitly accounting for coverage and reassignment of users. Their results are simulation-dependent; the underlying data are confidential. They demonstrate that the energy effect of switching one resource cannot be determined independently of the remaining network.
+
+ITU-T L.1390 [27] documents energy-saving mechanisms for 5G RAN equipment and includes network-level coordination and case material. It provides terminology for existing practice, not a mandate to construct a new RAN controller. The engineering foundation should include physical link and coverage constraints, logical forwarding, service admission and resource states, while distinguishing these from actual measurements and operator-specific deployment. At this stage neither the radio architecture nor a specific intervention has been selected.
+
 ### 4.4 System dynamics — changing state and feedback
 
 A network operates continuously and adapts on different time scales. Demand, mobility, faults, thermal conditions, policy and the state of distributed equipment change. Observations may be delayed or incomplete, and actions take time to affect the physical state.
@@ -117,6 +157,16 @@ A generic discrete-time description is x(k+1) = f(x(k),u(k),w(k)), y(k) = g(x(k)
 An operational feedback loop comprises observation, interpretation, decision, authorization, action, physical response and observation of that response. The network's actual state may differ from the requested state. Delayed or noisy feedback can cause oscillation, repeated activation or unsafe actions. Stability, recoverability and the consequences of changing one subsystem while another responds require examination; none are implied by a mathematically correct static decision.
 
 **Question:** What time scales, dependencies and feedback mechanisms determine whether an adaptive change is effective, stable and reversible?
+
+#### Research synthesis: dynamic trade-offs, observation and the existing control architecture
+
+Neely [28] studies stochastic wireless-network control in which energy and delay are linked through queueing and time-varying channels. Under the paper's assumptions, near-optimal average power can be obtained at a cost in delay; the result does not imply a corresponding guarantee for a present operator network with arbitrary hard deadlines, faults and security conditions. The related multi-user analysis [29] investigates fundamental delay costs of approaching minimum power. These are theoretical precedents for explicitly considering time and waiting rather than only steady-state energy.
+
+Age of Information [24] adds another time dimension: the delay of the observation on which the controller acts. Control delay consists of observation generation, transmission and processing, decision, authorization and actuation. The physical response then requires additional time before it is observed. A stale but correctly processed snapshot is not the same as a current physical state.
+
+ITU-T Y.3090 and Y.3091 [30,31] establish digital twin network architecture and capability assessment. Representation, interaction, prediction, optimization and autonomy are distinguished; the existence of a digital model is not evidence of an autonomous control loop. These standards are particularly relevant to the network-as-system perspective, but a new digital twin platform is not an approved deliverable. The prior controller example is only one possible bounded representation.
+
+For a future analysis, define state transition time, update generation and reception times, decision time, command application time, and observation of the effect. Each event should carry a clearly defined clock or synchronization uncertainty. The system may react on several time scales; a controller that acts faster is not necessarily more stable or useful. The research question must precede any selection of control law, simulation or agent.
 
 ### 4.5 Security — trust, threats and post-quantum transition
 
@@ -128,6 +178,14 @@ A signed observation can still be factually incorrect if its source is compromis
 
 **Question:** Which trust assumptions underpin network observations and decisions, and how do protective mechanisms and migration requirements affect service, resources and risk?
 
+#### Research synthesis: resilience and post-quantum system costs
+
+Sterbenz et al. [32] provide an architectural treatment of resilience and survivability that relates protective measures to detection, remediation and recovery. Availability under a defined disturbance is not identical to confidentiality or authentication. A system can remain operational but deliver degraded service, or remain cryptographically protected while failing availability requirements. Evaluation needs a defined challenge model and observed service outcomes.
+
+Recent O-RAN and 5G core investigations [33,34] consider post-quantum cryptographic mechanisms in actual network protocol contexts. The available abstracts describe testbed evaluation of TLS protection between RAN components and configurable PQC integration in the Open5GS service-based architecture. At this review stage the reported methods are evidence that such experiments already exist; specific performance values, profile equivalence and residual security properties have not been independently examined. No numerical overhead is inferred from them. They are relevant comparators for a future approved question, not reasons to build another cryptographic implementation.
+
+PQC and quantum communications are distinct research areas. A migration to standards-based post-quantum algorithms is a software/protocol and operational transition; it does not require the assumption that quantum key distribution is necessary or that a cryptographically relevant quantum computer already exists. The physics of quantum computing motivates the risk, but the engineering question concerns actual protocol behavior, implementation, key lifecycle, dependency and service continuity. No date for Q-day or private cryptographic claim forms part of the evidence. Network security can only be evaluated relative to explicitly stated threats and trust assumptions.
+
 ### 4.6 Computer science — representation and processing of network information
 
 Network systems generate telemetry, event histories, inventories, topology information, policies and service records. Their physical origins, measurement time, provenance, uncertainty and logical relationships matter as much as data volume. A distributed system must handle delayed events, duplicates, partial failures and evolving schemas or policies.
@@ -137,6 +195,12 @@ Data processing may support observation, correlation, simulation, analysis and d
 RustedDuck is the intended candidate product. It is not assumed to be faster than conventional engines, capable of every analysis, or superior to an existing operator platform. Its role follows from the eventual research question and verified capabilities. Developing or optimizing the database is outside this manuscript's current scope.
 
 **Question:** Which existing data-processing capabilities could contribute to understanding or operating the coupled network, and how would that contribution be distinguished from the capabilities already available?
+
+#### Research synthesis: data as a representation of a physical system
+
+The digital twin recommendations [30,31] and network resilience research [32] offer architectural precedents for collecting and relating physical-network observations. In the present scientific description, distinguish an observation, an inferred state, a predicted state, a proposed action and an observed outcome. Each has different provenance and uncertainty. A data record is not an actual physical state simply because it has been stored successfully. Derived data need a link to the original observation and applicable model.
+
+This creates a joint question for information science and computing: what representation supports analysis at the required spatial and temporal granularity, including data that are missing, stale or inconsistent? The value of the representation depends on the specific task. No database architecture, compression scheme or mathematical optimization is selected as the research contribution. The existing operator platform and RustedDuck remain possible means of processing information. Their performance is a practical constraint, not the physical research object.
 
 ### 4.7 Artificial intelligence — inference, intent and adaptation
 
@@ -148,6 +212,14 @@ n8n is a candidate interface for a later workflow demonstration, potentially inc
 
 **Question:** Under what circumstances does interpretation or prediction improve the quality of network decisions rather than merely adding processing and uncertainty?
 
+#### Research synthesis: prediction, physical effects and observability
+
+The study Smarter Base Station Sleeping [35] identifies an important coupling: when sites sleep, the observations available to a traffic predictor also change. The authors report numerical evaluation on actual traffic logs; this is evidence about the tested prediction method and not direct proof of site-level energy savings. This creates a feedback problem: intervention changes both the physical state and the information available to estimate it. The ITU RAN energy-saving recommendation [27] also documents AI-assisted methods, demonstrating that the broad idea is already established in network practice.
+
+The Stanford precedent [10,11] addresses recurring observations and local-versus-remote processing. Its empirical setting differs from mobile-network state estimation. The transferable research method is to account for the complete cost of information acquisition, local processing, transport and task outcome, including cases with low recurrence or limited benefit.
+
+Prediction and decision support need not employ autonomous agents. A later scientific question may compare conventional estimators, statistical prediction or AI methods. The common evaluation should use the same available history and information cutoff, and should account for false predictions, missing observations and actual service effects. No AI role is selected, and no existing model is assumed to improve a decision.
+
 ### 4.8 Economics — useful service, cost and adoption
 
 The economic boundary must include delivered service, operating expenditure, capital requirements, integration and maintenance, security operations, and any constraints on adoption. Energy expenditure depends on consumption and applicable prices, but a reduction in electrical input does not automatically produce an equivalent reduction in total costs.
@@ -155,6 +227,12 @@ The economic boundary must include delivered service, operating expenditure, cap
 A later economic investigation should compare attributable incremental costs and benefits under explicit assumptions. It must not infer avoided outages, security losses, procurement commitments or commercial revenue from an isolated technical experiment. Where operator cost information is missing, a symbolic relationship or sensitivity analysis is more defensible than a numerical forecast.
 
 **Question:** Which technically demonstrated effects translate into measurable operator or customer value, and under which economic and organizational conditions?
+
+#### Research synthesis: physical and economic accounting
+
+The historical European operator dataset [21] distinguishes network energy and overhead; the data-center analysis [18] distinguishes efficiency improvements from growth in computing demand. These provide empirical motivation to examine absolute energy, energy intensity and service separately. Neither provides the investment or operating costs of a new database deployment. For techno-economic modeling, Oughton and Frias [36] investigate 5G rollout, coverage and infrastructure costs using geographically explicit assumptions. Their 2018 scenarios illustrate the need to examine density, coverage and capital expenditure together; they are not current operator prices or forecasts.
+
+A future assessment can distinguish four questions: total energy in the physical boundary, allocation of that energy among services, incremental energy caused by a specified intervention, and attributable economic effect. Carbon emissions additionally depend on the generation mix and accounting method; they are not identical to energy. The economic significance of a physical change requires actual tariffs, service obligations, existing assets and integration costs. No monetary saving or sales claim is derived here.
 
 ## 5. Coupling between perspectives
 
@@ -171,6 +249,32 @@ The eight perspectives are analytical viewpoints of one system, not independent 
 These are conditional mechanisms, not findings that one effect is greater than another. The direction and size of the net effect depend on the network, workload, assumptions and selected boundary.
 
 A scientific investigation should therefore specify the physical quantity or service outcome of interest, the mechanism that might change it, the data and decision chain through which it changes, and the compensating effects. Isolated improvements are not sufficient evidence for a system-wide claim.
+
+### 5.1 Cross-disciplinary synthesis from the literature
+
+The research already contains several overlapping models, but they describe different physical and logical quantities. A common descriptive framework should keep the following interfaces explicit:
+
+| Interface | Coupling and potential conflict | Scientific foundation |
+|---|---|---|
+| Electromagnetic channel to equipment power | A theoretically more efficient transmission can change required bandwidth, coding, circuit activity or latency | Verdú [15], Polyanskiy et al. [16], Auer et al. [13] |
+| Workload to site/facility energy | Lower throughput or fewer bytes need not reduce fixed operating power | Barroso and Hölzle [17], Mytton et al. [19], intensity critique [20] |
+| Network resource state to observations | Sleeping or unavailable resources can remove information needed for prediction | Smarter Base Station Sleeping [35], AoI [24] |
+| Energy control to service and resilience | Capacity reduction may alter queueing, coverage and recovery | Neely [28,29], Vallero et al. [26], Sterbenz et al. [32] |
+| Trust to communication and control | Security profiles can change protocol processing and migration behavior; authenticated data can still be stale or wrong | NIST [12], recent RAN/core PQC work [33,34] |
+| Physical system to digital representation | Observed state, modeled state and actual state must not be conflated | ITU-T Y.3090/Y.3091 [30,31] |
+| Physical outcomes to costs | Allocated energy intensity is not the marginal energy of an intervention; physical benefit is not automatically economic benefit | [18–21,36] |
+
+One bookkeeping consequence follows without a numerical network model. Let E_base and E_changed denote electrical energy measured over a comparable boundary and interval. A reduction in one component has no necessary implication for E_base-E_changed because other components can change. If a disjoint decomposition exists, the net change is the sum of component changes; if components share a meter, the individual contributions are not generally identifiable from the total alone. Similarly, a reduced byte count cannot determine a corresponding reduction in E without a state-dependent energy relationship. These are consequences of the accounting definitions, not an original physical law.
+
+### 5.2 Candidate unifying scientific object — for discussion, not scope approval
+
+The eight perspectives may be joined by following a service and its associated observations through a coupled physical system: service demand and environmental disturbance change physical state; the resulting signals and measurements carry limited and potentially outdated information; data processing produces an interpretation or prediction; a permitted decision alters a resource state; the resulting service, energy and trust outcomes are observed. This is a descriptive feedback chain with distinct data, physical, and authorization boundaries, not a proposed implementation.
+
+For a subsequent study, possible observables include total electrical energy E, delivered useful service S, latency distribution L, observation age Delta, resource readiness R, trust/security properties K and attributable cost C. The list is not a scalar optimization objective. The variables have different units, and there is no justified universal weighting or conversion between them. The eventual research question should identify the relevant subset, declared constraints and causal mechanism. A scientific contribution could consist of a validated relationship between previously studied quantities, a comparative study or a demonstration of a previously unmeasured interaction; none is asserted here. Determine whether the research already addresses the proposed interaction before claiming a gap.
+
+### 5.3 Limits of the current synthesis
+
+The cited work establishes that holistic energy modeling, closed-loop control, freshness, digital twins, AI-enabled resource adaptation and PQC network integration are active and in some respects mature research areas. Consequently, merely combining their names does not establish a novel research contribution. The remaining foundation work is a complete, critically assessed literature comparison at the chosen interaction level, including primary methods, data, assumptions, geographic and temporal scope, conflicting results and relevance to current operator infrastructure. Full-text study of [25,33,34,35] is especially necessary before quantitative use. No particular gap or intervention is approved. The project lead retains selection of the scientific question after reviewing the integrated foundation.
 
 ## 6. Proposed research methodology
 
@@ -222,7 +326,7 @@ The next scientific step is to review and deepen the foundation, identify a defe
 
 ## References
 
-The following sources were checked on 16 December 2026; this is a preliminary source set, not a systematic literature review.
+The original preliminary references [1–12] are retained. The additional targeted search on 16 December 2026 is documented in section 2.5; [13–36] identify the selected research and standards. Bibliographic metadata and access levels are distinguished from full-text or empirical verification. This is not a systematic literature review.
 
 [1] Deutsche Telekom and T-Mobile US. T Challenge 2027, official focus and call. https://t-challenge.com/
 
@@ -247,5 +351,53 @@ The following sources were checked on 16 December 2026; this is a preliminary so
 [11] Lee, C. Y., Mei, L., Yang, Y., Achour, S., and Kapetanovic, Z. (2026). Memento: Communicating Sensor Observations Through Shared Memory. Preprint, submitted 13 October 2026. https://arxiv.org/abs/2610.19227 . Abstract and public competition interview used here; not the original application.
 
 [12] NIST (13 August 2024). Announcing Approval of Three Federal Information Processing Standards (FIPS) for Post-Quantum Cryptography. https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved
+
+[13] Auer, G., et al. (2011). How much energy is needed to run a wireless network? IEEE Wireless Communications 18(5), 40–49. https://doi.org/10.1109/MWC.2011.6056691 — institutional abstract and bibliographic record reviewed.
+
+[14] Baliga, J., Ayre, R., Hinton, K., and Tucker, R. S. (2011). Energy Consumption in Wired and Wireless Access Networks. IEEE Communications Magazine, June 2011. https://www.bio-friendly-it.com/wp-content/uploads/2020/06/BaligaAyreHintonTuckerIEEECommsMag2011.pdf — indexed abstract and introduction reviewed; no contemporary equipment estimates adopted.
+
+[15] Verdú, S. (2002). Spectral Efficiency in the Wideband Regime. IEEE Transactions on Information Theory 48(6), 1319–1343. https://web.mit.edu/6.441/www/reading/verdu_wideband.pdf — original opening page, equations (1)–(3), text and rendered page inspected.
+
+[16] Polyanskiy, Y., Poor, H. V., and Verdú, S. (2010). Channel Coding Rate in the Finite Blocklength Regime. IEEE Transactions on Information Theory 56(5), 2307–2359. https://doi.org/10.1109/TIT.2010.2043769 — original opening page and equation (1) inspected.
+
+[17] Barroso, L. A., and Hölzle, U. (2007). The Case for Energy-Proportional Computing. IEEE Computer 40. https://research.google/pubs/the-case-for-energy-proportional-computing/ — author-affiliated publication abstract.
+
+[18] Masanet, E., Shehabi, A., Lei, N., Smith, S., and Koomey, J. (2020). Recalibrating global data center energy-use estimates. Science. https://energyanalysis.lbl.gov/publications/recalibrating-global-data-center — laboratory publication record.
+
+[19] Mytton, D., Lundén, D., and Malmodin, J. (2024). Network energy use not directly proportional to data volume: The power model approach for more reliable network energy consumption calculations. Journal of Industrial Ecology. https://doi.org/10.1111/jiec.13512 — abstract and relevant passages.
+
+[20] Energy consumption of data transfer: Intensity indicators versus absolute estimates (2024). Journal of Industrial Ecology. https://doi.org/10.1111/jiec.13513 — section on limits of intensity estimates examined; full author metadata to be completed during bibliography review.
+
+[21] Lundén, D., Malmodin, J., Bergmark, P., and Lövehagen, N. (2022). Electricity Consumption and Operational Carbon Emissions of European Telecom Network Operators. Sustainability 14(5), 2637. https://doi.org/10.3390/su14052637 — study abstract and reported historical scope.
+
+[22] Landauer, R. (1961). Irreversibility and Heat Generation in the Computing Process. IBM Journal of Research and Development 5(3). https://ieeexplore.ieee.org/document/5392446 — publication abstract.
+
+[23] Bérut, A., et al. (2012). Experimental verification of Landauer's principle linking information and thermodynamics. Nature. https://doi.org/10.1038/nature10872 — publication abstract.
+
+[24] Yates, R. D., Sun, Y., Brown, D. R., Kaul, S. K., Modiano, E., and Ulukus, S. (2021). Age of Information: An Introduction and Survey. IEEE Journal on Selected Areas in Communications 39(5). https://doi.org/10.1109/JSAC.2021.3065072 — MIT publication record; detailed results not audited.
+
+[25] End-to-End Energy Efficiency Evaluation of 5G Networks in Dense Urban and Rural Scenarios Using Empirical Modeling and Monte Carlo Simulation (2026). Applied Sciences 16(17), 8765. https://www.mdpi.com/2076-3417/16/17/8765 — abstract and method overview; full parameter validation pending.
+
+[26] Vallero, G., Meo, M., Joseph, W., and Deruyck, M. (2025). Threshold-based 5G NR base station management for energy saving. Computer Networks 259, 111070. https://doi.org/10.1016/j.comnet.2025.111070 — abstract, method description and data availability.
+
+[27] ITU-T (2022). Recommendation L.1390, Energy saving technologies and best practices for 5G radio access network (RAN) equipment. https://www.itu.int/epublications/publication/itu-t-l-1390-2022-08-energy-saving-technologies-and-best-practices-for-5g-radio-access-network-ran-equipment — public recommendation passages.
+
+[28] Neely, M. J. (2006). Energy Optimal Control for Time Varying Wireless Networks. IEEE Transactions on Information Theory 52(7). https://viterbi-web.usc.edu/~mjneely/pdf_papers/neely-energy-it.pdf — original opening page and problem description inspected.
+
+[29] Neely, M. J. (2007). Optimal Energy and Delay Tradeoffs for Multi-User Wireless Downlinks. IEEE Transactions on Information Theory 53(9). https://viterbi-web.usc.edu/~mjneely/pdf_papers/energy-delay-it.pdf — indexed abstract.
+
+[30] ITU-T (2022). Recommendation Y.3090, Digital twin network — Requirements and architecture. https://www.itu.int/ITU-T/workprog/wp_item.aspx?isn=16339 — official work-item summary.
+
+[31] ITU-T (2023). Recommendation Y.3091, Digital twin network — Capability levels and evaluation methods. https://www.itu.int/epublications/publication/itu-t-y-3091-2023-12-digital-twin-network-capability-levels-and-evaluation-methods — official overview.
+
+[32] Sterbenz, J. P. G., et al. (2010). Resilience and survivability in communication networks: Strategies, principles, and survey of disciplines. Computer Networks. https://www.sciencedirect.com/science/article/pii/S1389128610000824 — abstract.
+
+[33] Toward Post-Quantum Secure O-RAN: Testbed Evaluation of PQC-Enabled Transport Layer Security (2026). IEEE Xplore record 11746887. https://xplorestaging.ieee.org/document/11746887/ — indexed abstract; authors, final bibliographic details and measurements pending full-text review.
+
+[34] System-level evaluation of Post-Quantum Cryptography in 5G core Service-Based Architectures (2026). Computer Networks publication record. https://www.sciencedirect.com/science/article/pii/S1389128626009989 — publisher preview; full results and bibliographic details pending.
+
+[35] Smarter Base Station Sleeping for Greener Cellular Networks. IEEE Network 35(6), 98–103 (2021 issue; publication record January 2022). https://doi.org/10.1109/MNET.110.2100224 — abstract; authors and full evaluation to be verified in bibliographic review.
+
+[36] Oughton, E. J., and Frias, Z. (2018). The cost, coverage and rollout implications of 5G infrastructure in Britain. Telecommunications Policy 42(8), 636–652. https://doi.org/10.1016/j.telpol.2017.07.009 — article metadata and abstract.
 
 Related project documents (working evidence, not approved conclusions): REQUIREMENTS.md, OPERATOR-STRATEGY.md, HISTORICAL-CONTRIBUTIONS.md, COMPETITION-CONCEPT.md V7, GAP-ANALYSIS.md, PROJECT-PLAN.md, SUBMISSION-READINESS.md and IP-PROTECTION.md.
