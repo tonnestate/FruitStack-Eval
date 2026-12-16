@@ -37,6 +37,16 @@ pub struct LatencyStats {
     pub max_ticks: u64,
 }
 struct QueuedRequest { request: Request, submitted_at: u64 }
+struct InTransit { target: u32, arrival: u64, job: QueuedRequest }
+struct Link {
+    capacity: u32, delay: u32, admitted: u32, up: bool,
+    pending: VecDeque<InTransit>,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LinkObservation {
+    pub region: u32, pub site: u32, pub up: bool,
+    pub remaining_this_tick: u32, pub delay_ticks: u32, pub in_transit: usize,
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Observation {
     pub site: u32,
@@ -47,18 +57,18 @@ pub struct Observation {
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error { BadParams, DuplicateResource, UnknownResource, WrongState,
-    Dwell, OutstandingWork, DuplicateRequest, ClockOverflow }
+    Dwell, OutstandingWork, DuplicateRequest, ClockOverflow, DuplicateLink, UnknownLink }
 struct Resource {
     params: Params, site: u32, state: State, since: u64,
     queue: VecDeque<QueuedRequest>,
 }
 pub struct Simulator {
-    now: u64, resources: BTreeMap<u32, Resource>,
+    now: u64, resources: BTreeMap<u32, Resource>, links: BTreeMap<(u32,u32), Link>,
     seen: BTreeSet<u64>, totals: Totals, latency: LatencyStats,
 }
 impl Default for Simulator {
     fn default() -> Self {
-        Self { now:0, resources:BTreeMap::new(), seen:BTreeSet::new(),
+        Self { now:0, resources:BTreeMap::new(), links:BTreeMap::new(), seen:BTreeSet::new(),
             totals:Totals::default(), latency:LatencyStats::default() }
     }
 }
@@ -81,8 +91,32 @@ impl Simulator {
     }
     pub fn conserved(&self) -> bool {
         let t=self.totals;
-        t.submitted==t.served+t.rejected+t.expired+t.lost+self.queued()
+        t.submitted==t.served+t.rejected+t.expired+t.lost+self.queued()+self.in_transit()
             && self.latency.completed==t.served
+    }
+    pub fn in_transit(&self)->u128 {
+        self.links.values().map(|l|l.pending.len() as u128).sum()
+    }
+    // A configured directed ingress link is the synthetic eligibility rule.
+    // Its capacity is shared by every target resource at this site.
+    pub fn add_link(&mut self,region:u32,site:u32,capacity:u32,delay:u32)->Result<(),Error> {
+        if capacity==0 || delay==0 {return Err(Error::BadParams)}
+        if self.links.contains_key(&(region,site)) {return Err(Error::DuplicateLink)}
+        self.links.insert((region,site),Link{capacity,delay,admitted:0,up:true,
+            pending:VecDeque::new()});
+        Ok(())
+    }
+    pub fn link_observations(&self)->Vec<LinkObservation> {
+        self.links.iter().map(|(&(region,site),l)|LinkObservation{
+            region,site,up:l.up,remaining_this_tick:if l.up {l.capacity-l.admitted} else {0},
+            delay_ticks:l.delay,in_transit:l.pending.len()}).collect()
+    }
+    // An observed link outage loses pending transmissions. Recovery does
+    // not reset the admission budget within the current tick.
+    pub fn set_link_up(&mut self,region:u32,site:u32,up:bool)->Result<(),Error> {
+        let l=self.links.get_mut(&(region,site)).ok_or(Error::UnknownLink)?;
+        if !up {self.totals.lost+=l.pending.len() as u128; l.pending.clear();}
+        l.up=up; Ok(())
     }
     pub fn add(&mut self, id:u32, site:u32, p:Params, ready:bool) -> Result<(),Error> {
         if p.capacity_per_tick==0 || p.boot_ticks==0 || p.drain_ticks==0 {
@@ -113,7 +147,7 @@ impl Simulator {
                 State::Draining
             },
             (State::Draining,Action::Sleep) => {
-                if !r.queue.is_empty() {return Err(Error::OutstandingWork)}
+                if !r.queue.is_empty() || self.links.values().any(|l|l.pending.iter().any(|p|p.target==id)) {return Err(Error::OutstandingWork)}
                 if age<u64::from(r.params.drain_ticks) {return Err(Error::Dwell)}
                 State::Sleeping
             },
@@ -123,12 +157,17 @@ impl Simulator {
     }
     // Duplicate request IDs are rejected as input errors, not counted twice.
     // A new submitted request that cannot be assigned counts as rejected.
-    pub fn submit(&mut self,id:u32,job:Request)->Result<bool,Error> {
+    fn register(&mut self,job:Request)->Result<bool,Error> {
         if !self.seen.insert(job.id) {return Err(Error::DuplicateRequest)}
         self.totals.submitted+=1;
         if job.deadline<=self.now {
             self.totals.expired+=1; return Ok(false);
         }
+        Ok(true)
+    }
+    // Direct local fixture injection, not a routed network request.
+    pub fn submit(&mut self,id:u32,job:Request)->Result<bool,Error> {
+        if !self.register(job)? {return Ok(false)}
         if let Some(r)=self.resources.get_mut(&id) {
             if r.state==State::Ready {
                 r.queue.push_back(QueuedRequest {request:job,submitted_at:self.now}); return Ok(true)
@@ -136,8 +175,34 @@ impl Simulator {
         }
         self.totals.rejected+=1; Ok(false)
     }
+    // Target selection is supplied by the caller. No routing optimizer.
+    pub fn submit_regional(&mut self,region:u32,id:u32,job:Request)->Result<bool,Error> {
+        if !self.register(job)? {return Ok(false)}
+        if let Some(r)=self.resources.get(&id) {
+            if r.state==State::Ready {
+                if let Some(l)=self.links.get_mut(&(region,r.site)) {
+                    if l.up && l.admitted<l.capacity {
+                        if let Some(arrival)=self.now.checked_add(u64::from(l.delay)) {
+                            // Even an arrival exactly at the deadline cannot
+                            // complete the additional one-tick service.
+                            if arrival<job.deadline {
+                                l.admitted+=1;
+                                l.pending.push_back(InTransit{target:id,arrival,
+                                    job:QueuedRequest{request:job,submitted_at:self.now}});
+                                return Ok(true)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        self.totals.rejected+=1; Ok(false)
+    }
     // Fault is an observed external event, not an authorized control action.
     pub fn fail_site(&mut self,site:u32) {
+        for (&(_,target_site),l) in self.links.iter_mut() {
+            if target_site==site {self.totals.lost+=l.pending.len() as u128; l.pending.clear();}
+        }
         for r in self.resources.values_mut().filter(|r|r.site==site) {
             self.totals.lost+=r.queue.len() as u128;
             r.queue.clear();
@@ -172,6 +237,24 @@ impl Simulator {
             self.totals.expired+=(before-r.queue.len()) as u128;
             if r.state==State::Starting && end-r.since>=u64::from(r.params.boot_ticks) {
                 r.state=State::Ready; r.since=end;
+            }
+        }
+        // Arrivals become serviceable only in the next interval. Work
+        // admitted before drain may complete, but sleep is fenced while
+        // an ingress transmission is outstanding.
+        for l in self.links.values_mut() {
+            l.admitted=0;
+            let before=l.pending.len();
+            l.pending.retain(|p|p.job.request.deadline>end);
+            self.totals.expired+=(before-l.pending.len()) as u128;
+            while l.pending.front().map_or(false, |p|p.arrival<=end) {
+                let p=l.pending.pop_front().expect("front checked");
+                match self.resources.get_mut(&p.target) {
+                    Some(r) if matches!(r.state,State::Ready|State::Draining) => {
+                        r.queue.push_back(p.job);
+                    }
+                    _=>self.totals.lost+=1,
+                }
             }
         }
         self.now=end; Ok(())
@@ -262,6 +345,55 @@ mod tests {
         assert_eq!(s.totals().lost,1);
         assert_eq!(s.latency().completed,2);
         assert!(s.conserved());
+    }
+    #[test]
+    fn regional_eligibility_shared_capacity_and_latency() {
+        let mut s=Simulator::default();
+        s.add(1,7,params(),true).unwrap(); s.add(2,7,params(),true).unwrap();
+        s.add_link(10,7,2,2).unwrap();
+        assert!(s.submit_regional(10,1,job(1,5)).unwrap());
+        assert!(s.submit_regional(10,2,job(2,5)).unwrap());
+        assert!(!s.submit_regional(10,2,job(3,5)).unwrap());
+        assert!(!s.submit_regional(11,1,job(4,5)).unwrap());
+        assert_eq!(s.in_transit(),2); assert!(s.conserved());
+        assert_eq!(s.link_observations()[0].remaining_this_tick,0);
+        s.tick().unwrap();
+        assert_eq!(s.link_observations()[0].remaining_this_tick,2);
+        s.tick().unwrap(); assert_eq!(s.queued(),2);
+        assert_eq!(s.totals().served,0);
+        s.tick().unwrap();
+        assert_eq!(s.latency(),LatencyStats{completed:2,total_ticks:6,max_ticks:3});
+        assert_eq!(s.totals(),Totals{submitted:4,served:2,rejected:2,
+            expired:0,lost:0,joules:600});
+        assert!(s.conserved());
+    }
+    #[test]
+    fn draining_fences_sleep_until_admitted_transit_completes() {
+        let mut s=Simulator::default();
+        s.add(1,7,params(),true).unwrap(); s.add_link(10,7,2,2).unwrap();
+        s.tick().unwrap();
+        assert!(s.submit_regional(10,1,job(1,7)).unwrap());
+        s.apply(1,Action::Drain).unwrap(); s.tick().unwrap();
+        assert_eq!(s.apply(1,Action::Sleep),Err(Error::OutstandingWork));
+        assert!(!s.submit_regional(10,1,job(2,7)).unwrap());
+        s.tick().unwrap(); assert_eq!(s.queued(),1);
+        assert_eq!(s.apply(1,Action::Sleep),Err(Error::OutstandingWork));
+        s.tick().unwrap(); s.apply(1,Action::Sleep).unwrap();
+        assert_eq!(s.latency().max_ticks,3); assert!(s.conserved());
+    }
+    #[test]
+    fn link_and_site_faults_count_transit_once() {
+        let mut s=Simulator::default();
+        s.add(1,7,params(),true).unwrap(); s.add_link(10,7,2,2).unwrap();
+        assert!(s.submit_regional(10,1,job(1,5)).unwrap());
+        s.set_link_up(10,7,false).unwrap(); s.set_link_up(10,7,true).unwrap();
+        assert!(s.submit_regional(10,1,job(2,5)).unwrap());
+        assert!(!s.submit_regional(10,1,job(3,5)).unwrap());
+        s.fail_site(7); s.fail_site(7);
+        s.tick().unwrap();
+        assert_eq!(s.totals(),Totals{submitted:3,served:0,rejected:1,
+            expired:0,lost:2,joules:0});
+        assert_eq!(s.in_transit(),0); assert!(s.conserved());
     }
     #[test]
     fn sleeping_dwell_and_fault_during_boot() {
