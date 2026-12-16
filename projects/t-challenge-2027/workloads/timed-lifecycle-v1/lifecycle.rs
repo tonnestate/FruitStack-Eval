@@ -260,6 +260,8 @@ impl Simulator {
         self.now=end; Ok(())
     }
 }
+pub mod batch_check;
+
 #[cfg(test)]
 mod tests {
     use super::*;
