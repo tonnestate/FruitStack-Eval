@@ -39,8 +39,19 @@ WITH RECURSIVE observations AS (
 )
 SELECT * FROM replay WHERE slot>0;
 
+-- Every requested context has an explicit generation outcome. A missing
+-- terminal row proves only that this generator did not complete a plan.
+CREATE TABLE tc_online_outcome AS
+SELECT 201+c.phase AS plan_id,c.scenario,c.phase,c.snapshot_id,c.policy_id,
+ p.total_wh AS claimed_wh,
+ CASE WHEN p.slot IS NULL THEN 'NO_COMPLETE_CANDIDATE'
+ ELSE 'CANDIDATE_READY' END AS status
+FROM tc_context c LEFT JOIN tc_online_plan p ON p.phase=c.phase AND p.slot=400
+WHERE c.scenario=1;
+
 INSERT INTO tc_submission
-SELECT 201+c.phase,c.scenario,c.phase,c.snapshot_id,c.policy_id,p.total_wh
-FROM tc_context c JOIN tc_online_plan p ON p.phase=c.phase AND p.slot=400 WHERE c.scenario=1;
+SELECT plan_id,scenario,phase,snapshot_id,policy_id,claimed_wh
+FROM tc_online_outcome WHERE status='CANDIDATE_READY';
 INSERT INTO tc_action
-SELECT 201+phase,slot,a,b,c,d FROM tc_online_plan;
+SELECT o.plan_id,p.slot,p.a,p.b,p.c,p.d FROM tc_online_plan p
+JOIN tc_online_outcome o ON o.phase=p.phase WHERE o.status='CANDIDATE_READY';
