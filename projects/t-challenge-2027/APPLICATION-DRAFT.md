@@ -1,61 +1,35 @@
 # T Challenge 2027 — first-stage application working draft
 
-16 December 2026. Non-confidential, not submitted. Adapt to actual portal limits after applicant review.
+16 December 2026. English non-confidential content bank for owner review. Not a completed portal form or authorized submission.
 
 ## Title
-RustedDuck — Energy-Adaptive Edge Control through Mathematical Data Processing
+RustedDuck — Efficient and Trustworthy Mathematical Data Processing for Telecom Networks
 
 ## Focus
-Energy-Adaptable Networks: energy-proportional network and compute orchestration, energy-adaptable data centers and telco cloud.
+Energy-Adaptable Networks, particularly energy-proportional compute orchestration and telco cloud. Trustworthy, resilient operation and cryptographic readiness are cross-cutting requirements, not a separate quantum-network hardware proposal.
 
-## Short proposal
-Telecom edge infrastructure should activate computing resources according to actual service demand while preserving latency, throughput and resilience. Today, the control process itself can also incur avoidable data movement, expansion and repeated computation.
+## Problem and innovation
+Network operators must adapt distributed computing resources to changing demand while preserving customer experience and security. Redundant data movement and repeated decision work can consume resources even when relevant constraints have not changed. RustedDuck is a mathematical database and processing component intended to reduce such work while preserving a specified operational decision and providing independently checkable evidence.
 
-We propose RustedDuck as the mathematical data and processing engine for a closed-loop edge resource controller. It will consume versioned telemetry and operator intent, determine which changes affect the control decision, generate a resource activation and placement plan, and independently verify that plan before controlled execution. Confirmed outcomes feed back into the next decision. The controller aims to reduce unnecessary active capacity and the computation needed to decide how capacity should change.
+Existing autoscaling is not the novelty claim. We will investigate when mathematical representations and dependency-aware reuse provide a net advantage over competent conventional data processing and resource control. Service, integrity, freshness, and security policy are hard conditions. A local operator-controlled interface will verify decisions and confirm actual effects; n8n is the proposed visible demonstration layer. Internal development technology and proprietary implementation are excluded.
 
-Our first use case is a latency-sensitive, horizontally scalable service hosted across local and shared edge compute sites. The development-phase demonstrator will replay controlled demand changes and site failures, including resource startup and readiness, and compare the complete decision process against a competent conventional implementation under identical information and service requirements.
+## Network and customer benefit
+The first use case is a latency-sensitive stateless service across local/shared edge compute resources. Under changing workload and declared faults, adapt confirmed available capacity without hiding service loss. A cryptographic policy/profile change tests whether the same decision path maintains required trust constraints and invalidates unsafe prior decisions. Standards-based post-quantum readiness is an important direction for telecom infrastructure, not an assertion of existing quantum-safe certification. No custom cryptography, predicted Q-day, live network operation or unverified cryptographic claim.
 
-## Why this matters to both operators
-
-Deutsche Telekom's February 2026 Full Stack Energy Efficiency initiative and Horizontal Telco Cloud already demonstrate that demand-sensitive resource control and coordinated infrastructure management are strategic priorities. We propose a complementary mathematical decision component for distributed edge and cloud services, not a replacement for those investments. T-Mobile US's September 2026 announcement on automated network adaptation and resilience likewise establishes a relevant operational direction. The intended benefit is to adapt computing capacity without undermining customer service or adding an unnecessarily expensive decision pipeline. Neither operator has confirmed our integration or customer relationship.
-
-## Differentiation to establish
-
-Workload autoscaling and consolidation already exist in conventional orchestration platforms, including Kubernetes. These functions are not our novelty claim. Our proposed differentiator is decision-preserving mathematical processing: avoid redundant computation when changed observations do not alter the relevant admissible decisions, and independently check the resulting action against original service constraints before execution. The existing finite reference establishes a limited mathematical example; whether this approach delivers a net advantage over competent existing controllers and analytical engines is the central development question. The proposal does not claim uniqueness, patentability, production superiority or a completed prior-art review.
+The proposal complements existing operator initiatives, including demand-aware cloud infrastructure and resilient operation, without replacing existing lifecycle management. Operator teams responsible for infrastructure, service reliability and security are the intended users. Actual acceptance and integration parameters would be agreed with a mentor.
 
 ## Current evidence
-A synthetic four-site reference model, independent decision verifier and exact finite optimality certificate have been developed. Auxiliary SQL tests executed in SQLite matched all 16 candidate verdicts, rejected five corrupted certificates and matched 66 scaled scenario results covering 26,001 paired observations. These demonstrate aspects of reference correctness, not a completed native integration, operational network or competitive runtime advantage.
+A four-site finite synthetic reference establishes a limited decision-equivalence property, feasible plans and an exact lower bound. Auxiliary SQL tests in SQLite documented 16 candidate verdicts, five corrupted certificate controls and 66 scale outputs across 26,001 paired observations. Test-only Rust lifecycle and verification sources are available but not validated by native execution in the documented environment. No claim of native competitive superiority or physical energy saving.
 
-## Expected deliverable and impact
-A local executable RustedDuck-centered control loop, reproducible test inputs, versioned candidate and verification interfaces, timed simulated resource transitions and service outcomes, and comparative results. We will separately account for infrastructure energy and decision overhead, including storage, CPU, memory, transfer, update, transition and verification costs. No physical energy saving will be claimed without measurement or appropriately calibrated evidence. AI inference is a possible service class; the first controller does not depend on a newly trained AI model or GPU.
+## Method and expected deliverable
+Following a scientific systems methodology, specify the decision model and conditions for reuse; derive the full-path break-even; reuse existing RustedDuck capabilities; independently validate actual candidate outputs; compare at equivalent service, information and security; measure computation, traffic, memory, latency and energy within defined boundaries. Include adverse and no-benefit cases. Deliver an owner-operated local executable MVP with reproducible replay, versioned decision/verification outputs, simulated action and feedback, matched comparison, bounded security-policy demonstration and transparent limitations. Model energy separately from actual measured processing cost.
 
-The intended commercial value is a reusable operator-controlled mathematical processing component that complements existing edge lifecycle management. A successful demonstration would establish whether avoided work yields a measurable net benefit while preserving service. No claimed fleet-wide saving, procurement agreement or production readiness.
+If selected, agree a Telekom/T-Mobile US-specific deliverable and milestones with the mentor and present the English pitch, live demonstration and exhibition. The envisioned deployment path is an approved read-only shadow assessment before any bounded action pilot. No production network access assumed.
 
-## Commercial adoption and evaluation
+## Commercial and integration case
+Quantify net benefit under operator-approved tariffs, duty cycles, capacity and incremental implementation/security/operating costs. Benchmark against existing competent control and analytical paths. No assumed fleet-wide ROI, buyer commitment or fastest-database claim. Existing software rights and controlled demonstration conditions must be agreed before participation; no proprietary source handover authorized. n8n edition, licensing and actual API compatibility remain open.
 
-The prospective users are operator teams responsible for telco cloud and edge resource management, with service reliability and infrastructure cost owners jointly reviewing any adoption decision. Start with one service and a bounded local demonstration, then seek operator-approved read-only comparison with existing orchestration. Only if service is preserved and the complete incremental cost is justified should a bounded deployment pilot be considered. A locally deployable decision component with retained operator lifecycle authority is the proposed delivery model, not an agreed commercial or licensing arrangement.
+## Application review
+Applicant identity, affiliation, eligibility, employer/third-party rights, actual form fields/limits, terms, IP and final approval are pending. Keep draft offline; no saved unapproved proposal or automatic submission. See REQUIREMENTS.md, SUBMISSION-READINESS.md, IP-PROTECTION.md and COMPETITION-CONCEPT.md V5.
 
-Report modeled energy, measured decision costs, customer-relevant service outcomes and capacity utilization at identical demand and information. Derive a cost case from operator-approved power, tariffs, duty cycles, integration and operating costs, including the cost of verification. Do not equate synthetic energy differences with actual annual savings. The operator's existing optimization capabilities form the relevant benchmark, not an artificially inefficient always-on system alone.
-
-## Development approach
-First run the existing native regression and integrate existing RustedDuck capabilities; then connect actual decisions to independent validation and simulated action acknowledgement. Compare against conventional control and database paths at equal information and service, refine the scenario with the mentor, and present reproducible results including adverse cases. An owner-controlled demonstration without proprietary source disclosure is proposed; written clarification and owner approval remain necessary.
-
-## Demonstration approach
-
-The proposed MVP will expose actual decisions and verified results through a locally operated n8n workflow, with RustedDuck as the underlying mathematical processing technology and the existing controlled execution boundary retained. A jury can follow telemetry, service intent, proposed action, independent verdict, simulated effect and subsequent measured/model outcomes in one workflow. The interface does not itself optimize or grant authority. The specific license, operator-approved demo format and technical integration are subject to validation; no commercial embedding or live network access is promised.
-
-## Finalist commitment (conditional)
-
-If selected, agree a Telekom-specific MVP and measurable milestones with the assigned mentor. Present the resulting English-language pitch, live executable demonstration and exhibition, including limitations and adverse cases. Plan for the published development period and confirm the actual final-deliverable deadline and demonstration conditions with the organizer. Scope changes during development require traceability to the competition objectives; internal architecture is not frozen by this proposal.
-
-## Administrative fields
-Applicant identity, affiliation, legal and eligibility declarations, final portal structure, rights, evidence attachments and final approval are pending. Do not submit or send this draft. See [COMPETITION-CONCEPT.md](COMPETITION-CONCEPT.md) and [SUBMISSION-READINESS.md](SUBMISSION-READINESS.md).
-
-Official context: https://t-challenge.com/ ; https://t-challenge.com/rules/ . Initial deadline previously confirmed as 9 January 2027, 23:59 CET.
-
-## Public strategic references (reviewed 16 December 2026)
-- Deutsche Telekom, 23 February 2026: https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/2/65-percent-energy-savings-in-5g-core
-- T-Mobile US, 24 September 2026: https://www.t-mobile.com/news/network/t-mobile-ai-and-resilience-make-5g-network-stronger
-- Kubernetes node autoscaling and workload autoscaling: https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/ ; https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
-- Organizer focus and FAQ: https://t-challenge.com/ ; https://t-challenge.com/faq/
-These are public context and comparator references, not proof of existing integration, novelty or customer demand for this product. The English draft is a content bank for adaptation to the actual portal fields, not a submission-ready form.
+Official context: https://t-challenge.com/ ; https://t-challenge.com/rules/ ; https://t-challenge.com/faq/ . Initial deadline 9 January 2027, 23:59 CET (recorded official requirements). Public PQC sources: https://csrc.nist.gov/pubs/ir/8547/final ; https://www.gsma.com/newsroom/gsma_resources/pq-03-post-quantum-cryptography-guidelines-for-telecom-use-cases/ . No submission, legal acceptance or new security/performance result.
