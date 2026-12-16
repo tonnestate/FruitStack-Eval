@@ -39,7 +39,7 @@ fn discover(data:&[u8])->Vec<&[u8]>{
         // Optimistic discovery score, not a proof of net gain: overlaps,
         // tags and downstream coding can change the result.
         let gain=u128::from(f)*(s.len() as u128-1);
-        (f>=2&&gain>s.len() as u128+1).then_some((s,gain-s.len() as u128-1))
+        (f>=2&&gain>s.len() as u128+1).then(||(s,gain-s.len() as u128-1))
     }).collect();
     candidates.sort_unstable_by(|a,b|b.1.cmp(&a.1).then(a.0.cmp(b.0)));
     candidates.truncate(MAP_LIMIT);
@@ -183,7 +183,7 @@ mod tests{
         let m=[&b"alpha"[..],&b"alphabet"[..],&b"alphabet soup"[..]];
         let a=serialize_map(&m);let mut src=a.as_slice();
         assert_eq!(read_map(&mut src,3).unwrap(),m.iter().map(|s|s.to_vec()).collect::<Vec<_>>());
-        assert!(src.is_empty());assert!(a.len()<m.iter().map(|s|s.len()+1).sum());
+        assert!(src.is_empty());assert!(a.len()<m.iter().map(|s|s.len()+1).sum::<usize>());
     }
     #[test]fn globally_repeated_phrases(){
         let data=b"alpha beta alpha beta alpha gamma ".repeat(20_000);
@@ -197,6 +197,9 @@ mod tests{
             assert_eq!(decode(&a,data.len()).unwrap(),data);
             assert!(decode(&a[..a.len()-1],data.len()).is_err());
         }
+    }
+    #[test]fn singleton_discovery_does_not_underflow(){
+        assert!(discover(b"unique different otherwise").is_empty());
     }
     #[test]fn rejects_forward_edge(){
         assert!(read_map(&mut &[0,0,1,b'x'][..],1).is_err());
