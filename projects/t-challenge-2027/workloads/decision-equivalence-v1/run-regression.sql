@@ -26,20 +26,22 @@ DELETE FROM tc_bound WHERE slot=1 AND a=0 AND b=0 AND c=2 AND d=2;
 .read verify-bound.sql
 .print TC_END_BOUND_MISSING
 ROLLBACK;
+-- Frozen certificate values: 510 -> 10510, 4435 -> 4434, 0 -> 1.
+-- Literal assignments preserve the same negative controls on native SQL.
 BEGIN;
-UPDATE tc_bound SET lower_wh=lower_wh+10000 WHERE slot=1 AND a=0 AND b=0 AND c=2 AND d=2;
+UPDATE tc_bound SET lower_wh=10510 WHERE slot=1 AND a=0 AND b=0 AND c=2 AND d=2;
 .print TC_BEGIN_BOUND_INFLATED
 .read verify-bound.sql
 .print TC_END_BOUND_INFLATED
 ROLLBACK;
 BEGIN;
-UPDATE tc_bound SET lower_wh=lower_wh-1 WHERE slot=8 AND a=1 AND b=1 AND c=1 AND d=1;
+UPDATE tc_bound SET lower_wh=4434 WHERE slot=8 AND a=1 AND b=1 AND c=1 AND d=1;
 .print TC_BEGIN_BOUND_BOUNDARY
 .read verify-bound.sql
 .print TC_END_BOUND_BOUNDARY
 ROLLBACK;
 BEGIN;
-UPDATE tc_bound SET lower_wh=lower_wh+1 WHERE slot=0;
+UPDATE tc_bound SET lower_wh=1 WHERE slot=0;
 .print TC_BEGIN_BOUND_INITIAL
 .read verify-bound.sql
 .print TC_END_BOUND_INITIAL
