@@ -1,6 +1,7 @@
 -- Test-only workload expansion; run once after setup.sql in a fresh database.
 -- 64 independent scenarios, each with the existing 400-slot horizon.
 -- Scenario IDs 1001..1064; original scenarios 1 and 2 are retained.
+INSERT INTO tc_demand (scenario,slot,east_old,west_old,east_new,west_new)
 WITH digits AS (
  SELECT 0 AS n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3
  UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7
@@ -15,7 +16,6 @@ WITH digits AS (
  (97*t.slot+19*s.stream+5*t.slot*s.stream)%161 AS v
  FROM streams s CROSS JOIN tc_demand t WHERE t.scenario=1
 )
-INSERT INTO tc_demand (scenario,slot,east_old,west_old,east_new,west_new)
 SELECT scenario,slot,
  CASE WHEN kind=3 THEN x ELSE east_old END,
  CASE WHEN kind=3 THEN y ELSE west_old END,
