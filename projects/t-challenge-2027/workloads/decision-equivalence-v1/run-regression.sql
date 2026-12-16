@@ -16,6 +16,14 @@
 .print TC_BEGIN_HANDOFF
 .read check-online-handoff.sql
 .print TC_END_HANDOFF
+-- Isolate corruption of the outcome and the downstream header.
+BEGIN;
+UPDATE tc_online_outcome SET policy_id=2 WHERE plan_id=201;
+UPDATE tc_submission SET snapshot_id=10, claimed_wh=229861 WHERE plan_id=202;
+.print TC_BEGIN_HANDOFF_BINDING
+.read check-online-handoff.sql
+.print TC_END_HANDOFF_BINDING
+ROLLBACK;
 .print TC_BEGIN_CANDIDATES
 .read verify-candidate.sql
 .print TC_END_CANDIDATES
