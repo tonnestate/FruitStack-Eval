@@ -1,19 +1,52 @@
-# Requirements register — v0.1
+# Requirements register — v0.2 (foundation gate)
 
-Source baseline: [official focus areas](https://t-challenge.com/) and [rules](https://t-challenge.com/rules/), reviewed 2026-12-15. The technical focus areas are options, not a cumulative mandatory feature list.
+16 December 2026. Authoritative requirements and acceptance order for the selected Energy-Adaptable Networks contribution. Official sources rechecked today: https://t-challenge.com/ and https://t-challenge.com/rules/. The focus page describes alternative capabilities, not a mandatory checklist of every telecom layer or technology. The first submission is an outline; a tangible Telekom-tailored result is required in the development/final stage if selected.
 
-| ID | Type | Requirement | Acceptance evidence |
+## Organizer requirements (unchanged IDs)
+
+| ID | Requirement | Acceptance evidence | Status |
 |---|---|---|---|
-| C-01 | Organizer | Initial outline by 2027-01-09 23:59 CET | Submission receipt, if authorized |
-| C-02 | Organizer | Eligibility and third-party rights | Eligibility review completed |
-| C-03 | Organizer | Non-confidential original proposal | Disclosure and rights review |
-| C-04 | Organizer | If selected, tangible Telekom-tailored result and mentor cooperation | Demonstrable deliverable and final presentation |
-| A-01 | Topic candidate | Translate network intent into adaptive actions | Controlled evaluation |
-| A-02 | Topic candidate | Respond to changes in network conditions | Scenario-based evaluation |
-| E-01 | Topic candidate | Adapt resource activation to actual demand | Load-dependent resource metrics |
-| E-02 | Topic candidate | Preserve service quality | Latency, throughput, resilience and availability checks |
-| E-03 | Topic candidate | Quantify energy and performance impact | Reproducible baseline comparison |
-| E-04 | Topic candidate | Credible deployment and scaling path | Interface and integration assessment |
-| I-01 | Internal gate | No unauthorized disclosure or transfer of proprietary code or IP | Written approval and terms review |
+| C-01 | Initial outline by 2027-01-09 23:59 CET | Submission receipt, after explicit approval | Draft available; not submitted |
+| C-02 | Eligibility and third-party rights | Applicant confirms all applicable declarations | Open |
+| C-03 | Non-confidential original proposal | Disclosure and rights review | Draft available; approval open |
+| C-04 | If selected, tangible Telekom-tailored result and mentor cooperation | Demonstrator/concept and final presentation | Development open |
+| I-01 | No unauthorized disclosure or transfer of proprietary code or IP (internal restriction) | Terms review and owner approval | Open |
 
-No technical candidate or numeric improvement target is approved yet. Scope selection follows requirements review.
+## Technical goals — selected scope
+
+A single edge service, local/shared compute capacity, changing regional demand, a structured service policy and an independently checked resource action. RustedDuck is the central production data and mathematical engine; FruitStack provides existing orchestration and admission. No new AI model is required by the selected energy track. RAN, 6G, generalized network routing and multi-market deployment are not required for the foundation. The organizer's long-term direction is energy consumption proportional to useful work, including low-load energy reduction and a credible integration and scaling path. The following internal acceptance choices operationalize that direction; they are not additional organizer eligibility conditions.
+
+| ID | Technical goal | Minimum observable evidence | Status |
+|---|---|---|---|
+| A-01 | Translate structured intent into actions | Actual typed database-generated candidate, not an injected reference plan | Open |
+| A-02 | Respond to changed observations | Same execution path receives a second observation and produces a valid updated action or explicit no-change/unknown | Open |
+| E-01 | Demand-dependent activation and consolidation | Compare low and higher demand; safe activation/deactivation in a complete replay | Reference model available; integrated behavior open |
+| E-02 | Preserve service | Full offered/served/lost/expired/pending accounting; matched service and verified capacity, resilience and latency under declared assumptions | Static reference checker tested; timed Rust code unexecuted |
+| E-03 | Quantify energy and performance | Equal-input comparison, separate modeled infrastructure energy and actual decision processing metrics; no inferred physical savings | Synthetic objective verified; native measurement open |
+| E-04 | Credible deployment and scaling | Versioned interfaces, evidence of scaling in measured workload; operator-controlled lifecycle adapter | Architecture and synthetic scale reference available; native integration open |
+
+## Foundation acceptance sequence (all necessary before expanding the demonstrator)
+
+| Gate | Required result | Current evidence |
+|---|---|---|
+| F0 Reproducible build | Compile existing native-check.rs and lifecycle.rs with the pinned Rust toolchain; run existing tests without failures; report first failure | BLOCKED in evaluation environment; compiler absent; 23 lifecycle/batch Rust tests are specified, not passed |
+| F1 Correct data path | Actual native engine reads frozen workload and reproduces all expected SQL results | SQLite auxiliary run confirmed; RustedDuck/DuckDB native results absent |
+| F2 Actual decision | Existing RustedDuck path derives a typed feasible candidate and explicit outcome for impossible input; no preloaded reference, no substitute test-only scheduler | OPEN; canonical existing operation and caller contract require private main/branch audit |
+| F3 Independent check | Candidate passes original-model verifier; infeasible/stale/incorrect-cost controls are rejected | Static SQL verifier tested; actual native candidate not supplied |
+| F4 Basic feedback | One simulated action is applied after fresh verification; observed readiness and service feed the next database decision | Test-only lifecycle/witness code exists; no compiled or integrated run |
+| F5 Demonstrate benefit | Same demand, information, service and contingency policy against a competent conventional reference; show modeled energy and measured processing costs | Exact synthetic references exist; paired native run absent |
+
+These are sequential evidence gates, not six new subsystems. For F2, inspect existing implementation and other relevant branches before adding code. If a necessary operation is missing, identify its precise contract rather than invent a parallel production engine. Reuse the existing SQL and timed fixtures; no new scenarios, algorithm variants or interface layers until F0/F1 yield actual native evidence or a reproducible native defect. Correct a known defect if encountered. F4 may use the existing bounded batch test adapter first; it does not certify continuous service or production authorization. F5 needs a fair same-information comparator; the offline optimum is a separate correctness reference, not a causal competitor. No invented numeric improvement threshold.
+
+## Verified auxiliary foundation recheck, 2026-12-16
+
+The local SQLite 3.46.1 SQL run in fresh memory reconfirmed:
+- Original/edit equivalence: 400 slots, 375 changed, 12,100 admissible memberships per phase, zero membership changes, -1,200 Wh common demand offset. Threshold case: 49 to 40 memberships, 9 changes.
+- Fixed plan results: valid model objectives 217,095 and 215,895 Wh; intentionally invalid plan two violations per phase.
+- All 16 candidate output rows: six verified feasible, ten rejected.
+- Lower-bound check: 243 rows, 5,777 inequalities, no violations, 28 boundary checks, exact 217,095 Wh.
+- Scale: all 66 typed rows match the existing local expected CSV; 26,001 paired observations. Local scale-input blob ed2b0a0ca468f72b3b82aef526b8b0cf36602e64 and expected CSV b995df79d245302b46a5dc6981ad9e1af5cb1bb3 match the recorded fixture identities. Core SQL blob identities were also checked against the previously pinned references.
+
+No native compiler or DuckDB executable/package was found in the current local environment. The above is reference correctness, not a RustedDuck benchmark or test of the new Rust code. The current native execution task remains [NATIVE-INTEGRATION-TASK.md](NATIVE-INTEGRATION-TASK.md). Do not report a passed foundation until native execution and integration evidence exist.
+
+Application readiness remains separate: the initial outline does not require the complete controller, but actual portal fields, eligibility, disclosure and owner approval still apply. No external submission, IP commitment, CI, extra production database or new implementation in this revision.
