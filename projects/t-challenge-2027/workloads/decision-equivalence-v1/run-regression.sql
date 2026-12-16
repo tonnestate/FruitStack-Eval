@@ -13,6 +13,9 @@
 .read candidate-fixtures.sql
 .read generate-baseline.sql
 .read generate-online.sql
+.print TC_BEGIN_HANDOFF
+.read check-online-handoff.sql
+.print TC_END_HANDOFF
 .print TC_BEGIN_CANDIDATES
 .read verify-candidate.sql
 .print TC_END_CANDIDATES
@@ -55,4 +58,16 @@ ROLLBACK;
 .print TC_BEGIN_BOUND_RESTORED
 .read verify-bound.sql
 .print TC_END_BOUND_RESTORED
+-- Reproduce the previously observed incomplete-candidate defect after all
+-- frozen bound controls. Fresh in-memory database for each suite.
+DELETE FROM tc_action WHERE plan_id IN (201,202);
+DELETE FROM tc_submission WHERE plan_id IN (201,202);
+DROP TABLE tc_online_outcome;
+DROP TABLE tc_online_plan;
+DROP TABLE tc_online_choice;
+UPDATE tc_demand SET east_new=161 WHERE scenario=1 AND slot=2;
+.read generate-online.sql
+.print TC_BEGIN_HANDOFF_INCOMPLETE
+.read check-online-handoff.sql
+.print TC_END_HANDOFF_INCOMPLETE
 .print TC_END

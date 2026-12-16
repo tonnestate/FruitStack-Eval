@@ -54,6 +54,7 @@ fn suite(dir: &Path, scale: bool) -> Res<Vec<Section>> {
     let mut sections = vec![
         ("EQUIVALENCE".into(), expected(dir, "expected.csv")?),
         ("FIXED_PLAN".into(), expected(dir, "expected-plan.csv")?),
+        ("HANDOFF".into(), expected(dir, "expected-handoff.csv")?),
         ("CANDIDATES".into(), candidates),
         ("BOUND".into(), bound.clone()),
     ];
@@ -64,6 +65,7 @@ fn suite(dir: &Path, scale: bool) -> Res<Vec<Section>> {
             vec![bound[0].clone(), r[1..].to_vec()]));
     }
     sections.push(("BOUND_RESTORED".into(), bound));
+    sections.push(("HANDOFF_INCOMPLETE".into(), expected(dir, "expected-handoff-incomplete.csv")?));
     Ok(sections)
 }
 fn same(actual: &str, expected: &str) -> bool {
