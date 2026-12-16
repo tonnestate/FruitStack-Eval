@@ -1,7 +1,7 @@
 # Telecommunications as a Coupled Physical, Information and Decision System
 ## Foundations for a scientific investigation of connected intelligence
 
-Working manuscript 0.2 — 16 December 2026  
+Working manuscript 0.3 — 16 December 2026  
 Status: non-confidential research foundation for project-lead review. No completed research, final solution architecture or submission is claimed. The research question, scope of subsequent investigation and any implementation require approval. Earlier concepts V1–V7, the competition requirements, historical contribution review and operator strategy remain supporting material; this manuscript does not replace them or authorize new development.
 
 ### Abstract
@@ -55,6 +55,45 @@ A targeted interdisciplinary literature search on 16 December 2026 extended the 
 The review is narrative and purposive, not systematic or exhaustive. Search-engine discovery was followed by examination of available abstracts, publication records, selected paper sections and standards descriptions. For Verdú, Neely and Polyanskiy et al., the opening pages of the original papers were also visually checked, including the displayed equations in [15] and [16]. Where only abstracts or catalogue entries were accessible, the synthesis is restricted to what they support. No independent replication, full-text audit of every work, citation-network completeness or novelty search is claimed. Numerical claims are retained only with their stated source and scope. The additional references [13–36] are 24 distinct publications or standards; they are not 24 independently verified experimental data sets. The next review should retrieve complete texts where necessary and record page-level assumptions, measurement details and limitations before reusing quantitative results.
 
 The literature is interpreted on five distinct evidence levels: physical or mathematical relationship under specified assumptions; proposed model or method; simulation result; instrumented experimental or field observation; and standard/architectural requirement. A standard is not proof of field performance. Model fitting and simulation on realistic inputs do not independently validate the model against the actual physical network. Results from older technologies remain useful for mechanisms and methodology but require new calibration before quantitative application to present networks.
+
+### 2.6 Established integrated research programmes and conceptual frameworks
+
+The initial review of individual publications is insufficient to identify a research contribution. Before selecting a mechanism, examine programmes and frameworks that already combine multiple disciplines. The following comparison uses the original project descriptions, public results, publication records and, for Green Radio and integrated sensing/communication/computation, readable article text. Programmes differ in maturity and scope. A reported demonstrator, prospective target, modeled result and measured operating network must remain distinct.
+
+| Programme or framework | Scientific organizing principle | Coverage and method | Transferable foundation and limitation |
+|---|---|---|---|
+| EARTH, EU FP7, 2010–2012 [37] | Energy-aware wireless infrastructure | Joint investigation of hardware, network design, deployment and adaptation to changing load; simulation and test-plant validation in project plan | Physical power models and network-wide assessment; historical LTE-era assumptions require revalidation |
+| Green Radio, Chen et al., 2011 [38] | Fundamental trade-offs instead of isolated efficiency metrics | Relates spectrum efficiency, deployment, bandwidth, power and delay in one conceptual framework | A direct predecessor to coupled analysis; no novelty in merely joining energy and latency |
+| GreenTouch, 2010–2015 [39] | Energy-efficient access and core networks | International consortium considered architectures and techniques across fixed, mobile and core domains | Existing precedent for cross-domain energy analysis; final study scenarios and technical potential are not observed fleet-wide savings |
+| 5G NORMA [40] | Service-dependent network architecture | Adapt functions and resources to service requirements rather than assuming a uniform network | Service and logical architecture mediate physical resource demand; project description does not establish a deployed operator solution |
+| Hexa-X [41] | Integration of physical, digital and human domains | Project reports joint radio/channel/hardware models, sensing, security, AI, device-edge-cloud management and demonstrators | Direct precedent for a broad systems view and KPI/KVI distinction; reported outcomes still require method-specific review |
+| Hexa-X-II [42] | Sustainable, trustworthy and inclusive 6G | Published project summary covers end-to-end architecture, sensing, computation, connectivity, AI, sustainability and validation | Particularly close to the intended interdisciplinary foundation; its existence rules out treating the eight perspectives alone as a novel framework |
+| Integrated Sensing, Communication and Computation (ISCC) [43] | Shared resources and task-level coupling | Survey separates coexistence of tasks from their tighter integration; relates sensing quality, transmission, computation and resource cost | Direct prior art for coupling observation, information transport and computation; the article's models do not establish an integrated security/economic result for a particular operator |
+| Networked control and event-triggered control [44,45] | Physical dynamics under imperfect communication and observation | Theoretical treatment of feedback, delay, packet loss and non-periodic sensing/actuation | Explains why information collection cannot be optimized independently of its physical consequences; guarantees depend on plant and channel assumptions |
+| Network digital twins and zero-touch management [30,31,46,47,48] | Network representation, observation, analysis and governed action | Architecture and management concepts across domains, intent and feedback | Prior art for the proposed descriptive loop; no reason to construct another autonomous network platform |
+| ITU-T energy and sustainability assessment [49–52] | Explicit measurement boundaries and functional metrics | Equipment, operational network, multidimensional energy indicators and life-cycle assessment | Standards-based physical accounting; they neither supply operator data nor prove energy savings |
+
+This comparison changes the scientific starting point: existing research already treats telecommunications as a coupled technical system. The working manuscript should synthesize these bodies of knowledge, identify comparable assumptions and measurement boundaries, and then assess which specific relationship warrants a new study. Combining established concepts is legitimate as a literature synthesis; a claim of original research requires more than the combination itself.
+
+#### 2.6.1 Four fundamental Green Radio trade-offs
+
+Chen et al. [38] provide a particularly useful analytical framework. The relationships concern: (i) energy use versus spectrum utilization; (ii) infrastructure deployment versus energy; (iii) bandwidth versus required signal power; and (iv) delay versus power. The authors distinguish fundamental relationships and practical network design. A more spectrally efficient link does not necessarily minimize total equipment energy; a more densely deployed network can change both path losses and fixed site demand; bandwidth is finite and shared; and waiting or buffering changes the temporal cost of delivering service.
+
+For our synthesis these relationships are not optimization targets. They are dependencies that must be accounted for before interpreting an observed physical or service effect. The appropriate comparison is not a single scalar efficiency ranking but a set of feasible outcomes under explicit service constraints, equipment states, traffic and environmental conditions.
+
+#### 2.6.2 Integrated sensing, communication and computation as closest cross-disciplinary literature
+
+Wen et al. [43] distinguish separately operated sensing, communication and computation from systems in which a task depends on all three. The latter must consider how sensing errors propagate into downstream decisions, how transmission and representation affect the available information, and how computing time and resources affect the task. This corresponds to part of the feedback chain in section 5.2, but the article is not a general model of operator security, energy supply and business value.
+
+The concept is useful because it supplies a published vocabulary for resource competition rather than assuming that a reduction in one component is necessarily beneficial. It also distinguishes a common task objective from several tasks merely sharing a resource pool. The working manuscript retains that distinction: the coexistence of a service, monitoring and security checks does not prove that they have a common mathematical objective. No new ISCC architecture or optimization procedure is proposed.
+
+#### 2.6.3 Current standards and research boundaries
+
+ITU-T L.1310 [49] addresses equipment-level energy metrics; L.1330 [50] concerns network-level assessment. The June 2026 supplement to L.1331 [51] explicitly studies multidimensional network energy-efficiency indicators. It provides current context for not reducing all performance to bits per joule. L.1410 [52] extends the boundary to environmental life-cycle assessment, which is not identical to operational electricity accounting. None of these documents makes an equipment metric an end-to-end result.
+
+ETSI zero-touch management [46], IETF network telemetry [53] and intent-based networking [54] establish vocabulary for observed state, desired outcomes, management domains and feedback. These standards and frameworks need to be compared with the public Telekom initiatives rather than presented as proposed inventions. They do not establish a current operator integration contract or authorize access.
+
+The source review deliberately keeps the scientific system broad while limiting eventual experiments. Detailed RF design, new network hardware, new cryptosystems and complete 6G deployment remain outside the approved implementation scope. Their conceptual relevance is recorded only where it affects the coupled system.
 
 ## 3. System boundary and operation of a telecommunications network
 
@@ -276,6 +315,67 @@ For a subsequent study, possible observables include total electrical energy E, 
 
 The cited work establishes that holistic energy modeling, closed-loop control, freshness, digital twins, AI-enabled resource adaptation and PQC network integration are active and in some respects mature research areas. Consequently, merely combining their names does not establish a novel research contribution. The remaining foundation work is a complete, critically assessed literature comparison at the chosen interaction level, including primary methods, data, assumptions, geographic and temporal scope, conflicting results and relevance to current operator infrastructure. Full-text study of [25,33,34,35] is especially necessary before quantitative use. No particular gap or intervention is approved. The project lead retains selection of the scientific question after reviewing the integrated foundation.
 
+### 5.4 Concept inventory across the eight perspectives
+
+This inventory is a literature-based map for the project lead, not a feature list, development plan or assertion that all concepts apply to the same deployment. Conceptual breadth is intentional. The eventual research scope is still to be approved. The rows identify what each established concept contributes to the common descriptive model, and where a claim would require additional evidence. The inventory includes thirty conceptual families, grouped by the eight agreed perspectives.
+
+| Perspective | Conceptual family | Established mechanism or scientific role | System boundary and evidence limitation |
+|---|---|---|---|
+| Physics | Electromagnetic propagation and channel conditions | Transmission, attenuation, interference and noise constrain reliable communication [4,15,16,41] | Radio and optical propagation have different regimes; use measured or validated channel assumptions |
+| Physics | Equipment and site power modeling | Electrical input differs from useful transmitted signal power [13,14,49] | Equipment generations and operating conditions matter; no universal power curve |
+| Physics | Energy-proportional operation | Idle demand, active power and state transitions [17,26,27] | Sleep may reduce readiness and transfer work elsewhere |
+| Physics | Thermal, supply and life-cycle boundary | Cooling, power conversion, energy supply and environmental accounting [18,37,52] | Operational electricity and life-cycle impacts are different quantities |
+| Physics | Spatial radio architecture and multiple antennas | Coverage, antenna processing and circuit costs interact with radiated power [38,55] | Model-specific energy-optimal antenna choices are not universal deployment prescriptions |
+| Information theory | Source and channel coding | Redundancy, channel capacity, rate and reliability [4,15] | Asymptotic theoretical bounds do not predict equipment power |
+| Information theory | Finite-blocklength communication | Error probability, finite coding length and achievable rate [16] | Deadline and channel assumptions determine applicability |
+| Information theory | Semantic and task-oriented communication | Information selected for an identified task rather than payload reproduction alone [11,56] | Task quality must be defined and checked; similarity is not exact information equivalence |
+| Information theory | Age of Information | Time since generation of latest available state evidence [24] | A fresh update need not be complete or accurate |
+| Network engineering | End-to-end and multi-domain architectures | RAN, transport, core, fixed access and compute interact [5,14,25,40,41] | Standard logical architecture is not a physical inventory |
+| Network engineering | Resource isolation and network slicing | Logical service-specific allocation over shared infrastructure [57] | Isolation, performance and energy attribution must be verified, not assumed |
+| Network engineering | Edge computing and computation offloading | Move computation and storage across device, edge and cloud [58] | Communication, compute, migration and service costs jointly determine value |
+| Network engineering | Energy-aware routing and transport | Activate capacity and choose paths based on demand and reserve [59,60] | Data-center experiments and carrier networks have different operational constraints |
+| Network engineering | Deterministic service and queueing bounds | Relate arrivals, available service, backlog and delay [28,29,61] | Bounds require specified traffic envelopes and service guarantees |
+| System dynamics | Networked feedback control | Physical evolution interacts with limited, delayed or lost measurements [44] | Stability depends on plant, controller and communication assumptions |
+| System dynamics | Event/self-triggered observation and control | Select observation or action timing from system conditions [45] | Reduced communication does not imply stability or sufficient observability |
+| System dynamics | Self-organizing network coordination | Interactions among control mechanisms and management domains [62] | Independent controllers may conflict; coordination must be demonstrated |
+| System dynamics | Digital twin networks and closed-loop management | Relate physical state, model, analysis and possible action [30,31,46,47] | Passive model, prediction and active control have different evidence and risk |
+| Security | Network resilience and recovery | Maintain or recover service under stated disturbances [32] | Disturbance model and degraded-service behavior must be explicit |
+| Security | Zero trust and least privilege | Evaluate identity and access policy without implicit location-based trust [63] | Authentication does not establish sensor truth or overall security |
+| Security | Cryptographic agility and PQC migration | Inventory dependencies, assess risks, transition protocols [12,33,34,64,65] | Hybrid profile, interoperability, key lifecycle and residual risk are implementation-specific |
+| Informatics | Network telemetry and observability | Collect, label and correlate observations across network domains [53,66] | Instrumentation consumes resources and can perturb the monitored system |
+| Informatics | Distributed state and model representation | Distinguish observed, inferred, desired and actual state [30,31,47,53] | Model accuracy, timing and provenance require validation |
+| Informatics | Data processing and computation placement | Data, communication and compute requirements interact [11,43,58] | No database optimization or superiority is inferred |
+| AI | Statistical prediction and learning for networks | Estimate demand, state, failures and relevant patterns [35,67] | Observational selection bias, distribution shift and prediction uncertainty |
+| AI | Intent-based management | Express desired outcomes and evaluate service fulfillment [46,54] | Translation of intent is not authority or proof of achieved effect |
+| AI | Integrated sensing, communication and inference | Use coupled observations and processing for a specified task [43] | Evaluate task quality and total resource demand against an appropriate alternative |
+| Economics | Energy and cost attribution | Distinguish absolute consumption, allocated intensity and marginal effect [18–21,50] | Tariffs and operational response cannot be inferred from traffic volume |
+| Economics | Techno-economic infrastructure models | Coverage, density, resource sharing, capital and operating costs [36,68] | Scenario-dependent economic results are not transferable without calibration |
+| Economics | Life-cycle and value indicators | Assess environmental and service value alongside technical performance [41,42,52] | Separate operational energy, embodied impacts and societal/economic value |
+
+Conceptual families overlap deliberately. For example, observation age belongs to information theory but conditions the dynamics of control; offloading belongs to network engineering but affects energy, computation and security. This is a more useful foundation than eight independent disciplinary surveys. An observation can be referenced by several families without being counted as several independent empirical results.
+
+### 5.5 Synthesis through common system boundaries and timescales
+
+For any later selected scientific question, distinguish three linked descriptions. The physical description concerns equipment, environmental conditions, available resources and electrical input. The informational description concerns measurements, messages, state representations and their uncertainty. The operational description concerns desired service, allowed actions, actual responses and outcomes. Trust and economic constraints apply across all three. These descriptions are analytical distinctions, not new layers of a proposed product.
+
+An observation process may itself change the network. For example, telemetry may use capacity and computation; a sleeping node may no longer provide the same data; an inferred state can diverge from an actual state after a fault. IETF RFC 9232 [53, sections 2 and 4] explicitly recognizes resource and timeliness constraints on network telemetry. Combined with the event-triggered control literature [44,45], this supplies a concrete methodological reason to measure observation and processing overhead rather than treat visibility as free. A delayed or partial data record cannot be repaired merely by querying it faster.
+
+The timescales of the coupled system also differ. Electromagnetic propagation, packet forwarding, queueing, computation, periodic observation, equipment transitions, maintenance, cryptographic migration and infrastructure investment operate on different characteristic intervals. No numerical ordering is assumed universally; the interval must be measured for the actual mechanism. A power saving during a short measurement window can disappear when subsequent readiness and recovery are included. A lifetime environmental effect cannot be established from one transient experiment. This distinction prevents a common methodological error: comparing an immediate component-level change with an unmeasured end-to-end or annual outcome.
+
+The previous working quantities E, S, L, Delta, R, K and C are retained as a descriptive set. They do not form a universally sufficient state vector, and K is not a universal scalar security score. For any proposed relation, record physical units, time interval, spatial boundary, observable versus inferred status, uncertainty, applicable service and trust conditions, and the original source or calibration. If the quantity cannot be observed or independently inferred under the stated assumptions, declare it unidentifiable instead of substituting an unsupported value.
+
+### 5.6 Cross-framework comparison and limits of integration
+
+| Shared question | Existing frameworks that address it | What the synthesis must not assume |
+|---|---|---|
+| How does network demand affect physical power? | EARTH, GreenTouch, Green Radio, ITU energy assessment [37–39,49–51] | That one equipment model applies to all network layers or generations |
+| How do communication and computation jointly support a task? | ISCC, mobile edge computing, semantic communication, Memento [11,43,56,58] | That all tasks preserve the same information or have a common quality metric |
+| How do observations produce useful adaptive behavior? | AoI, networked control, event-triggered control, self-organizing networks, digital twins, ZSM [24,30,31,44–47,62] | That timely data or AI automatically provide stable and safe control |
+| How does the system maintain trust during change? | Network resilience, zero trust, telecom PQC guidance [32,63–65] | That cryptographic protection alone validates physical observations or guarantees availability |
+| What does technical progress mean economically? | Techno-economic models, ITU life-cycle guidance, Hexa-X key-value indicators [36,41,42,52,68] | That simulated energy savings directly yield profit or operator adoption |
+
+The closest integrated publications therefore need deeper comparison at the level of their assumptions, variables, experimental boundaries and results. The present synthesis does not identify a proven literature gap. It identifies intersections where a later, more specific research question might be formulated, after examining what those frameworks already establish. The approved eight perspectives and competition constraints remain the boundaries of this literature work. They must not be interpreted as a mandate to implement all these concepts.
+
 ## 6. Proposed research methodology
 
 ### 6.1 Phase A — descriptive foundation
@@ -326,7 +426,7 @@ The next scientific step is to review and deepen the foundation, identify a defe
 
 ## References
 
-The original preliminary references [1–12] are retained. The additional targeted search on 16 December 2026 is documented in section 2.5; [13–36] identify the selected research and standards. Bibliographic metadata and access levels are distinguished from full-text or empirical verification. This is not a systematic literature review.
+The original preliminary references [1–12] are retained. The targeted searches on 16 December 2026 are documented in sections 2.5–2.6; [13–36] cover the initial disciplinary synthesis and [37–68] the extended concept and programme review. Bibliographic metadata and access levels are distinguished from full-text or empirical verification. This is not a systematic literature review.
 
 [1] Deutsche Telekom and T-Mobile US. T Challenge 2027, official focus and call. https://t-challenge.com/
 
@@ -400,4 +500,70 @@ The original preliminary references [1–12] are retained. The additional target
 
 [36] Oughton, E. J., and Frias, Z. (2018). The cost, coverage and rollout implications of 5G infrastructure in Britain. Telecommunications Policy 42(8), 636–652. https://doi.org/10.1016/j.telpol.2017.07.009 — article metadata and abstract.
 
+[37] European Commission, CORDIS. Energy Aware Radio and neTwork tecHnologies (EARTH), project 247733, 2010–2012. https://cordis.europa.eu/project/id/247733 — original project description and results index, programme scope; individual tests not audited.
+
+[38] Chen, Y., Zhang, S., Xu, S., and Li, G. Y. (2011). Fundamental Tradeoffs on Green Wireless Networks. IEEE Communications Magazine 49(6). https://arxiv.org/abs/1101.4343 — original article text and framework examined.
+
+[39] GreenTouch (2015). Final results announcement, 18 June 2015. https://www.nokia.com/bell-labs/greentouch/index.php%40mact%3DNews%2Ccntnt01%2Cdetail%2C0%26cntnt01articleid%3D34%26cntnt01origid%3D15%26cntnt01detailtemplate%3Dpress_release_detail%26cntnt01returnid%3D105.html — consortium announcement; quantitative Green Meter assumptions not audited.
+
+[40] European Commission, CORDIS. 5G NOvel Radio Multiservice adaptive network Architecture (5G NORMA), project 671584. https://cordis.europa.eu/project/id/671584 — project description.
+
+[41] European Commission, CORDIS. Hexa-X, project 101015956, periodic reporting and results. https://cordis.europa.eu/project/id/101015956/reporting — project-reported outcomes and scope, not independent validation.
+
+[42] Towards environmentally, socially and economically sustainable 6G — Key findings from the European Flagship Hexa-X-II (2026). ITU Journal on Future and Evolving Technologies 7(2). https://www.itu.int/pub/S-JNL-VOL7.ISSUE2-2026-A08 — publication abstract and project summary, full paper pending.
+
+[43] Wen, D., Zhou, Y., Li, X., Shi, Y., Huang, K., and Letaief, K. B. (2024). A Survey on Integrated Sensing, Communication, and Computation. https://arxiv.org/abs/2408.08074 — rendered preprint, introduction and resource-management sections examined; not an audit of every cited study.
+
+[44] Hespanha, J. P., Naghshtabrizi, P., and Xu, Y. (2007). A Survey of Recent Results in Networked Control Systems. Proceedings of the IEEE. https://www.ccdc.ucsb.edu/publications/11932 — publication record and indexed introduction.
+
+[45] Heemels, W. P. M. H., Johansson, K. H., and Tabuada, P. (2012). An Introduction to Event-Triggered and Self-Triggered Control. IEEE CDC. https://heemels.tue.nl/assets/content/papers/HeeJoh_CDC12a.pdf — indexed abstract only; no detailed theorem applied.
+
+[46] ETSI. Zero touch network and Service Management (ZSM), technical group and framework. https://www.etsi.org/technical-groups/zsm/ — official work programme and framework description.
+
+[47] A comprehensive survey of Network Digital Twin architecture, capabilities, challenges, and requirements for Edge–Cloud Continuum (2025). Computer Communications. https://doi.org/10.1016/j.comcom.2025.108144 — publisher abstract; detailed bibliographic completion pending.
+
+[48] Digital Twin Networks for 6G Wireless Systems: Architecture, Enabling Technologies, AI-Driven Control, and Open Challenges (2026). Sensors 26(23), 7462. https://www.mdpi.com/1424-8220/26/23/7462 — publisher abstract and indexed methodological passages.
+
+[49] ITU-T L.1310 (09/2024). Energy efficiency metrics and measurement methods for telecommunication equipment. https://www.itu.int/dms_pubrec/itu-t/rec/l/T-REC-L.1310-202409-I%21%21SUM-HTM-E.htm — recommendation summary.
+
+[50] ITU-T L.1330 (03/2015). Energy efficiency measurement and metrics for telecommunication networks. https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=12430 — recommendation summary.
+
+[51] ITU-T L Supplement 62 (06/2026). ITU-T L.1331 — Supplement on study of multi-dimensional network energy efficiency metrics. https://www.itu.int/dms_pubrec/itu-t/rec/l/T-REC-L.Sup62-202606-I%21%21SUM-HTM-E.htm — official summary and indexed text; complete clauses pending.
+
+[52] ITU-T L.1410 (11/2024). Methodology for environmental life cycle assessments of information and communication technology goods, networks and services. https://www.itu.int/dms_pubrec/itu-t/rec/l/T-REC-L.1410-202411-I%21%21SUM-HTM-E.htm — recommendation summary.
+
+[53] IETF (2022). RFC 9232, Network Telemetry Framework. https://www.rfc-editor.org/rfc/rfc9232.html — HTML text, especially telemetry requirements and constraints.
+
+[54] IETF (2022). RFC 9315, Intent-Based Networking — Concepts and Definitions. https://www.rfc-editor.org/rfc/rfc9315.html — HTML text, intent, service models, assurance.
+
+[55] Björnson, E., Sanguinetti, L., Hoydis, J., and Debbah, M. Optimal Design of Energy-Efficient Multi-User MIMO Systems: Is Massive MIMO the Answer? https://arxiv.org/abs/1403.6150 — original preprint abstract; quantitative model not adopted.
+
+[56] A Survey on Goal-Oriented Semantic Communication: Techniques, Challenges, and Future Directions. IEEE Xplore record 10479470 (2024). https://ieeexplore.ieee.org/document/10479470/ — publisher abstract; full author and issue metadata pending.
+
+[57] Foukas, X., Patounas, G., Elmokashfi, A., and Marina, M. K. (2017). Network Slicing in 5G: Survey and Challenges. IEEE Communications Magazine. https://www.research.ed.ac.uk/en/publications/network-slicing-in-5g-survey-and-challenges/ — institutional publication record.
+
+[58] Mao, Y., You, C., Zhang, J., Huang, K., and Letaief, K. B. (2017). A Survey on Mobile Edge Computing: The Communication Perspective. IEEE Communications Surveys & Tutorials 19(4). https://ira.lib.polyu.edu.hk/handle/10397/96185 — institutional publication abstract.
+
+[59] Heller, B., et al. (2010). ElasticTree: Saving Energy in Data Center Networks. USENIX NSDI. https://www.usenix.org/conference/nsdi10-0/elastictree-saving-energy-data-center-networks — conference publication and indexed abstract; quantitative experimental results not audited.
+
+[60] Energy saving in carrier-grade networks: A survey (2017). Computer Standards & Interfaces. https://www.sciencedirect.com/science/article/pii/S0920548916301817 — publisher abstract; bibliographic completion pending.
+
+[61] Le Boudec, J.-Y., and Thiran, P. Network Calculus: A Theory of Deterministic Queuing Systems for the Internet. https://leboudec.github.io/netcal/ — authors' book page; no theorem applied here.
+
+[62] A survey of self-coordination in self-organizing network (2021). Computer Networks. https://doi.org/10.1016/j.comnet.2021.108222 — publisher abstract; full author metadata pending.
+
+[63] Rose, S., Borchert, O., Mitchell, S., and Connelly, S. (2020). Zero Trust Architecture. NIST SP 800-207. https://doi.org/10.6028/NIST.SP.800-207 — NIST publication record.
+
+[64] GSMA (2024). PQ.03 Post Quantum Cryptography — Guidelines for Telecom Use Cases v2.0. https://www.gsma.com/newsroom/gsma_resources/pq-03-post-quantum-cryptography-guidelines-for-telecom-use-cases/ — official guidance overview.
+
+[65] GSMA. PQ.06 Implementation and Prototype Verification of Post-Quantum Use Case: Hybrid Key Exchange. https://www.gsma.com/solutions-and-impact/technologies/security/gsma_resources/implementation-and-prototype-verification-of-post-quantum-use-casehybrid-key-exchange-pq-06/ — official prototype description, not independent protocol-security validation.
+
+[66] In-band Network Telemetry: A Survey (2021). Computer Networks. https://www.sciencedirect.com/science/article/pii/S1389128620313396 — publisher abstract, technology taxonomy.
+
+[67] Zhang, C., Patras, P., and Haddadi, H. (2019). Deep Learning in Mobile and Wireless Networking: A Survey. https://arxiv.org/abs/1803.04311 — preprint abstract.
+
+[68] Techno-economic assessment of 5G infrastructure sharing business models in rural areas (2023). Frontiers in Computer Science. https://doi.org/10.3389/fcomp.2023.1191853 — publisher abstract; scenario costs not transferred to our study.
+
 Related project documents (working evidence, not approved conclusions): REQUIREMENTS.md, OPERATOR-STRATEGY.md, HISTORICAL-CONTRIBUTIONS.md, COMPETITION-CONCEPT.md V7, GAP-ANALYSIS.md, PROJECT-PLAN.md, SUBMISSION-READINESS.md and IP-PROTECTION.md.
+
+Revision 0.3: 32 additional source entries, including scientific publications, programme records and standards, are linked to the existing eight-perspective foundation. Search and access levels are reported in the reference entries. The thirty-family inventory is a proposed analytical organization, not a finding of completeness or novelty. No empirical result, new architecture, new research question, code, optimization or submission is authorized by this revision. Earlier source entries are retained, not independently reverified in this pass.
