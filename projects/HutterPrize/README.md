@@ -1,6 +1,6 @@
-# Hutter Prize — PNP Research
+# Hutter Prize
 
-Research project within FruitStack-Eval / PNP.
+Independent research project within FruitStack-Eval.
 
 ## Objective
 
