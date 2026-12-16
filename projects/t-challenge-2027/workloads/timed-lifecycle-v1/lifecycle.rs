@@ -27,8 +27,19 @@ pub struct Totals {
     pub lost: u128,
     pub joules: u128,
 }
+/// Synthetic service-completion latency, in integer one-second ticks.
+/// Only successfully completed requests enter these statistics. Other
+/// outcomes remain visible separately in Totals and queued().
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct LatencyStats {
+    pub completed: u128,
+    pub total_ticks: u128,
+    pub max_ticks: u64,
+}
+struct QueuedRequest { request: Request, submitted_at: u64 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Observation {
+    pub site: u32,
     pub state: State,
     pub since: u64,
     pub assignable_per_tick: u32,
@@ -39,27 +50,39 @@ pub enum Error { BadParams, DuplicateResource, UnknownResource, WrongState,
     Dwell, OutstandingWork, DuplicateRequest, ClockOverflow }
 struct Resource {
     params: Params, site: u32, state: State, since: u64,
-    queue: VecDeque<Request>,
+    queue: VecDeque<QueuedRequest>,
 }
 pub struct Simulator {
     now: u64, resources: BTreeMap<u32, Resource>,
-    seen: BTreeSet<u64>, totals: Totals,
+    seen: BTreeSet<u64>, totals: Totals, latency: LatencyStats,
 }
 impl Default for Simulator {
     fn default() -> Self {
         Self { now:0, resources:BTreeMap::new(), seen:BTreeSet::new(),
-            totals:Totals::default() }
+            totals:Totals::default(), latency:LatencyStats::default() }
     }
 }
 impl Simulator {
     pub fn now(&self) -> u64 { self.now }
     pub fn totals(&self) -> Totals { self.totals }
+    pub fn latency(&self) -> LatencyStats { self.latency }
+    // One coherent, deterministic in-memory observation at the current tick.
+    // This is not a database snapshot or authorization token.
+    pub fn observations(&self) -> Vec<(u32, Observation)> {
+        self.resources.iter().map(|(&id,r)| (id,Self::observation(r))).collect()
+    }
+    fn observation(r:&Resource) -> Observation {
+        Observation {site:r.site,state:r.state,since:r.since,
+            assignable_per_tick:if r.state==State::Ready {r.params.capacity_per_tick} else {0},
+            queued:r.queue.len()}
+    }
     pub fn queued(&self) -> u128 {
         self.resources.values().map(|r| r.queue.len() as u128).sum()
     }
     pub fn conserved(&self) -> bool {
         let t=self.totals;
         t.submitted==t.served+t.rejected+t.expired+t.lost+self.queued()
+            && self.latency.completed==t.served
     }
     pub fn add(&mut self, id:u32, site:u32, p:Params, ready:bool) -> Result<(),Error> {
         if p.capacity_per_tick==0 || p.boot_ticks==0 || p.drain_ticks==0 {
@@ -73,9 +96,7 @@ impl Simulator {
     }
     pub fn observe(&self,id:u32)->Result<Observation,Error> {
         let r=self.resources.get(&id).ok_or(Error::UnknownResource)?;
-        Ok(Observation {state:r.state,since:r.since,
-            assignable_per_tick:if r.state==State::Ready {r.params.capacity_per_tick} else {0},
-            queued:r.queue.len()})
+        Ok(Self::observation(r))
     }
     // Called only by the test harness after external authority admission.
     // Success means simulator state changed, not a production effect receipt.
@@ -110,7 +131,7 @@ impl Simulator {
         }
         if let Some(r)=self.resources.get_mut(&id) {
             if r.state==State::Ready {
-                r.queue.push_back(job); return Ok(true)
+                r.queue.push_back(QueuedRequest {request:job,submitted_at:self.now}); return Ok(true)
             }
         }
         self.totals.rejected+=1; Ok(false)
@@ -134,16 +155,20 @@ impl Simulator {
             // Service quantum is one whole request, FIFO. No request may
             // finish after its inclusive completion deadline.
             let before=r.queue.len();
-            r.queue.retain(|job|job.deadline>=end);
+            r.queue.retain(|job|job.request.deadline>=end);
             self.totals.expired+=(before-r.queue.len()) as u128;
             if matches!(r.state,State::Ready|State::Draining) {
                 for _ in 0..r.params.capacity_per_tick {
-                    if r.queue.pop_front().is_none() {break}
+                    let Some(job)=r.queue.pop_front() else {break};
                     self.totals.served+=1;
+                    let latency=end-job.submitted_at;
+                    self.latency.completed+=1;
+                    self.latency.total_ticks+=u128::from(latency);
+                    self.latency.max_ticks=self.latency.max_ticks.max(latency);
                 }
             }
             let before=r.queue.len();
-            r.queue.retain(|job|job.deadline>end);
+            r.queue.retain(|job|job.request.deadline>end);
             self.totals.expired+=(before-r.queue.len()) as u128;
             if r.state==State::Starting && end-r.since>=u64::from(r.params.boot_ticks) {
                 r.state=State::Ready; r.since=end;
@@ -205,6 +230,37 @@ mod tests {
         s.tick().unwrap();
         assert_eq!(s.totals(),Totals{submitted:3,served:2,rejected:0,
             expired:1,lost:0,joules:100});
+        assert!(s.conserved());
+    }
+    #[test]
+    fn observed_queue_latency_and_coherent_resource_view() {
+        let mut s=Simulator::default();
+        s.add(9,8,params(),true).unwrap();
+        s.add(1,7,params(),true).unwrap();
+        for id in 1..=3 {assert!(s.submit(1,job(id,4)).unwrap());}
+        s.tick().unwrap();
+        let view=s.observations();
+        assert_eq!(view.len(),2);
+        assert_eq!((view[0].0,view[0].1.site,view[0].1.queued),(1,7,1));
+        assert_eq!((view[1].0,view[1].1.site,view[1].1.queued),(9,8,0));
+        assert!(s.submit(1,job(4,4)).unwrap());
+        s.tick().unwrap();
+        assert_eq!(s.latency(),LatencyStats{completed:4,total_ticks:5,max_ticks:2});
+        assert_eq!(s.totals().joules,400);
+        assert!(s.conserved());
+    }
+    #[test]
+    fn latency_does_not_hide_unserved_work() {
+        let mut s=Simulator::default();
+        s.add(1,7,params(),true).unwrap();
+        for id in 1..=3 {s.submit(1,job(id,1)).unwrap();}
+        s.tick().unwrap();
+        assert_eq!(s.latency(),LatencyStats{completed:2,total_ticks:2,max_ticks:1});
+        assert_eq!(s.totals().expired,1);
+        assert!(s.submit(1,job(4,4)).unwrap());
+        s.fail_site(7);
+        assert_eq!(s.totals().lost,1);
+        assert_eq!(s.latency().completed,2);
         assert!(s.conserved());
     }
     #[test]
