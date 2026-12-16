@@ -1,7 +1,15 @@
 # RustedDuck — Efficient and Trustworthy Mathematical Data Processing for Telecom Networks
-## T Challenge 2027 — integrated research concept V6 — hypotheses and experimental method
+## T Challenge 2027 — integrated research concept V7 — operator strategy and application fit
 
 16 December 2026. Non-confidential design for review, not an approved submission. The proposal is centered on RustedDuck, not on an internal development or agent platform. Proprietary implementation and unpublished research are excluded. This revision follows a scientific systems-concept structure informed by the public Stanford Memento preprint and other finalist contributions; it is not their private application template.
+
+## 0. Controlling scope correction — operator needs first
+
+Read [OPERATOR-STRATEGY.md](OPERATOR-STRATEGY.md) before the technical sections. The 2027 competition and actual operator capabilities determine the research question. RustedDuck is the product to be evaluated; optimizing its internals or demonstrating database speed superiority is explicitly excluded as a competition objective. Earlier reference mathematics and experiments are retained only as conditional supporting methods and bounded illustrations. No assumption of performance improvement, and no new database tuning work.
+
+The operator already has UDP (with BigQuery among its reference-platform components), HTC, OCA/OCAS, RAN Guardian, MINDR, and security partnerships. The AI Investor Day material of 5 October 2026 also lists n8n in an illustrative partner ecosystem. Our task is to identify one useful complementary data-processing operation, not duplicate their platform. The MeeC technical paper's future-work section identifies better capacity forecasting and live energy telemetry integration as explicit directions. These are questions to investigate, not verified procurement gaps. The near-term working question is a read-only, service-bound assessment of proposed energy/capacity changes using versioned evidence, with security checks; this selection is provisional pending owner/mentor validation. It does not change the selected competition track or promise an operator integration.
+
+The evidence hierarchy is operator task and result first, mathematical validity where required, native system viability (including latency/resource costs) as a feasibility check, and only then any carefully delimited economic conclusion. No benchmark or internal algorithm improvement can by itself establish the operator benefit. If the task is already adequately solved, lacks accessible data, or fails viability constraints, reject or narrow it. The prior technical sections are subordinate to this rule. No reimplementation of orchestration, monitoring, agent platforms or cryptographic services; no unapproved internal disclosure.
 
 ## Abstract
 
@@ -20,7 +28,7 @@ The fundamental question is: **can a mathematical data engine reduce the total w
 | Contribution | Claim boundary | Required proof or measurement |
 |---|---|---|
 | C1 Mathematical processing | Admissible reduction and reuse can preserve specified decisions | State precise domain, equivalence and invalidation; independently verify witnesses |
-| C2 System efficiency | Avoided work can outweigh representation, lookup, security and verification cost | Native matched comparison and break-even conditions, including negative cases |
+| C2 Operational suitability | The selected data-processing operation meets the task's practical resource and timing constraints | Actual bounded task measurements; not a claim of database speed superiority |
 | C3 Operational adaptation | Apply the same engine to changing edge demand and constrained resource allocation | Closed-loop causal replay, real outputs, confirmed resource states and service outcomes |
 | C4 Trust and resilience | Bind decisions to valid data, policy, authority and cryptographic readiness | Defined threat model; rejection of invalid input/effects; scoped standards-based security and migration evaluation |
 | C5 Practical adoption | Complement heterogeneous operator infrastructure through bounded interfaces | n8n demonstration, operator-approved integration plan and attributable cost case |
@@ -58,12 +66,12 @@ The commercial objective is to establish a reason for an operator to evaluate or
 
 ### 1.4 Research propositions and epistemic status
 
-Distinguish a mathematical statement, which must follow from its assumptions, from an empirical hypothesis, which must survive a specified experiment. The fundamental proposition in section 3 is a sufficient condition for decision reuse, not a discovery of a new general principle. The empirical contribution is whether the existing database technology implements or can exploit such conditions at lower cost than established alternatives.
+Distinguish a mathematical statement, which must follow from its assumptions, from an empirical hypothesis, which must survive a specified experiment. The fundamental proposition in section 3 is a sufficient condition for decision reuse, not a discovery of a new general principle. The empirical contribution is whether an existing database capability supports a useful and defensible operator assessment beyond what the current workflow already provides. Lower internal processing cost is neither presumed nor required as the research contribution.
 
 | ID | Hypothesis (not a result) | Null or disconfirming outcome | Evidence required |
 |---|---|---|---|
 | H1 | An admissible reduced representation permits correct decisions and valid reconstructed witnesses in the bounded domain | Any counterexample to a claimed exact invariant; unsupported witness or invalid reuse | Proof of the precise transformation, independent checks and exhaustive finite tests where tractable |
-| H2 | Mathematical processing reduces end-to-end computational cost on a specified class of workloads | Equal or greater full-path cost at equivalent semantics, including maintenance and verification | Paired native benchmark against tuned full recomputation and incremental alternatives |
+| H2 | RustedDuck can perform the selected operator assessment within its agreed timing, resource and integration constraints | Failure of an applicable feasibility requirement or no useful contribution to the operator task | Actual task outputs and bounded full-path resource/latency measurements against stated requirements; no database optimization program |
 | H3 | Database-produced decisions support useful energy adaptation under matched service and information | No energy benefit relative to the competent controller, or service/contingency degradation | Causal replay, confirmed effects, comparable service and modeled or measured energy with explicit boundary |
 | H4 | Required trust and security constraints can be enforced without losing decision correctness; crypto-agility changes can be handled explicitly | An admitted unauthorized action, missed relevant policy change, invalid cryptographic evidence accepted, or failed interoperability | Defined threat model, independent negative tests, approved standard profile and residual-risk accounting |
 | H5 | An optional bounded agent improves one identifiable task relative to a deterministic implementation | No quality/cost benefit, unsafe proposals, unacceptable latency or reproducibility | Isolated agent/no-agent comparison using identical data, policy, budget and verification |
@@ -225,7 +233,7 @@ Agent use is an owner-directed research option, not a necessary component of mat
 
 Treat proposed agent outputs as untrusted data. Structured constraints, policy changes, decision feasibility and effect admission must remain separately validated. No agent can certify its own output, change mandatory security constraints, or issue direct network effects. Agent responses are not evidence of optimum or authenticity. Missing confidence or conflicting intent yields explicit abstention or operator review. Include model/version, input provenance, applicable permissions, latency, request cost and token consumption (where applicable) in the evaluation; do not infer energy from tokens. Evaluate correctness of extracted constraints, unsupported assertions, abstention, malformed/injected input resistance within a bounded authorized test, and overall task cost. Agent inclusion is contingent on H5; no extra framework, model training, public internals or external paid service is authorized. n8n may display the optional verified steps, but workflow execution itself is not a proof.
 
-## 5. End-to-end cost and break-even model
+## 5. End-to-end cost and break-even model (conditional analytical support, not primary evidence)
 
 Following the methodological lesson from Memento, formulate conditions for benefit rather than assuming acceleration. For a fixed policy, security level, service quality, workload and hardware, let p be the fraction of cases for which a prior decision can be safely reused. Let B be the measured mean cost of the same decision through the baseline full path; H be candidate hit cost including independent freshness/security/witness checks; M be candidate miss cost including full computation and validation; R be additional per-decision amortized representation, maintenance and invalidation cost not already counted in H or M. Use one unit and non-overlapping accounting for each independent metric.
 
@@ -247,7 +255,7 @@ For economics, let I be incremental one-time investment and N annual attributabl
 
 No new implementation in this revision. Existing RustedDuck build, reference checker, native Rust test runner and timed adapter are the starting assets; SQLite runs are auxiliary reference evidence, not the production engine. Inspect current main and relevant branches privately before any change, reuse existing functionality and verify semantic compatibility. Do not introduce a parallel database, scheduler, agent platform or crypto implementation. New backend programming in Rust. Local existing builds, no CI, GPU dependency or paid cloud.
 
-Use F0–F5 in REQUIREMENTS.md: reproducible build → native frozen input/result regression → actual database-produced candidate → independent original-domain verification → observed closed loop → matched end-to-end benefit. Add security validation to those existing gates, not a separate speculative system. The first accepted result may be a bounded correct decision even if optimality is unknown. Any reference candidate preloaded for test purposes is not proof of actual engine decision generation. Actual telemetry, profiles and integration parameters remain subject to mentor/operator agreement.
+Only after operator-fit review and owner approval, use F0–F5 in REQUIREMENTS.md: reproducible build → native frozen input/result regression → actual database-produced candidate → independent original-domain verification → observed closed loop → matched end-to-end benefit. Add security validation to those existing gates, not a separate speculative system. The first accepted result may be a bounded correct decision even if optimality is unknown. Any reference candidate preloaded for test purposes is not proof of actual engine decision generation. Actual telemetry, profiles and integration parameters remain subject to mentor/operator agreement.
 
 The proposal remains flexible: confirm the methodological foundation and security scope with the owner before further narrow code changes. A potential pilot progresses from local replay to approved read-only shadow assessment and only then to separately authorized bounded deployment. No assumption of direct operator-network access or source disclosure.
 
@@ -258,7 +266,7 @@ The proposal remains flexible: confirm the methodological foundation and securit
 | Question | Controlled comparison | Primary evidence |
 |---|---|---|
 | RQ1 Correctness | Original reference vs reduced/reused native path | Exact result/witness/invalidations; bad input and stale evidence rejected |
-| RQ2 Database contribution | Same policy, solver semantics, security profile and input on conventional analytical engine and RustedDuck | p50/p95/p99 latency, throughput, CPU, peak memory, bytes, measured energy if available; full setup/update/verification |
+| RQ2 Task viability | Actual selected assessment against agreed task requirements and existing compatible method | Useful answer, completeness, correctness, latency/resource budget and integration effort; no standalone database speed claim |
 | RQ3 Decision contribution | Same engine/information/service/security with competent conventional controller vs candidate policy | Delivered service, readiness, transitions, modeled energy and decision cost |
 | RQ4 Adaptation | Low, rising, peak, falling and idle workload; relevant/irrelevant changes | Valid decision, updated witness, confirmed effect and repeated feedback |
 | RQ5 Security | Approved test identities, policy versions, legacy/required profile transitions and malformed/replayed inputs | Correct denial/unknown behavior, dependency coverage, no unauthorized simulated effect, crypto overhead and interoperability |
@@ -277,7 +285,7 @@ Freeze the evaluation protocol before comparative measurements. The first protoc
 For each paired experiment report absolute differences, ratios with a valid denominator, sample count, dispersion and an uncertainty interval appropriate to the replication structure. Do not treat 400 correlated time slots as 400 independent runs or infer p99 from too few observations. If sample size cannot support a reliable tail estimate, report that limitation. Report unsuccessful and timed-out runs as such, with resource costs and service outcomes; do not silently discard them. Archive versions, input hashes, scripts, raw outputs and analysis rules in the approved evidence boundary. No proprietary algorithm or private operational data is required in the public artifact.
 
 Use three diagnostic comparisons with common semantics:
-- D1: conventional analytical data path with full recomputation versus a competent incremental/reuse baseline versus RustedDuck under the same decision rule. This isolates the processing contribution.
+- D1: existing operator-compatible data assessment versus the proposed bounded assessment under identical inputs and policy. Measure task value and resource viability. Engine-level diagnostics are optional only if necessary to explain a task limitation; no tuning competition or standalone database optimization evidence.
 - D2: conventional controller versus database-supported decision policy under the same engine, information and service/security constraints, where such a comparison is possible. This isolates decision-policy impact.
 - D3: full approved candidate stack versus strongest compatible conventional end-to-end path, including any optional agent and presentation/verification overhead if included in the measured boundary. This establishes system-level relevance rather than multiplying component speedups.
 
@@ -286,7 +294,7 @@ Do not force a full factorial matrix if operations are not equivalent or unavail
 | Hypothesis | Required gate | Disconfirmation rule |
 |---|---|---|
 | H1 | F1–F3 | A confirmed exact-domain counterexample rejects the corresponding claimed invariant; narrow domain only with an explicit revised proof and new evaluation |
-| H2 | F5 | No supported improvement on the predeclared target metric at equivalent semantics; report inconclusive if uncertainty precludes direction |
+| H2 | F5 | Task latency/resource/integration requirements not met or no useful incremental task outcome; do not redirect the project into database optimization |
 | H3 | F4/F5 | Failure of a hard service/security constraint blocks the benefit claim; lower modeled energy alone is insufficient |
 | H4 | S-01–S-04 | Any prohibited admitted action invalidates the tested safety claim; interoperability or coverage failure narrows the PQC claim; passing finite tests is not proof of total security |
 | H5 | Optional after core acceptance | No measured additional value at acceptable cost and safety: omit the agent |
@@ -325,8 +333,10 @@ Work stages: complete historical comparison and owner review → close P0 submis
 
 ## 10. Conclusion
 
-Our proposed contribution is a bounded and testable application of a mathematical database to efficient, trustworthy telecom decisions. The methodological objective is to show when the system pays off, under which service/security constraints, and when it does not. Whether this contributes beyond established incremental processing and conventional orchestration remains open. The conclusion must be determined by the declared hypotheses, proofs and experiments, not by the commercial objective. The design is available for joint review, not final technical or competition acceptance.
+Our proposed contribution is a bounded and testable application of a mathematical database to efficient, trustworthy telecom decisions. The methodological objective is to show when the system pays off, under which service/security constraints, and when it does not. Whether the proposed use of existing database capabilities contributes beyond the actual operator's established data and automation workflows remains open. The conclusion must be determined by the declared hypotheses, proofs and experiments, not by the commercial objective. The design is available for joint review, not final technical or competition acceptance.
 
 Sources: [2027 focus](https://t-challenge.com/), [rules](https://t-challenge.com/rules/), [FAQ](https://t-challenge.com/faq/); [Stanford interview](https://t-challenge.com/stanford-team-wins-t-challenge-2026-with-breakthrough-in-ai-native-telecom-efficiency/); [Memento, arXiv:2610.19227](https://arxiv.org/abs/2610.19227); [NIST PQC](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography); [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final); [NIST 3 December 2026 statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security); [GSMA PQ.03](https://www.gsma.com/newsroom/gsma_resources/pq-03-post-quantum-cryptography-guidelines-for-telecom-use-cases/); [GSMA PQ.06](https://www.gsma.com/solutions-and-impact/technologies/security/gsma_resources/implementation-and-prototype-verification-of-post-quantum-use-casehybrid-key-exchange-pq-06/).
 
 V6 adds a falsifiable research design, relevant database literature, precise claim/uncertainty bounds, explicit trust limitations, optional bounded agents, and corrected break-even and comparison rules. These are proposed internal research choices, not new competition requirements or new research results. No private research details, code, tests, CI, portal action, live operation or legal commitment.
+
+V7 source correction: OPERATOR-STRATEGY.md records the primary investor-day slides, HTC/MeeC and OCA papers, operational and security initiatives, published targets and unresolved interface questions. The controlling scope in section 0 supersedes any earlier interpretation requiring a database optimization or superiority proof. No code, benchmark, implementation, confirmed operator access or application in this revision.

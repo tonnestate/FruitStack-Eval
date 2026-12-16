@@ -1,14 +1,14 @@
-# Gap analysis — V6 scientific foundation and competition readiness
+# Gap analysis — V7 scientific foundation and competition readiness
 
-16 December 2026. Canonical requirements: REQUIREMENTS.md v0.5; canonical solution: COMPETITION-CONCEPT.md V6. The concept is prepared for owner review, not complete technical or submission acceptance. Historical source comparison is not private application access.
+16 December 2026. Canonical requirements: REQUIREMENTS.md v0.6; canonical solution: COMPETITION-CONCEPT.md V7. The concept is prepared for owner review, not complete technical or submission acceptance. Historical source comparison is not private application access.
 
 | Priority / requirement | Gap | Closed at design level now | Still required and responsible |
 |---|---|---|---|
 | P0 C-02/C-05 | Personal/entity eligibility, employer/third-party rights | Checklist and phase distinction | Applicant privately confirms declarations and terms |
 | P0 I-01/C-03 | Background IP, source/demo boundary and disclosure | Competition-facing component boundary excludes internal development technology and unpublished research | Owner and organizer agree rights/conditions before submission; public historical files remain review issue |
 | P0 C-01 | Actual English portal fields/limits | Modular application draft | Applicant obtains fields, reviews text and authorizes before saving |
-| P1 J-01/J-02 | Previous comparison lacked primary Stanford technical study and methodological mapping | Memento paper section-by-section analysis; all 2026 finalists and earlier comparators; V6 scientific structure | No original applications/private jury evidence; compare actual operator alternatives and privately audit mathematical capability |
-| P1 J-02/F2 | Technical innovation not demonstrated | Explicit invariant, certificate and approximate-error conditions, prior-art differentiation, cost/break-even and H1–H6 falsification rules | Private semantic audit and actual native outputs; no fastest-database assertion |
+| P1 J-01/J-02 | Previous comparison lacked primary Stanford technical study and methodological mapping | Memento paper section-by-section analysis; all 2026 finalists and earlier comparators; V7 scientific structure | No original applications/private jury evidence; compare actual operator alternatives and privately audit mathematical capability |
+| P1 J-02/F2 | Useful operator contribution not demonstrated | Operator strategy mapped; provisional energy/capacity assessment hypothesis | Confirm actual operator task, existing method and added value; database viability only, no optimization objective |
 | P1 J-03/J-04 | Concrete deployment and service evidence | Bounded initial resource case and complete feedback contract | Operator workload/constraints, interface confirmation; owner/mentor |
 | P1 S-01–S-04 | Network security not first-class | Threat model, distinct mathematical/authenticity/authorization/cryptographic claims, crypto-agility and matched evaluation design | Select approved profile/library, verify evidence/inventory/interop, actual test results; owner/technical team |
 | P1 J-05 | Economic differentiation unproven | Cost boundary and symbolic break-even/TCO method | Operator prices, duty cycles, real processing/energy measurements |
@@ -24,6 +24,10 @@
 | P1 A-01/J-04 (optional) | Proposed agent roles not assessed scientifically | Bounded intent interpretation/explanation, H5 and no-agent control | Owner chooses role only if useful; actual controlled comparison, permissions and costs; omit if no benefit |
 | P1 J-06 | Experiment thresholds and stopping rules not fixed | Paired protocol and disconfirmation criteria defined | Approve exact metrics, practical effect size, sample size/stopping rule, service/security tolerances before measurement |
 
-P0 blocks submission; P1 is qualification/design and evidence preparation; P2 is the existing development sequence, not automatically a first-stage prerequisite. The immediate next step is joint owner review of V6: technology-centered research question, exact claim boundaries, security scope, initial use case, optional agent roles and experimental acceptance protocol. Do not repeat competition-goal discovery or further narrow implementation until the method is approved. No percentage or probability of winning claimed. The exact candidate optimizer, cryptographic profiles, native measurements, n8n integration and external approvals remain unresolved; none are filled with guesses.
+P0 blocks submission; P1 is qualification/design and evidence preparation; P2 is the existing development sequence, not automatically a first-stage prerequisite. The immediate next step is joint owner review of V7: technology-centered research question, exact claim boundaries, security scope, initial use case, optional agent roles and experimental acceptance protocol. Do not repeat competition-goal discovery or further narrow implementation until the method is approved. No percentage or probability of winning claimed. The exact candidate optimizer, cryptographic profiles, native measurements, n8n integration and external approvals remain unresolved; none are filled with guesses.
 
 No code, test, source release, external application or terms acceptance in this revision.
+
+## Controlling unresolved operator-fit gaps
+
+OPERATOR-STRATEGY.md closes the public strategy/current-capability review at the documented scope. It does not establish a missing internal feature. First resolve the actual telemetry and energy-data contract, service decision and responsible owner, existing HTC/OCA/MINDR/UDP assessment capabilities, permitted read-only interface and incremental benefit. Retain the proposed edge example only if relevant. Confirm n8n use/edition and no conflicting licenses; ecosystem listing is not access. Do not start new native optimization or low-level fixtures to close these business/research gaps. Formal eligibility, IP, portal and external approvals remain open.
