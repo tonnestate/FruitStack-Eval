@@ -6,41 +6,51 @@
 .read setup.sql
 .print TC_BEGIN_EQUIVALENCE
 .read check.sql
+.print TC_END_EQUIVALENCE
 .print TC_BEGIN_FIXED_PLAN
 .read check-plan.sql
+.print TC_END_FIXED_PLAN
 .read candidate-fixtures.sql
 .read generate-baseline.sql
 .read generate-online.sql
 .print TC_BEGIN_CANDIDATES
 .read verify-candidate.sql
+.print TC_END_CANDIDATES
 .read load-bound.sql
 .print TC_BEGIN_BOUND
 .read verify-bound.sql
-.print TC_BEGIN_BOUND_MISSING
+.print TC_END_BOUND
 BEGIN;
 DELETE FROM tc_bound WHERE slot=1 AND a=0 AND b=0 AND c=2 AND d=2;
+.print TC_BEGIN_BOUND_MISSING
 .read verify-bound.sql
+.print TC_END_BOUND_MISSING
 ROLLBACK;
-.print TC_BEGIN_BOUND_INFLATED
 BEGIN;
 UPDATE tc_bound SET lower_wh=lower_wh+10000 WHERE slot=1 AND a=0 AND b=0 AND c=2 AND d=2;
+.print TC_BEGIN_BOUND_INFLATED
 .read verify-bound.sql
+.print TC_END_BOUND_INFLATED
 ROLLBACK;
-.print TC_BEGIN_BOUND_BOUNDARY
 BEGIN;
 UPDATE tc_bound SET lower_wh=lower_wh-1 WHERE slot=8 AND a=1 AND b=1 AND c=1 AND d=1;
+.print TC_BEGIN_BOUND_BOUNDARY
 .read verify-bound.sql
+.print TC_END_BOUND_BOUNDARY
 ROLLBACK;
-.print TC_BEGIN_BOUND_INITIAL
 BEGIN;
 UPDATE tc_bound SET lower_wh=lower_wh+1 WHERE slot=0;
+.print TC_BEGIN_BOUND_INITIAL
 .read verify-bound.sql
+.print TC_END_BOUND_INITIAL
 ROLLBACK;
-.print TC_BEGIN_BOUND_TRACE
 BEGIN;
 UPDATE tc_demand SET east_old=61 WHERE scenario=1 AND slot=397;
+.print TC_BEGIN_BOUND_TRACE
 .read verify-bound.sql
+.print TC_END_BOUND_TRACE
 ROLLBACK;
 .print TC_BEGIN_BOUND_RESTORED
 .read verify-bound.sql
+.print TC_END_BOUND_RESTORED
 .print TC_END

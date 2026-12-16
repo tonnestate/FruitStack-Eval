@@ -7,3 +7,4 @@
 .print TC_BEGIN_SCALE
 .read check.sql
 .print TC_END_SCALE
+.print TC_END

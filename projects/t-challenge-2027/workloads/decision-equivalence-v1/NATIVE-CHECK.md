@@ -1,0 +1,24 @@
+# Native regression gate — automated result comparison
+
+Date: 2026-12-16. TC-05 correctness prerequisite; no production implementation.
+
+The existing fixture SQL and all expected CSV files remain unchanged. The two shell entry points now explicitly delimit every result relation to avoid treating setup or transaction messages as result rows. native-check.rs is a standalone standard-library Rust test runner that starts each suite on a fresh in-memory engine, captures stdout and stderr separately, requires successful exit and empty stderr, checks marker order and completeness, and compares headers and every expected typed field. Output folders must not exist before a run. It fails closed on malformed/truncated output or any discrepancy. The runner is deliberately restricted to the public fixtures' CSV domain, not a general CSV library. It is not a new database, verifier of network mathematics or optimizer.
+
+## Run locally (no CI)
+
+From the workload directory, with a Rust compiler and existing native database builds:
+```sh
+rustc --edition=2021 native-check.rs -o native-check
+./native-check rustedduck /absolute/path/to/rustedduck . rd-run
+./native-check duckdb /absolute/path/to/duckdb . duck-run
+```
+
+Record binary version, exact source revision, target architecture, release profile, feature flags, thread setting and hardware separately. Use clean CLI environments. No native build is created or downloaded by the runner. A failure is an integration finding, not grounds for silently changing the fixture. The checker stops after the first failed suite and preserves the captured files for diagnosis.
+
+Expected successful suites: regression 10 sections / 27 result rows; scale 1 section / 66 result rows. These counts are expectations, not native execution results. Runtime measurement is a separate subsequent gate; this runner launches a new process per suite and captures output, so its elapsed time is not a controlled benchmark.
+
+## Evidence and blockers
+
+Local availability was checked again: neither rustc, cargo nor DuckDB CLI nor Python DuckDB is available. The private RustedDuck GitHub repository currently exposes no releases or Actions artifacts through the authorized API. No CI was triggered. The new Rust runner could not be compiled or executed here. CLI syntax was inspected in current RustedDuck source. Native compatibility and runner compilation must be verified before relying on its results.
+
+Existing certificate queries were rerun in SQLite 3.46.1: valid bound 217095 Wh; all five corrupt certificates suppressed the bound; 16 candidate result rows; all 66 scale rows matched the expected CSV. This verifies the existing auxiliary SQL outputs, not the new native runner. The next step is executing the exact same suite on the already available developer builds; do not extend synthetic scenarios further until this gate provides concrete diagnostics. No proprietary source, new production algorithm, external submission, or CI.
