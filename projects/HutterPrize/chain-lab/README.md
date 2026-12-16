@@ -40,3 +40,6 @@ See [SYMBOL_BITMAP.md](../SYMBOL_BITMAP.md). New stages: nibble-escape, nibble-b
 
 ## GF(2) bitmap compiler
 See [GF2_BITMAP_COMPILER.md](../GF2_BITMAP_COMPILER.md). The `gf2-bitmap` stage chooses exact linear/affine factors, adaptive bitmap rows, or raw data per tile. The `gf2-ablation INPUT CAP` command reports rank distributions and representation sizes. `bitmap-ablation` includes GF2. No compilation or measurements yet.
+
+## QICE combined bitmap compiler
+See [QICE.md](../QICE.md). The qice stage combines existing GF2, Walsh phase/residual, previous-row prediction and Kronecker factors. Run `cargo run --release -- qice-ablation input.bin zoo-cmix-tiny,zoo-ppmd8,zoo-zpaq,zoo-bsc 100000000`. Not yet compiled or benchmarked.

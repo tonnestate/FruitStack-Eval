@@ -4,6 +4,7 @@ pub mod cmix_residual;
 pub mod recursive_grammar;
 pub mod symbol_bitmap;
 pub mod gf2_bitmap;
+pub mod qice;
 use compcol::Status;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
@@ -11,7 +12,7 @@ use std::time::{Duration, Instant};
 pub type Result<T> = std::result::Result<T, String>;
 const MAGIC: &[u8; 4] = b"HCL1";
 const MAX_STAGES: usize = 64;
-const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium", "recursive-grammar", "zoo-cmix-context-tiny", "zoo-cmix-context-medium", "nibble-escape", "nibble-bitmap", "rank-bitplanes", "gf2-bitmap"];
+const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium", "recursive-grammar", "zoo-cmix-context-tiny", "zoo-cmix-context-medium", "nibble-escape", "nibble-bitmap", "rank-bitplanes", "gf2-bitmap", "qice"];
 const PPMD_MEM: u32 = 1 << 20;
 const PPMD_ORDER: u32 = 6;
 
@@ -119,6 +120,7 @@ pub fn encode_stage(name: &str, data: &[u8], cap: usize) -> Result<Vec<u8>> {
         "nibble-bitmap" => return symbol_bitmap::encode(data,1,cap),
         "rank-bitplanes" => return symbol_bitmap::encode(data,2,cap),
         "gf2-bitmap" => return gf2_bitmap::encode(data,cap),
+        "qice" => return qice::encode(data,cap),
         _ => return cc_encode(name, data, cap),
     }
     if out.len() > cap { return Err("stage output limit exceeded".into()); }
@@ -167,6 +169,7 @@ pub fn decode_stage(name: &str, data: &[u8], expected: usize) -> Result<Vec<u8>>
         "nibble-bitmap" => out=symbol_bitmap::decode(data,expected,1)?,
         "rank-bitplanes" => out=symbol_bitmap::decode(data,expected,2)?,
         "gf2-bitmap" => out=gf2_bitmap::decode(data,expected)?,
+        "qice" => out=qice::decode(data,expected)?,
         _ => { out = cc_decode(name, data, expected)?; }
     }
     if out.len() != expected { return Err(format!("{name}: decoded {} bytes, expected {expected}",out.len())); }

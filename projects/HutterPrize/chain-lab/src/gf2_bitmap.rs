@@ -55,7 +55,7 @@ pub fn verify(rows:&[u64;ROWS],f:&Factor)->bool{
 }
 /// Eight groups of 64 byte positions; each contributes eight bitplanes.
 /// Row g*8+k contains bit k at the 64 positions of group g.
-fn to_rows(data:&[u8])->[u64;ROWS]{
+pub(crate) fn to_rows(data:&[u8])->[u64;ROWS]{
     debug_assert_eq!(data.len(),TILE);
     let mut rows=[0u64;ROWS];
     for (i,&v) in data.iter().enumerate(){
@@ -69,7 +69,7 @@ fn to_rows(data:&[u8])->[u64;ROWS]{
     }
     rows
 }
-fn from_rows(rows:&[u64;ROWS],out:&mut Vec<u8>){
+pub(crate) fn from_rows(rows:&[u64;ROWS],out:&mut Vec<u8>){
     let mut tile=[0u8;TILE];
     for (i,&row) in rows.iter().enumerate(){
         let mut bits=row;
@@ -195,6 +195,23 @@ fn decode_factor(src:&mut &[u8],affine:bool)->Result<[u64;ROWS]>{
     }
     Ok(rows)
 }
+pub(crate) fn decode_tile(src:&mut &[u8],out:&mut Vec<u8>)->Result<()>{
+    match take(src,1)?[0]{
+        RAW=>out.extend_from_slice(take(src,TILE)?),
+        LINEAR=>from_rows(&decode_factor(src,false)?,out),
+        AFFINE=>from_rows(&decode_factor(src,true)?,out),
+        BITMAP=>{
+            let mut rows=[0u64;ROWS];
+            for row in &mut rows{
+                let bytes=symbol_bitmap::unplane(src,64)?;
+                *row=u64::from_le_bytes(bytes.try_into().map_err(|_|"invalid bitmap width")?);
+            }
+            from_rows(&rows,out);
+        }
+        _=>return Err("unknown GF2 tile mode".into())
+    }
+    Ok(())
+}
 pub fn decode(mut src:&[u8],expected:usize)->Result<Vec<u8>>{
     if take(&mut src,4)?!=MAGIC||read_word(&mut src)?!=expected as u64{
         return Err("invalid GF2 header".into());
@@ -205,22 +222,7 @@ pub fn decode(mut src:&[u8],expected:usize)->Result<Vec<u8>>{
         return Err("missing GF2 tiles".into());
     }
     let mut out=Vec::new();out.try_reserve_exact(expected).map_err(|e|e.to_string())?;
-    for _ in 0..full{
-        match take(&mut src,1)?[0]{
-            RAW=>out.extend_from_slice(take(&mut src,TILE)?),
-            LINEAR=>from_rows(&decode_factor(&mut src,false)?,&mut out),
-            AFFINE=>from_rows(&decode_factor(&mut src,true)?,&mut out),
-            BITMAP=>{
-                let mut rows=[0u64;ROWS];
-                for row in &mut rows{
-                    let bytes=symbol_bitmap::unplane(&mut src,64)?;
-                    *row=u64::from_le_bytes(bytes.try_into().map_err(|_|"invalid bitmap width")?);
-                }
-                from_rows(&rows,&mut out);
-            }
-            _=>return Err("unknown GF2 tile mode".into())
-        }
-    }
+    for _ in 0..full{decode_tile(&mut src,&mut out)?;}
     out.extend_from_slice(take(&mut src,tail)?);
     if !src.is_empty()||out.len()!=expected{return Err("GF2 length or trailing data mismatch".into());}
     Ok(out)
