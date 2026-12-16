@@ -1,7 +1,7 @@
 # Telecommunications as a Coupled Physical, Information and Decision System
 ## Current research synthesis for energy-adaptable, trustworthy operator networks
 
-Working manuscript 0.6 — 16 December 2026. Non-confidential scientific working draft for project-lead review. This revision reorganizes the literature around actual carrier-network operation and current research (2024–2026). It retains the eight agreed scientific perspectives. It is not a new scope approval, an original experimental result, a selected solution architecture or an implementation authorization. The broader historical review in revision 0.3 (commit bb2b257161cd79ba4e1e753577f4488b697900cf) remains available as supporting background; its bibliography is not an evidence count for this current review.
+Working manuscript 0.7 — 16 December 2026. Non-confidential scientific working draft for project-lead review. This revision reorganizes the literature around actual carrier-network operation and current research (2024–2026). It retains the eight agreed scientific perspectives. It is not a new scope approval, an original experimental result, a selected solution architecture or an implementation authorization. The broader historical review in revision 0.3 (commit bb2b257161cd79ba4e1e753577f4488b697900cf) remains available as supporting background; its bibliography is not an evidence count for this current review.
 
 ### Abstract
 
@@ -173,6 +173,50 @@ An October 2026 systematic review of PQC migration [43] reports predominantly la
 
 The ETH router work [26] was rechecked against its primary text (section 8, PDF page 10) and the original paper opening page; the limited link-sleep saving is a model-based estimate using the production traces, not a measured intervention. SEASON D5.3 [29] pages 34–35 and Figure 3-10 were visually rechecked: the always-active baseline is hypothetical and the full radio shutdown curve represents unavailable hardware capability. ETSI [31] printed page 85 was visually rechecked: Gap24-8 and Gap24-10 are standardization gaps as of April, with existing IETF work explicitly noted. Treat subsequent IETF drafts as partial coverage, not proof of closure or remaining novelty. These corrections matter more than increasing publication counts.
 
+### 3.8 Targeted review: post-quantum security and physical resource consumption
+
+This review addresses two explicitly requested evidence strands of the existing scientific study: cryptographic assurance and physical resource consumption. It does not select a new cryptosystem or publish proprietary research. The target remains operator-wide secure and energy-efficient information processing. The additional searches on 16 December 2026 covered NIST transition guidance, GSMA telecom migration, PQC-enabled 5G core and TLS system evaluation, physical energy measurement of PQC, compression-related protocol guidance, network power and current energy measurement frameworks. The results are a targeted update, not exhaustive systematic screening.
+
+#### 3.8.1 Contemporary standards and the correct security baseline
+
+NIST IR 8547 was finalized on 27 October 2026 [46]. It describes transition away from vulnerable public-key standards, generally toward removal by 2035, with high-risk cases requiring earlier action. This timeline is not a prediction of the arrival of a cryptographically relevant quantum computer. Long-lived confidentiality must account for collection of encrypted data today and possible future decryption. NIST SP 800-227 [47], finalized in September 2025, distinguishes key encapsulation from the symmetric encryption and authentication mechanisms subsequently using the established secret. FIPS 203, 204 and 205 specify ML-KEM, ML-DSA and SLH-DSA respectively. A conformant primitive does not establish protocol-wide or deployment-wide security.
+
+The GSMA PQ.06 prototype report [48] addresses hybrid key exchange between base stations and security gateways. IETF RFC 10024 (August 2026) [49] specifies hybrid key agreement groups for TLS 1.3. Thus standardized hybrid key establishment and telecom prototype integration are already available prior art, not novelty for this study. Authentication, confidentiality, forward secrecy, integrity, authorization and downgrade policy must be considered separately. A hybrid KEM does not by itself provide quantum-resistant authentication. Neither standardized encryption nor lossless compression constitutes proof of privacy compliance.
+
+The relevant adoption comparator is an appropriately configured standardized PQC or hybrid profile with competent existing data handling, not an insecure protocol or one deliberately forced to repeat unnecessary handshakes. Classical configurations can be included as an explicitly diagnostic migration reference but not as the security-equivalent counterfactual for an adoption claim.
+
+#### 3.8.2 Evidence from actual protocol and energy studies
+
+| Evidence family | Result and boundary | Appraisal and relevance |
+|---|---|---|
+| Fiorini et al., Computer Networks, 2026 [50] | Open5GS network-function communications, primitive timing, CPU, traffic and registration latency; persistent TLS connections versus repeated handshakes. ML-KEM/ML-DSA close to classical baseline with connection reuse; additional signaling is important. | Publisher preview and abstract inspected; full methods unavailable. Does not cover NAS, user-plane security or direct electrical energy. Do not equate reported CPU utilization with joules. |
+| Systems-Level Performance Study, Information 2026 [51] | Two x86-64 systems: hybrid overhead in median HTTP time to first byte 6.5–7.5% with one OpenSSL configuration and 1.2–1.3% with another; full PQC server handshake flight grows from 1.3 to 10.1 kB. | Open article abstract/summary inspected. Version/provider/configuration changes are confounded; numbers are for these setups, not telecom electricity. |
+| Gillot, Buchanan and Tehrani, Cryptography 2026 [52] | Physical USB power measurement of standardized algorithms on Raspberry Pi devices and laptop tests; ML-KEM and ML-DSA often comparable to classical algorithms on tested platforms; SLH-DSA signing has substantial hardware-dependent cost. | Open article abstract and conclusion inspected. Primitive/device boundary, not a network-wide energy study. No universal savings or algorithm recommendation inferred. |
+| Hoque and Aydeger, July 2026 [53] | Energy-aware TLS evaluation with Raspberry Pi 5 endpoints in a disaggregated 5G system. | Abstract inspected; HTML and PDF unavailable. Direct endpoint measurement is reported, but effect sizes and measurement uncertainty are not adopted. |
+| Layered Agility Reference Model, December 2026 [54] | Measured and modeled protocol overhead across TLS, IPsec/IKEv2 and other settings, including certificate and transport threshold effects. | Open article excerpts inspected. Measured bytes and modeled additional network round trips are distinct evidence. No carrier-scale energy result inferred. |
+
+These studies falsify the generic premise that PQC necessarily carries a large computational or electrical penalty. The cost depends on the security profile, provider, hardware, workload, connection lifecycle and network conditions. They also show that primitive-only benchmarks are insufficient. The research opportunity must therefore be defined relative to actual protocol and service behavior.
+
+#### 3.8.3 Where information reduction can and cannot contribute
+
+The TLS certificate-compression standard RFC 8879 [55] is existing prior art. The July 2026 IETF draft on PQC for TLS applications [56] considers certificate compression, caching/abridgement and trust-anchor identification; the December 2026 Merkle Tree Certificates draft [57] investigates another authentication-representation approach. A December 2026 QUIC preprint [58] compares several such mechanisms. These drafts and preprint are not established operator performance results. They rule out treating smaller certificates or reduced repeated communication alone as novel.
+
+For a concrete magnitude check, RFC 10024 specifies client and server key-share sizes of 1216 and 1120 bytes for X25519MLKEM768. Relative to two 32-byte X25519 shares, the additional key-share content is 2272 bytes per full exchange. This is a deterministic byte-accounting result, not total TLS traffic, not a proposed reduction of key material, and not an energy estimate. Authentication material, packet headers, retransmissions and connection reuse affect the actual protocol overhead. Standardized cryptographic objects must remain compliant and unmodified by any candidate representation at the protocol boundary.
+
+No injective lossless map can make every n-bit input strictly shorter: there are 2^n inputs and only 2^n-1 binary strings of lengths 0 through n-1. Thus any compression claim must state an input distribution or restricted structural domain, representation metadata, reconstruction and worst-case expansion. Secure ciphertext generally offers no predictable compression advantage; it is not the appropriate object for an assumed universal reduction. Compression of authorized structured data or redundant operational information may be investigated, but not at the expense of authenticated semantics, required freshness, security strength or privacy. RFC 9325 [59] documents compression-related security risks. Variable output length, resource use, metadata and shared state can themselves reveal information; a defensive threat model and bounded parsing/reconstruction are necessary. Compression is not anonymization.
+
+Cryptographic assurance consists of distinct gates: specify the protected assets, security properties and adversary assumptions; identify applicable standard and protocol security profile; establish correctness and preservation of the required authenticated information; assess composition, implementation and side-channel limitations; obtain independent review for any new security claim. A mathematical structure or successful test alone does not demonstrate quantum resistance. Novel cryptographic claims remain conditional until their precise security definition, assumptions, proofs and independent assessment exist. No proprietary algorithm or claim of defeating existing cryptography is included here.
+
+#### 3.8.4 Physical energy and resource measurement literature
+
+Jacob et al. [26] were rechecked using original PDF section 8 and its rendered page. The reported link-sleep saving of 0.4–1.9% is estimated from traces and power models, not measured network savings. The authors also estimate the forwarding cost of aggregate traffic as a very small part of total router power in the studied network. This cautions against multiplying bytes saved by a global average energy intensity. Network capacity or hardware-state changes require their own physical evidence.
+
+The GREEN framework draft of November 2026 [32], section 3.1.4, explicitly separates unknown, estimated and measured values and requires accuracy information in its proposed framework. Its December YANG companion [33] describes measurement provenance and cross-domain correlation. They are Internet-Drafts rather than final standards. SPEC CPU 2026 run rules [60] give an established contemporary reference for disciplined system-level electrical measurement; their benchmark workloads are not a telecom validation. A 2025 HEPscore energy study [61] compares external metering and RAPL on defined workloads, supporting the use of calibrated component counters as supplementary evidence rather than universal substitutes for system input. The Telekom FSEE paper remains the operator-specific reference for power telemetry and workload attribution.
+
+A 2026 lossless compression study [62] measures compression on a Raspberry Pi with an external INA228 sensor, controlled processor frequency, warm-up and repeated runs. It reports different size/processing/energy trade-offs across established codecs. Its isolated processing and wireless experiment is not a carrier-network energy study. The value here is measurement methodology and a negative possibility: the strongest byte reduction need not have the best energy outcome.
+
+The appropriate measurement chain uses calibrated electrical input measurements at the declared device/system boundary, and component counters or attributed workload estimates for diagnosis. Power in watts, energy in joules, CPU time, memory, I/O, network traffic and latency are recorded as separate quantities. Component counters cannot be added to wall energy if already included in it. The comparison must include both sender and receiver where they are part of the study, relevant storage, network equipment if measurable, and monitoring/orchestration overhead. If the wider operator boundary cannot be measured or calibrated, report a local measured result plus separately identified modeled or unknown domains. Do not label their sum as observed carrier-wide electricity savings.
+
 ## 4. Integrated eight-perspective research model
 
 The current literature is organized around coupled carrier-network behavior. For each viewpoint below, the question concerns the same service and resource chain, not an isolated experiment or feature.
@@ -307,6 +351,35 @@ Define service and trust constraints before benefit measurement. Keep delivered 
 
 The project-lead review can proceed using non-compensatory conditions: (i) direct relevance to existing competition requirements; (ii) exact remaining scientific question beyond established literature or a demonstrable transfer/evaluation need; (iii) observable physical and service outcome; (iv) credible comparator and available evidence; (v) security, rights and integration constraints respected; (vi) a feasible bounded study. A high score in one dimension cannot compensate for missing evidence or a prohibited disclosure. No arbitrary weighting, probability of winning or numerical rank is assigned. G01–G06 have not passed all gates. The most direct next *scientific investigation* is to examine the connection between physical state, service outcome and attributable energy (G01–G03), with G04–G06 as constraints and possible contributions; this is a proposed review order, not a decision on the final research question. RustedDuck's contribution remains conditional, n8n is a later presentation interface, and internal tooling is excluded.
 
+### 5.5 Joint security and physical-energy research protocol
+
+The targeted evidence update refines G01–G05 without introducing additional projects. The general claims that PQC costs substantial energy, that compression automatically saves physical energy and that compressed cryptographic material is a new idea are not substantiated. The remaining research question is conditional: can an existing mathematically justified information-reduction capability reduce the measured total resource cost of a defined operator task under unchanged applicable privacy, security and service requirements, relative to a competent contemporary baseline? This is a proposed formulation for review; it is not an approved architecture or proven novelty.
+
+#### Mathematical and physical separation
+
+For equal useful service, let E_ref and E_candidate be electrical input energy over matched, complete observation horizons. Define delta E = E_ref - E_candidate. With disjoint measurements the total difference is the sum of domain differences; positive component savings may be canceled by encoding, reconstruction, additional storage, security or other resource costs. If only a marginal network-energy model is available, a conditional estimate may be stated using the modeled difference for the affected traffic and hardware state. No constant energy-per-byte assumption is licensed by this expression. The mathematical guarantee of fewer bytes or fewer operations is independent of the empirical sign of delta E.
+
+A transparent conditional break-even example: if a reduction avoids B bytes and a calibrated model in a fixed operating region supports marginal energy e joules/byte, then modeled avoided energy is eB. If all extra processing and other incremental costs total C joules, the reduction is favorable under those assumptions only if eB > C. If e is negligible or unknown, the byte saving alone does not establish benefit. No illustrative values are attributed to Telekom. This local linear approximation fails across equipment transitions or nonlinear workload changes; use directly measured complete outcomes where possible.
+
+For conservative absolute measurement bounds u_ref and u_candidate, a strictly positive energy reduction is established against these bounds only if measured delta E > u_ref + u_candidate. Random uncertainty and calibration bias should also be analyzed; the expression does not resolve missing domains or unmatched workloads. No current data establish the required effect or precision.
+
+#### Comparative design
+
+| Configuration | Scientific purpose |
+|---|---|
+| A: classical reference plus existing competent representation | Diagnostic migration context only; not security-equivalent adoption reference |
+| B: classical reference plus candidate representation | Diagnostic interaction comparison only, subject to safety and relevance |
+| C: approved PQC/hybrid reference plus existing competent representation | Primary security-equivalent comparator |
+| D: identical approved PQC/hybrid profile plus candidate representation | Candidate evaluation |
+
+Use the same approved authentication, confidentiality policy, useful task semantics, observation horizon, connection reuse and available information for C and D. If privacy policy or service changes, the comparison must be redesigned. The primary measured reduction is E_C-E_D. An optional factorial interaction in energy units is (E_D-E_C)-(E_B-E_A); it measures the difference in the representation's energy effect between profiles, not an unconditional causal result without a valid experimental design. Classical cells may be omitted if they are unnecessary. No weakening of security is an admissible saving.
+
+Predeclare dataset classes and representative load regimes, including low compressibility, cold and warm state, appropriate persistent connections and bursty requests. Compare established lossless codecs or existing task-appropriate reductions, not only raw data. Track all metadata, reference state, reconstruction, memory, I/O, retransmissions and failures. Require exact round-trip or task-equivalence evidence as appropriate; privacy and security conditions must pass independently. Use paired, randomized run order with comparable thermal state, power settings, hardware, software versions and service outcome; independent runs rather than samples within one run are experimental replicates. Include idle and active windows, full transition/recovery costs, external instrumentation calibration, sampling rate sufficient for the observed dynamics and stated uncertainty. Sample size and practical-effect threshold must be justified from actual pilot variability and the approved task, not arbitrarily specified now.
+
+Record primary electrical energy per completed equivalent task and total electrical energy over the declared window; report throughput, latency tails, resource usage and security outcome separately. Exclude no failed runs to create an artificial efficiency result. If the measured effect is negative or within uncertainty, report that finding. No speed-superiority claim against another database is required. A local experiment with external metering can be useful on existing hardware, but cannot independently establish operator-wide results.
+
+The later n8n demonstration may represent evidence, measurement provenance, policy status, comparable workload and the physical outcome; it must not substitute for measurement or cryptographic review. Include its execution costs if it forms part of the evaluated boundary; otherwise label it as a separate presentation layer. The private products and research implementations are not exposed by this public scientific manuscript. No new code, hardware purchase, deployment or testing is authorized by this protocol.
+
 ## 6. Research procedure towards an optimal operator-compatible solution
 
 This is a research synthesis and evaluation plan, not an engineering schedule.
@@ -422,8 +495,44 @@ No code, database optimization, network intervention, new architecture, new agen
 
 [45] Robinson, K. A., Saldanha, I. J., and McKoy, N. A. (2011). Development of a framework to identify research gaps from systematic reviews. https://pubmed.ncbi.nlm.nih.gov/21937195/ — established gap-characterization method, adapted for engineering, not a contemporary telecom technology.
 
+[46] NIST IR 8547, Transition to Post-Quantum Cryptography Standards, final, 27 October 2026. https://csrc.nist.gov/pubs/ir/8547/final — official publication metadata and transition guidance; no Q-day date inferred.
+
+[47] NIST SP 800-227, Recommendations for Key-Encapsulation Mechanisms, final, 18 September 2025. https://csrc.nist.gov/pubs/sp/800/227/final — official summary.
+
+[48] GSMA PQ.06, Implementation and Prototype Verification: PQC Hybrid Key Exchange for Base Station/Security Gateway, 2026. https://www.gsma.com/newsroom/gsma_resources/ig-06-implementation-and-prototype-verification-pqc-hybrid-key-exchange-for-base-station-security-gateway-version-1-0/ — official description, no full prototype measurements adopted.
+
+[49] IETF RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, August 2026. https://www.rfc-editor.org/rfc/rfc10024.html — sections 2 and 4 inspected; byte calculation from normative share lengths.
+
+[50] Fiorini, F., Garroppo, R. G., Pagano, M., and Pantani, L. (2026). System-level evaluation of Post-Quantum Cryptography in 5G core Service-Based Architectures. Computer Networks. https://doi.org/10.1016/j.comnet.2026.112986 — publisher preview, not full-text audit; more specific bibliographic identification of prior reference [24] is not assumed to be the same paper.
+
+[51] A Systems-Level Performance Study of Post-Quantum TLS with ML-KEM and ML-DSA in Modern OpenSSL (2026). Information 17(11), 1098. https://www.mdpi.com/2078-2489/17/11/1098 — abstract and conclusion passages.
+
+[52] Gillot, O., Buchanan, W. J., and Tehrani, M. G. (2026). Energy Consumption of Post-Quantum Cryptography on Constrained and General-Purpose Architectures. Cryptography 10(4), 55. https://doi.org/10.3390/cryptography10040055 — open abstract and conclusion.
+
+[53] Hoque, S., and Aydeger, A. (4 July 2026). Energy-Aware System-Level Evaluation of Post-Quantum TLS on Embedded User Equipment over a Disaggregated 5G Network. https://arxiv.org/abs/2607.03988 — preprint abstract only; HTML and PDF inaccessible.
+
+[54] Post-Quantum Migration Overhead Across TLS 1.3, IPsec/IKEv2, WireGuard and Ledger Signatures: A Measured and Modelled Study with a Layered Agility Reference Model (2026). Computers 15(12), 892. https://www.mdpi.com/2073-431x/15/12/892 — indexed/open excerpts, no network energy values adopted.
+
+[55] RFC 8879, TLS Certificate Compression, December 2020. https://www.rfc-editor.org/rfc/rfc8879.html — existing protocol reference, not a current research novelty.
+
+[56] IETF draft-ietf-uta-pqc-app-03, Post-Quantum Cryptography Recommendations for TLS-based Applications, July 2026. https://datatracker.ietf.org/doc/html/draft-ietf-uta-pqc-app-03 — work in progress, size and certificate mechanisms.
+
+[57] IETF draft-ietf-plants-merkle-tree-certs-09, Merkle Tree Certificates, December 2026. https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09 — work in progress, abstract/description.
+
+[58] PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC, 7 December 2026. https://arxiv.org/abs/2612.10400 — preprint abstract, no experimental effects transferred.
+
+[59] RFC 9325, Recommendations for Secure Use of TLS and DTLS, 2022. https://www.rfc-editor.org/rfc/rfc9325.html — compression security guidance; established background.
+
+[60] SPEC CPU 2026 Run and Reporting Rules. https://open.spec.org/cpu2026/docs/runrules.html — official benchmark measurement guidance; not a telecom metric.
+
+[61] Enrichment of the HEPscore Benchmark by Energy Consumption Assessment (2025). Technologies 13(8), 362. https://www.mdpi.com/2227-7080/13/8/362 — indexed description of external/RAPL comparison.
+
+[62] Lossless Compression for the Model Context Protocol: Energy Consumption, Latency, and Bandwidth Trade-Offs (2026). Sensors 26(14), 4582. https://www.mdpi.com/1424-8220/26/14/4582 — open experimental setup; no MCP integration proposed or WLAN findings transferred to the carrier network.
+
 Earlier literature and fundamental background: revision 0.3, commit bb2b257161cd79ba4e1e753577f4488b697900cf. Related project documents: REQUIREMENTS.md, OPERATOR-STRATEGY.md, HISTORICAL-CONTRIBUTIONS.md and COMPETITION-CONCEPT.md V7. None of those artifacts is a final research result.
 
 Revision 0.5: eight new reference entries, all contemporary carrier-network studies, public project deliverables or standards work. Selected primary-document pages and their evidence boundaries were checked; earlier bibliography not independently revalidated in this pass. MITO and several journal articles remain abstract-level evidence. The scientific synthesis extends existing scope; no research question, architecture, algorithm, benchmark, implementation or operator claim is newly approved. No data downloaded, experiments performed, or code modified.
 
 Revision 0.6: prospective review protocol, selected actual search log, six candidate gap records, six purposively appraised evidence families, counterevidence and conditional causal evaluation. Twelve new reference entries, including methodological sources. This is not a completed systematic review: no exhaustive database exports, independent dual screening, inclusion counts, raw-data analysis, or full-text audit of all studies. Earlier manuscript content retained; selected primary pages of ETSI F5G, SEASON D5.3 and Jacob et al. rechecked, other previous references not universally revalidated. No change to competition requirements, approved scope or implementation. No new code, benchmark, experiment or submission.
+
+Revision 0.7: targeted literature update for cryptographic and physical resource evidence, with seventeen additional reference entries (including standards and background guidance). Public sources only; no proprietary research or product security claims. RFC 10024 share lengths and ETH router paper rendered page rechecked; several recent studies remain abstract-level. Added conditional comparative and measurement protocol, not a completed experiment or established gap. No code, benchmark execution, procurement, architecture selection or submission.
