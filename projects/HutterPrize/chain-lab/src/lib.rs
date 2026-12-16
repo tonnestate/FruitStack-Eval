@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+pub mod fingerprint;
 use compcol::Status;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
@@ -281,4 +282,60 @@ mod tests {
         let a=encode_chain(data,&["zoo-cmix-tiny"],1<<20).unwrap();
         assert_eq!(decode_chain(&a.archive,1<<20).unwrap(),data);
     }
+}
+
+// Fingerprint-driven two-stage probe. The user supplies candidate set and budget.
+#[derive(Debug)]
+pub struct PairTrial {
+    pub name:String,
+    pub heuristic_score:f64,
+    pub stage_bytes:usize,
+    pub framed_pair_bytes:usize,
+    pub framed_single_bytes:usize,
+    pub gain_against_best_single:i128,
+    pub residual:fingerprint::Fingerprint,
+}
+#[derive(Debug)]
+pub struct PairProbe {
+    pub input:fingerprint::Fingerprint,
+    pub after_first:fingerprint::Fingerprint,
+    pub first_bytes:usize,
+    pub first_framed_bytes:usize,
+    pub ranking:Vec<fingerprint::Priority>,
+    pub trials:Vec<PairTrial>,
+    pub errors:Vec<(String,String)>,
+}
+pub fn probe_pairs(input:&[u8],first:&str,candidates:&[&str],budget:usize,cap:usize)->Result<PairProbe> {
+    if input.len()>cap {return Err("input exceeds configured limit".into());}
+    if !known(first)||candidates.iter().any(|name|!known(name)){return Err("unknown codec".into());}
+    let start=Instant::now();
+    let once=encode_stage(first,input,cap)?;
+    let first_stage=Stage{name:first.into(),input_len:input.len(),output_len:once.len(),elapsed:start.elapsed()};
+    // Check adapter inverse, not the overarching research objective.
+    if decode_stage(first,&once,input.len())?.as_slice()!=input{return Err("first codec inverse mismatch".into());}
+    let residual=fingerprint::analyze(&once);
+    let ranking=fingerprint::rank(&residual,candidates);
+    let first_framed_bytes=frame(&once,std::slice::from_ref(&first_stage)).len();
+    let mut report=PairProbe{input:fingerprint::analyze(input),after_first:residual,first_bytes:once.len(),first_framed_bytes,
+        ranking,trials:Vec::new(),errors:Vec::new()};
+    for candidate in report.ranking.iter().take(budget) {
+        let name=candidate.name.as_str();
+        let trial=(|| -> Result<PairTrial>{
+            let start=Instant::now();
+            let next=encode_stage(name,&once,cap)?;
+            let second_stage=Stage{name:name.into(),input_len:once.len(),output_len:next.len(),elapsed:start.elapsed()};
+            if decode_stage(name,&next,once.len())?!=once{return Err("second codec inverse mismatch".into());}
+            let framed_pair_bytes=frame(&next,&[first_stage.clone(),second_stage]).len();
+            let single=if name==first {first_framed_bytes} else {
+                let single=encode_chain(input,&[name],cap)?;
+                if decode_chain(&single.archive,cap)?.as_slice()!=input{return Err("single codec inverse mismatch".into());}
+                single.archive.len()
+            };
+            Ok(PairTrial{name:name.into(),heuristic_score:candidate.score,stage_bytes:next.len(),framed_pair_bytes,
+                framed_single_bytes:single,gain_against_best_single:first_framed_bytes.min(single) as i128-framed_pair_bytes as i128,
+                residual:fingerprint::analyze(&next)})
+        })();
+        match trial{Ok(t)=>report.trials.push(t),Err(e)=>report.errors.push((name.into(),e))}
+    }
+    Ok(report)
 }

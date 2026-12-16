@@ -8,6 +8,18 @@ fn run() -> Result<(),String> {
     let read = |s:&str| fs::read(s).map_err(|e|e.to_string());
     let write = |s:&str,data:&[u8]| fs::write(s,data).map_err(|e|e.to_string());
     match get(0)? {
+        "fingerprint" => {
+            let data=read(get(1)?)?;
+            let f=hutter_chain_lab::fingerprint::analyze(&data);
+            println!("{f:#?}");
+            for p in hutter_chain_lab::fingerprint::rank(&f,&algorithms()){println!("{}\t{:.6}\t{}",p.name,p.score,p.basis);}
+        }
+        "probe-pairs" => {
+            let data=read(get(1)?)?;
+            let candidates:Vec<&str>=get(3)?.split(',').collect();
+            let r=hutter_chain_lab::probe_pairs(&data,get(2)?,&candidates,number(get(4)?)?,number(get(5)?)?)?;
+            println!("{r:#?}");
+        }
         "list" => { for name in algorithms(){println!("{name}");} }
         "encode" => {
             let input=read(get(1)?)?; let names:Vec<&str>=get(3)?.split(',').filter(|s|!s.is_empty()).collect();
@@ -24,7 +36,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }
