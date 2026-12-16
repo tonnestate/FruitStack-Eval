@@ -32,6 +32,19 @@ fn run() -> Result<(),String> {
                 println!("{}\t{}\t{}\t{}\t{}",name,a.stages[0].output_len,a.archive.len(),a.stages[0].elapsed.as_millis(),elapsed.as_millis());
             }
         }
+        "grammar-ablation" => {
+            let data=read(get(1)?)?;let cap=number(get(3)?)?;
+            let grammar=encode_chain(&data,&["recursive-grammar"],cap)?;
+            if decode_chain(&grammar.archive,cap)?!=data{return Err("grammar inverse mismatch".into());}
+            println!("codec\tsingle_archive_bytes\tgrammar_chain_archive_bytes\tgain_bytes\tsingle_ms\tchain_ms");
+            for name in get(2)?.split(','){
+                let a=encode_chain(&data,&[name],cap)?;
+                let b=encode_chain(&data,&["recursive-grammar",name],cap)?;
+                if decode_chain(&a.archive,cap)?!=data||decode_chain(&b.archive,cap)?!=data{return Err(format!("{name}: inverse mismatch"));}
+                println!("{}\t{}\t{}\t{}\t{}\t{}",name,a.archive.len(),b.archive.len(),a.archive.len() as i128-b.archive.len() as i128,a.stages.iter().map(|s|s.elapsed.as_millis()).sum::<u128>(),b.stages.iter().map(|s|s.elapsed.as_millis()).sum::<u128>());
+            }
+            eprintln!("grammar alone: {} B",grammar.archive.len());
+        }
         "list" => { for name in algorithms(){println!("{name}");} }
         "encode" => {
             let input=read(get(1)?)?; let names:Vec<&str>=get(3)?.split(',').filter(|s|!s.is_empty()).collect();
@@ -48,7 +61,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }
