@@ -1,8 +1,8 @@
 //! Independent, deliberately conservative witness checker for a single
 //! simultaneous ingress batch after a proposed READY -> DRAINING action.
 //! Not an optimizer, live authorization gate, or general timed SLA proof.
-use super::{Simulator, State};
-use std::collections::{BTreeMap, BTreeSet};
+use super::{Request, Simulator, State};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Fault { Normal, Site(u32), Link(u32,u32) }
@@ -46,12 +46,22 @@ pub struct VerifiedDrain {
     generation: std::sync::Arc<()>,
     target: u32,
     policy_version: u64,
+    demand: Vec<Demand>,
+    normal: Vec<Allocation>,
 }
+/// Actual input, supplied by the replay harness. Its deadline is absolute.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BatchRequest { pub region: u32, pub request: Request }
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CommitError {
     StaleObservation,
     PolicyChanged,
     Transition(super::Error),
+    BatchMismatch,
+    DuplicateRequest,
+    // Unexpected internal failure after the drain: state may have changed.
+    AdmissionInvariant,
 }
 
 impl Simulator {
@@ -61,7 +71,11 @@ impl Simulator {
         witnesses:&[Witness]) -> Result<VerifiedDrain,Verdict> {
         let verdict=self.verify_drain_batch(target,demand,witnesses);
         if verdict!=Verdict::VerifiedBatch {return Err(verdict)}
-        Ok(VerifiedDrain {generation:self.generation.clone(),target,policy_version})
+        // The verifier requires exactly one normal witness.
+        let normal=witnesses.iter().find(|w|w.fault==Fault::Normal)
+            .ok_or(Verdict::MissingOrDuplicateFault)?;
+        Ok(VerifiedDrain {generation:self.generation.clone(),target,policy_version,
+            demand:demand.to_vec(),normal:normal.allocations.clone()})
     }
 
     /// Check freshness and perform the simulated transition under one
@@ -70,13 +84,74 @@ impl Simulator {
     /// The certificate covers only the batch and assumptions of the checker.
     pub fn commit_drain(&mut self, verified:VerifiedDrain,
         current_policy_version:u64) -> Result<(),CommitError> {
+        self.check_drain_freshness(&verified,current_policy_version)?;
+        self.apply(verified.target,super::Action::Drain).map_err(CommitError::Transition)
+    }
+
+    fn check_drain_freshness(&self, verified:&VerifiedDrain,
+        current_policy_version:u64) -> Result<(),CommitError> {
         if current_policy_version!=verified.policy_version {
             return Err(CommitError::PolicyChanged);
         }
         if !std::sync::Arc::ptr_eq(&self.generation,&verified.generation) {
             return Err(CommitError::StaleObservation);
         }
-        self.apply(verified.target,super::Action::Drain).map_err(CommitError::Transition)
+        Ok(())
+    }
+
+    /// Execute precisely the normal-operation allocation previously verified.
+    /// Preflight the complete actual request batch before changing state.
+    /// No new optimizer: requests are consumed in caller order per region,
+    /// using the supplied allocation order. No later arrivals or faults
+    /// are certified. External authorization is outside this test adapter.
+    pub fn commit_drain_batch(&mut self, verified:VerifiedDrain,
+        current_policy_version:u64, requests:&[BatchRequest]) -> Result<(),CommitError> {
+        self.check_drain_freshness(&verified,current_policy_version)?;
+        let required:BTreeMap<_,_>=verified.demand.iter().map(|d|
+            (d.region,(u128::from(d.requests),d.max_ticks))).collect();
+        let mut ids=BTreeSet::new();
+        let mut batches=BTreeMap::<u32,VecDeque<Request>>::new();
+        for r in requests {
+            let Some(&(_,max_ticks))=required.get(&r.region) else {
+                return Err(CommitError::BatchMismatch);
+            };
+            // Use the exact deadline covered by the prepared demand contract.
+            if self.now.checked_add(max_ticks)!=Some(r.request.deadline) {
+                return Err(CommitError::BatchMismatch);
+            }
+            if self.seen.contains(&r.request.id) || !ids.insert(r.request.id) {
+                return Err(CommitError::DuplicateRequest);
+            }
+            batches.entry(r.region).or_default().push_back(r.request);
+        }
+        if required.iter().any(|(region,(n,_))|
+            batches.get(region).map_or(0,|q|q.len() as u128)!=*n) {
+            return Err(CommitError::BatchMismatch);
+        }
+        let mut dispatch=Vec::with_capacity(requests.len());
+        for a in &verified.normal {
+            let q=batches.get_mut(&a.region).ok_or(CommitError::BatchMismatch)?;
+            for _ in 0..a.requests {
+                let job=q.pop_front().ok_or(CommitError::BatchMismatch)?;
+                dispatch.push((a.region,a.resource,job));
+            }
+        }
+        if batches.values().any(|q|!q.is_empty()) {
+            return Err(CommitError::BatchMismatch);
+        }
+
+        // All ordinary validation failures above leave simulator state intact.
+        // Given unchanged state, the verified capacity/eligibility and exact
+        // request preflight imply success of each existing ingress operation.
+        // An internal contradiction is reported, not silently counted as a
+        // successful dispatch; no rollback is promised for such a failure.
+        self.commit_drain(verified,current_policy_version)?;
+        for (region,resource,job) in dispatch {
+            if self.submit_regional(region,resource,job)!=Ok(true) {
+                return Err(CommitError::AdmissionInvariant);
+            }
+        }
+        Ok(())
     }
 
     /// All configured sites and ingress links are protected individually;
@@ -172,7 +247,7 @@ impl Simulator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Action, Params, Request};
+    use crate::Params;
     fn fixture()->(Simulator,Vec<Demand>,Vec<Witness>) {
         let mut s=Simulator::default();
         let p=Params{capacity_per_tick:2,boot_ticks:2,drain_ticks:1,
@@ -192,14 +267,15 @@ mod tests {
         }
         (s,demand,witnesses)
     }
+    fn requests()->[BatchRequest;2] {
+        [BatchRequest{region:10,request:Request{id:1,deadline:4}},
+         BatchRequest{region:10,request:Request{id:2,deadline:4}}]
+    }
     #[test]
     fn valid_witnesses_match_simulated_normal_batch() {
         let (mut s,d,w)=fixture();
         let verified=s.prepare_drain(1,1,&d,&w).unwrap();
-        s.commit_drain(verified,1).unwrap();
-        for id in 1..=2 {
-            assert!(s.submit_regional(10,2,Request{id,deadline:4}).unwrap());
-        }
+        s.commit_drain_batch(verified,1,&requests()).unwrap();
         for _ in 0..3{s.tick().unwrap();}
         assert_eq!(s.totals().served,2);
         assert_eq!(s.latency().max_ticks,3);
@@ -284,6 +360,59 @@ mod tests {
         assert_eq!(s.observe(1).unwrap().state,State::Ready);
         s.fail_site(3);
         assert!(s.prepare_drain(1,7,&d,&w).is_err());
+    }
+    #[test]
+    fn actual_dispatch_follows_bound_normal_witness() {
+        let (mut s,d,mut w)=fixture();
+        w[0].allocations[0].resource=3;
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        s.commit_drain_batch(token,7,&requests()).unwrap();
+        assert_eq!(s.links.get(&(10,2)).unwrap().pending.len(),0);
+        assert_eq!(s.links.get(&(10,3)).unwrap().pending.len(),2);
+        for _ in 0..3{s.tick().unwrap();}
+        assert_eq!(s.totals().served,2);
+        assert_eq!(s.latency().total_ticks,6);
+        assert!(s.conserved());
+    }
+    #[test]
+    fn mismatched_batch_cannot_change_resources_or_admit_work() {
+        let (mut s,d,w)=fixture();
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        assert_eq!(s.commit_drain_batch(token,7,&requests()[..1]),
+            Err(CommitError::BatchMismatch));
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        let mut input=requests(); input[0].request.deadline=3;
+        assert_eq!(s.commit_drain_batch(token,7,&input),Err(CommitError::BatchMismatch));
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        input=requests(); input[0].region=11;
+        assert_eq!(s.commit_drain_batch(token,7,&input),Err(CommitError::BatchMismatch));
+        assert_eq!(s.observe(1).unwrap().state,State::Ready);
+        assert_eq!(s.totals().submitted,0);
+        assert_eq!(s.in_transit(),0);
+    }
+    #[test]
+    fn duplicate_actual_request_rejected_before_any_transition() {
+        let (mut s,d,w)=fixture();
+        let mut input=requests(); input[1].request.id=input[0].request.id;
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        assert_eq!(s.commit_drain_batch(token,7,&input),Err(CommitError::DuplicateRequest));
+        // Register an already-expired request; it must not be replayed as new.
+        assert!(!s.submit(2,Request{id:1,deadline:1}).unwrap());
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        assert_eq!(s.commit_drain_batch(token,7,&requests()),Err(CommitError::DuplicateRequest));
+        assert_eq!(s.observe(1).unwrap().state,State::Ready);
+        assert_eq!(s.totals().submitted,1);
+        assert_eq!(s.in_transit(),0);
+        assert!(s.conserved());
+    }
+    #[test]
+    fn stale_batch_does_not_dispatch() {
+        let (mut s,d,w)=fixture();
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        s.fail_site(3);
+        assert_eq!(s.commit_drain_batch(token,7,&requests()),Err(CommitError::StaleObservation));
+        assert_eq!(s.observe(1).unwrap().state,State::Ready);
+        assert_eq!(s.totals().submitted,0);
     }
     #[test]
     fn shared_link_budget_applies_across_resources() {
