@@ -34,3 +34,6 @@ See [RECURSIVE_GRAMMAR.md](../RECURSIVE_GRAMMAR.md). Run `cargo run --release --
 
 ## Context quotient experiment
 See [CMIX_CONTEXT_QUOTIENT.md](../CMIX_CONTEXT_QUOTIENT.md). The new context variants use exact XOR-normalized suffix keys, bounded context tables and per-class gates. The CMIX ablation now compares three predictors under the same profile.
+
+## Half-byte and bitmap representation
+See [SYMBOL_BITMAP.md](../SYMBOL_BITMAP.md). New stages: nibble-escape, nibble-bitmap, rank-bitplanes. The bitmap-ablation command compares these representations with existing codecs. Not yet compiled or benchmarked.

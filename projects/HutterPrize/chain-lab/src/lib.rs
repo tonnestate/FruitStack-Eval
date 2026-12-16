@@ -2,6 +2,7 @@
 pub mod fingerprint;
 pub mod cmix_residual;
 pub mod recursive_grammar;
+pub mod symbol_bitmap;
 use compcol::Status;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
@@ -9,7 +10,7 @@ use std::time::{Duration, Instant};
 pub type Result<T> = std::result::Result<T, String>;
 const MAGIC: &[u8; 4] = b"HCL1";
 const MAX_STAGES: usize = 64;
-const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium", "recursive-grammar", "zoo-cmix-context-tiny", "zoo-cmix-context-medium"];
+const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium", "recursive-grammar", "zoo-cmix-context-tiny", "zoo-cmix-context-medium", "nibble-escape", "nibble-bitmap", "rank-bitplanes"];
 const PPMD_MEM: u32 = 1 << 20;
 const PPMD_ORDER: u32 = 6;
 
@@ -113,6 +114,9 @@ pub fn encode_stage(name: &str, data: &[u8], cap: usize) -> Result<Vec<u8>> {
         }
         "zoo-cmix-context-tiny" | "zoo-cmix-context-medium" => return cmix_residual::encode_context(data,cmix_config(name),cap),
         "recursive-grammar" => return recursive_grammar::encode(data,cap),
+        "nibble-escape" => return symbol_bitmap::encode(data,0,cap),
+        "nibble-bitmap" => return symbol_bitmap::encode(data,1,cap),
+        "rank-bitplanes" => return symbol_bitmap::encode(data,2,cap),
         _ => return cc_encode(name, data, cap),
     }
     if out.len() > cap { return Err("stage output limit exceeded".into()); }
@@ -157,6 +161,9 @@ pub fn decode_stage(name: &str, data: &[u8], expected: usize) -> Result<Vec<u8>>
         }
         "zoo-cmix-context-tiny" | "zoo-cmix-context-medium" => out=cmix_residual::decode_context(data,expected,cmix_config(name))?,
         "recursive-grammar" => out=recursive_grammar::decode(data,expected)?,
+        "nibble-escape" => out=symbol_bitmap::decode(data,expected,0)?,
+        "nibble-bitmap" => out=symbol_bitmap::decode(data,expected,1)?,
+        "rank-bitplanes" => out=symbol_bitmap::decode(data,expected,2)?,
         _ => { out = cc_decode(name, data, expected)?; }
     }
     if out.len() != expected { return Err(format!("{name}: decoded {} bytes, expected {expected}",out.len())); }

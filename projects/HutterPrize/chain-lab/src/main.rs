@@ -46,6 +46,25 @@ fn run() -> Result<(),String> {
             }
             eprintln!("grammar alone: {} B",grammar.archive.len());
         }
+        "bitmap-ablation" => {
+            let data=read(get(1)?)?;let cap=number(get(3)?)?;
+            eprintln!("{:#?}",hutter_chain_lab::symbol_bitmap::stats(&data));
+            println!("codec\ttransform\tarchive_bytes\tgain_bytes");
+            for name in get(2)?.split(','){
+                let base=encode_chain(&data,&[name],cap)?;
+                if decode_chain(&base.archive,cap)?!=data{return Err(format!("{name}: inverse mismatch"));}
+                println!("{}\tnone\t{}\t0",name,base.archive.len());
+                for transform in ["nibble-escape","nibble-bitmap","rank-bitplanes"]{
+                    match encode_chain(&data,&[transform,name],cap).and_then(|a|{
+                        if decode_chain(&a.archive,cap)?!=data{return Err("inverse mismatch".into());}
+                        Ok(a.archive.len())
+                    }) {
+                        Ok(size)=>println!("{}\t{}\t{}\t{}",name,transform,size,base.archive.len() as i128-size as i128),
+                        Err(e)=>eprintln!("{transform},{name}: {e}")
+                    }
+                }
+            }
+        }
         "list" => { for name in algorithms(){println!("{name}");} }
         "encode" => {
             let input=read(get(1)?)?; let names:Vec<&str>=get(3)?.split(',').filter(|s|!s.is_empty()).collect();
@@ -62,7 +81,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }
