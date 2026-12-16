@@ -5,13 +5,15 @@ Extends [V9: Certified Decision-Preserving Compression](CONCEPT-V9.md) and [V10:
 
 ## 1. Product and research positioning
 
-RustedDuck is the proposed central technology of the competition demonstrator: a research-driven native Rust database and mathematical execution engine. FruitStack provides task coordination, intent handling, independent admission and controlled execution. The database is not merely where an external optimizer stores its input or output.
+RustedDuck is the proposed central technology of the competition demonstrator: a research-driven native Rust database and mathematical execution engine. The operator retains task coordination, intent handling, independent admission and controlled execution. No internal development platform participates in the competition runtime. The database is not merely where an external optimizer stores its input or output.
 
 The intended research contribution is to reduce the amount of information that needs to be transmitted, stored, expanded and processed to obtain a valid decision. A database-centered design makes it possible to investigate the same mathematical representation across persistence, analytical processing, incremental changes and decision preparation, rather than repeatedly translating it between unrelated engines.
 
 Competition working title: **RustedDuck — Certified Compressed Decision Execution for Energy-Aware AI and Networks**.
 
 This is a product and research hypothesis, not a claim that the current database already implements the complete target or outperforms existing systems. The name is already used in this project; disclosure of any additional proprietary capability, code or novel mathematical result requires owner approval.
+
+**Controlling correction (TC-004, 16 December 2026):** The standalone competition contribution is RustedDuck. Its existing Knowledge Graph and mathematical reasoning capabilities remain inside the database. Proprietary internal agent allocation, verification, authority and orchestration services are excluded in full, including embedded, indirect and transitive runtime dependencies. Operator-controlled interfaces retain model invocation, independent admission, authorization, actuation and confirmation. Any independently scoped external adapter requires explicit approval. Do not duplicate excluded services to bypass the boundary. No private source, internal architecture or unpublished methods may be disclosed. See [network study, section 7.7](TELEKOM-NETWORK-STUDY.md#77-economic-and-intelligent-network-optimization--consolidated-tc-004-research-direction). This correction supersedes earlier functional assignments without changing the historical reference evidence.
 
 ## 2. Architectural ownership
 
@@ -22,10 +24,10 @@ This is a product and research hypothesis, not a claim that the current database
 | Mathematical reduction and compressed-domain computation | RustedDuck | Admit only operations whose semantics and applicability are verified |
 | Incremental state processing and reuse | RustedDuck | Version-aware invalidation; no duplicate mathematical cache |
 | Candidate computation and optimization | RustedDuck-centered execution | Integrate existing compatible solver capabilities; an optimization contract not yet supported is a documented gap, not an assumed SQL feature |
-| Intent interpretation, task scheduling and model routing | FruitStack | Submit structured requests and receive bounded results; do not rebuild database internals |
-| Independent verification and authorization | FruitStack-controlled verification boundary | Validate original constraints and snapshot version independently of the candidate computation; retain necessary evidence |
+| Intent interpretation, task scheduling and model routing | Operator-controlled interface | Submit structured requests and receive bounded results; do not rebuild database internals |
+| Independent verification and authorization | Operator-controlled verification and authority boundary | Validate original constraints and snapshot version independently of the candidate computation; retain necessary evidence |
 | Simulated action execution | Controlled simulator adapter | Only authorized, current decisions; no real network access |
-| AI assistance | FruitStack-managed model interface, when justified | Receive task-relevant evidence; cannot declare mathematical validity or authorize actions |
+| AI assistance | Existing operator model interface, when justified | Receive task-relevant evidence; cannot declare mathematical validity or authorize actions |
 
 One database as the mathematical source of truth does not mean every task must run as SQL, or that hardware actuation and authorization belong in a database transaction. Native Rust operators and narrow interfaces are acceptable if their integration, ownership and measurement boundary are explicit. Do not introduce another production database, mathematical engine or cache solely for the challenge.
 
