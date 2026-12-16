@@ -46,3 +46,6 @@ See [QICE.md](../QICE.md). The qice stage combines existing GF2, Walsh phase/res
 
 ## GF3 extension
 See [GF3_QICE.md](../GF3_QICE.md). `qice-gf3` adds six ternary factor candidates while preserving QICE as incumbent. `gf3-ablation INPUT CAP` compares the stage payloads. Not yet compiled or benchmarked.
+
+## Algebraic Compression Graph
+See [ALGEBRAIC_COMPRESSION_GRAPH.md](../ALGEBRAIC_COMPRESSION_GRAPH.md). `global-phrase-map` implements a global prefix DAG dictionary; `acg` performs bounded, exact-state-deduplicated path search across all registered codecs and writes the best HCL1 archive. `phrase-ablation` compares dictionary combinations. Build and benchmarks pending.

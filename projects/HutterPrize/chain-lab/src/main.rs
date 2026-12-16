@@ -126,6 +126,39 @@ fn run() -> Result<(),String> {
             }
             println!("qice-gf3\t{}\t{}",a.len(),ms);
         }
+        "acg" => {
+            use hutter_chain_lab::compression_graph::{optimize,Limits};
+            let data=read(get(1)?)?;
+            let candidates:Vec<&str>=get(3)?.split(',').collect();
+            let limits=Limits{depth:number(get(4)?)?,attempts:number(get(5)?)?,stage_bytes:number(get(6)?)?,retained_bytes:number(get(7)?)?};
+            let g=optimize(&data,&candidates,limits)?;
+            write(get(2)?,&g.best_archive)?;
+            println!("best_bytes\t{}\tchain\t{}",g.best_archive.len(),g.best_path.join(","));
+            eprintln!("nodes={} edges={} attempts={} reused={} dominated={} retained_bytes={} memory_skips={} budget_exhausted={} errors={}",g.nodes.len(),g.edges.len(),g.attempts,g.deduplicated,g.dominated,g.retained_bytes,g.memory_skips,g.budget_exhausted,g.errors.len());
+            println!("from\tto\tdepth\tcodec\tpayload_bytes\tframe_bytes\tencode_ms");
+            for e in g.edges{
+                println!("{}\t{}\t{}\t{}\t{}\t{}\t{}",e.from,e.to.map(|x|x.to_string()).unwrap_or_else(||"-".into()),e.depth,e.codec,e.bytes,e.frame_bytes,e.elapsed_ms);
+            }
+            for e in g.errors{eprintln!("edge error: {e:?}");}
+        }
+        "phrase-ablation" => {
+            let data=read(get(1)?)?;let cap=number(get(3)?)?;
+            let (a,report)=hutter_chain_lab::phrase_graph::encode_report(&data,cap)?;
+            if hutter_chain_lab::phrase_graph::decode(&a,data.len())?!=data{return Err("phrase graph inverse mismatch".into());}
+            eprintln!("{report:#?}");
+            println!("chain\tarchive_bytes");
+            for name in get(2)?.split(','){
+                for path in [vec![name],vec!["global-phrase-map",name],vec!["global-phrase-map","qice-gf3",name]]{
+                    match encode_chain(&data,&path,cap).and_then(|a|{
+                        if decode_chain(&a.archive,cap)?!=data{return Err("inverse mismatch".into());}
+                        Ok(a.archive.len())
+                    }){
+                        Ok(size)=>println!("{}\t{}",path.join(","),size),
+                        Err(e)=>eprintln!("{}: {e}",path.join(","))
+                    }
+                }
+            }
+        }
         "list" => { for name in algorithms(){println!("{name}");} }
         "encode" => {
             let input=read(get(1)?)?; let names:Vec<&str>=get(3)?.split(',').filter(|s|!s.is_empty()).collect();
@@ -142,7 +175,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: gf3-ablation INPUT CAP | qice-ablation INPUT COMMA_CODECS CAP | gf2-ablation INPUT CAP | bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: acg INPUT OUTPUT COMMA_CODECS DEPTH ATTEMPTS STAGE_CAP RETAINED_CAP | phrase-ablation INPUT COMMA_CODECS CAP | gf3-ablation INPUT CAP | qice-ablation INPUT COMMA_CODECS CAP | gf2-ablation INPUT CAP | bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }
