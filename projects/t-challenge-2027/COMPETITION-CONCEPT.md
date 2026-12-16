@@ -1,4 +1,4 @@
-# T Challenge 2027 — integrated foundation concept V3 (scope closure)
+# T Challenge 2027 — integrated solution concept V4 (owner review draft)
 
 Date: 2026-12-16. Public non-confidential working concept. Revision replaces the earlier competition concept as the authoritative scope; historical V1–V12 and the validated reference workloads remain supporting evidence. Not an application or authorization to disclose.
 
@@ -30,6 +30,12 @@ The organizer welcomes proposals addressing one or more energy-adaptation capabi
 | Quantified value | Core | Equivalent service, modeled infrastructure energy, measured decision cost and explicit TCO assumptions |
 
 The primary area is network/compute orchestration and the closely related telco cloud use case. The official page separately identifies eight areas of particular interest: 1 and 6 are our direct targets; 5 and 7 are possible later application contexts (not deliverables); 2, 3, 4 and 8 remain outside this entry. The ten capability rows above are not eight additional projects or mandatory eligibility conditions. The organizer's success criterion is adaptive operation over changing demand, not merely a one-off efficiency percentage. Adaptive core, radio access, 6G signaling, new hardware and distributed AI training are not independent deliverables. Collaboration with existing systems is part of the design, not proof of multi-vendor deployment. The other competition tracks are outside this entry; structured intent and autonomous adaptation support the selected energy track without requiring a second AI contribution.
+
+## 1.2 Historical reference and methodological position
+
+[HISTORICAL-CONTRIBUTIONS.md](HISTORICAL-CONTRIBUTIONS.md) reviews the 12 finalists of 2026, the 2025 and 2024 award recipients and relevant public interviews. The 2026 Stanford approach is especially instructive: a database-supported relevance mechanism addresses redundant communications in a bounded setting. Daisytuner and Hiverge show that foundational execution and algorithmic technologies can be applied to telecom without becoming an entire network stack. CUBIG, zTouch and ValueGrid emphasize trust, intent and resilience. These are public descriptions, not access to private applications or evidence of our superiority.
+
+The proposed method is to start from an existing core capability, formulate one explicit operator problem, define the mathematical and operational contracts, compare the complete result against the existing alternative, and show a reproducible live workflow. In this concept, RustedDuck is the core product; the initial edge-control service demonstrates it. The focus is not restricted to the toy fixture or a specific native implementation. The joint owner review may revise the use case or extend the architecture while retaining the official requirement mapping.
 
 ## 2. Concrete first deployment scenario
 
@@ -147,6 +153,14 @@ The four-site reference demonstrates one concrete property: changes in raw deman
 
 RustedDuck owns the production data representation, mathematical execution and reusable state. FruitStack owns coordination and permission, not a duplicate codec, cache, database or production optimizer. A separate verifier and small exact reference are intentional test/safety boundaries. The production min-cost/witness operation and compatibility with existing compressed execution remain to be established through the private main-and-branch semantic audit. No second implementation is authorized merely to fill a conceptual box.
 
+## 4.1 Unified mathematical data-to-decision method
+
+Three connected questions organize the existing research, rather than introducing independent technology projects. First, what data and intermediate state must be represented to answer the operator's question correctly? Second, when can equivalent or bounded representations avoid repeated work while preserving feasible decisions and objective ordering? Third, what original-domain evidence certifies the returned decision and what changes invalidate it? A database-centered design makes these questions part of the same logical computation path.
+
+Existing public research references V1–V12 and the private implementation candidates are retained. The mathematical method families include admissible representation reduction, dependency-aware reuse, exact factorization where semantics permit, admissible bounds, and native residual execution. A private audit must identify each actual operator and its call site before applying it. Counting or summation operations do not automatically provide minimization or a witness. Any newly proposed method must state domain, input, output, assumptions, preserved invariant, invalidation condition, verification method and end-to-end measurement. No private algorithm, source or unpublished proof is disclosed here.
+
+For a fixed policy and relevant dependencies, let a decision problem have feasible set F and objective c. If a changed observation preserves F and changes c by the same additive constant on F, all minimizers are preserved. The finite reference illustrates this sufficient condition. The production hypothesis is to exploit such proven relationships without losing traceability, not to assume every changed input is irrelevant. Reconstruct or reverify affected witnesses, charge the equivalence check and storage overhead, and return UNKNOWN when assumptions cannot be established. Compare against conventional incremental processing and a competent same-information controller. This separates mathematical correctness, system efficiency and commercial impact.
+
 ## 5. End-to-end energy argument
 
 Keep three quantities distinct: controlled-infrastructure energy, decision-pipeline energy, and delivered service. Over the same measured interval, the total attributable energy is infrastructure operation plus decision processing plus relevant transfer/transition energy not already included in the other terms. Define non-overlapping accounting boundaries. For a service-equivalent paired run, net improvement equals conventional total minus candidate total. Include the cost of representation, metadata, cache construction/invalidation, verifier, action interface, actual transition and recovery. Do not count switching energy twice.
@@ -182,7 +196,7 @@ Next evaluate a real closed-loop replay with a fixed service request trace and p
 
 Separate the controller-policy comparison from the database-engine comparison: hold policy/solver semantics fixed when isolating execution costs, and hold the engine and information contract fixed when evaluating decision quality. Include cache miss, relevant update, invalidation, fault, stale telemetry and failed-action controls. No manual replacement of difficult input, no benchmark against intentionally inefficient baselines, no inferred speedup.
 
-Demonstrate the operator flow visibly: load and policy; current resource status; proposed actions and why they are permitted; changed observation; reused versus recomputed work; independent verdict; simulated acknowledgement; service and resource metrics. Use a simple machine-readable trace and summary first, not an unrelated UI development project. Any actual live interface comes only after a shadow-mode read-only pilot and explicit operator approval.
+Demonstrate the operator flow visibly: load and policy; current resource status; proposed actions and why they are permitted; changed observation; reused versus recomputed work; independent verdict; simulated acknowledgement; service and resource metrics. Use a versioned machine-readable trace as the authoritative evidence and n8n as the proposed visual presentation and workflow integration layer. The visual workflow must consume actual engine and verifier outputs rather than fabricated values or precomputed decision screenshots. Any actual live interface comes only after a shadow-mode read-only pilot and explicit operator approval.
 
 ## 7. Interfaces and deployment boundary
 
@@ -195,6 +209,26 @@ ETSI MEC provides a useful architectural context for distributed edge computing 
 The foundation runs locally using a native RustedDuck build, a deterministic test adapter, independent verification and the existing controlled execution boundaries. All new programming is Rust. No GPU, paid cloud, second production database or additional orchestration framework is required. The initial acceptance artifacts are reproducible inputs, versioned engine/adapter build, invocation instructions, machine-readable result trace, verifier outcomes and measured comparison. The existing public SQL/SQLite references are an auxiliary correctness baseline, not the production backend.
 
 The deployment progression is local replay, then an operator-approved read-only shadow assessment, then a bounded action pilot only after explicit authorization and reconciliation mechanisms are validated. Shadow comparison uses real observations only with permission and cleared data handling. No public release of private source, operational telemetry, credentials, or operator-confidential information. Real interfaces, metrics, power measurements, resource granularity and acceptable latency are agreed with the operator; no specific vendor compatibility or conformity is asserted. Data-plane traffic remains with the operator's service infrastructure.
+
+## 7.2 Proposed n8n presentation and workflow integration
+
+Owner direction: n8n is the future visible workflow interface. RustedDuck remains the mathematical data/decision engine. FruitStack retains the existing permission, effect and reconciliation responsibility. n8n is not a competing scheduler, decision authority, mathematical verifier or new analytical storage system. Its own application metadata/execution persistence is infrastructure for the UI, not a second source of operational truth. Do not attempt to replace n8n's supported internal storage with RustedDuck without evidence and a separate approved requirement.
+
+| Visible workflow stage | What the operator/jury sees | Source of truth |
+|---|---|---|
+| Trigger / observe | Scenario, timestamp, current demand and resource status | Approved replay or telemetry adapter |
+| Define intent | Service policy, permitted actions, protection and deadline | Versioned operator policy |
+| Request mathematical decision | Native request identity and snapshot, computed/reused work, objective and bound status | RustedDuck |
+| Independent verification | Feasible/rejected/unknown, original constraints and reason codes | Independent checker |
+| Admission | Permitted or denied effect, exact binding, pending/expiry state | FruitStack authority boundary |
+| Simulate / observe | Actual start/drain/readiness, fault or unresolved acknowledgement | Simulator and recorded feedback |
+| Compare / report | Matched reference and candidate service, modeled energy, processing costs, evidence limitations | Versioned evaluation trace |
+
+Use normal n8n nodes and an existing authenticated local API where supported; HTTP Request is an established generic integration mechanism. No custom JavaScript/TypeScript node or additional implementation is necessary to specify this interface. Any missing application backend functionality is Rust and must first be audited against existing implementations. Keep the core usable without n8n. The exact deployed API, workflow schema, credentials, data-retention and version compatibility are open validation points; no endpoint is claimed to exist solely because it appears in this architecture. The proposed n8n demonstration is local, owner-controlled, with synthetic or expressly cleared data. Default to read-only evidence and separately authorized simulated actions. n8n retries never bypass the backend's version and idempotency/reconciliation checks. Do not send sensitive telemetry, secrets or proprietary mathematics to external services.
+
+The first live presentation should expose the same causal low-load → higher demand → low-load sequence and a fault/stale case. A viewer can follow the decision and its reason from visible workflow inputs through the native result to actual simulated feedback, then compare both controller and database evidence. If a step is blocked, show its reason. Execution history is a presentation aid, not the independent proof or production ledger. The owner can later change the visual layout and orchestration without changing the mathematical acceptance contracts.
+
+Licensing gate: n8n's source-available Sustainable Use License restricts use, and its commercial/embedding terms require separate review. Check the precise installed edition and use case before operating even the competition demonstration; do not assume commercial redistribution, hosting for customers, embedding or externally accessible editors are covered by a free self-hosted installation. No paid cloud or commercial license purchase authorized. A local owner-operated presentation is the proposed scope, subject to licensing confirmation. References: [n8n docs](https://docs.n8n.io/), [official license](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), [license help](https://support.n8n.io/article/can-i-use-your-license-for-my-use-case). No n8n deployment or integration is claimed.
 
 ## 8. Evidence and gaps
 
@@ -239,6 +273,8 @@ C-01 through C-04 and I-01 remain the separate submission and rights gates. The 
 | Scale/legacy integration uncertain | Measure existing bounded workload and interface limits; no unmeasured extrapolation |
 | Rights or confidentiality conflict | Resolve submission/black-box demonstration conditions and owner approval; no unauthorized disclosure |
 
+The consolidated [GAP-ANALYSIS.md](GAP-ANALYSIS.md) names the remaining P0 submission blockers, P1 qualification/design evidence, P2 development gates and conditional finalist obligations. The proposed n8n integration and historical comparison close design/documentation gaps only. Read them together at the owner review.
+
 ## 9. Delivery and stop gates
 
 | Work package | Exit condition | Status |
@@ -266,3 +302,5 @@ Official sources: https://t-challenge.com/ (focus reviewed 16 December 2026); ht
 Internal references: [Application](APPLICATION-DRAFT.md), [native integration](NATIVE-INTEGRATION-TASK.md), [readiness](SUBMISSION-READINESS.md), [V11](CONCEPT-V11.md), [V12](CONCEPT-V12.md), [native test runner](workloads/decision-equivalence-v1/NATIVE-CHECK.md), [scale validation](workloads/decision-equivalence-v1/SCALE-VALIDATION.md).
 
 The selected service, single-contingency first model, scope mapping, functional sequence B01–B08, hard-constraint objective, accounting boundaries and pilot sequence are proposed engineering decisions, not additional organizer requirements or completed implementation. The scope is conceptually covered by a concrete acceptance case and mapped requirements; technical acceptance, actual application fields, organizer-approved disclosure conditions and real deployment parameters are still open. SQLite is the documented auxiliary reference engine. No new test execution, private algorithm disclosure, code changes, CI, measured runtime, physical energy result or legal commitment in this revision.
+
+V4 review status: proposed presentation layer, historical method synthesis and priority closure plan are ready for joint owner review. Technical choices remain changeable. Native benefits, concrete operator parameters, n8n license/compatibility, applicant declarations and official IP/portal clearance are open. No new implementation, native or SQLite execution, disclosure of private methods, or submission in this revision.

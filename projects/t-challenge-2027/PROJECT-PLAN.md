@@ -4,7 +4,7 @@
 
 ## 1. Method and document structure
 
-Use COMPETITION-CONCEPT.md V3 as the current methodological reference, not an irrevocable technical design. Retain the sequence problem → requirements → operational use case → mathematical specification → architecture and interfaces → evidence → economic benefit → competition acceptance. Keep the scope stable at the level of the operator problem and official criteria while allowing owner-directed changes in methods, architecture and implementation. Do not equate document completeness with technical readiness.
+Use COMPETITION-CONCEPT.md V4 as the current methodological reference, not an irrevocable technical design. Retain the sequence problem → requirements → operational use case → mathematical specification → architecture and interfaces → evidence → economic benefit → competition acceptance. Keep the scope stable at the level of the operator problem and official criteria while allowing owner-directed changes in methods, architecture and implementation. Do not equate document completeness with technical readiness.
 
 | Method step | Question to resolve | Canonical artifact | Exit evidence |
 |---|---|---|---|
@@ -42,8 +42,14 @@ Immediate project priority is G6: formal participation eligibility, approved IP 
 
 Existing artifacts are retained and not declared complete: [native checker](workloads/decision-equivalence-v1/NATIVE-CHECK.md), [timed test adapter](workloads/timed-lifecycle-v1/README.md), [control loop contract](CONTROL-LOOP-CONTRACT.md), [application draft](APPLICATION-DRAFT.md), [submission gates](SUBMISSION-READINESS.md). The decision to freeze feature expansion until native verification is an internal engineering priority, not an organizer requirement.
 
-## 4. Review cadence and completion rule
+## 4. Owner review and historical comparison
+
+Use HISTORICAL-CONTRIBUTIONS.md to review prior entries, GAP-ANALYSIS.md as the active gap register, and COMPETITION-CONCEPT.md V4 as the unified proposal. Do not repeat initial goal definition. Before further implementation, jointly review the database-centered innovation, scope of mathematical evidence, intended n8n presentation, comparison design and the P0/P1 closure actions. The visible workflow is a proposed interface, not a second computational platform. Confirm rights and the actual n8n use/edition before deployment. Retain the F0–F5 technical order and use actual native evidence for technical readiness. Changes requested by the owner revise affected assumptions and evidence instead of multiplying concept variants.
+
+## 5. Review cadence and completion rule
 
 At each substantive iteration: identify the specific gap → assess whether it matters to competition eligibility, selection or the agreed foundation → reuse existing concept/evidence → close the gap in the appropriate canonical artifact → record remaining blockers and next gate. Do not start a parallel research or implementation strand without a requirement-driven reason. A completed methodological review means every applicable requirement has a defined response, owner, evidence expectation and honest status. Initial submission readiness, finalist MVP readiness and measured competitive advantage remain separate decisions.
 
 This revision changes the project method only. No official rules were independently rechecked in this step; it relies on the existing requirements register and its recorded source reviews. No engineering change, new test execution, portal interaction, external submission, legal acceptance or source disclosure occurred.
+
+V4 consolidation adds historical comparison, the active gap register and proposed n8n presentation direction. No test run or deployment is claimed.

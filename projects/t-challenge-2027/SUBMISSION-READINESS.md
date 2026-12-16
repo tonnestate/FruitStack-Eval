@@ -52,3 +52,5 @@ These are organizer requirements and review gates, not a finding of personal eli
 | Final submission | Review exact text/attachments and terms, authorize portal entry and verify submission | Applicant | Not authorized |
 
 Use the updated APPLICATION-DRAFT.md as a modular content bank; it does not presume portal structure. Preserve the current technical foundation while later owner-directed ideas can revise the contribution. No personal data, unapproved disclosure or organizer message in this repository. Do not turn unknown participation declarations into assumed yes/no answers.
+
+Joint review: use the expanded concept V4 and historical review to assess the proposed mathematical database differentiation, n8n presentation boundary and remaining P0/P1 gaps. The use of n8n remains subject to license/format confirmation. The exact application must be approved separately; no portal interaction or submission performed.

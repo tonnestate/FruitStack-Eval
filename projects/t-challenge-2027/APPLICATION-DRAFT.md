@@ -40,6 +40,10 @@ Report modeled energy, measured decision costs, customer-relevant service outcom
 ## Development approach
 First run the existing native regression and integrate existing RustedDuck capabilities; then connect actual decisions to independent validation and simulated action acknowledgement. Compare against conventional control and database paths at equal information and service, refine the scenario with the mentor, and present reproducible results including adverse cases. An owner-controlled demonstration without proprietary source disclosure is proposed; written clarification and owner approval remain necessary.
 
+## Demonstration approach
+
+The proposed MVP will expose actual decisions and verified results through a locally operated n8n workflow, with RustedDuck as the underlying mathematical processing technology and the existing controlled execution boundary retained. A jury can follow telemetry, service intent, proposed action, independent verdict, simulated effect and subsequent measured/model outcomes in one workflow. The interface does not itself optimize or grant authority. The specific license, operator-approved demo format and technical integration are subject to validation; no commercial embedding or live network access is promised.
+
 ## Finalist commitment (conditional)
 
 If selected, agree a Telekom-specific MVP and measurable milestones with the assigned mentor. Present the resulting English-language pitch, live executable demonstration and exhibition, including limitations and adverse cases. Plan for the published development period and confirm the actual final-deliverable deadline and demonstration conditions with the organizer. Scope changes during development require traceability to the competition objectives; internal architecture is not frozen by this proposal.

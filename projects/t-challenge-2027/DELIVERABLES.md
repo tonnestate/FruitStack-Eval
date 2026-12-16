@@ -15,3 +15,5 @@ Confirm the precise final-stage artifact, demo environment, source access requir
 Source: https://t-challenge.com/rules/
 
 Sources: https://t-challenge.com/faq/ ; https://t-challenge.com/ . Organizer's criteria include concept clarity, customer/network impact, strategic alignment, practical benefits, feasibility, innovation and economic interest. No official scoring weights identified.
+
+Proposed presentation deliverable (owner direction, not a mandated organizer tool): an owner-controlled n8n workflow displaying actual RustedDuck decisions, independent verdicts, controlled simulated effects and matched evaluation evidence; core remains usable independently. Technical compatibility and license review pending. See COMPETITION-CONCEPT.md V4.
