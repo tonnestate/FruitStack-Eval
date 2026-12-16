@@ -1,4 +1,4 @@
-# T Challenge 2027 — integrated solution and delivery baseline
+# T Challenge 2027 — integrated foundation concept V2
 
 Date: 2026-12-16. Public non-confidential working concept. Revision replaces the earlier competition concept as the authoritative scope; historical V1–V12 and the validated reference workloads remain supporting evidence. Not an application or authorization to disclose.
 
@@ -12,6 +12,25 @@ The operator needs an answer to a concrete operational question: which edge comp
 
 RustedDuck is the central authoritative data and mathematical processing engine. The proposed product reduces avoidable work in both the controlled infrastructure and its decision loop. FruitStack coordinates policy, independent safety verification and controlled execution. A mathematical database is not by itself a network controller; the controller is the operational demonstration of the database's value.
 
+## 1.1 Complete focus-area coverage and scope boundary
+
+The organizer welcomes proposals addressing one or more energy-adaptation capabilities. We select a single coherent contribution, not ten separate developments. The mapping below covers all ten published capability areas, paraphrased from the official focus page reviewed 16 December 2026.
+
+| Capability area | Scope decision | Intended evidence |
+|---|---|---|
+| Demand-responsive resource use | Core | Same service workload under idle, rising, sustained high and falling demand; valid changes in readiness and placement |
+| Lower idle and low-load energy | Core | Explicit low-power state and reserve floor; paired energy accounting including transitions |
+| Cross-layer coordination | Bounded | Edge compute decisions respect regional ingress constraints; no RAN, transport configuration or core-network controller |
+| Anticipation | Integration boundary | Forecasts may enter the same information contract, with uncertainty; no new forecasting engine required |
+| Infrastructure-level intelligence | Bounded | Existing mathematical execution can reduce decision work; no new silicon, hardware or physical-layer research |
+| Data-center power adaptation | Core at edge scale | Workload placement and compute activation; cooling and accelerator-specific behavior outside first model |
+| Service preservation | Mandatory internal gate | Throughput, deadline compliance, protected failure cases, lost/rejected/pending work and recovery limitations |
+| Existing network integration | Core design | Read-only telemetry, versioned intent, independently verified action and existing management adapter; operator control |
+| Scale | Core evaluation | Existing scale reference, then measured resource and workload scaling; no extrapolated million-component claim |
+| Quantified value | Core | Equivalent service, modeled infrastructure energy, measured decision cost and explicit TCO assumptions |
+
+The primary area is network/compute orchestration and the closely related telco cloud use case. Adaptive core, radio access, 6G signaling, new hardware and distributed AI training are not independent deliverables. Collaboration with existing systems is part of the design, not proof of multi-vendor deployment. The other competition tracks are outside this entry; structured intent and autonomous adaptation support the selected energy track without requiring a second AI contribution.
+
 ## 2. Concrete first deployment scenario
 
 Use a regional multi-access edge computing (MEC) environment with several local and shared compute sites hosting a latency-sensitive, horizontally scalable stateless service. The initial service has an explicit per-instance capacity and response-time budget; work can be allocated to eligible sites. A CPU-executable synthetic service/load replay is sufficient for the first demonstration. AI inference is a relevant later service class, not a mandatory GPU, external model, or a claim that inference has been tested. RAN radio control, transport routing configuration and complete OSS/BSS replacement are out of scope.
@@ -19,6 +38,41 @@ Use a regional multi-access edge computing (MEC) environment with several local 
 The operator supplies structured service intent: permitted sites, minimum throughput, latency limit, availability and contingency requirements, minimum ready reserve, permitted resource transitions, cost priorities and operator overrides. The edge management system provides observed service demand, health, available capacity, measured or calibrated power, transition readiness, and network eligibility/latency. The proposed controller returns an admissible capacity and placement plan, not an unrestricted command to power off hardware.
 
 The existing four-site fixture (two local, two shared) is a deliberately simplified capacity and site-loss regression. It is not a real MEC deployment. Its one-hour steps, instantaneous transitions, pooled shared links and absence of latency distributions are unsuitable for demonstrating timed service guarantees. Extend that model only after the native correctness gate, with explicit latency, readiness, drain, boot and measured workload behavior rather than adding arbitrary larger toy cases.
+
+## 2.1 Functional baseline and operator acceptance
+
+The following sequence is the complete minimal operational story. It must use one actual database candidate path and the same policy and observation contracts throughout. It is an acceptance design, not a claim that the current simulator already supports all stages.
+
+| Step | Given | Expected observable behavior |
+|---|---|---|
+| B01 Initialize | Valid resource inventory, current health, initial demand and policy | Consistent snapshot; missing or inconsistent required input produces UNKNOWN |
+| B02 Low demand | Demand below currently ready capacity | Propose a permitted reduction or explain why reserve, service limits or transition cost prevent it |
+| B03 Execute | Independently verified and currently authorized action | Drain and confirm sleep through simulated lifecycle; keep existing work accounted for |
+| B04 Higher demand | New observation increases required service capacity | Recompute or explicitly retain a still-admissible action; start needed resources and wait for readiness |
+| B05 Peak and idle | Required service approaches capacity, or becomes zero | Preserve feasible service at peak; at idle preserve only required standby/reserve and account for unavoidable energy |
+| B06 Fault | Site or ingress link becomes unavailable | Invalidate stale proposals; reassess capacity; report actual deficit if no feasible allocation exists |
+| B07 Repeat | New feedback from the previous action | Same path produces next action/no-change/unknown, with no fixture-injected production decision |
+| B08 Evaluate | Candidate and reference receive identical offered workload and constraints | Compare service, modeled energy, utilization and measured processing costs; report limitations and negative results |
+
+Readiness, drain and sleep are distinct. A start acknowledgement is not proof of serving capacity; the full loop must observe the resulting state. The supplied forecast, if any, is not future truth. A sufficiently large unexpected load spike or a simultaneous fault can exceed available capacity; such cases are measured and reported instead of hidden behind a safety claim.
+
+## 2.2 Minimum mathematical specification
+
+This section states the public operational model only. Proprietary execution, representations, optimizer internals and unpublished proofs are outside the public concept.
+
+Use a finite set of resources i, regions r, decision intervals t, and declared contingency cases f. Let y(i,t) indicate confirmed availability, c(i,t) be usable service capacity, d(r,t) be offered work, and x(r,i,t,f) be a proposed nonnegative allocation in an allowed contingency. In the static capacity slice, a feasible allocation obeys:
+
+- For every region, time and contingency: sum over eligible resources of x(r,i,t,f) equals the required work d(r,t).
+- For every resource, time and contingency: sum over regions of x(r,i,t,f) is at most c(i,t) times y(i,t); failed resources have zero usable capacity.
+- For every ingress link, time and contingency: the sum of allocations using that link is at most its available capacity; disconnected paths carry no work.
+- Capacity reserves, eligibility and permitted state transitions must satisfy the current service policy; starting resources cannot count as ready.
+- In the timed model, admission, transit, queued work, actual completion and expiry are checked against the declared deadlines and transition schedule. A static feasible allocation is not sufficient to certify timed service.
+
+For an interval of duration dt seconds, define modeled infrastructure energy in joules as the sum of power P(i,state,t) times dt, plus separately specified transition and transport energy only when not already included in P. Minimize the declared energy objective over admissible actions, subject to service and resilience constraints; no weighted energy penalty may buy permission to violate hard constraints. Where demand is impossible, the result must be INFEASIBLE or UNKNOWN with an explicit reason, not a falsely feasible optimum. A feasible but unproven optimal result is labeled FEASIBLE, with an objective and bound status if available.
+
+Decision statuses are independent of execution statuses. In particular, OPTIMAL requires a valid optimality proof in the declared finite model; FEASIBLE requires an admissible witness; INFEASIBLE requires proof rather than an exhausted time budget; UNKNOWN records missing evidence, unsupported input or a deadline without a proof. A NO_CHANGE action can be valid if its constraints are checked. Distinct authorization and observed outcome records are required after computation.
+
+The existing four-site finite reference gives exact baseline objectives and an independently checked bound. The generic mathematical capability inventory and current source audit identify potential implementation paths; they do not prove that the deployed database can solve the entire operational model. Start with the existing finite model and bounded batch, using the existing database operations where verified. Extend beyond it only when a foundation requirement cannot otherwise be met.
 
 ## 3. Closed control loop
 
@@ -34,6 +88,19 @@ The existing four-site fixture (two local, two shared) is a deliberately simplif
 | Observe again | Existing telemetry interfaces | Measured outcome, unexpected effects, refreshed snapshot and next decision |
 
 Every step is an actual integration contract, not an assertion that it is already implemented. The first closed loop is local and simulated. The candidate must not mark a resource READY before acknowledgement. A stale snapshot, unknown capacity, failed verification, unavailable action interface or deadline overrun cannot authorize resource removal. Retain the last verified safe allocation only if it is still safe under current conditions; otherwise enter a conservative escalation/scale-up path or report infeasibility to the operator. Do not promise that a safe state always exists. No silent acceptance of invalid actions.
+
+## 3.1 Information contract and failure handling
+
+| Record | Essential contents | Acceptance condition |
+|---|---|---|
+| Inventory | Stable resource/site IDs, capacities, permitted lifecycle operations, connectivity, time and power units | Valid domains and unambiguous ownership |
+| Service intent | Version, required service, deadline, reserve, fault set, eligible resources, approved action types | Explicit hard constraints; no invented defaults |
+| Observation | Immutable logical snapshot identity, measurement time, demand, health, confirmed state, queue/transit status, link status | Consistent, fresh and complete for the requested decision |
+| Candidate | Request identity, exact snapshot/policy versions, target and action, allocation witness, objective/bound status, valid-until | Independently checkable; explicit unsupported/no-change/infeasible status |
+| Verification | Candidate binding, original-model verdict, constraint evidence, reason and freshness | Never grant authority merely because the objective is small |
+| Effect and feedback | Existing authority reference, stable effect identity, expected state, dispatch/ack status, actual observed state and service counters | Reconcile uncertainty; no duplicate external effect by assumption |
+
+Use CONTROL-LOOP-CONTRACT.md as the detailed boundary. Reject invalid input before execution. If an observation expires, policy changes, a candidate fails verification, a deadline is exceeded or acknowledgement is ambiguous, block removal, reconcile current state and return a reason. Escalate when protected service is no longer feasible. Do not retry unknown external outcomes blindly. Manual operator authority and permitted recovery remain distinct from computational feasibility. The initial local simulation has no live-network privileges; the existing production authority and execution boundary must be reused for a later deployment.
 
 ## 4. Mathematical advantage and its limits
 
@@ -57,6 +124,20 @@ In the simulator, integrate calibrated or explicitly synthetic state-power and t
 
 The operator value hypothesis is fewer unnecessary active resources and less decision overhead, not merely faster SQL. In a bounded pilot, an economic estimate would multiply measured energy differences by a stated tariff, then include implementation, operation and control overhead. No assumed fleet size, electricity price, customer commitment or ROI is claimed.
 
+## 5.1 Operator and economic acceptance
+
+For the fixed replay interval report offered, completed, rejected, expired, lost and pending requests, completion-latency distribution (or explicitly limited available statistics), throughput, and availability/contingency outcomes. Completion-only latency must never hide unsuccessful work. Compare all outcomes at identical demand and policy. Report ready capacity, actual utilized capacity, time in each state, activation/drain counts and unavailable intervals. Power at zero offered load may remain nonzero due to reserve, management and other unavoidable overhead; the aim is reducing avoidable idle draw, not promising literal zero watts.
+
+For a matched service experiment define:
+
+- E_base and E_candidate: infrastructure model energy over the identical interval.
+- C_base and C_candidate: measured decision processing resource metrics; do not express them in energy units unless directly measured or calibrated.
+- Modeled energy difference: E_base minus E_candidate, and relative difference only when E_base is positive.
+- Net physical energy difference: report only when the complete relevant energy boundary can be measured or defensibly calibrated.
+- Economic assessment: annual energy difference in kWh times the actual tariff, plus attributable capacity/operations savings where evidenced, minus integration, maintenance, control overhead and any extra hardware or licensing costs. Distinguish recurring from one-time costs and avoid double counting.
+
+A future tariff and annual duty cycle must be explicit scenario inputs. The first demonstrator does not justify a commercial savings figure or guaranteed ROI. Report absolute values and negative results as well as ratios. Service-equivalence failure invalidates a claimed energy improvement. A commercially meaningful adoption decision requires operator-confirmed cost and performance thresholds, which are not yet available.
+
 ## 6. Fair demonstration
 
 Freeze the existing correctness workload and run the already prepared native checker against the current RustedDuck and DuckDB builds. It is a blocking prerequisite, not the final performance test.
@@ -78,6 +159,12 @@ Observe via existing operator telemetry and inventory interfaces; expose a versi
 
 ETSI MEC provides a useful architectural context for distributed edge computing and application management. The proposal is not an ETSI-conformance claim or a completed integration with a specific vendor. The mentor can identify applicable real telemetry fields and lifecycle interfaces without requiring a redesign of the database core.
 
+## 7.1 Minimal deployment and operational ownership
+
+The foundation runs locally using a native RustedDuck build, a deterministic test adapter, independent verification and the existing controlled execution boundaries. All new programming is Rust. No GPU, paid cloud, second production database or additional orchestration framework is required. The initial acceptance artifacts are reproducible inputs, versioned engine/adapter build, invocation instructions, machine-readable result trace, verifier outcomes and measured comparison. The existing public SQL/SQLite references are an auxiliary correctness baseline, not the production backend.
+
+The deployment progression is local replay, then an operator-approved read-only shadow assessment, then a bounded action pilot only after explicit authorization and reconciliation mechanisms are validated. Shadow comparison uses real observations only with permission and cleared data handling. No public release of private source, operational telemetry, credentials, or operator-confidential information. Real interfaces, metrics, power measurements, resource granularity and acceptable latency are agreed with the operator; no specific vendor compatibility or conformity is asserted. Data-plane traffic remains with the operator's service infrastructure.
+
 ## 8. Evidence and gaps
 
 | Evidence | Status |
@@ -87,12 +174,39 @@ ETSI MEC provides a useful architectural context for distributed edge computing 
 | Candidate admission | 16 expected verdicts matched in auxiliary SQLite tests |
 | Optimality certificate | 243 labels, 5,777 inequalities, 5 corrupted-certificate rejection controls checked |
 | Scale regression | 26,001 paired observations, 66 result rows, exact auxiliary reference agreement |
-| Native regression | Standalone Rust runner and SQL suites prepared; runner not compiled, native engines not executed in evaluation environment |
+| Native regression | Standalone Rust runner and SQL suites prepared; parser compatibility corrections for CTE placement and literal negative controls committed; runner not compiled, native engines not executed in evaluation environment |
 | Existing production mathematical capabilities | Source candidates identified, complete semantic and branch audit open |
-| Closed loop and service/latency simulation | Defined here; not implemented or validated |
+| Closed loop and service/latency simulation | Test-only Rust lifecycle, ingress, latency/accounting, bounded independent witness checker, freshness-bound drain and verified normal-batch dispatch implemented in source; 23 specified tests uncompiled and unexecuted; no native database candidate or production authority integration |
 | Competitive benefit, physical energy, real network integration | Not established |
 
 The existing 400-slot original trace optimum is 217095 Wh in its synthetic model; the revised demand trace's lower objective is not an efficiency saving. The offline optimum must not be used as evidence of superiority over a causal controller.
+
+## 8.1 Foundation acceptance and evidence traceability
+
+The acceptance register in REQUIREMENTS.md is authoritative. Each gate must have a concrete artifact and an observed result. A written concept, fixture source or manually calculated expectation cannot substitute for execution evidence.
+
+| Gate | Requirements covered | Acceptance artifact and test | Status |
+|---|---|---|---|
+| F0 Build | Technical reproducibility | Compile and execute existing native runner and timed tests; record toolchain, versions and first error | Blocked in current evaluation environment |
+| F1 Data | E-01, E-02, E-04 | Native engines reproduce frozen fixed, candidate, bound and scale output; same expectations as auxiliary SQL | SQLite reference evidence documented; native open |
+| F2 Decision | A-01, E-01 | Database-derived action/witness, explicit feasible/no-change and impossible/unknown outcomes | Open; reuse audit partial |
+| F3 Verification | E-02 | Independent original-model checks for actual candidate; stale, bad cost, infeasible and malformed negative controls | Static auxiliary checks documented; native candidate and timed integration open |
+| F4 Feedback | A-02, E-01, E-02, E-04 | Trace showing B01–B07, fresh verification, authorized simulated action, readiness/outcome feedback and next actual decision | Test adapter source available; integrated run open |
+| F5 Benefit | E-03, E-04 | B08 matched comparison with service, energy, processing, utilization and scaling evidence, plus transparent cost assumptions | Synthetic references available; native comparative measurement open |
+
+C-01 through C-04 and I-01 remain the separate submission and rights gates. The first application can describe the development plan without claiming that F0–F5 have passed. Final-stage readiness requires the demonstrated result and the organizer's agreed presentation conditions.
+
+## 8.2 Principal risks and closure
+
+| Risk | Required mitigation or stop condition |
+|---|---|
+| No native toolchain in evaluation environment | Execute existing acceptance task on a developer environment; record real results; never relabel SQLite as native |
+| Candidate operation is absent or not compatible | Semantic audit of main and relevant branches before new code; identify exact uncovered contract; no parallel optimizer by default |
+| Compression or incremental work changes decisions | Original-domain witness and relevant invalidation tests; stop unsupported fast path, retain correct semantics |
+| Delayed startup or fault causes service deficit | Explicit readiness, capacity reserve and observed outcomes; block unsafe removal and report infeasibility |
+| Energy or performance advantage disappears | Same-information full-path comparison; disclose negative result, remove unsupported advantage claim |
+| Scale/legacy integration uncertain | Measure existing bounded workload and interface limits; no unmeasured extrapolation |
+| Rights or confidentiality conflict | Resolve submission/black-box demonstration conditions and owner approval; no unauthorized disclosure |
 
 ## 9. Delivery and stop gates
 
@@ -109,7 +223,7 @@ The existing 400-slot original trace optimum is 217095 Wh in its synthetic model
 | TC-09 Application | Concise non-confidential outline, actual portal fields, eligibility and owner approval | Draft; not submitted |
 | TC-10 Finalist delivery | Controlled demonstration, mentor-tailored requirements and approved disclosure | Conditional |
 
-Immediate technical priority: execute NATIVE-INTEGRATION-TASK.md, resolve native failures using existing source and branches, and connect an actual candidate producer to the existing checker. Then build the smallest timed closed-loop simulator adapter needed to demonstrate real control behavior. Stop extending artificial fixtures without a specific failure or requirement. No CI, no paid cloud, no GPU requirement, no duplicate database or optimization implementation. New programming in Rust. Initial submission preparation may proceed independently of full MVP completion.
+Immediate technical priority: execute NATIVE-INTEGRATION-TASK.md, resolve native failures using existing source and branches, and connect an actual candidate producer to the existing checker. Then connect the existing smallest timed test adapter to the actual database candidate, independent checker and controlled effect interface; complete only uncovered mandatory behaviors. Stop extending artificial fixtures without a specific failure or requirement. No CI, no paid cloud, no GPU requirement, no duplicate database or optimization implementation. New programming in Rust. Initial submission preparation may proceed independently of full MVP completion.
 
 ## 10. Competition and IP boundary
 
@@ -120,4 +234,4 @@ The demonstration boundary is an owner-controlled executable and cleared synthet
 Official sources: https://t-challenge.com/ (focus reviewed 16 December 2026); https://t-challenge.com/rules/ ; https://www.etsi.org/technical-groups/mec/ (architectural context). 
 Internal references: [Application](APPLICATION-DRAFT.md), [native integration](NATIVE-INTEGRATION-TASK.md), [readiness](SUBMISSION-READINESS.md), [V11](CONCEPT-V11.md), [V12](CONCEPT-V12.md), [native test runner](workloads/decision-equivalence-v1/NATIVE-CHECK.md), [scale validation](workloads/decision-equivalence-v1/SCALE-VALIDATION.md).
 
-The selected service, control loop, accounting boundaries and pilot sequence are proposed engineering decisions, not organizer requirements or completed implementation. No private algorithms, source changes, CI, measured runtime, physical energy result or legal commitment in this revision.
+The selected service, single-contingency first model, scope mapping, functional sequence B01–B08, hard-constraint objective, accounting boundaries and pilot sequence are proposed engineering decisions, not additional organizer requirements or completed implementation. The scope is conceptually covered; technical acceptance is still open. SQLite is the documented auxiliary reference engine. No new test execution, private algorithm disclosure, code changes, CI, measured runtime, physical energy result or legal commitment in this revision.
