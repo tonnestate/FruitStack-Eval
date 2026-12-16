@@ -11,7 +11,8 @@ Before applying, I would appreciate clarification on the following points:
 
 1. Is a non-confidential first-stage outline followed, if selected, by a controlled executable demonstration and reproducible evaluation acceptable without providing proprietary source code or repository access?
 2. Can pre-existing software, mathematical methods, know-how and associated IP be explicitly identified as background technology, and excluded from rights relating to the submitted competition-specific idea or solution? How would the licensing and first-refusal provisions apply to the proposed use of such background technology?
-3. What documents, mandatory fields and supporting evidence are required for the initial application, and what is the expected final demonstration format?
+3. What documents, mandatory fields, character limits and supporting evidence are required for the initial application, and what is the expected final demonstration format? Can the mandatory field list and relevant declarations be reviewed without creating or saving a proposal?
+4. If selected, can the mentor and team agree on a bounded, locally operated demonstration with synthetic or approved test data, rather than a live-network deployment?
 
 The intention is to provide meaningful, independently checkable evidence without disclosing confidential implementation details. I would be grateful for written clarification before accepting the competition terms.
 

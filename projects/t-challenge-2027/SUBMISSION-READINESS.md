@@ -40,3 +40,15 @@ Documents: [Application draft](APPLICATION-DRAFT.md), [Organizer clarification](
 - Award: first EUR 150,000, second EUR 75,000, third EUR 50,000, special up to EUR 25,000. EUR 450,000 headline includes non-cash experience package up to EUR 150,000; not all cash. Payment within three months after ceremony subject to requested documents; missing administrative details within three months of request may forfeit payment. Taxes and other costs remain participant responsibilities; no guaranteed award or payout.
 
 These are organizer requirements and review gates, not a finding of personal eligibility or legal clearance. The FAQ states at least an MVP for nominees, while rules also mention a tangible design/concept; meet the more demanding MVP expectation. No mandatory source handover identified in public text, but no exemption or guarantee established either.
+
+## Pre-submission decision record (internal checklist; no personal data)
+
+| Decision | Closure evidence | Responsible party | State |
+|---|---|---|---|
+| Eligible participant | Confirm individual/entity and all C-02/C-05 declarations against current Rules, privately | Applicant | Pending |
+| Rights and permitted disclosures | Confirm ownership/employer obligations; written response on retained background IP and black-box demonstration; accept terms only after review | Owner/applicant and organizer | Pending |
+| Portal completeness | Obtain actual required fields, limits and declarations without saving an unapproved proposal; map approved English answers | Applicant | Pending |
+| Jury case | English narrative covers strategic relevance, differentiated value hypothesis, customer/service outcomes, feasible deployment, economics and development plan | Project preparation; owner review | Draft updated; evidence gaps remain |
+| Final submission | Review exact text/attachments and terms, authorize portal entry and verify submission | Applicant | Not authorized |
+
+Use the updated APPLICATION-DRAFT.md as a modular content bank; it does not presume portal structure. Preserve the current technical foundation while later owner-directed ideas can revise the contribution. No personal data, unapproved disclosure or organizer message in this repository. Do not turn unknown participation declarations into assumed yes/no answers.
