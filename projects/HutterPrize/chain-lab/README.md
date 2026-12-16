@@ -31,3 +31,6 @@ See [CMIX_RESIDUAL_EXPERIMENT.md](../CMIX_RESIDUAL_EXPERIMENT.md). The new stage
 
 ## Recursive grammar experiment
 See [RECURSIVE_GRAMMAR.md](../RECURSIVE_GRAMMAR.md). Run `cargo run --release -- grammar-ablation input.bin zoo-cmix-tiny,zoo-ppmd8,zoo-zpaq,zoo-bsc 100000000` to compare each codec alone against a separated-lane grammar followed by that codec. Not compiled or benchmarked yet.
+
+## Context quotient experiment
+See [CMIX_CONTEXT_QUOTIENT.md](../CMIX_CONTEXT_QUOTIENT.md). The new context variants use exact XOR-normalized suffix keys, bounded context tables and per-class gates. The CMIX ablation now compares three predictors under the same profile.

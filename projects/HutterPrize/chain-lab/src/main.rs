@@ -25,7 +25,8 @@ fn run() -> Result<(),String> {
             if !matches!(profile,"tiny"|"medium"){return Err("profile must be tiny or medium".into());}
             let base=format!("zoo-cmix-{profile}"); let augmented=format!("zoo-cmix-residual-{profile}");
             println!("codec\tpayload_bytes\tarchive_bytes\tencode_ms\tdecode_ms");
-            for name in [&base,&augmented]{
+            let context=format!("zoo-cmix-context-{profile}");
+            for name in [&base,&augmented,&context]{
                 let a=encode_chain(&data,&[name.as_str()],cap)?;
                 let start=std::time::Instant::now();let restored=decode_chain(&a.archive,cap)?;
                 let elapsed=start.elapsed();if restored!=data{return Err(format!("{name}: inverse mismatch"));}

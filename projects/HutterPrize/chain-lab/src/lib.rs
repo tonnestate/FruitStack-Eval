@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 pub type Result<T> = std::result::Result<T, String>;
 const MAGIC: &[u8; 4] = b"HCL1";
 const MAX_STAGES: usize = 64;
-const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium", "recursive-grammar"];
+const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium", "recursive-grammar", "zoo-cmix-context-tiny", "zoo-cmix-context-medium"];
 const PPMD_MEM: u32 = 1 << 20;
 const PPMD_ORDER: u32 = 6;
 
@@ -111,6 +111,7 @@ pub fn encode_stage(name: &str, data: &[u8], cap: usize) -> Result<Vec<u8>> {
         "zoo-cmix-residual-tiny" | "zoo-cmix-residual-medium" => {
             return cmix_residual::encode(data, cmix_config(name), cap);
         }
+        "zoo-cmix-context-tiny" | "zoo-cmix-context-medium" => return cmix_residual::encode_context(data,cmix_config(name),cap),
         "recursive-grammar" => return recursive_grammar::encode(data,cap),
         _ => return cc_encode(name, data, cap),
     }
@@ -154,6 +155,7 @@ pub fn decode_stage(name: &str, data: &[u8], expected: usize) -> Result<Vec<u8>>
         "zoo-cmix-residual-tiny" | "zoo-cmix-residual-medium" => {
             out = cmix_residual::decode(data, expected, cmix_config(name))?;
         }
+        "zoo-cmix-context-tiny" | "zoo-cmix-context-medium" => out=cmix_residual::decode_context(data,expected,cmix_config(name))?,
         "recursive-grammar" => out=recursive_grammar::decode(data,expected)?,
         _ => { out = cc_decode(name, data, expected)?; }
     }
