@@ -180,7 +180,7 @@ This is an analytical sequence consistent with the announced direction; it is no
 
 Group-level reuse of methods does not imply shared production state. European national networks and T-Mobile US have different physical assets, subscriptions, regulatory requirements and management deployments. The US operator's September 2026 announcement [12] describes AutoPilot and Dynamic CX as developments in its own network. The joint 6G Innovation Hub [13] demonstrates collaboration in future architecture, not a merger of production control planes. A global reference model should therefore keep national operational boundaries, cross-border interconnection and delegated authority separate.
 
-### 7.4 Research extension (TC-004): decision-preserving information processing
+### 7.4 Research extension (TC-004): economic and intelligent network optimization
 
 Added 16 December 2026. **Status: public-source technology identification and proposed research program; no production access, implementation or measured improvement.** The descriptive findings in Sections 7.1–7.3 remain unchanged.
 
@@ -203,7 +203,7 @@ These sources support a research distinction between the observation/data path, 
 | Management plane | Primary target: lossless telemetry encoding, incremental state queries, graph-based event correlation and selective model invocation | Critical events, timestamps, provenance, uncertainty, detection quality and operational obligations preserved |
 | Service/business plane | Minimal authorized intent and service constraints for decision evaluation | Contractual and policy semantics, privacy, accountability and access separation preserved |
 
-The selected initial target is management-plane data processing, not replacing the RAN Guardian or MINDR agent platform. FruitStack and RustedDuck are candidate research components, not installed Telekom systems. Their current APIs, query support, fault handling and performance must be audited before integration. No new database is selected.
+The selected initial target is management-plane data processing, not replacing RAN Guardian or MINDR. RustedDuck is the standalone mathematical data and processing candidate, not an installed Telekom system. Its APIs, query support, fault handling and performance must be audited before integration. No new database or internal development-platform dependency is selected.
 
 #### 7.4.3 Public technical reference implementations
 
@@ -255,7 +255,7 @@ Record bytes before/after encoding, ingestion and query throughput, CPU time, me
 
 A national domain retains its own raw state, authority, policy and operational constraints. Cross-domain summaries must be explicitly permitted, versioned and accompanied by provenance and uncertainty. No shared production database, customer-level identity linkage or common actuation interface is assumed. The first experiment remains single-domain; any later federated study requires separate tests for stale observations, unavailable domains, contradictory summaries and authority boundaries.
 
-Candidate functional allocation: RustedDuck for exact analytical state and incremental query research; FruitStack for bounded reasoning and verified decision proposals; existing operator interfaces (such as the documented OCAS architecture for applicable CNFs) remain responsible for authorized execution. This allocation is a proposal, not a deployment. Existing project capabilities and other branches must be inspected before writing new components.
+Candidate functional allocation: RustedDuck owns mathematical data, knowledge, dependency and reasoning-graph processing. Operator-owned interfaces retain model invocation, independent verification, authorization and execution responsibilities; their actual contracts remain to be established. The competition deliverable must be independent of proprietary internal agent-orchestration, verification and authority services, including indirect or hidden runtime dependencies. Existing compatible RustedDuck capabilities and branches must be inspected before writing new components. This allocation is a proposal, not a deployment.
 
 **Next gate (TC-004.1):** audit public telemetry schemas and existing RustedDuck capabilities, then define a fixed synthetic replay and implement only the missing management-plane computation needed to establish an independently reproducible information-reduction result. The public data path is the first target; replacing an operational agent system is not the first experiment.
 
@@ -278,6 +278,105 @@ Candidate functional allocation: RustedDuck for exact analytical state and incre
 [28] Vector. Observability pipeline. https://github.com/vectordotdev/vector
 
 [29] OpenTelemetry. Rust implementation. https://github.com/open-telemetry/opentelemetry-rust
+
+### 7.7 Economic and intelligent network optimization — consolidated TC-004 research direction
+
+Updated 16 December 2026. **Controlling architecture and disclosure boundary for TC-004.** This extension retains the evidence, safety and evaluation conditions in Sections 7.4–7.6. Primary research alignment: AI-Native & Resilient Networks; Energy-Adaptable Networks is complementary. The contribution is a standalone mathematical technology for the operator's existing infrastructure, not an entry consisting of our internal development platform. Final application remains subject to owner approval and organizer/IP review.
+
+#### 7.7.1 Strategic and economic boundary
+
+The research question is how to minimize necessary information processing, communication, inference and infrastructure expenditure while preserving service, security, availability and decision quality. Deutsche Telekom's April 2025 announcement [30] documents Google Cloud as its preferred partner for migration of key business areas and the One Data Ecosystem (ODE). It does not disclose the share of the entire network or enterprise estate hosted on Google Cloud. The RAN Guardian and MINDR evidence in Section 7.4.1 establishes application-level integration points, not a complete internal architecture. MINDR remains partially documented; no private workflow engine, agent topology or decision algorithm is inferred. Firestore is a document database, not a workflow engine. No evidence of MINDR using n8n is asserted; n8n remains a proposed external demonstration interface only.
+
+| Existing component | Research intervention | Evidence boundary |
+|---|---|---|
+| BigQuery | Local preaggregation, exact incremental computation, event correlation, valid result reuse | Retain distributed historical analytics; no claim of competitive multi-terabyte throughput or replacement |
+| Firestore | Avoid redundant reads, writes and state notifications where semantics permit | Preserve transactions, freshness, ordering, access policy and audit; actual workload unknown |
+| Gemini / Vertex AI | Avoid unnecessary inference; select the least costly admissible computation | Existing routing, caching and batch options are required comparators |
+| Cloud Run | Avoid unnecessary invocations and duplicated processing | Billing mode, capacity, latency and availability must be established |
+| A2A | Task and context reuse; dependency-scoped updates | Preserve protocol, authorization, independence and task lifecycle |
+| OCAS | Independently checked candidate changes and avoidance of redundant work | Operator remains responsible for authorization and execution |
+| Telemetry / knowledge | Mathematical representations, incremental graph and analytical computation | Preserve required observables, provenance and critical events |
+| T-CaaS orchestration | Investigate implementation and mathematical efficiency under Section 14 | No production replacement decision or measured energy advantage |
+
+Distinguish license/subscription payments, metered cloud consumption, physical infrastructure and energy, and integration/operations/maintenance. Avoid double-counting energy included in cloud tariffs. BigQuery has metered and capacity-based models, and cache hits can already avoid query charges [31]. Reduced processing under reserved capacity is not automatically an invoice reduction. Include commitments, minimum charges, migration, operational risk, redundancy, verification and additional local capacity; contractual rates and actual demand distributions remain unknown. Technological independence means demonstrable portability and reduced mandatory dependence, not automatic removal of existing partners.
+
+#### 7.7.2 Computational routing before model inference
+
+Existing model selection, context caching and batch inference are not novel [32–35]. Investigate whether a mathematical data and decision layer can determine that a task needs no model invocation, or reduce its necessary input and escalation cost before existing model routing is applied.
+
+| Class | Admissible processing |
+|---|---|
+| L0 | Reuse a still-valid result for the same task-relevant state and policy |
+| L1 | Deterministic rules, exact mathematical and database operations |
+| L2 | Statistical anomaly detection and graph analysis, with calibrated uncertainty |
+| L3 | Small specialized model |
+| L4 | More capable reasoning model |
+| L5 | Independently justified model-based checks where necessary |
+| L6 | Human review or approval where policy or uncertainty requires it |
+
+These classes describe processing options, not a compulsory sequential ladder, a new product or a disclosed internal routing implementation. Choose the lowest total expected cost among candidates satisfying declared quality, risk, deadline, authorization and service constraints:
+
+    m*(x) = argmin over admissible m of C_total(m,x)
+    Q(m,x) >= Q_min; R(m,x) <= R_max; L(m,x) <= L_max.
+
+Q and R for probabilistic outputs must be calibrated against representative labeled tasks with uncertainty; a predicted quality threshold is not a safety certificate. Unknown evidence requires abstention, refinement or authorized escalation. Mandatory independent verification is not optional merely because it costs resources.
+
+Illustrative arithmetic only: of 1,000,000 tasks, suppose 600,000 require no LLM, 300,000 use a small model costing one tenth of a large model, and 100,000 use the large model. With normalized large-model cost 1, baseline LLM spend is 1,000,000 units and candidate spend is 130,000 units, a reduction of 87% in the LLM-only component. Equal quality is assumed, not observed. Routing, local compute, independent verification, escalation and integration costs are excluded. No Telekom volume, tariff or saving is implied.
+
+#### 7.7.3 A2A — avoid redundant communication and execution
+
+A2A already specifies task, message, context and artifact semantics [36]. The contribution is not another wire protocol. Investigate reuse of identical authorized tasks and results, references to previously available context, and dependency-local invalidation. An identical prompt is not sufficient evidence of task equivalence: include task semantics, snapshot, policy, permissions, model configuration where relevant, and required freshness. Do not merge independent evidence or repeated requests required for fault tolerance.
+
+Let G=(V,E) be a dependency graph of computations. After an input change, let A be the conservative affected set, including downstream nodes and changes to dependencies themselves. For the same required outputs:
+
+    C_full = sum over v in V of C_v
+    C_incremental = C_validation + C_invalidation + C_reuse + sum over v in A of C'_v.
+
+Benefit exists only if measured incremental cost is smaller than the competent full or existing incremental baseline. Include transferred bytes, retries, cache access and protocol overhead. Non-idempotent effects must not be replayed as cached results or deduplicated without their own effect identity and contract. The public deliverable shall use a documented, independently approved interoperability boundary; no internal agent platform is needed.
+
+#### 7.7.4 OCAS — mathematically checked proposed state transitions
+
+The operator's documented OCAS architecture [24] remains responsible for authorized execution. Investigate mathematical prechecks and explicit evidence before decisions reach the operator's admission boundary. For a state transformation T_a and permitted set S, each admitted pre-state and all relevant reachable intermediate and failure states must satisfy required safety invariants. A terminal-state check is insufficient in a concurrent distributed system. Verify snapshot/policy freshness, expected pre-state, capacity, dependency consistency and execution outcomes; reject unknown or stale evidence. Mathematical admissibility is distinct from authorization, authenticity and actual execution success. No production control, security certification or proprietary verification/authority service is part of the entry.
+
+#### 7.7.5 Knowledge graph and telemetry — reuse the existing database
+
+The Knowledge Graph is an existing RustedDuck capability, not a separate database or a new product to develop for the challenge. Source-level inspection has confirmed native relational graph loading, versioned knowledge dependencies, incremental impact tracking, knowledge views and expression-graph evaluation with reuse of structurally identical computations. These observations establish implementation presence, not native execution results, semantic completeness, correctness of all knowledge, or telecom-scale performance. Version freshness alone does not establish truth; declared dependencies must be complete for the intended impact analysis. Do not publish private source, module internals, algorithms or research artifacts as part of this description.
+
+Represent approved network entities, service dependencies, telemetry, diagnosis evidence, actions and verified outcomes within this existing database-centered model. Reuse its mathematical representations and incremental query/graph capabilities rather than introduce another graph store, codec, solver, cache or reasoning engine. Only telecom-specific schemas, adapters and genuinely missing contracts may be added after a semantic review of existing implementations and branches. The operator's internal topology and data contracts remain unknown. Retain the exact decision-preservation and audit obligations in Section 7.5, with strong compressed and incremental baselines.
+
+#### 7.7.6 Binding competition architecture, independence and IP protection
+
+RustedDuck is the central standalone mathematical data and computation technology. Existing operator systems remain the authoritative sources of operational state, model access, policy, independent approval, authorization, actuation and confirmed outcomes. An approved external interoperability adapter or demonstration interface may be considered where needed; it must not require the internal development platform. Public mathematical contracts and standard references may describe functional requirements, but do not disclose the mechanism of proprietary internal services.
+
+**Excluded in full:** internal agent allocation/model-routing services, verification/gating services, authority services and their proprietary orchestration platform. They must not be submitted, integrated, embedded, invoked as hidden runtime components, or required for operation of the competition demonstrator. The exclusion also applies to transitive runtime dependencies. Do not replace these excluded systems with duplicated proprietary implementations merely to circumvent the boundary. Model routing, independent mathematical checking and authorization are research requirements, not permission to expose internal components. Any needed operator-side implementation or independently scoped public adapter requires explicit approval before development.
+
+Do not expose unpublished mathematical kernels, private repositories, internal architecture details, source code, confidential telemetry or credentials. Public documentation must identify only approved competition-facing technology and generic functional boundaries; no claim that organizer IP terms or closed-source demonstration conditions have been accepted. A source/dependency and disclosure review is mandatory before any demo or submission. Historical public documents remain subject to separate reconciliation; this section supersedes conflicting functional assignments in earlier TC-004 descriptions.
+
+#### 7.7.7 Historical precedent and next evidence gate
+
+The 2026 Stanford contribution and related later Memento publication [37–38] motivate reuse of known observations and rigorous full-path break-even evaluation. They do not prove that our broader research scope is superior. Existing deterministic and probabilistic processing, semantic caching, incremental graphs, standard compression and independent checks must be included as applicable strong baselines.
+
+Working scientific theme: Minimum Necessary Computation for Autonomous Telecom Networks. First establish a bounded management-plane replay on the existing database, compare complete cost and service outcomes, then evaluate the marginal effect of optional standard model and interoperability interfaces only when approved. Measure exact decision agreement where required, critical incident recall, false alarms, action safety, invalidation and recovery, total CPU/memory/bytes, model calls/tokens, p95/p99 latency, actual monetary accounting and measured energy where available. No further concept-only claims of performance, production deployment or new CI in this extension. No native telecom-scale experiment or dependency-free demonstrator has yet been validated.
+
+#### Additional references for Section 7.7
+
+[30] Deutsche Telekom. Deepens Strategic Partnership with Google Cloud, April 2025. https://www.telekom.com/en/newsroom/latest-updates/media-information/2025/4/deutsche-telekom-deepens-strategic-partnership-with-google-cloud
+
+[31] Google Cloud. BigQuery pricing. https://cloud.google.com/bigquery/pricing
+
+[32] Google Cloud. Context caching overview. https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching
+
+[33] Google Cloud. Batch inference with Gemini. https://docs.cloud.google.com/gemini/platform/models/consumption-options/batch-inference
+
+[34] RouteLLM. https://github.com/lm-sys/RouteLLM
+
+[35] Chen et al. FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. https://arxiv.org/abs/2305.05176
+
+[36] A2A Protocol specification. https://a2a-protocol.org/latest/specification/
+
+[37] T Challenge. Stanford winner interview, May 2026. https://t-challenge.com/stanford-team-wins-t-challenge-2026-with-breakthrough-in-ai-native-telecom-efficiency/
+
+[38] Lee et al. Memento: Communicating Sensor Observations Through Shared Memory, October 2026, later related publication; original competition submission unavailable. https://arxiv.org/abs/2610.19227
 
 ## 8. Physical energy and resource consumption
 
