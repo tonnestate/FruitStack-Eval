@@ -1,7 +1,7 @@
 # Telecommunications as a Coupled Physical, Information and Decision System
 ## Current research synthesis for energy-adaptable, trustworthy operator networks
 
-Working manuscript 0.4 — 16 December 2026. Non-confidential scientific working draft for project-lead review. This revision reorganizes the literature around actual carrier-network operation and current research (2024–2026). It retains the eight agreed scientific perspectives. It is not a new scope approval, an original experimental result, a selected solution architecture or an implementation authorization. The broader historical review in revision 0.3 (commit bb2b257161cd79ba4e1e753577f4488b697900cf) remains available as supporting background; its bibliography is not an evidence count for this current review.
+Working manuscript 0.5 — 16 December 2026. Non-confidential scientific working draft for project-lead review. This revision reorganizes the literature around actual carrier-network operation and current research (2024–2026). It retains the eight agreed scientific perspectives. It is not a new scope approval, an original experimental result, a selected solution architecture or an implementation authorization. The broader historical review in revision 0.3 (commit bb2b257161cd79ba4e1e753577f4488b697900cf) remains available as supporting background; its bibliography is not an evidence count for this current review.
 
 ### Abstract
 
@@ -86,6 +86,40 @@ The GSMA Post Quantum Telco Network Task Force publishes protocol and migration 
 
 Security therefore belongs to the physical-operational boundary rather than a standalone cryptographic invention: protection mechanisms can change message size, computation, latency, dependencies and transition behavior. Distinguish cryptographic authenticity from physical truth, security policy from mathematical feasibility, and quantum-risk mitigation from quantum communication services. No date of Q-day or generalized cryptographic break is asserted. Do not duplicate existing security initiatives or claim protection beyond defined threats and evidence.
 
+### 3.6 Contemporary carrier-network evidence: closer inspection of original results
+
+The second literature pass on 16 December 2026 prioritized original measured evidence, full public project deliverables and the current status of relevant standardization. The following additions are all from 2025–2026. They sharpen the operator problem rather than introduce new implementation topics.
+
+#### 3.6.1 Physical power versus traffic engineering
+
+Jacob et al. [26], ACM IMC 2025, combine production-network observations from the Swiss ISP Switch with laboratory component characterization. The dataset includes 107 routers monitored over ten months, external measurement of three units over two months and models for eight router types. Figure 1 and section 8 distinguish near-constant aggregate power from strongly varying traffic. Device-reported power can have offsets or little usable variation. Applying a published link-sleep algorithm to one month of traces yields an estimated 80–390 W saving (0.4–1.9% of router power); this was not a measured intervention. A major reason is that disabling an interface need not remove optical-module power. The authors identify power-supply sizing as another prospective opportunity, not a confirmed deployment result.
+
+The scientific implication is that observed configuration and actual electrical state must remain distinct. Network-level recommendations based on traffic, port counts or vendor ratings require calibration to the installed equipment. Their model and public dataset are useful comparators, not Telekom measurements. The router boundary does not include every energy-consuming part of a carrier network.
+
+A second publicly described dataset [27] records traffic and power for two carrier router models under repeated experiments varying packet and flow characteristics. The archive itself could not be opened during this pass; its search-index description is sufficient to identify a prospective reproducibility resource, not to adopt measurements or assert a validated model.
+
+#### 3.6.2 Transport technology changes both baseline and adaptation potential
+
+Zhang et al. [28], 30 June 2026, evaluate IP-over-WDM networks over a 24-hour demand pattern using Japanese and German reference topologies and AMS-IX traffic statistics. Their modeled comparison finds that ZR/ZR+ optics reduce peak power relative to long-haul muxponders by 25.3–34.5%, whereas dynamic reconfiguration yields smaller daily savings with the former (0.6–5.3%) than with the latter (8.2–13.6%). The relevant modeled distinction is the granularity of physical power release: an entire port must become inactive in the pluggable-optics case. These are scenario results reported in the article abstract, not field measurements. The PDF download failed; the numerical assumptions and constraints require further review.
+
+This comparison prevents a misleading conclusion: better static hardware efficiency need not imply greater additional savings from dynamic adaptation. Relative percentages with distinct starting configurations cannot be added or used to select an architecture without the underlying absolute power, demand and service conditions. The scientific question should concern the resulting total physical cost, not the number of changed configurations.
+
+#### 3.6.3 SEASON: integrated field trial and hardware-constrained realization
+
+The earlier journal abstract [12] is supplemented by the publicly available project final demonstration report D5.3 [29]. In its L'Aquila XR field trial (section 3.4, printed pp. 33–35), the project coordinates an extra radio/DU resource, a spatial optical-access lane and a metro connectivity service when demand rises. Figure 3-10 differentiates the measured trace, a continuously active reference and a prospective curve assuming full radio-unit shutdown. The observed low-load state is approximately 170 W versus a reference around 185 W, giving a 15 W or about 8.1% instantaneous difference. The prospective 35 W (about 19%) requires functionality the tested equipment did not support. Optical transport reconfiguration introduces delay; sequencing activation after connectivity is established preserves the reported XR service continuity.
+
+This is strong evidence for the feasibility of one coordinated multi-domain adaptation on a particular testbed, not an observed 8% daily energy saving for a carrier network. The area under the power difference curve over a comparable complete service interval is the relevant energy measure. An always-active reference is not equivalent to the strongest existing adaptive operator policy. The testbed illustrates why actual hardware capabilities and resource dependency order constrain the available benefit.
+
+The final control-plane report D4.3 [30], section 5.2.1 and Figure 5.4 (printed p. 117), already connects streaming optical telemetry, a database, process mining, retrieval-augmented language-model analysis and a user interface. The example uses optical quality and amplifier power information, including simulated faults. This establishes concrete prior art for database-supported AI operations; it does not demonstrate that the example is an energy-optimal, secure or production-wide controller. A new combination of a database, agents and a workflow interface alone is therefore not a sufficient scientific contribution.
+
+#### 3.6.4 Standardization evidence: distinguish a documented gap from a current research opportunity
+
+ETSI GS F5G 033 V1.1.1 (April 2026) [31], section 5.8 and annex A (printed pp. 85 and 109), identifies gaps for energy maps combining topology and energy information (Gap24-8), interfaces conveying energy decisions to controllers (Gap24-10) and the integration of AI recommendations (Gap24-5). The same analysis does not identify a standardization gap for ordinary telemetry storage and retrieval (Gap24-6/7). This is a fixed-network industry specification group's gap analysis at its publication date, not proof that Deutsche Telekom lacks those functions or that a new database is needed.
+
+Later IETF GREEN work must be read alongside it. The November 2026 management framework draft [32], sections 3 and 6, describes energy-object identity, data-source accuracy, power topology, state capability, SLA considerations, incomplete coverage and monitoring overhead. The December 2026 power and energy YANG draft [33], section 3, represents electrical input and output, units, accuracy and relationships to hardware components. Both remain Internet-Drafts. They establish active work towards standardized energy information and interfaces; they are neither finalized standards nor confirmation that every April gap is closed. Their domain and capability coverage need comparison with the actual operator systems.
+
+The useful research question is consequently not how to invent an energy-map schema or a generic telemetry database. It is whether standardized or available information is sufficient to assess the physical consequences of coordinated changes in an existing heterogeneous network, and which unresolved evidence requirements remain. This is a candidate question for discussion, not a selected scope.
+
 ## 4. Integrated eight-perspective research model
 
 The current literature is organized around coupled carrier-network behavior. For each viewpoint below, the question concerns the same service and resource chain, not an isolated experiment or feature.
@@ -133,6 +167,37 @@ The current studies do not establish a universally optimal design for the Teleko
 This comparison narrows the solution-search process without choosing a technical solution. The provisional common question is how to obtain trustworthy information about the physical and service consequences of coordinated adaptation in an existing heterogeneous network, and use that information to establish an attributable benefit. It is a proposed question for review, not a new approved project objective. Whether the best response is better measurement, decision support, a particular data representation or a different method remains unresolved.
 
 Do not assume that a single database, world model, agent or control law is necessary or sufficient. RustedDuck is the intended candidate product if its actual capabilities can serve a necessary function. n8n may visualize a later approved demonstration; bounded agents may participate if they add measurable value. Neither is evidence by itself. Existing operator systems retain their role and authority. The confidential development environment and unpublished research are excluded.
+
+### 5.1 Synthesis of the closer physical and operational comparisons
+
+The additional studies provide a common scientific distinction between capability, configuration, physical state and realized service. These are four different quantities. A device may support a low-power state that is unavailable under current firmware; an interface may be administratively disabled while a component continues drawing power; a resource may be activated while its dependent connection is not yet ready. An energy model based only on commands or traffic can therefore misidentify the causal mechanism.
+
+The following comparison is a research synthesis, not a selection of one method or an assertion of novelty.
+
+| Investigation | Evidence that already exists | Remaining question for the operator-wide research |
+|---|---|---|
+| Physical power | Production router measurements and laboratory models [26]; coordinated access/transport trial [29] | Which power states and transitions are physically available in the actual equipment, and which measurements can identify them? |
+| Horizontal coordination | SEASON control and field trial [12,29,30] | How do resource dependencies and transition times affect the full service, including core and compute outside that trial's boundary? |
+| Vertical coordination | Telekom FSEE and HTC [2,3] | How do existing core mechanisms interact with external network domains and their different power behavior? |
+| Information and control | Memento [22], SEASON telemetry processing [30], MINDR [4] | Which information is necessary for an attributable system-level conclusion, and which existing analysis already provides it? |
+| Interoperability | 3GPP [21], ETSI F5G [31], IETF drafts [32,33] | Which standardized or available semantics cover the intended observation, and which gaps remain after the later drafts? |
+| Trust and security | Telecom PQC and migration studies [23–25] | Can the relevant evidence and actions remain trustworthy, with service continuity under the approved security policy? |
+
+A defensible carrier-network comparison needs a shared description of the affected service, physical power boundary, current equipment capabilities, resource dependencies and observation accuracy. This is a methodological prerequisite, not a proposal for a universal physical model. No quantitative transfer from Switch, SEASON or Stanford to Telekom is warranted.
+
+#### 5.1.1 Physical accounting conditions
+
+For a fixed comparable observation interval, an intervention's measured energy effect is the integral of the difference between baseline and candidate electrical power. Power values are in watts; integrating over seconds gives joules. If two states differ by 15 W for a duration T seconds, the corresponding conditional energy difference is 15T joules, provided all other contributions within the measurement boundary are included. Without T and a matched trace this is not a daily saving. Start-up, shutdown, migrations, monitoring, additional security operations and changes to other domains must be included if they fall within the study boundary. No numerical network-wide result is calculated.
+
+Measurement uncertainty is separate from the physical change. If independently justified absolute bounds on two measurements are e_base and e_candidate, their difference has a conservative absolute error bound e_base+e_candidate. This elementary bound does not require independent measurement errors, and it does not account for an unmeasured domain or an invalid baseline. An interval overlapping zero cannot establish a strictly positive saving using that bound alone. A calibrated statistical analysis may be more informative once actual data exist.
+
+The evidence from the reviewed studies suggests a general scientific requirement: do not infer physical energy from a proxy unless its relationship to electrical input is validated for the relevant state and operating region. Neither a database benchmark, a reduced byte count, a smaller number of active links nor a successful workflow is sufficient by itself. This is a conclusion about evidence quality, not a new physics claim.
+
+#### 5.1.2 From current literature towards a coherent solution
+
+The research must reconcile the full-stack core focus of Telekom, the physical transport behavior in contemporary carrier studies, SEASON's already demonstrated coordination, and the task-oriented information perspective of Stanford. None can be assumed to solve the complete problem posed by the competition. Conversely, their combination is not automatically original. Current standardization provides relevant semantic boundaries for the research, so a custom data architecture should not be selected simply because existing standards are incomplete.
+
+The next joint review should identify a system-level question that is answerable within the competition, with an explicit physical mechanism and a measurable outcome. Candidate scientific methods can then be compared on the same operator service, energy and trust requirements. Only afterwards determine the necessary role of existing RustedDuck functionality, optional agents and n8n. The underlying confidential development technology remains excluded. No new network controller, digital-twin implementation, schema, crypto implementation, optimizer or database performance project is selected.
 
 ## 6. Research procedure towards an optimal operator-compatible solution
 
@@ -207,4 +272,22 @@ No code, database optimization, network intervention, new architecture, new agen
 
 [25] A migration framework for post quantum cryptography in 6G telecommunications (2026). Discover Telecommunications. https://doi.org/10.1007/s44595-026-00007-3 — HTML abstract, interpretation and limitations reviewed; no numerical overhead adopted.
 
+[26] Jacob, R., et al. (October 2025). Fantastic Joules and Where to Find Them. Modeling and Optimizing Router Energy Demand. ACM IMC 2025. https://doi.org/10.1145/3730567.3732920 ; author PDF https://netsec.ethz.ch/publications/papers/2025_IMC_PowerModeling.pdf — original text, figure 1 rendered page and section 8 examined.
+
+[27] Power Consumption and Network Traffic Telemetry Datasets of Carrier-Grade Network Equipment for Smart Energy-aware Zero-touch Traffic Engineering (December 2025). Zenodo. https://zenodo.org/records/17282065 — indexed description; archive inaccessible in this review, data not analyzed.
+
+[28] Zhang, Q., Camuzcu, N., Guo, X., Xiong, J., Wang, R., Luo, T., Ibrahimi, M., and Tornatore, M. (30 June 2026). Traffic-aware network reconfiguration for energy-efficient IPoWDM networks with ZR/ZR+ pluggable optics. ITU Journal on Future and Evolving Technologies 7(2), 256–271. https://doi.org/10.52953/TKXK1653 — official abstract, PDF unavailable.
+
+[29] SEASON consortium (public final report, 2026 project-site release). D5.3 Final report of SEASON demo 2. https://www.season-project.eu/wp-content/uploads/2026/03/D5.3_v2.pdf — original 106-page deliverable, section 3.4 and Figure 3-10 visually inspected; other experiments not fully audited.
+
+[30] SEASON consortium. D4.3 Final SEASON control plane infrastructure. https://www.season-project.eu/wp-content/uploads/Deliverables/D4.3-v2_updated.pdf — original 132-page deliverable, section 5.2.1 and Figure 5.4 visually inspected. Project deliverables index: https://www.season-project.eu/deliverables/ .
+
+[31] ETSI ISG F5G (April 2026). ETSI GS F5G 033 V1.1.1, F5G Advanced Technology Requirements and Gap Analyses, Release 4. https://www.etsi.org/deliver/etsi_gs/F5G/001_099/033/01.01.01_60/gs_F5G033v010101p.pdf — original gap analysis, printed page 85 visually inspected, annex entries checked in text.
+
+[32] Claise, B., Contreras, L. M., Lindblad, J., Palmero, M. P., Stephan, E., and Wu, Q. (2 November 2026). Framework for Energy Efficiency Management. draft-ietf-green-framework-03. https://datatracker.ietf.org/doc/html/draft-ietf-green-framework-03 — work in progress, sections 3 and 6 reviewed selectively.
+
+[33] IETF GREEN WG (December 2026). Power and Energy YANG Module. draft-ietf-green-power-and-energy-yang-07. https://datatracker.ietf.org/doc/html/draft-ietf-green-power-and-energy-yang-07 — work in progress, sections 1–3 and hardware relationship reviewed selectively.
+
 Earlier literature and fundamental background: revision 0.3, commit bb2b257161cd79ba4e1e753577f4488b697900cf. Related project documents: REQUIREMENTS.md, OPERATOR-STRATEGY.md, HISTORICAL-CONTRIBUTIONS.md and COMPETITION-CONCEPT.md V7. None of those artifacts is a final research result.
+
+Revision 0.5: eight new reference entries, all contemporary carrier-network studies, public project deliverables or standards work. Selected primary-document pages and their evidence boundaries were checked; earlier bibliography not independently revalidated in this pass. MITO and several journal articles remain abstract-level evidence. The scientific synthesis extends existing scope; no research question, architecture, algorithm, benchmark, implementation or operator claim is newly approved. No data downloaded, experiments performed, or code modified.
