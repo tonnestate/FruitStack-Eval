@@ -308,3 +308,102 @@ All sources below were retrieved through public web access on 16 December 2026. 
 [17] Deutsche Telekom. Company Profile, 26 February 2026. https://www.telekom.com/en/about-us/company-profile
 
 Related project work: SCIENTIFIC-FOUNDATION.md, OPERATOR-STRATEGY.md, REQUIREMENTS.md. These remain separate from this operator system study. No code, experiments, external communication or submission performed.
+
+
+## 14. Research extension: energy-efficient Kubernetes (TC-003.1)
+
+Added 16 December 2026. **Status: selected first research candidate for Energy-Adaptable Networks; compatibility and efficiency hypotheses remain untested.** Sections 1–13 retain their original scope as a descriptive public-source system study. This extension identifies a concrete intervention at the T-CaaS orchestration layer described in Section 6, without asserting a decision by Deutsche Telekom to deploy it.
+
+### 14.1 Research opportunity: reduce the infrastructure's own computational overhead
+
+Upstream Kubernetes is predominantly implemented in Go [18]. It is already an efficient compiled system; the use of Rust does not by itself establish an improvement. However, the availability of a native Rust reimplementation makes it possible to investigate an implementation-level efficiency intervention before optimizing workload placement or introducing autonomous AI decisions.
+
+The research question is whether an alternative Kubernetes implementation can deliver equivalent orchestration behavior and service quality using fewer CPU-seconds, less memory and less electrical energy. Rust avoids a tracing garbage collector for ordinary Rust-owned allocations. Potential gains may also arise from implementation-specific allocation patterns, serialization, reconciliation, scheduling and concurrency behavior; these effects must be measured, not attributed to the programming language alone.
+
+This is an opportunity to reduce the overhead of the underlying infrastructure, complementary to the cross-layer energy-management work already documented by Deutsche Telekom [14]. The intervention does not replace the physical RAN, transport network, mobile core network functions or other service workloads.
+
+### 14.2 Primary candidate: Rūsternetes
+
+Rūsternetes [19] is a ground-up Kubernetes reimplementation in Rust. Its upstream README inspected on 16 December 2026 (README Git blob: 4d9d25f4443faa25b988f03ca8d92827d7d30590) reports:
+
+| Property | Upstream-reported state |
+|---|---|
+| Implementation | Native Rust API server, scheduler, controller manager, kubelet and kube-proxy |
+| Scale of implementation | More than 216,000 lines of Rust across 10 crates |
+| Controllers | 31 |
+| Project tests | More than 3,100 |
+| Kubernetes conformance | 462/462 (100%) of Kubernetes v1.37.2 designated conformance specifications; zero failures/skips reported |
+| Conformance environment | Two-node CRI-O + etcd cluster; CNCF Hydrophone v0.8.0 and upstream conformance image |
+| Storage | Pluggable storage; etcd available; alternative SQLite/Redis-based deployment modes |
+| Deployment | Separate components or single-process all-in-one mode |
+| License | Apache-2.0 |
+
+The 100% figure applies to the reported conformance suite only. It is not proof of complete feature parity, certified distribution status, equivalent security, high availability, production maturity, or interoperability with Deutsche Telekom's vendor-specific CNFs and automation. The upstream README explicitly documents functional restrictions in its all-in-one CRI-O mode. No independent reproduction, CPU benchmark or energy benchmark has been performed by this study.
+
+Rūsternetes is selected as the first candidate for comparative research rather than a new Kubernetes port from scratch. Its source is an existing third-party contribution; adopting it alone is not claimed as our scientific novelty.
+
+### 14.3 Placement in the documented Telekom architecture
+
+The publicly reported HTC architecture uses managed Kubernetes fleets in T-CaaS [10]. An alternative orchestration implementation would be evaluated at that layer, retaining the workload-facing Kubernetes interfaces where verified.
+
+The February 2026 HTC report's approximately 200,000 virtual CPUs provide context for the scale of the hosting platform, not the number of physical hosts or CPU cores occupied by orchestration. It is not valid to multiply that figure by a hypothetical per-server saving.
+
+Before any operator deployment could be considered, the candidate must be checked against the actual required Kubernetes release, Flux CD/GitOps, Cluster API, custom resource definitions, admission webhooks, RBAC, network policies, storage/network plugins, container runtime interfaces, high-availability and failure-recovery requirements, and CNF-specific resource constraints such as CPU pinning, NUMA, huge pages and SR-IOV where applicable. These are engineering validation requirements, not claims about the exact deployed inventory. Relevant public reference: Das Schiff [20].
+
+### 14.4 Mathematical definition of the efficiency objective
+
+Let B be a fixed non-overlapping physical measurement boundary covering the hosts required for the compared orchestration deployment. Let N be the number of successfully completed, semantically equivalent operations during a measurement interval [0,T], including an identical workload and service-quality requirement.
+
+For implementation i in {Go baseline, Rust candidate}:
+
+    C_i = sum over included processes of (user CPU time + system CPU time), in CPU-seconds
+    E_i = integral from 0 to T of P_i(t) dt, in joules
+    c_i = C_i / N_i, in CPU-seconds per successful operation
+    e_i = E_i / N_i, in joules per successful operation
+    eta_CPU = 1 - c_Rust / c_Go
+    eta_E = 1 - e_Rust / e_Go
+
+Here P_i(t) is the electrical input power of the declared measurement boundary. Report raw total energy and, separately, any idle-baseline-adjusted estimate with its measurement method. CPU time is not wall-clock time, and neither CPU time nor utilization alone is a direct energy measurement.
+
+A positive eta_CPU or eta_E indicates a reduction for the specified experimental scenario; negative values indicate regression. The ratios require positive baselines and successfully completed equivalent operations. For steady-state tests without discrete operations, use equal observation duration and delivered service volume, and report watts and joules per service unit.
+
+The candidate is acceptable only if all required functionality, security and availability checks pass and declared service constraints are satisfied. Faster execution accompanied by dropped events, failed requests, weaker durability, missing replicas or higher tail latency is not an equivalent result.
+
+### 14.5 Reproducible experimental protocol
+
+1. Pin both upstream source revisions, release versions, compiler/build settings, operating system, CPU topology, power policy and configuration. Use optimized builds and document all dependencies.
+2. First reproduce Kubernetes conformance for the candidate and establish version-aligned reference behavior. Preserve raw test reports and explicitly list unsupported features.
+3. Compare equivalent distributed deployments with the same node count, etcd durability/replication settings, container runtime, networking, resource limits and workload placement where supported. If equivalence cannot be achieved, report the mismatch and do not claim a controlled implementation-only comparison. Treat the single-binary/alternative-storage mode as a separate architectural experiment.
+4. Measure idle steady state, API CRUD/watch load, deployment reconciliation, scheduling under contention, scaling/rolling updates, and controlled node/component failure and recovery. Use synthetic, reproducible, non-confidential workloads; add representative telecommunications workload constraints separately.
+5. Collect orchestration and system-wide CPU-seconds, CPU instructions/cycles, resident and cgroup memory, allocation or GC diagnostics where available, operation throughput, error rate, p50/p95/p99 latency, recovery time and electrical energy. Use calibrated host power measurement where available; CPU/package energy counters may be reported separately with their narrower scope.
+6. Use identical input traces, warm-up, repeated paired runs and randomized run order. Report sample sizes, variability, confidence intervals, raw measurements and any environmental limitations. Test load levels separately rather than extrapolating one benchmark to the entire fleet.
+7. Apply functional, service-quality, durability, security and resilience acceptance gates before drawing efficiency conclusions. Conduct tests in an isolated laboratory, not on a live operator network. No production migration is authorized or implied.
+
+Initial scope: baseline versus unmodified upstream Rūsternetes, before adding our own scheduling or AI optimization. This isolates the implementation-level contribution and establishes whether further research is justified. No benchmarks have yet been executed.
+
+### 14.6 Economic scaling and boundary conditions
+
+For M independently metered, equivalent hosts, a measured average host-level power reduction delta_P (W) persisting for H operating hours yields:
+
+    delta_E_kWh = M * delta_P * H / 1000
+    delta_cost_EUR = delta_E_kWh * electricity_price_EUR_per_kWh
+
+Illustrative sensitivity calculation only: M = 10,000, delta_P = 10 W, H = 8,760 h, electricity price = EUR 0.20/kWh gives 876,000 kWh (876 MWh) and EUR 175,200 per year. None of these inputs is a verified Telekom operating parameter or an observed Rūsternetes saving.
+
+For an actual heterogeneous fleet, sum measured power reductions by host class, utilization and operating period. Do not equate released virtual CPU capacity to avoided electricity, or count freed capacity as cash savings without evidence that physical power states, equipment purchases or other costs change. Include migration, operational support and validation costs separately before making a net economic claim.
+
+### 14.7 Decision and next research gate
+
+The first concrete Energy-Adaptable Networks research candidate is the reduction of Kubernetes orchestration overhead in T-CaaS using a native Rust implementation. Rūsternetes is the baseline candidate for evaluation, not an approved production replacement.
+
+The next gate is a reproducible version-matched CPU and energy comparison with service equivalence. If meaningful savings cannot be demonstrated, do not claim an energy benefit or proceed with a replacement on that basis. A later mathematically optimized scheduler or autonomous controller must be evaluated separately against the unmodified candidate and upstream Kubernetes so that savings can be attributed correctly.
+
+**Evidence status:** third-party implementation and reported conformance documented; Telecom-specific compatibility, efficiency, economic benefit and scientific novelty OPEN. No code, benchmark results or proprietary implementation details are introduced by this extension.
+
+### Additional references
+
+[18] Kubernetes project. Upstream Kubernetes source repository, predominantly Go. https://github.com/kubernetes/kubernetes
+
+[19] Rūsternetes. Upstream repository and README, inspected 16 December 2026. README Git blob 4d9d25f4443faa25b988f03ca8d92827d7d30590. Upstream-reported features and conformance; not independently replicated. https://github.com/calfonso/rusternetes — https://github.com/calfonso/rusternetes/blob/main/README.md
+
+[20] Deutsche Telekom. Das Schiff, public container platform project. https://github.com/telekom/das-schiff
