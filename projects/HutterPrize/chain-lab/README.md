@@ -37,3 +37,6 @@ See [CMIX_CONTEXT_QUOTIENT.md](../CMIX_CONTEXT_QUOTIENT.md). The new context var
 
 ## Half-byte and bitmap representation
 See [SYMBOL_BITMAP.md](../SYMBOL_BITMAP.md). New stages: nibble-escape, nibble-bitmap, rank-bitplanes. The bitmap-ablation command compares these representations with existing codecs. Not yet compiled or benchmarked.
+
+## GF(2) bitmap compiler
+See [GF2_BITMAP_COMPILER.md](../GF2_BITMAP_COMPILER.md). The `gf2-bitmap` stage chooses exact linear/affine factors, adaptive bitmap rows, or raw data per tile. The `gf2-ablation INPUT CAP` command reports rank distributions and representation sizes. `bitmap-ablation` includes GF2. No compilation or measurements yet.

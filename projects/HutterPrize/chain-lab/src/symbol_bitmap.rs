@@ -24,7 +24,7 @@ fn get_var(src:&mut &[u8])->Result<usize>{
 }
 fn bit(p:&[u8],i:usize)->bool{p[i/8]&(1<<(i%8))!=0}
 fn set(p:&mut [u8],i:usize){p[i/8]|=1<<(i%8);}
-fn plane(p:&[u8],n:usize)->Vec<u8>{
+pub(crate) fn plane(p:&[u8],n:usize)->Vec<u8>{
     let ones:usize=p.iter().map(|b|b.count_ones() as usize).sum();
     if ones==0{return vec![0];}
     if ones==n{return vec![1];}
@@ -52,7 +52,7 @@ fn plane(p:&[u8],n:usize)->Vec<u8>{
     if runs.len()<best.len(){best=runs;}
     best
 }
-fn unplane(src:&mut &[u8],n:usize)->Result<Vec<u8>>{
+pub(crate) fn unplane(src:&mut &[u8],n:usize)->Result<Vec<u8>>{
     let mut p=vec![0;n.div_ceil(8)];
     match take(src,1)?[0]{
         0=>{},

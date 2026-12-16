@@ -54,7 +54,7 @@ fn run() -> Result<(),String> {
                 let base=encode_chain(&data,&[name],cap)?;
                 if decode_chain(&base.archive,cap)?!=data{return Err(format!("{name}: inverse mismatch"));}
                 println!("{}\tnone\t{}\t0",name,base.archive.len());
-                for transform in ["nibble-escape","nibble-bitmap","rank-bitplanes"]{
+                for transform in ["nibble-escape","nibble-bitmap","rank-bitplanes","gf2-bitmap"]{
                     match encode_chain(&data,&[transform,name],cap).and_then(|a|{
                         if decode_chain(&a.archive,cap)?!=data{return Err("inverse mismatch".into());}
                         Ok(a.archive.len())
@@ -62,6 +62,28 @@ fn run() -> Result<(),String> {
                         Ok(size)=>println!("{}\t{}\t{}\t{}",name,transform,size,base.archive.len() as i128-size as i128),
                         Err(e)=>eprintln!("{transform},{name}: {e}")
                     }
+                }
+            }
+        }
+        "gf2-ablation" => {
+            let data=read(get(1)?)?;let cap=number(get(2)?)?;
+            let start=std::time::Instant::now();
+            let (encoded,report)=hutter_chain_lab::gf2_bitmap::encode_report(&data,cap)?;
+            let ms=start.elapsed().as_millis();
+            if hutter_chain_lab::gf2_bitmap::decode(&encoded,data.len())?!=data{return Err("GF2 inverse mismatch".into());}
+            eprintln!("{report:#?}");
+            println!("representation\tpayload_bytes\tencode_ms");
+            println!("raw\t{}\t0",data.len());
+            println!("gf2-bitmap\t{}\t{}",encoded.len(),ms);
+            for name in ["nibble-escape","nibble-bitmap","rank-bitplanes","recursive-grammar"]{
+                let start=std::time::Instant::now();
+                match hutter_chain_lab::encode_stage(name,&data,cap){
+                    Ok(a)=>{
+                        let ms=start.elapsed().as_millis();
+                        if hutter_chain_lab::decode_stage(name,&a,data.len())?!=data{return Err(format!("{name}: inverse mismatch"));}
+                        println!("{}\t{}\t{}",name,a.len(),ms);
+                    },
+                    Err(e)=>eprintln!("{name}: {e}")
                 }
             }
         }
@@ -81,7 +103,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: gf2-ablation INPUT CAP | bitmap-ablation INPUT COMMA_CODECS CAP | grammar-ablation INPUT COMMA_CODECS CAP | cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }
