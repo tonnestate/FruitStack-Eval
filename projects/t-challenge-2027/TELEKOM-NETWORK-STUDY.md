@@ -1,0 +1,310 @@
+# The Deutsche Telekom Network as an Integrated Cyber-Physical System
+## Architecture, information flows and autonomous operations
+
+Scientific system description — working paper 0.1, 16 December 2026  
+Status: public-source descriptive study; not an internal network inventory, verified digital twin, research result, competition proposal or deployment design.
+
+### Abstract
+
+Deutsche Telekom operates a telecommunications system spanning heterogeneous access technologies, packet and optical transport, fixed and mobile core functions, distributed computing infrastructure, operational systems and interconnections with other networks. This paper reconstructs the publicly documented architecture of the German operator network and locates it within the wider international group. Its analytical purpose is to understand the network as a physical system, an information-processing system and a governed operational system before selecting a technical contribution. Primary sources include the operator's 2026 network disclosures, wholesale reference architecture, commissioned Horizontal Telco Cloud study, financial reporting and current autonomous-network announcements. The study distinguishes actual reported deployment, historical deployment evidence, generic standards-based reference architecture, announced targets and unavailable internal information. Physical resources, logical services, information flows, time-dependent states and authority boundaries are treated as distinct but related objects. No proprietary products, candidate optimization, experimental performance or new implementation are proposed. The resulting descriptive foundation identifies what can be studied using public evidence and what requires operator confirmation.
+
+**Keywords:** carrier networks; fixed-mobile convergence; cyber-physical systems; transport; telco cloud; network management; autonomous networks; energy; resilience.
+
+## 1. Research object and evidence method
+
+### 1.1 System boundary
+
+The term “Deutsche Telekom network” must not conflate four different objects:
+
+1. The operational telecommunications infrastructure serving Germany, including fixed and mobile access, transport, core services and supporting facilities.
+2. The Deutsche Telekom Group, whose European national operators and T-Mobile US operate their own networks under different regulatory and technological conditions.
+3. The global IP backbone and associated carrier interconnections, providing connectivity beyond the German retail access network.
+4. The wider service environment, including external networks, wholesale partners, third-party cloud infrastructure, customer equipment and applications.
+
+The primary study object is the first of these, with the other three represented at their interfaces. The choice of Germany is an analytical boundary for a public reconstruction, not a decision to exclude international relevance. A single physical inventory for every subsidiary and partner cannot be derived from the available material. In particular, AS3320 is an IP routing domain, not the complete inventory of group equipment, mobile networks, data centers or business systems.
+
+An operator network is not closed in the thermodynamic or communications sense. It exchanges energy with electricity suppliers, information with users and networks, and services with partners. “Own network” here means the operator-controlled system, including leased or contracted resources where operational responsibility is relevant, not a claim that the operator owns every component carrying its services.
+
+### 1.2 Source method and classification
+
+This is a focused architectural case study using public primary-source documents retrieved on 16 December 2026. It is not a systematic review of all telecommunications literature. The reference register records the relevant document, publication or measurement date, geographical coverage and source type. The current public architecture is reconstructed from complementary disclosures, not by inspecting live network configuration.
+
+Every statement about the operator must be distinguished from an analytical model. The following evidence classes are used:
+
+- D: directly documented by an operator source, including operator-reported deployment and measurements; not independently replicated.
+- H: historical operator documentation; continued or universal deployment is not inferred.
+- R: standards-based or engineering reference model; explains a role but does not prove a specific installation.
+- T: announced target, proposed design or development program.
+- U: unknown from the examined public sources.
+
+The commissioned Analysys Mason HTC study is primary evidence of the architecture reported by the operator and its partners, but not independent validation of performance. The financial reports establish reporting-defined scale, not physical equipment inventory. The wholesale diagram documents a service reference path, not a live router-by-router route. The rendered first page of the wholesale document was inspected. The HTC PDF was accessible as extracted text; the rendered-page retrieval failed, so no additional visual details are claimed.
+
+The paper does not disclose non-public topology, addresses, configurations, credentials or exact service dependencies. No active probing, traffic capture or network access was performed.
+
+## 2. Scale and boundaries of the German network
+
+The interim report for the period ending 30 September 2026 [1] establishes the following population and service indicators. All customer figures are reporting-defined counts, not counts of unique people or concurrently active devices.
+
+| Indicator | Reported value | Interpretation |
+|---|---:|---|
+| Mobile customers | 78.745 million | SIM-based reporting, including machine connections |
+| Mobile contract customers | 28.470 million | Subset of mobile customers |
+| Fixed-network lines | 16.528 million | Operational lines under the reporting definition |
+| Retail broadband lines | 15.090 million | Not additive to fixed-network lines |
+| Wholesale broadband lines | 8.364 million | Separate wholesale reporting category |
+| Fiber-based lines, retail and wholesale combined | 21.024 million | All FTTx categories, not exclusively FTTH |
+| Premises passed by FTTH network | 14.4 million | Availability, not activated subscriptions |
+| Population with 5G availability | approximately 99% | Population coverage, not geographical area or guaranteed capacity |
+
+The last indicator comes from the interim-report highlights [2]. The different counting bases prevent summation into a single “number of network users.” Network dimensioning depends on simultaneous demand, traffic distribution, service mix, failures, redundancy and physical constraints, none of which can be derived from customer counts alone.
+
+The December network-day announcement [3] describes continued fiber investment and a future mobile capacity target of 1 Gbit/s download capacity per cell at 90% of sites. This is a target, not a present measured service guarantee to each user.
+
+## 3. Physical access networks
+
+### 3.1 Fixed access
+
+The wholesale fiber-broadband portfolio [4, page 1] provides an unusually useful public architectural reference. It shows parallel copper and fiber access paths with a common downstream aggregation/backbone structure.
+
+In the copper reference path, customer access proceeds through building termination and distribution equipment, a cabinet/access node (MSAN) and the central-office infrastructure to the broadband gateway. In the fiber reference path, an optical subscriber termination is linked through building and local distribution to an optical line terminal (OLT), then to the broadband gateway. Both paths lead toward the provider's IP infrastructure and external connectivity. The diagram also distinguishes several wholesale handover levels, which alter the division of network responsibility.
+
+An optical network terminal (ONT), OLT, distribution fibers and passive splitters form a typical PON system in the reference engineering sense (R). The publicly available portfolio diagram does not establish a uniform PON split ratio, optical budget, vendor, current access technology or exact provisioned capacity for every line. Some access links may use partner infrastructure. Fiber-to-the-building/cabinet and fiber-to-the-home are not interchangeable.
+
+The operator announced the initial production use of Access 4.0 in January 2021 [5] (H). It reported software-controlled broadband gateways using disaggregated hardware and software for fiber access. This establishes that the fixed-access evolution is not limited to deploying passive optical fibers; the software architecture also changes. It does not show the current migration percentage, all supported devices or the degree to which older gateways remain in use.
+
+Physical variables in this domain include optical receive/transmit power, link availability, line rate, access-node utilization, shared capacity, subscriber session state and electrical demand of active equipment. Passive distribution does not consume site electricity in the same manner as an active switch, but it does not eliminate the optical transmit/receive energy at either end. The customer-side power boundary is separate from the operator's site power boundary.
+
+### 3.2 Mobile access
+
+The mobile network is a geographically distributed system of radio access equipment and its supporting site infrastructure. LTE and 5G operate as part of the contemporary network. In the standard reference architecture (R), the radio access network performs radio transmission and reception, scheduling, mobility-related communication and forwarding of traffic towards a core. The division into radio, distributed and centralized functions depends on deployment and technology.
+
+The operator's 10 December 2026 transport and mobile-network disclosure [6] documents a mix of low-, mid- and higher-frequency capacity layers and ongoing modernization. These frequency layers serve different coverage and capacity purposes. Open RAN development is also documented in the 2025 annual investment report [7]. It is not valid to assume all sites have a homogeneous open or disaggregated architecture.
+
+The physical service depends on propagation, interference, scheduling, user distribution, traffic and equipment state. A radio cell is a logical coverage/capacity entity; it is not necessarily a separate metered electrical device. One site can host several cells, frequency layers, equipment units and possibly shared infrastructure. Therefore cell-level counters cannot generally be summed as independent site power measurements.
+
+Coverage, service availability, handover, capacity and energy interact. A low-demand radio configuration may still need to serve mobility, emergency calls and signaling. Power adaptation is constrained by actual hardware support and service obligations; it is not equivalent to turning the network off whenever payload is absent.
+
+## 4. Transport and the global IP backbone
+
+### 4.1 Access-to-backbone transport
+
+The same December disclosure [6] reports that more than 80% of mobile sites have fiber connectivity and that more than 30,000 Cell Site Gateways connect the access network to transport. It describes microwave links where fiber is impractical and dual fiber connections for the stated 10-Gbit/s site category. These are aggregate architectural characteristics, not a complete topology. The presence of a second logical path does not by itself prove independent physical failure domains.
+
+An operator transport network carries aggregated traffic using physical optical or radio links and logical packet-forwarding resources. Optical wavelengths, transceivers and switching/router interfaces have different physical power behavior. A link can be logically idle while its electronics remain energized. A routing change can shift capacity use to another device without removing electrical power from the first.
+
+The fixed-access reference [4] and mobile disclosure [6] together establish that both access technologies depend on aggregation and backbone functions. They do not prove that every access traffic stream follows identical equipment, paths, or administrative boundaries.
+
+### 4.2 AS3320 and external interconnection
+
+The wholesale IP-transit description [8] identifies AS3320 as the global Tier 1 IP backbone, with IPv4/IPv6 support and offered interfaces up to 400 Gbit/s. At the IP-routing layer, an autonomous system is a domain identified by an ASN that exchanges reachability information using BGP. This identity is neither a physical route map nor a statement that all Deutsche Telekom subsidiaries operate under the same ASN.
+
+The public backbone service covers connectivity to other networks, peering and transit. A customer session may terminate at an operator service, an enterprise network, a content delivery platform or an external Internet destination. End-to-end customer quality therefore cannot always be attributed solely to the operator's own equipment. External network behavior must be an explicit boundary condition.
+
+Logical packet routing, physical fiber routes, wavelength paths, ownership and contractual service boundaries differ. They should not be merged into one unqualified graph. An abstract topology is adequate to describe dependencies; a quantitatively correct physical model would need validated resource and failure-domain information that is not available in the examined public sources.
+
+## 5. Core network and service realization
+
+### 5.1 Fixed and mobile functions
+
+A fixed-network Broadband Network Gateway (BNG) provides an aggregation and service-control boundary in the public fixed-access model [4,5]. The precise address assignment, subscriber authentication, policy and accounting mechanisms depend on the contracted service and deployed technology (R).
+
+The mobile core manages sessions, subscriber and mobility state, authentication, policy and user-data forwarding. As a reference, 3GPP TS 23.501 [9] describes the 5G System architecture and logical network functions. The AMF handles access/mobility management; the SMF handles session management; the UPF handles user-data forwarding; subscriber, authentication and policy functions supply the relevant control services. This explains the generic architecture, not the complete function inventory of Deutsche Telekom.
+
+The control plane and user plane are different logical flows. A session must be authorized and established before the requested user-plane service can be delivered. A functioning control-plane interface does not guarantee user-plane reachability, and payload traffic is not a complete measure of control-plane workload. In mixed generations the precise relationships differ. A single 5G standalone diagram is not a description of the entire network.
+
+### 5.2 Network services above connectivity
+
+Internet access is only one output. Voice, messaging, subscriber management, wholesale connectivity, enterprise services and IoT can use different functions and paths. The HTC report [10, sections 3.3–3.5] documents migrated core and communications workloads and gives examples of subscriber management and IP multimedia functions from multiple suppliers. The study does not identify a complete current service-dependency graph.
+
+For a service-oriented analysis, distinguish the requested service, its logical functions, their physical hosting, and the networks connecting them. A voice service may depend on signaling and media resources; an enterprise service may require isolation, latency and policy constraints; an internet connection may depend on DNS and external availability. These are reference dependencies, not verified per-service Telekom configurations.
+
+## 6. Horizontal Telco Cloud
+
+The February 2026 commissioned HTC study [10, sections 3–5] establishes the following reported architecture for Germany. It is a concrete modernization of core hosting, not a claim that the entire access and backbone network is containerized.
+
+| Layer | Reported role |
+|---|---|
+| BM4X | Standardized hardware provisioning and infrastructure management |
+| T-CaaS | Managed Kubernetes clusters and fleet lifecycle |
+| Network functions | Multi-vendor containerized communications services |
+| Automation Core | Common automation and observability |
+| Integration | Application-specific onboarding and automation |
+| Network fabric | Host-based routing and logical isolation |
+
+The report identifies GitOps tools including Flux CD and Cluster API, and a zero-trust design principle for T-CaaS. It reports around 40 workloads and 200,000 virtual CPUs, with around 80 workloads expected at end-2028 and application migration planned for 2027/28. These figures describe the February report's state and targets, not a new December inventory.
+
+### 6.1 Kubernetes as an operational substrate
+
+Kubernetes is a control and scheduling platform, not the physical network itself. Its desired state, scheduling decisions and workload status are logical objects. Actual CPU scheduling, memory access, device I/O, packet forwarding and electricity use occur on hosts. The container runtime and kernel are distinct from the orchestration layer. The cited material establishes the Kubernetes-based T-CaaS architecture, not which runtime and runtime version every cluster uses.
+
+A cloud-native network function is a telecommunications workload using a cloud-oriented deployment model. It is not equivalent to a generic web application. Latency, throughput, hardware acceleration, availability and connectivity constraints can limit how it is moved, scaled or restarted. An operator must reconcile the availability of the service with that of its hosting and communication dependencies.
+
+### 6.2 Vertical physical dependencies
+
+At the lowest layer the server, power conversion, network interface and cooling consume electrical energy. The operating system and runtime translate logical workload requests into physical activity. The orchestration layer places and scales workloads. Network functions use those resources to provide service. Automation observes state and may request changes through authorized interfaces.
+
+This chain is bidirectional: physical capacity and failures constrain the service, while service demand changes utilization and potentially the allocation of physical resources. Not every logical scale-in releases a powered host, and not every released host can be shut down under the required redundancy policy. This is an analytical dependency, not a measured result for T-CaaS.
+
+## 7. Data, observation and operational control
+
+### 7.1 Four kinds of information flows
+
+A useful description separates customer traffic, protocol control signaling, management information and business/service administration. They have different semantics, privacy requirements and time horizons. These distinctions apply across fixed and mobile network domains.
+
+| Information class | Representative objects (reference model) | Why it matters |
+|---|---|---|
+| User plane | Application packets, media and service data | Delivered customer service |
+| Control plane | Session state, reachability, mobility and authentication | Conditions of service delivery |
+| Management plane | Counters, alarms, configuration, traces and observed state | Operation, diagnosis and verification |
+| Service/business plane | Service intent, order, inventory, ticket and service commitment | Required outcomes and responsibilities |
+
+The exact protocols, data schemas, retention periods, access rights and aggregation levels used for each class are not inferable from the public operator documents. Their separation prevents assuming that access to network telemetry implies permission to examine customer communication.
+
+### 7.2 AI-native operations
+
+Deutsche Telekom's February 2026 announcement [11] describes RAN Guardian as a production system launched in November 2025. It reports operation during high-demand public events. MINDR extends the approach to service-level observation and diagnosis across RAN, transport and core. At announcement, first production releases of MINDR were planned for later in 2026; the examined source does not establish complete production deployment.
+
+RAN Guardian and MINDR are not new physical network technologies; they concern network observation, reasoning and controlled operations. A possible abstract operating sequence is:
+
+1. Observe and timestamp the actual network condition.
+2. Associate observations with an affected service and its dependencies.
+3. Identify or predict a problem and evaluate possible explanations.
+4. Form a proposed response and assess constraints.
+5. Apply an authorized action through the responsible operational system.
+6. Observe the actual response and compare it with the requested outcome.
+7. Record results for later review and learning.
+
+This is an analytical sequence consistent with the announced direction; it is not a reconstruction of private MINDR internals or evidence of complete autonomy. An agent's output, the operator's authorization, and an applied configuration change are different events. No universal cross-domain actuation interface is assumed.
+
+### 7.3 Federated international operation
+
+Group-level reuse of methods does not imply shared production state. European national networks and T-Mobile US have different physical assets, subscriptions, regulatory requirements and management deployments. The US operator's September 2026 announcement [12] describes AutoPilot and Dynamic CX as developments in its own network. The joint 6G Innovation Hub [13] demonstrates collaboration in future architecture, not a merger of production control planes. A global reference model should therefore keep national operational boundaries, cross-border interconnection and delegated authority separate.
+
+## 8. Physical energy and resource consumption
+
+Energy is consumed by radio equipment, active optical and packet equipment, core hosting, power conversion, site environmental systems and supporting operations. The exact allocation of total electrical demand depends on measurement scope. Network growth, replacement of equipment, traffic patterns and energy-aware state changes can influence different components differently.
+
+The February 2026 operator report on Full-Stack Energy Efficiency [14] documents cross-layer energy-management work in the 5G core and reports reductions of up to 65% under its evaluated conditions, including early live testing. The maximum is not a fleet-average reduction or a result for the fixed, transport and mobile access domains combined. The operator's CR report for 2025 [15] also defines a medium-term energy-stability objective relative to 2023, excluding T-Mobile US. The corporate energy boundary differs from a study of electrical input to the network.
+
+For an explicitly bounded set of physical resources with non-overlapping meters, electrical input is
+
+    E_B[t0,t1] = integral from t0 to t1 of P_B(t) dt.
+
+Here P is measured in W and E in J (or Wh after unit conversion). The equation is an accounting definition, not an operator power model. Include cooling and power conversion only if they are not already represented in the metered electrical input. A workload-attributed value and a facility reading cannot be added if the former is already included in the latter.
+
+Capacity, electrical power, traffic, storage, computation and service quality are separate observables. A traffic reduction can leave fixed electrical demand unchanged. A change in the physical state of equipment can affect future readiness or service quality. Any later quantitative study must identify the actual equipment state, transition horizon, relevant measurements, baseline, uncertainty and service constraints.
+
+## 9. Resilience, security and privacy
+
+Physical resilience concerns the ability to sustain or restore service when components, links, power or external dependencies fail. Logical redundancy, diverse routing, backup power and recovery mechanisms are not equivalent properties. Redundancy must be considered relative to the defined failure domain; two logical links can share a physical dependency.
+
+Security is a cross-layer property. Subscriber and service identities, authentication, encrypted communication, configuration authority, access to management information and software supply chains have distinct trust boundaries. HTC explicitly identifies hardened infrastructure and zero-trust principles [10]. The September 2026 Telekom–Cloudflare announcement [16] describes cooperation on resilient interconnection and security services, including post-quantum protection as a direction. It does not establish universal PQC deployment across the Telekom network.
+
+Data protection concerns the lawful purpose, collection, use, disclosure and retention of information relating to individuals. The network's management data and user data may have different sensitivities, and metadata can also be sensitive. A public system model must not assume access to actual subscriber identifiers, traffic payloads or internal security policies. Cryptographic integrity does not prove a sensor's physical measurement correct; a physically feasible command does not confer authority to execute it.
+
+This section is descriptive. It contains neither an assessment of existing vulnerabilities nor a security certification or new protection mechanism.
+
+## 10. Scientific representation of the overall system
+
+The network can be represented as a time-dependent, multi-layer cyber-physical system. The following is an analytical abstraction, not a fitted model or proposed replacement architecture.
+
+Let V_P represent physical resources and E_P their physical relationships; V_L and E_L represent logical functions and dependencies; and S represent services. A time-dependent mapping H(t) describes the hosting and connection relationships between logical functions and physical resources. This mapping may change when functions are relocated, resources are reprovisioned or service routes change. A separate authority relation determines which controller may observe or modify a resource under applicable policy.
+
+The system state x(t) includes only the physical and logical variables relevant to a specified research question. Observations y(t) are partial and may be delayed or noisy. Applied actions u(t) and disturbances w(t) influence state evolution. An abstract relationship x(t+dt)=F(x(t),u(t),w(t)) is a descriptive notation; the transition law, units, sampling resolution and calibration have not been established. A service outcome is a function of its relevant dependencies and external boundary conditions, not of a single device status.
+
+The eight scientific perspectives can now be located without selecting separate interventions:
+
+| Perspective | Object in the operator system |
+|---|---|
+| Physics | Signals, power, physical resource states and environment |
+| Information theory | Representation, transfer, reliability and useful observation |
+| Network engineering | Connectivity, protocol functions, capacity and service dependencies |
+| System dynamics | State evolution, delays, disturbances and feedback |
+| Security | Trust, authority, confidentiality, integrity and resilience |
+| Computer science | Execution, storage, distributed state and interfaces |
+| Artificial intelligence | Inference, prediction, interpretation and decision support |
+| Economics | Service delivery, operating cost, capacity investment and adoption |
+
+These are complementary descriptions of the same network. A reduction in one component's cost is not in itself a complete system improvement.
+
+### 10.1 Two illustrative service paths
+
+A fixed broadband service can be represented by customer termination, optical or copper access, subscriber gateway, aggregation/backbone and destination service. A mobile data service can be represented by user device, radio access, site/transport connectivity, mobile core forwarding and destination service. Each path is supported by control, management, electricity and security relationships. These are conceptual paths, not verified packet traces. They must not be used to calculate latency or energy without actual path data.
+
+### 10.2 Service assurance across layers
+
+A useful operational investigation follows a delivered service, rather than one arbitrary database or host. For example, an observed loss of throughput could originate in access capacity, transport congestion, a network function or an external destination. It is not uniquely attributable from the service symptom alone. Conversely, an apparent resource fault may not affect the service if redundancy operates correctly. The network's observability must be assessed against the causal question, not assumed complete.
+
+## 11. Current network versus future generation
+
+The observed system is a coexistence of fixed access, mobile generations, packet and optical transport, core platforms and evolving management software. 5G is a relevant deployed technology, but it is not synonymous with the Telekom network. Its core architecture is a useful reference for the mobile domain; fixed access, transport and operational systems remain relevant independently.
+
+The joint 6G Innovation Hub announcement of 28 February 2026 [13] identifies AI-native/autonomous operation, secure sensing/positioning and convergence with computing. It also describes meaning-aware information transfer and intent as future capabilities. These are strategic research objectives, not a description of a commercial 6G production network. The December network-day announcement [3] likewise distinguishes existing infrastructure from future AI and 6G development.
+
+No generation-specific candidate is selected by this system study. The operator-wide system model should remain valid for coexistence and migration, while technology-specific studies must declare their particular architecture and release.
+
+## 12. Public evidence inventory and remaining unknowns
+
+| Subject | Public evidence available | What cannot be inferred |
+|---|---|---|
+| Service scale | Interim financial and operational indicators [1,2] | Active concurrent traffic or number of physical components |
+| Fixed access | Wholesale architecture, Access 4.0 introduction [4,5] | Current equipment inventory, access migration coverage and real routes |
+| Mobile and transport | Aggregate modernization and connectivity data [6,7] | Complete geographic topology, actual paths, failure-domain independence |
+| Backbone | Wholesale AS3320 description [8] | Complete group routing policy, utilization, live configuration |
+| Core/cloud | HTC architecture, workload examples and dated scope [10] | All clusters, current runtime versions, actual placement and service dependencies |
+| Operations and AI | RAN Guardian/MINDR announcements [11] | Data schemas, full deployed functionality, internal action and permission policies |
+| Energy | FSEE and CR reporting [14,15] | Whole-network action-level electrical traces, synchronized device-level measurements |
+| Security | Public design principles and partnerships [10,16] | Complete current crypto inventory, policy enforcement or security assurance |
+| International network | Group and T-Mobile announcements [12,13,17] | Common production backend or uniform national architecture |
+
+Public sources support a functional description and dated aggregate parameters. They do not provide the full joined datasets necessary to reconstruct the operator's current network state. The missing topology, service mappings and telemetry cannot be replaced with invented numbers. External datasets may later be used to test a bounded scientific method, but cannot be joined into a factual Telekom network merely because their column names are similar.
+
+A subsequent study should maintain a source-to-claim register and, with approved access, verify only the parameters necessary for its selected scientific question. This is a requirement for validation, not a request for broad internal network access.
+
+## 13. Discussion and conclusion
+
+The principal finding of this descriptive study is architectural: the publicly documented Telekom network is a heterogeneous, interconnected system of service-specific functions, physical infrastructure and increasingly common management and cloud platforms. There is substantial existing work on cloud-native core migration, autonomous operations, resource efficiency and future network design. A generic cloud, database or agent system cannot be assumed to provide a missing capability merely because these initiatives exist.
+
+The distinction between vertical dependency (service down to hardware) and horizontal dependency (across network domains) gives a shared basis for later scientific investigation. It prevents confusing logical changes with measured physical outcomes or treating a single generation of wireless technology as the complete operator system.
+
+The study deliberately does not choose a product integration point, research hypothesis, energy intervention, cryptographic mechanism or implementation. The subsequent competition research may use this document as an independent system reference. The established scientific manuscript and previous concept remain unchanged.
+
+## References
+
+All sources below were retrieved through public web access on 16 December 2026. Dates refer to publication or reporting intervals as specified, not to independent measurements by this study.
+
+[1] Deutsche Telekom. Interim Report 9M 2026, Germany, customer development table and operations. https://report.telekom.com/interim-report-q3-2026/management-report/development-of-business-in-the-operating-segments/germany.html
+
+[2] Deutsche Telekom. Interim Report 9M 2026, Highlights, as of 30 September 2026. https://report.telekom.com/interim-report-q3-2026/to-our-shareholders/highlights.html
+
+[3] Deutsche Telekom. Telekom stemmt zwei Drittel des Glasfaserausbaus in Deutschland, December 2026, network-day announcement. https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/12/telekom-stemmt-zwei-drittel-des-glasfaserausbaus-in-deutschland
+
+[4] T Wholesale. Fiber Broadband product brochure, 2025 file, p. 1, access and handover architecture. Original PDF and rendered page inspected. https://wholesale.telekom.com/fileadmin/user_upload/images/german-connectivity/solutions/access-and-communication-services/fiber-broadband/T-Wholesale_Fiber-Broadband_DINA4_150425.pdf
+
+[5] Deutsche Telekom. Deutsche Telekom's Access 4.0 platform goes live, January 2021. Historical deployment source. https://www.telekom.com/en/newsroom/latest-updates/media-information/2021/1/deutsche-telekoms-access-4-0-platform-goes-live
+
+[6] Deutsche Telekom. Vom Standort bis ins Backbone: So modernisiert die Telekom ihr Mobilfunknetz, 10 December 2026 (article publication date; URL path differs). https://www.telekom.com/de/newsroom/aktuelles/news/2026/09/vom-standort-bis-ins-backbone-so-modernisiert-die-telekom-ihr-m
+
+[7] Deutsche Telekom. Annual Report 2025, Investments. https://report.telekom.com/annual-report-2025/management-report/group-strategy/investments.html
+
+[8] T Wholesale. IP Transit in Germany & Europe, AS3320 service description, undated current product page. https://wholesale.telekom.com/global-connectivity/our-solutions/ip-connectivity/ip-transit
+
+[9] 3GPP. TS 23.501, System architecture for the 5G System. Specification register; generic standard roles used for reference, not a release-specific conformance assessment. https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3144
+
+[10] Analysys Mason (commissioned by Deutsche Telekom and participating suppliers). Deutsche Telekom's Horizontal TelCo Cloud (HTC) establishes a new industry blueprint for telco clouds, February 2026, especially sections 2–5, printed pp. 9–12. Extracted PDF text inspected; rendering unavailable. https://www.telekom.com/resource/blob/1102560/7ff4f1b7233200f4e60cc16e8407d906/dl-260223-whitepaper-htc-feb2026-data.pdf
+
+[11] Deutsche Telekom and Google Cloud. Deutsche Telekom and Google Cloud Collaborate for Superior Network Experience with Agentic AI, 25 February 2026. https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/2/mindr-ai-agents-in-telekom-network
+
+[12] T-Mobile US. T-Mobile Adds New AI-Powered Intelligence and Resilience to Make Its 5G Network Even Stronger, 24 September 2026. https://www.t-mobile.com/news/network/t-mobile-ai-and-resilience-make-5g-network-stronger
+
+[13] Deutsche Telekom and T-Mobile US. T-Mobile and Deutsche Telekom Launch Joint 6G Innovation Hub to Advance AI-Native Networks, 28 February 2026. https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/2/6g-innovation-hub-to-advance-ai-native-networks
+
+[14] Deutsche Telekom. Pionierarbeit der Telekom: Bis zu 65 Prozent Energieersparnis im 5G-Kernnetz, 23 February 2026. Operator report; no independent energy measurements by this study. https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/02/65-prozent-energieersparnis-im-5g-kernnetz
+
+[15] Deutsche Telekom. CR Report 2025, Energy. https://report.telekom.com/cr-report/2025/environment/energy.html
+
+[16] Deutsche Telekom. Cloudflare und Deutsche Telekom engagieren sich für ein sicheres und resilientes Internet, 29 September 2026. https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/09/cloudflare-und-deutsche-telekom-engagieren-sich-fuer-ein-sichere
+
+[17] Deutsche Telekom. Company Profile, 26 February 2026. https://www.telekom.com/en/about-us/company-profile
+
+Related project work: SCIENTIFIC-FOUNDATION.md, OPERATOR-STRATEGY.md, REQUIREMENTS.md. These remain separate from this operator system study. No code, experiments, external communication or submission performed.
