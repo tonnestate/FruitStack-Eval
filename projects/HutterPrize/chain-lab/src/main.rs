@@ -20,6 +20,18 @@ fn run() -> Result<(),String> {
             let r=hutter_chain_lab::probe_pairs(&data,get(2)?,&candidates,number(get(4)?)?,number(get(5)?)?)?;
             println!("{r:#?}");
         }
+        "cmix-ablation" => {
+            let data=read(get(1)?)?; let profile=get(2)?; let cap=number(get(3)?)?;
+            if !matches!(profile,"tiny"|"medium"){return Err("profile must be tiny or medium".into());}
+            let base=format!("zoo-cmix-{profile}"); let augmented=format!("zoo-cmix-residual-{profile}");
+            println!("codec\tpayload_bytes\tarchive_bytes\tencode_ms\tdecode_ms");
+            for name in [&base,&augmented]{
+                let a=encode_chain(&data,&[name.as_str()],cap)?;
+                let start=std::time::Instant::now();let restored=decode_chain(&a.archive,cap)?;
+                let elapsed=start.elapsed();if restored!=data{return Err(format!("{name}: inverse mismatch"));}
+                println!("{}\t{}\t{}\t{}\t{}",name,a.stages[0].output_len,a.archive.len(),a.stages[0].elapsed.as_millis(),elapsed.as_millis());
+            }
+        }
         "list" => { for name in algorithms(){println!("{name}");} }
         "encode" => {
             let input=read(get(1)?)?; let names:Vec<&str>=get(3)?.split(',').filter(|s|!s.is_empty()).collect();
@@ -36,7 +48,7 @@ fn run() -> Result<(),String> {
             for (p,e) in r.errors { eprintln!("ERROR {}: {}",p.join(","),e); }
             eprintln!("attempted: {}",r.attempted);
         }
-        _ => return Err("usage: fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
+        _ => return Err("usage: cmix-ablation INPUT tiny|medium CAP | fingerprint INPUT | probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP | list | encode INPUT OUTPUT COMMA_CHAIN MAX_STAGE_BYTES | decode INPUT OUTPUT MAX_STAGE_BYTES | search INPUT COMMA_CODECS DEPTH ATTEMPT_BUDGET MAX_STAGE_BYTES".into())
     }
     Ok(())
 }

@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 pub mod fingerprint;
+pub mod cmix_residual;
 use compcol::Status;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
@@ -7,7 +8,7 @@ use std::time::{Duration, Instant};
 pub type Result<T> = std::result::Result<T, String>;
 const MAGIC: &[u8; 4] = b"HCL1";
 const MAX_STAGES: usize = 64;
-const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium"];
+const CUSTOM: &[&str] = &["zoo-bsc", "zoo-zpaq", "zoo-ppmd8", "zoo-cmix-tiny", "zoo-cmix-medium", "zoo-cmix-residual-tiny", "zoo-cmix-residual-medium"];
 const PPMD_MEM: u32 = 1 << 20;
 const PPMD_ORDER: u32 = 6;
 
@@ -88,7 +89,7 @@ impl zpaq_rs::io::Writer for ZpaqWriter {
     }
 }
 fn cmix_config(name: &str) -> cmix_rs::orchestrator::Config {
-    if name == "zoo-cmix-medium" { cmix_rs::orchestrator::Config::medium() }
+    if name.ends_with("-medium") { cmix_rs::orchestrator::Config::medium() }
     else { cmix_rs::orchestrator::Config::tiny() }
 }
 
@@ -105,6 +106,9 @@ pub fn encode_stage(name: &str, data: &[u8], cap: usize) -> Result<Vec<u8>> {
         }
         "zoo-cmix-tiny" | "zoo-cmix-medium" => {
             cmix_rs::runner::encode_bytes_full(data, &mut out, cmix_config(name)).map_err(error)?;
+        }
+        "zoo-cmix-residual-tiny" | "zoo-cmix-residual-medium" => {
+            return cmix_residual::encode(data, cmix_config(name), cap);
         }
         _ => return cc_encode(name, data, cap),
     }
@@ -144,6 +148,9 @@ pub fn decode_stage(name: &str, data: &[u8], expected: usize) -> Result<Vec<u8>>
             let mut writer = CappedWriter { bytes: Vec::new(), cap: expected };
             cmix_rs::runner::decode_full(data, &mut writer, cmix_config(name)).map_err(error)?;
             out = writer.bytes;
+        }
+        "zoo-cmix-residual-tiny" | "zoo-cmix-residual-medium" => {
+            out = cmix_residual::decode(data, expected, cmix_config(name))?;
         }
         _ => { out = cc_decode(name, data, expected)?; }
     }

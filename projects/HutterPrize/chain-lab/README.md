@@ -25,3 +25,6 @@ Local research inputs and archives only: the stage cap bounds output in several 
 
 ## Fingerprint-driven pair experiments
 See [COMPRESSION_FINGERPRINT.md](../COMPRESSION_FINGERPRINT.md). The CLI provides `fingerprint INPUT` and `probe-pairs INPUT FIRST COMMA_CANDIDATES BUDGET CAP`. Scores only prioritize experiments; no algorithm is eliminated. Compilation and own measurements remain pending.
+
+## CMIX internal predictor experiment
+See [CMIX_RESIDUAL_EXPERIMENT.md](../CMIX_RESIDUAL_EXPERIMENT.md). The new stages `zoo-cmix-residual-tiny` and `zoo-cmix-residual-medium` use two generic adaptive residual experts in addition to CMIX. Run `cargo run --release -- cmix-ablation input.bin tiny 100000000` for direct comparison. Not yet compiled or benchmarked.
