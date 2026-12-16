@@ -1,4 +1,4 @@
-# Requirements register — v0.4 (competition compliance, scientific method and trust)
+# Requirements register — v0.5 (competition compliance and falsifiable evaluation)
 
 16 December 2026. Authoritative requirements and acceptance order for the selected Energy-Adaptable Networks contribution. Official sources rechecked today: https://t-challenge.com/ and https://t-challenge.com/rules/. The focus page describes alternative capabilities, not a mandatory checklist of every telecom layer or technology. The first submission is an outline; a tangible Telekom-tailored result is required in the development/final stage if selected.
 
@@ -72,7 +72,7 @@ Application readiness remains separate: the initial outline does not require the
 
 Competition-priority override (2026-12-16): complete submission compliance, selection narrative and deployment/economic case before further narrow implementation refinements. F0–F5 remain necessary engineering evidence for our proposed MVP, not first-stage organizer prerequisites. The public rules permit a tangible concept/design/prototype/solution at finalist stage; the FAQ is more specific about a working MVP and exhibition, so plan to meet the stricter expectation. Do not treat portal draft saving as harmless: the FAQ describes automatic submission at the closing time. No portal entry or acceptance until authorized. See SUBMISSION-READINESS.md and DELIVERABLES.md.
 
-Owner-directed presentation requirement (internal, not an organizer condition): expose the eventual actual decision, independent verification, controlled effect, feedback and comparative metrics in n8n, with the database and authority boundaries retained. Map to C-04, J-01/J-04/J-07, A-02, E-04 and F4/F5. Acceptance requires a real trace, no fake decision output, and approved use/edition/license. Design in COMPETITION-CONCEPT.md V5; implementation and licensing verification open. See GAP-ANALYSIS.md and HISTORICAL-CONTRIBUTIONS.md.
+Owner-directed presentation requirement (internal, not an organizer condition): expose the eventual actual decision, independent verification, controlled effect, feedback and comparative metrics in n8n, with the database and authority boundaries retained. Map to C-04, J-01/J-04/J-07, A-02, E-04 and F4/F5. Acceptance requires a real trace, no fake decision output, and approved use/edition/license. Design in COMPETITION-CONCEPT.md V6; implementation and licensing verification open. See GAP-ANALYSIS.md and HISTORICAL-CONTRIBUTIONS.md.
 
 ## Security and cryptographic agility (owner-directed internal goals)
 
@@ -86,3 +86,7 @@ These complement the chosen 2027 energy track and the published trusted-decision
 | S-04 | Security-preserving energy and processing comparison | Same trust/service policy, include security/verification cost, no insecure optimization/downgrade; report negative outcomes | Open |
 
 Map S-01 to F3/F4 and J-04/J-06; S-02/S-03 to F2/F3/F4 and J-02/J-03/J-04; S-04 to F5 and J-05/J-06. For the initial proposal a scoped threat model and credible development path are required internally; no real cryptographic migration is an established first-stage competition condition. Keep actual measurements, proofs, unpublished research and confidential details distinct. Cite public NIST/GSMA standards, not unverified private claims about a cryptographic break. No claim of global speed leadership. See V5 and HISTORICAL-CONTRIBUTIONS.md.
+
+## Research acceptance rules (V6, internal)
+
+The existing C/I/J/A/E/F/S requirements and selected track remain unchanged. H1–H6 in the canonical concept are hypotheses, not additional organizer conditions. Map H1 to F1–F3, H2 to F5, H3 to F4/F5 and E-01–E-03, H4 to S-01–S-04, H5 to optional intent/explanation quality under A-01/J-04, H6 to J-05. Exact claims require proof or the explicitly tested finite domain; empirical comparisons require matched service/security, predeclared workload, comparator configuration, effect size and replication/stopping rule. No unsupported novelty, native performance, Q-day timing or economic claim. Agent inclusion is optional and contingent on measured improvement relative to a deterministic path. The current competition requirements were rechecked on the official focus page; administrative and rights gates are still open. No new implementation or test execution.

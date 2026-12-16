@@ -1,11 +1,11 @@
 # RustedDuck — Efficient and Trustworthy Mathematical Data Processing for Telecom Networks
-## T Challenge 2027 — integrated solution concept V5, owner review draft
+## T Challenge 2027 — integrated research concept V6 — hypotheses and experimental method
 
 16 December 2026. Non-confidential design for review, not an approved submission. The proposal is centered on RustedDuck, not on an internal development or agent platform. Proprietary implementation and unpublished research are excluded. This revision follows a scientific systems-concept structure informed by the public Stanford Memento preprint and other finalist contributions; it is not their private application template.
 
 ## Abstract
 
-Telecom networks must process increasingly large, changing data streams, adapt capacity to actual demand and preserve service and trust. Optimizing isolated computation is insufficient if data movement, repeated decisions, security checks and operational transitions erase the gain. We propose RustedDuck as a mathematical database and decision-processing component that aims to reduce unnecessary data and computation while maintaining independently checkable decision semantics and defined security constraints. An edge/telco-cloud resource adaptation case demonstrates the principle. A second dimension of the same decision contract is cryptographic agility and risk-aware operation during the transition to post-quantum cryptography (PQC). Existing finite reference evidence motivates the method; native comparative performance, security integration and operator-specific deployment remain development questions. The intended demonstration uses an owner-operated n8n presentation of actual results, with the operator retaining authority. No claim of global database speed leadership, a cryptographic break, or quantum-proof operation.
+Telecom networks must process increasingly large, changing data streams, adapt capacity to actual demand and preserve service and trust. Optimizing isolated computation is insufficient if data movement, repeated decisions, security checks and operational transitions erase the gain. We propose RustedDuck as a mathematical database and decision-processing component that aims to reduce unnecessary data and computation while maintaining independently checkable decision semantics and defined security constraints. An edge/telco-cloud resource adaptation case is proposed to test the principle. A second dimension of the same decision contract is cryptographic agility and risk-aware operation during the transition to post-quantum cryptography (PQC). Existing finite reference evidence motivates the method; native comparative performance, security integration and operator-specific deployment remain development questions. The intended demonstration uses an owner-operated n8n presentation of actual results, with the operator retaining authority. No claim of global database speed leadership, a cryptographic break, or quantum-proof operation.
 
 ## 1. Introduction and contributions
 
@@ -48,6 +48,29 @@ The primary area is network/compute orchestration and the closely related telco 
 
 The primary category remains Energy-Adaptable Networks pending owner review. Explainable decisions, safe action spaces and resistance to manipulated inputs also align with Trusted Decisions/Self-Evolving Networks under Next-Generation Products. Cryptographic migration is a cross-cutting resilience contribution, not a claim that the 2027 quantum-network-services topic specifically requires PQC, nor a separate quantum-hardware entry. A change of category or wider application is an owner decision, not inferred here.
 
+### 1.3 Scope and research boundary
+
+The research object is the database-centered processing of trustworthy operational decisions. The initial application is deliberately bounded to one edge/telco-cloud service and its existing reference traces. Resource activation, trust-policy changes and optional agent-assisted interpretation are test dimensions of that same application, not three independent products. Do not equate the ability to process network data with an ability to manage the complete network.
+
+The competition's official Energy-Adaptable Networks description requires demand-sensitive resource operation rather than merely an efficient software component; therefore both database-level costs and the resulting infrastructure behavior matter. Explainability and resistance to manipulation are relevant to the separately published trusted-autonomy topic, but this proposal does not claim Level-5 autonomous network operation. PQC readiness is a cross-cutting defensive requirement and not a quantum-network-services proposal. This interpretation was rechecked against the official 2027 focus on 16 December 2026.
+
+The commercial objective is to establish a reason for an operator to evaluate or adopt RustedDuck. That objective must not determine the scientific outcome. A finding of equivalence, limited applicability or inferior total cost is admissible. No selected workload, architecture detail, agent count or optimization mechanism is final solely because it appears in this concept.
+
+### 1.4 Research propositions and epistemic status
+
+Distinguish a mathematical statement, which must follow from its assumptions, from an empirical hypothesis, which must survive a specified experiment. The fundamental proposition in section 3 is a sufficient condition for decision reuse, not a discovery of a new general principle. The empirical contribution is whether the existing database technology implements or can exploit such conditions at lower cost than established alternatives.
+
+| ID | Hypothesis (not a result) | Null or disconfirming outcome | Evidence required |
+|---|---|---|---|
+| H1 | An admissible reduced representation permits correct decisions and valid reconstructed witnesses in the bounded domain | Any counterexample to a claimed exact invariant; unsupported witness or invalid reuse | Proof of the precise transformation, independent checks and exhaustive finite tests where tractable |
+| H2 | Mathematical processing reduces end-to-end computational cost on a specified class of workloads | Equal or greater full-path cost at equivalent semantics, including maintenance and verification | Paired native benchmark against tuned full recomputation and incremental alternatives |
+| H3 | Database-produced decisions support useful energy adaptation under matched service and information | No energy benefit relative to the competent controller, or service/contingency degradation | Causal replay, confirmed effects, comparable service and modeled or measured energy with explicit boundary |
+| H4 | Required trust and security constraints can be enforced without losing decision correctness; crypto-agility changes can be handled explicitly | An admitted unauthorized action, missed relevant policy change, invalid cryptographic evidence accepted, or failed interoperability | Defined threat model, independent negative tests, approved standard profile and residual-risk accounting |
+| H5 | An optional bounded agent improves one identifiable task relative to a deterministic implementation | No quality/cost benefit, unsafe proposals, unacceptable latency or reproducibility | Isolated agent/no-agent comparison using identical data, policy, budget and verification |
+| H6 | Any measured advantage supports a credible operator adoption case | Integration or operating costs erase the benefit, or operator requirements cannot be met | Explicit break-even/TCO calculation and agreed deployment dependencies |
+
+H1 is not statistically confirmed by sampling; finite testing establishes only the tested domain unless accompanied by a proof. H2–H6 are empirical or application-dependent. No overall percentage of research success is assigned. All six can be assessed without constructing a new general agent framework. H5 is optional; it is dropped if it adds no measurable value.
+
 ## 2. Related work and methodological benchmark
 
 The 2026 Stanford contribution was selected for addressing redundancy in edge/cloud communication using shared knowledge. The later Memento preprint (13 October 2026) describes a retrieval/reference mechanism, derives the conditions under which it pays off, measures an embedded prototype, compares alternatives and identifies limits. It is related research, not verified identical to the contest submission. Our object of preservation is a specified decision and its original-domain constraints, rather than approximate sensor-observation similarity.
@@ -60,6 +83,21 @@ The 2026 Stanford contribution was selected for addressing redundancy in edge/cl
 
 The paper's sequence is our methodological benchmark: **problem → principle → system → cost model and break-even → implementation → comparative evaluation → limits → conclusion**. This document supplies each section. The remaining proof of novelty and performance must be empirical and specific; we do not claim first invention of data reduction, verification, or autoscaling.
 
+### 2.1 Scientific prior art and differentiation tests
+
+Historical challenge winners are useful for problem framing and presentation, but cannot substitute for the database research literature. The following sources establish relevant prior art, not a complete systematic novelty search:
+
+| Reference | Established idea | Required distinction or comparator |
+|---|---|---|
+| Dar et al., Semantic Data Caching and Replacement, VLDB 1996 | Describe cached data semantically and query the missing part | Semantic reuse is not new; compare ordinary semantic cache and remainder-query behavior where applicable |
+| Koch et al., DBToaster, VLDB Journal 2014 | Higher-order incremental view maintenance for changing databases | Incremental and mathematical differencing are established; measure update, state and maintenance costs of a competent incremental path |
+| Lee et al., Memento, arXiv 2026 | Reference-based communication using recurring observations | Different preserved object and evaluation target; no direct superiority comparison across unrelated workloads |
+| Existing operator autoscaling and cloud lifecycle management | Demand-dependent capacity and placement | Compare actual policy behavior and overhead, not merely always-on operation |
+
+Sources: [Dar et al., bibliographic record](https://www.vldb.org/dblp/db/conf/vldb/DarFJST96.html); [DBToaster, publication record](https://www.research.ed.ac.uk/en/publications/dbtoaster-higher-order-delta-processing-for-dynamic-frequently-fr/); [DBToaster preprint](https://arxiv.org/abs/1207.0137); [Memento preprint](https://arxiv.org/abs/2610.19227).
+
+Do not claim that a general abstraction, a database implemented in Rust, exact computation, compression, or mathematical notation is novel by itself. A credible novelty claim needs a precise statement of the supported operation and assumptions, a literature search at that level, a comparison with an existing method, and an experimentally distinguishable advantage or a proven additional property. The present concept has not established this. Any private implementation inventory or non-public proof remains in an owner-controlled location, outside this public proposal.
+
 ## 3. Mathematical method and system model
 
 ### 3.1 Data, decisions and invariants
@@ -69,6 +107,16 @@ For snapshot x, policy p and trust context k, define a bounded decision problem 
 A sufficient mathematical reuse condition is F(x,p,k)=F(x',p',k') and J(a;x',p',k')=J(a;x,p,k)+b for every feasible a and a constant b independent of a. Then the minimizers coincide: subtracting the two objective values cancels b in every pairwise comparison. This result is elementary and already motivated by the existing finite reference; it does not establish a general new theorem or an efficient test for arbitrary inputs. It does not preserve witness freshness or authority automatically. Recheck affected allocations, version bindings and cryptographic validity. Security-relevant changes (policy, trust anchor, revocation, key/protocol status, integrity of observations) are explicit dependencies. Missing evidence yields UNKNOWN; no reuse based on superficial similarity.
 
 The existing public finite examples establish a narrow reference property. The intended private implementation review identifies compatible mathematical storage, factorization, exact or bounded reduction, dependency-aware reuse and optimized residual execution. Document actual semantics, applicability, costs, correctness checks and invalidation before reuse; no duplicate implementation or disclosure of proprietary methods. Counting/summing does not automatically produce a minimum-cost witness. Existing public concepts V1–V12 and the reference fixtures remain historical evidence under their original assumptions, not current deliverables.
+
+### 3.1.1 Decision quality, uncertainty and evidence
+
+Keep three objects distinct: the optimum of the declared model, the actually produced candidate, and the independently checked original-domain witness. For a finite feasible set F and minimization objective J, let L be a valid lower bound on the optimum and U the independently evaluated objective of a feasible candidate. Then L <= J* <= U. The absolute certified gap is U-L in the objective's units; a bound is not a measurement of actual operational loss. Equality certifies optimality only under the exact declared model. Without a verified lower bound, a candidate may be feasible but its distance from optimality is unknown. Relative gaps require a declared positive denominator; zero or negative objective values must not produce meaningless percentages.
+
+The exact equivalence in section 3.1 preserves the set of minimizers but does not choose between tied actions, ensure deterministic tie-breaking, preserve an external allocation witness, or grant an execution right. For an approximate reduction, if the feasible set is unchanged and |J(a)-Jhat(a)| <= epsilon uniformly on F, a feasible candidate minimizing Jhat within delta >= 0 satisfies J(a_candidate)-J* <= 2 epsilon + delta. Proof: apply the uniform bound to the returned candidate, the delta-optimality inequality, and the uniform bound to a true optimum. This elementary inequality assumes a finite nonempty F, an attained optimum, and an independently justified uniform error bound. It gives no guarantee if feasible sets differ. It is not a claim that the current implementation produces epsilon or delta certificates.
+
+For uncertain demand or observation, a feasible nominal plan is not a robust plan. Let Ux be a declared set of admissible input states. Robust feasibility means a selected action satisfies the applicable original constraints for every state in Ux, with contingency allocations permitted only under the information and recourse assumptions of the model. If Ux is absent or not justified, do not claim a robust or probabilistic guarantee. Forecasts are not actual future observations; test cutoff and lead time explicitly. Verification must distinguish invalid, incomplete, untrusted and merely infeasible inputs.
+
+These conditions define an evidence contract, not a new solver, representation or unpublished algorithm. The existing finite reference uses exact rather than approximate semantics. Introducing an approximate or uncertainty-aware path is out of the initial implementation scope unless a defined requirement and owner review justify it.
 
 ### Operational constraints
 
@@ -106,7 +154,13 @@ The intended database application is cryptographic dependency visibility and pol
 | Security-preserving efficiency | Equal security policy for speed/energy comparisons; report signature/key-establishment, verification, transport, storage and migration overhead separately |
 | Service continuity | Simulated migration or trust-policy change must preserve declared service or return explicit infeasible/unknown; no downgrade to meet energy target |
 
-Initial demonstration only needs a small synthetic inventory/profile change and negative integrity/freshness cases linked to the same decision workflow. Actual PQC transport testing, library selection, key management and migration constraints require the later approved integration review. This is a proposed design and test plan, not an implemented security capability or evidence of cryptographic security. No attack, secret recovery, unauthorized scanning or private cryptographic research is included.
+For a bounded first security experiment, propose a small synthetic inventory/profile change and negative integrity/freshness cases linked to the same decision workflow. This is not sufficient evidence for general network security or PQC readiness. Actual PQC transport testing, library selection, key management and migration constraints require the later approved integration review. This is a proposed design and test plan, not an implemented security capability or evidence of cryptographic security. No attack, secret recovery, unauthorized scanning or private cryptographic research is included.
+
+### 3.3 Trust claims and their limits
+
+Separate four distinct questions. (1) Is the candidate mathematically feasible under the supplied model? (2) Are observations and policy authenticated, complete enough, and current? (3) Is the effect independently authorized and reconciled? (4) Are the underlying cryptographic protocols and implementations suitable for the specified threat model? No one answer implies the others. A valid signature does not establish that the signed sensor report is factually accurate or that its source is uncompromised. A mathematical witness does not establish origin or confidentiality. A PQC-compliant algorithm does not establish secure key management, protocol interoperability or overall system security.
+
+State the trusted computing boundary, trust anchors, attacker assumptions, data provenance and residual risks before testing. The initial research claim concerns bounded policy enforcement and integrity/freshness checks. Actual protection of network traffic, endpoints and stored data remains dependent on approved operator security services and protocols. Include false rejection of legitimate actions and resulting service cost, not only rejection of invalid input. No attempt to exploit real systems or recover secrets; use synthetic and authorized test data only.
 
 ## 4. Architecture and operational reference
 
@@ -165,17 +219,29 @@ Add one trust-policy change in the same design: a previously eligible resource/p
 
 The visual sequence is Observation → Intent/Trust Policy → Native Decision → Independent Verification → Operator Admission → Simulated Effect → Feedback → Matched Evaluation. Display actual inputs, versions, candidate/negative status, reused/recomputed work, verified constraints, observed state, service, modeled energy and measured processing costs. Never show a hand-picked result as actual engine output. A completed n8n workflow is not evidence that an action was correct. Separate authorized simulation from read-only display. Use normal API integration only after auditing existing backend interfaces, installed n8n version and licensing. Do not publish workflow secrets or internal control mechanisms. No paid service or commercial embedding authorized; n8n use/edition and terms remain open. The core is independent of presentation.
 
+### 4.4 Optional bounded agent participation
+
+Agent use is an owner-directed research option, not a necessary component of mathematical processing and not a disclosure of internal development systems. Consider only tasks where a language model or other agent has a defined input/output contract and a non-agent comparator. Candidate roles within the existing workflow are interpreting unstructured service intent into a proposed structured policy, or explaining an already verified result and its limitations. The initial deterministic decision loop remains fully usable without an agent.
+
+Treat proposed agent outputs as untrusted data. Structured constraints, policy changes, decision feasibility and effect admission must remain separately validated. No agent can certify its own output, change mandatory security constraints, or issue direct network effects. Agent responses are not evidence of optimum or authenticity. Missing confidence or conflicting intent yields explicit abstention or operator review. Include model/version, input provenance, applicable permissions, latency, request cost and token consumption (where applicable) in the evaluation; do not infer energy from tokens. Evaluate correctness of extracted constraints, unsupported assertions, abstention, malformed/injected input resistance within a bounded authorized test, and overall task cost. Agent inclusion is contingent on H5; no extra framework, model training, public internals or external paid service is authorized. n8n may display the optional verified steps, but workflow execution itself is not a proof.
+
 ## 5. End-to-end cost and break-even model
 
 Following the methodological lesson from Memento, formulate conditions for benefit rather than assuming acceleration. For a fixed policy, security level, service quality, workload and hardware, let p be the fraction of cases for which a prior decision can be safely reused. Let B be the measured mean cost of the same decision through the baseline full path; H be candidate hit cost including independent freshness/security/witness checks; M be candidate miss cost including full computation and validation; R be additional per-decision amortized representation, maintenance and invalidation cost not already counted in H or M. Use one unit and non-overlapping accounting for each independent metric.
 
 Expected candidate cost = R + p H + (1-p) M.
 
-If M>H, benefit requires p > (R+M-B)/(M-H). If M=H, compare R+M directly to B; if M<H, the interpretation reverses and increased reuse is not automatically beneficial. A threshold outside [0,1] indicates always-beneficial or unattainable behavior under the stated constant-cost approximation, with strict equality treated as no benefit. In heterogeneous workloads measure costs by class or per observation; do not assume p alone predicts benefit. These are a generic accounting derivation and hypotheses, not claimed native measurements. Charge cold start, dependency changes, materialization, verifier, trust checks and synchronization; a miss cannot weaken required security. Test cases near the threshold and where reuse fails.
+If M>H, benefit requires p > (R+M-B)/(M-H). If M=H, compare R+M directly to B; if M<H, the interpretation reverses and increased reuse is not automatically beneficial. Let q=(R+M-B)/(M-H) when M!=H. If M>H and q<0, all p in [0,1] yield strictly lower cost; if q>=1, none do; if 0<=q<1, exactly p>q qualifies. If M<H the inequality reverses: q>1 means all p qualify, q<=0 means none qualify, and 0<q<=1 requires p<q. Equality never demonstrates a strict benefit. This is a linear accounting model, not a distributional or latency-tail guarantee. In heterogeneous workloads measure costs by class or per observation; do not assume p alone predicts benefit. These are a generic accounting derivation and hypotheses, not claimed native measurements. Charge cold start, dependency changes, materialization, verifier, trust checks and synchronization; a miss cannot weaken required security. Test cases near the threshold and where reuse fails.
 
 For the operational system, integrate power over confirmed resource-state durations and count any separate switching/transfer cost once. Compare controlled infrastructure energy, decision-pipeline energy, cryptographic overhead and service outcome at matched load and security policy. Modeled Wh/J remain separate from host CPU time, memory, wall-clock latency and bytes. Physical energy requires instrumentation or a justified calibration and clear boundary. No CPU-to-joule conversion, invented hardware, or extrapolation from changed workload. Security constraints remain hard constraints, not cheap objective penalties.
 
 Economic assessment uses operator-confirmed duty cycle, tariffs, cost of active capacity, integration, operation, security migration and verification. Annual net benefit = attributable annual energy/capacity/operational savings less incremental recurring cost and amortized one-time implementation cost. State each input, range and owner; if inputs absent, report symbolic break-even only. Do not promise procurement, recurring revenue, fleet-wide savings or avoided breach costs. The prospective buyer/operator is a telco-cloud/edge infrastructure owner with service reliability and security owners reviewing adoption.
+
+### 5.1 Matched energy and service accounting
+
+Use the same offered workload, service requirement, security policy and observation interval for the candidate and baseline. Before computing a ratio, check the service and security acceptance predicates. Define net modeled infrastructure benefit as E_base-E_candidate, and a relative reduction only for positive E_base. If actual decision energy can be measured under a disjoint boundary, add it to each total before comparison. Otherwise report decision CPU time, memory, latency and bytes separately. A difference in simulated power does not establish a physical energy saving, and fewer database operations do not establish lower system energy. Report cold start and terminal state; a controller ending in an inexpensive but operationally unsuitable state cannot claim a sustained saving based only on the short window.
+
+For economics, let I be incremental one-time investment and N annual attributable recurring savings minus annual incremental recurring cost. A simple undiscounted payback I/N is defined for I>=0 and N>0; N<=0 gives no positive finite payback under the constant-flow assumption. If the analysis requires a discount rate, use discounted cash flows and explicit horizon rather than treating payback as net present value. No values are assigned in the absence of operator inputs. Energy prices, integration work, required hardware, software licensing, security operations, reliability and maintenance are separate terms; do not count capacity or energy savings twice. This is a sensitivity model, not a commercial forecast.
 
 ## 6. Implementation plan and boundaries
 
@@ -204,7 +270,31 @@ Baselines: conventional autoscaling with equal knowledge and tuned parameters; a
 
 Pin versions, hardware, flags, thread count, data type, semantics, information horizon, deadlines, trial count and memory/energy boundary. Report raw results and variability; include cold/warm runs, data preparation, cache invalidation, materialization, cryptographic operations and independent verification. Measure each pipeline separately and complete end-to-end latency; do not multiply speedups. Keep offered, completed, rejected, expired, lost, queued and in-transit work reconciled; completion-only latency cannot hide loss. Record all decisions including failed and unknown outcomes. For resilience test declared single-fault pre-admission cases and separately label mid-flight losses. Report modeled versus measured metrics and the exact boundary. Report failures and no-benefit regimes as results. The existing fixtures are reused before any new workload.
 
-### 7.3 Current evidence register
+### 7.3 Experimental design and falsification rules
+
+Freeze the evaluation protocol before comparative measurements. The first protocol is a design document; exact sample sizes, tolerance limits and hardware-dependent settings remain unapproved. Define a unit of replication as an independently reset full replay (not each correlated query within one replay). Pair runs by identical workload seed, initial state, declared information and security profile. Separate preparation and measurement intervals and state which costs remain amortized. Randomize or alternate paired run order; control background load and record environmental deviations. Repeat according to a predeclared stopping/sample-size rule, not until a favorable result appears. Use the same tuning budget and documented configuration effort for comparators.
+
+For each paired experiment report absolute differences, ratios with a valid denominator, sample count, dispersion and an uncertainty interval appropriate to the replication structure. Do not treat 400 correlated time slots as 400 independent runs or infer p99 from too few observations. If sample size cannot support a reliable tail estimate, report that limitation. Report unsuccessful and timed-out runs as such, with resource costs and service outcomes; do not silently discard them. Archive versions, input hashes, scripts, raw outputs and analysis rules in the approved evidence boundary. No proprietary algorithm or private operational data is required in the public artifact.
+
+Use three diagnostic comparisons with common semantics:
+- D1: conventional analytical data path with full recomputation versus a competent incremental/reuse baseline versus RustedDuck under the same decision rule. This isolates the processing contribution.
+- D2: conventional controller versus database-supported decision policy under the same engine, information and service/security constraints, where such a comparison is possible. This isolates decision-policy impact.
+- D3: full approved candidate stack versus strongest compatible conventional end-to-end path, including any optional agent and presentation/verification overhead if included in the measured boundary. This establishes system-level relevance rather than multiplying component speedups.
+
+Do not force a full factorial matrix if operations are not equivalent or unavailable. Mark comparisons not possible, explain the semantic mismatch and narrow the claim. Use an exact offline oracle only for correctness/quality bounds, not as a real-time competitor.
+
+| Hypothesis | Required gate | Disconfirmation rule |
+|---|---|---|
+| H1 | F1–F3 | A confirmed exact-domain counterexample rejects the corresponding claimed invariant; narrow domain only with an explicit revised proof and new evaluation |
+| H2 | F5 | No supported improvement on the predeclared target metric at equivalent semantics; report inconclusive if uncertainty precludes direction |
+| H3 | F4/F5 | Failure of a hard service/security constraint blocks the benefit claim; lower modeled energy alone is insufficient |
+| H4 | S-01–S-04 | Any prohibited admitted action invalidates the tested safety claim; interoperability or coverage failure narrows the PQC claim; passing finite tests is not proof of total security |
+| H5 | Optional after core acceptance | No measured additional value at acceptable cost and safety: omit the agent |
+| H6 | J-05 | Non-positive attributable business case or unresolved integration blocker: no adoption claim |
+
+Set practical effect sizes, allowable service tolerances and operator thresholds before evaluation with the owner/mentor; no numeric threshold is invented for qualification. Distinguish demonstrated absence of benefit from failure to collect sufficient evidence. Findings may support one hypothesis and reject another. Record negative outcomes and restrict the conclusion instead of introducing additional features to improve the narrative.
+
+### 7.4 Current evidence register
 
 | Evidence | Actual level and scope |
 |---|---|
@@ -217,7 +307,7 @@ Pin versions, hardware, flags, thread count, data type, semantics, information h
 | Security | Threat model, public standards and acceptance design only; no new PQC capability or test results claimed. |
 | Operator deployment and n8n | Logical proposal only, not operator-confirmed or executed. |
 
-Historical evidence statements in the repository are retained with their actual scope and do not become native measurements. No tests were run for V5.
+Historical evidence statements in the repository are retained with their documented scope and do not become native measurements. No tests were run for V5 or V6. Auxiliary results have not been independently re-executed in this concept revision.
 
 ## 8. Discussion, limits and risk
 
@@ -231,12 +321,12 @@ The initial submission is an English, non-confidential outline aligned to the of
 
 Work stages: complete historical comparison and owner review → close P0 submission/rights questions → align core product, security scope and discriminating experiment → actual native integration and tests → matched performance/security evaluation → mentor-tailored demonstration and TCO case. Do not redefine competition goals; map decisions to existing C/I/J/A/E/F IDs and proposed internal S IDs. [GAP-ANALYSIS.md](GAP-ANALYSIS.md) names remaining gaps and ownership. [APPLICATION-DRAFT.md](APPLICATION-DRAFT.md) is a modular English outline, not the actual portal form.
 
-**Owner review decisions:** confirm one primary focus and the security-as-hard-constraint scope; confirm the disclosed product boundary (RustedDuck, operator interface, independent verification, n8n only); agree whether the small inventory/profile demonstration is the security evidence for the MVP; select the eventual measured comparator/workload after native and operator evidence. No private methods need to be described publicly to resolve these decisions.
+**Owner review decisions:** confirm the primary focus, security scope and disclosed product boundary (RustedDuck, operator interface, independent verification, n8n and only bounded optional agent roles); approve the target workload and fair comparators, practical effect sizes and service/security acceptance thresholds; decide whether the bounded inventory/profile demonstration merits an expanded security experiment. Retain the current implementation until those decisions are made. No private methods need to be described publicly to resolve these decisions.
 
 ## 10. Conclusion
 
-Our proposed contribution is a bounded and testable application of a mathematical database to efficient, trustworthy telecom decisions. The methodological objective is to show when the system pays off, under which service/security constraints, and when it does not. This is more fundamental than an autoscaling application and more credible than an unsupported performance or quantum-safety claim. The design is ready for joint review, not final technical or competition acceptance.
+Our proposed contribution is a bounded and testable application of a mathematical database to efficient, trustworthy telecom decisions. The methodological objective is to show when the system pays off, under which service/security constraints, and when it does not. Whether this contributes beyond established incremental processing and conventional orchestration remains open. The conclusion must be determined by the declared hypotheses, proofs and experiments, not by the commercial objective. The design is available for joint review, not final technical or competition acceptance.
 
 Sources: [2027 focus](https://t-challenge.com/), [rules](https://t-challenge.com/rules/), [FAQ](https://t-challenge.com/faq/); [Stanford interview](https://t-challenge.com/stanford-team-wins-t-challenge-2026-with-breakthrough-in-ai-native-telecom-efficiency/); [Memento, arXiv:2610.19227](https://arxiv.org/abs/2610.19227); [NIST PQC](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography); [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final); [NIST 3 December 2026 statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security); [GSMA PQ.03](https://www.gsma.com/newsroom/gsma_resources/pq-03-post-quantum-cryptography-guidelines-for-telecom-use-cases/); [GSMA PQ.06](https://www.gsma.com/solutions-and-impact/technologies/security/gsma_resources/implementation-and-prototype-verification-of-post-quantum-use-casehybrid-key-exchange-pq-06/).
 
-This revision changes concept structure and public-facing boundaries only. No private research details, code, tests, CI, portal action, live operation or legal commitment.
+V6 adds a falsifiable research design, relevant database literature, precise claim/uncertainty bounds, explicit trust limitations, optional bounded agents, and corrected break-even and comparison rules. These are proposed internal research choices, not new competition requirements or new research results. No private research details, code, tests, CI, portal action, live operation or legal commitment.
