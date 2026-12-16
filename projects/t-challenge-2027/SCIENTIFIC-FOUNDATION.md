@@ -1,7 +1,7 @@
 # Telecommunications as a Coupled Physical, Information and Decision System
 ## Current research synthesis for energy-adaptable, trustworthy operator networks
 
-Working manuscript 0.5 — 16 December 2026. Non-confidential scientific working draft for project-lead review. This revision reorganizes the literature around actual carrier-network operation and current research (2024–2026). It retains the eight agreed scientific perspectives. It is not a new scope approval, an original experimental result, a selected solution architecture or an implementation authorization. The broader historical review in revision 0.3 (commit bb2b257161cd79ba4e1e753577f4488b697900cf) remains available as supporting background; its bibliography is not an evidence count for this current review.
+Working manuscript 0.6 — 16 December 2026. Non-confidential scientific working draft for project-lead review. This revision reorganizes the literature around actual carrier-network operation and current research (2024–2026). It retains the eight agreed scientific perspectives. It is not a new scope approval, an original experimental result, a selected solution architecture or an implementation authorization. The broader historical review in revision 0.3 (commit bb2b257161cd79ba4e1e753577f4488b697900cf) remains available as supporting background; its bibliography is not an evidence count for this current review.
 
 ### Abstract
 
@@ -43,6 +43,47 @@ At the AI Investor Day on 5 October 2026 [4], Telekom presents MINDR as a modula
 The distinction between vertical and horizontal operation follows directly: the energy program is a full-stack core study; the MINDR architecture is a cross-domain operations program. They cannot be treated as evidence that a specific joint energy/security/assurance capability either exists or is missing. The appropriate question is what useful function might complement both, not how to build another agent platform.
 
 Prior OPERATOR-STRATEGY.md records the Unified Data Platform, OCA, RAN Guardian, T-Mobile US initiatives and security partnerships. These are retained as related work rather than proposed replacements. The detailed compatibility and data-access assumptions remain unconfirmed.
+
+## 2.3 Research synthesis protocol and scope control
+
+The previous review is a purposive narrative synthesis. It cannot retrospectively be called a systematic review. This revision introduces a prospective protocol, performs a targeted pilot application and records its limitations. The method is informed by the 2025 evidence-mapping methodology of Khalil et al. [34], the 2026 review of research-gap frameworks by Dewidar et al. [35], and PRISMA-ScR/PRISMA-S reporting guidance [36,37]. These are methodological references, not competing telecom solutions. A 2024 engineering-specific review [38] identifies insufficient search and reporting quality as a reproducibility concern. PRISMA is a reporting guide, not a certificate of scientific validity. No claim of PRISMA compliance, protocol preregistration or complete database search is made.
+
+### Scope and review questions
+
+Use a Population–Concept–Context (PCC) formulation for the broad mapping stage, adapted to an engineered system:
+
+- Population/system: existing heterogeneous fixed and mobile telecommunications infrastructure, including access, optical/IP transport, core, edge/cloud and relevant facilities.
+- Concept: demand-adaptable operation, physical energy accounting and service-preserving, trustworthy coordination of network resources and their information flows.
+- Context: brownfield operator deployment and the official T Challenge 2027 objectives, particularly Energy-Adaptable Networks. Security is a cross-cutting condition, not a separate new cryptosystem or quantum-network project.
+
+Mapping questions: MQ1 What mechanisms and system boundaries are already investigated? MQ2 Which effects are measured, simulated, derived or merely proposed? MQ3 Which comparisons or conditions remain unsupported? MQ4 Which unresolved issue has a credible connection to the stated operator objective and can be studied within the existing project constraints?
+
+Include telecom research published from 1 January 2024 through 16 December 2026, recent standards and official operator technical reports, and explicitly relevant primary experimental or field studies. Older references may explain essential physical laws and research methods, not substitute for the contemporary technological comparison. Exclude generic home WLAN, unrelated sensor-network efficiency, database tuning, crypto algorithm design, generic agent architecture and studies lacking a demonstrable connection to the carrier-network problem. Stanford Memento is included as a methodological comparator, not direct operator-domain effectiveness evidence. No arbitrary journal impact-factor, citation-count or language restriction is an evidence-quality proxy. Record English-language search bias and restricted access; search other languages and regional indexes where feasible.
+
+### Search and study selection
+
+The pilot used web-indexed searches across publishers, institutional repositories, standards organizations and project websites on 16 December 2026. Representative search strings actually executed:
+
+| Search string | Purpose |
+|---|---|
+| systematic literature review engineering research gap analysis evidence gap map framework Petersen systematic mapping study PRISMA ScR 2024 2025 | Method selection |
+| 2025 2026 telecommunications network energy efficiency end to end systematic review cross domain energy measurement operator network research gaps | System-wide evidence |
+| 2025 2026 carrier network energy efficiency measurement methodology causal inference network digital twin assurance ETSI IETF GREEN | Measurement and assurance |
+| 2026 energy efficiency mobile fixed networks causal energy demand Schien 2025 jiec 70057 | Causal/physical evidence |
+| 2026 ETSI F5G 033 energy map Gap24-8 IETF GREEN framework energy efficiency management | Check whether documented gaps are being addressed |
+| 2026 post quantum telecom 5G core system level evaluation performance migration GSMA | Security and migration |
+| 2026 energy aware network service cross domain closed loop assurance carrier energy testbed | Search for contradictory/closing evidence |
+| 2026 ETSI ES 203 228 V1.5.1 energy efficiency mobile network official ETSI | Recent measurement standard |
+
+These strings are a selected actual search log, not a complete database export. Search-engine ranking, result counts, duplicate records and exclusion decisions were not systematically preserved. Therefore no PRISMA flow counts, recall estimate or claim of exhaustiveness can be reconstructed. This is a pilot map of selected evidence, not the completed systematic search. The prospective full search should cover IEEE Xplore, ACM DL, Scopus/Web of Science (where authorized), arXiv, Optica, institutional repositories and official ETSI, IETF/IRTF, ITU, 3GPP and GSMA sources. Restricted databases are not presumed accessible. Record database and interface, exact syntax, date range and search date, export counts, deduplication by DOI/title and report family, full-text status, inclusion/exclusion reasons and forward/backward citation chasing. Use two independent reviewers or disclose the single-reviewer limitation; disagreements and corrections require a documented resolution. No subagent or paid service is necessary for the proposed method.
+
+### Extraction and critical appraisal
+
+For each source extract: identifier/date, source kind and access level; system and operator scope; proposed mechanism; comparator and demand/information equivalence; physical measurement boundary and units; calibration/uncertainty; service/security conditions; time horizon; reported effect; counterevidence and limitations; reproducibility materials; requirement mapping. Separate a publication from an underlying experiment: a conference paper and project report describing the same trial are one evidence family, not two independent replications.
+
+Record distinct evidence types, not a misleading single numerical quality score: direct field measurement (F), controlled laboratory measurement (L), calibrated model or trace replay (M), theoretical or conceptual work (T), normative standard or draft (N), operator target/announcement (O), secondary synthesis (R). Multiple tags are allowed. Access codes: P = relevant primary passage inspected, A = abstract/metadata only, X = full material unavailable. A P tag is not full-paper or raw-data verification. Critical appraisal uses question-specific judgements: measurement validity, comparator validity, causal identification, transferability to the intended carrier boundary, uncertainty and reproducibility. Use sufficient/limited/unclear with an explanation, not a global paper score. A strong physical theory may support a mechanism but cannot establish field performance; a standards document can establish required semantics but not efficacy.
+
+No meta-analysis is appropriate at the present stage: device watts, modeled daily network energy, annual operator electricity and handshake latency measure different outcomes and boundaries. Normalize only genuinely comparable quantities and retain units and baselines.
 
 ## 3. Contemporary scientific comparison, 2024–2026
 
@@ -119,6 +160,18 @@ ETSI GS F5G 033 V1.1.1 (April 2026) [31], section 5.8 and annex A (printed pp. 8
 Later IETF GREEN work must be read alongside it. The November 2026 management framework draft [32], sections 3 and 6, describes energy-object identity, data-source accuracy, power topology, state capability, SLA considerations, incomplete coverage and monitoring overhead. The December 2026 power and energy YANG draft [33], section 3, represents electrical input and output, units, accuracy and relationships to hardware components. Both remain Internet-Drafts. They establish active work towards standardized energy information and interfaces; they are neither finalized standards nor confirmation that every April gap is closed. Their domain and capability coverage need comparison with the actual operator systems.
 
 The useful research question is consequently not how to invent an energy-map schema or a generic telemetry database. It is whether standardized or available information is sufficient to assess the physical consequences of coordinated changes in an existing heterogeneous network, and which unresolved evidence requirements remain. This is a candidate question for discussion, not a selected scope.
+
+### 3.7 Additional 2026 evidence and deliberate attempts to close candidate gaps
+
+Christoph Lange's January 2026 study [39] uses publicly reported energy data from Deutsche Telekom, Vodafone Germany and Telefónica Germany over 2009–2022. The operator boundary excludes subscriber equipment and private home/enterprise networks. The paper explicitly notes the limited segment granularity of published energy statistics (section 2.2); aggregated annual totals cannot identify the effect of individual network adaptations. This is contemporary research on historical data, not a measurement of current 2026 operations. It supports a documented public evidence/access limitation, not the assertion that operator-internal telemetry is absent. It also distinguishes annual energy per subscription as a coarse comparison from detailed physical-network efficiency.
+
+ITU-T L.1395 (July 2025) [40] covers monitoring and control of electrical supply, cooling and building environments at telecommunications sites. ETSI ES 203 228 was updated to v1.5.1 in October 2026 [41]; the official work-item register confirms publication on 14 October. These sources narrow any proposed measurement-interface novelty. The current IETF fixed-network energy work is separately represented in [11]; do not treat a mobile-network metric as the whole operator network. Full normative clauses of [40,41] still require review before instrument design.
+
+IRTF RFC 9845 (October 2025) [42] provides an explicit research-agenda reference for sustainable networking management. It is an informational RFC, not an Internet Standard. Its presence, and the IETF GREEN framework [32] including sections 3.1.4 and 6.3, preclude a claim that source accuracy, incomplete coverage and energy-aware management have not been considered. The latter draft distinguishes estimated and measured values and notes that incomplete component reporting cannot establish a full total. A genuinely new study must go beyond those concepts and test their application to an identified system problem.
+
+An October 2026 systematic review of PQC migration [43] reports predominantly laboratory/simulation-based evidence and heterogeneous protocol and hardware outcomes. The authors identify production-scale field validation among remaining research needs. The reported performance ranges are not transferred to our network: the review uses a relatively simple appraisal threshold and a narrative synthesis rather than meta-analysis. A November 2026 brownfield 5G core preprint [44] adds a representative service-based-interface migration, hybrid key establishment and rollback evaluation. It is later than the review; only the abstract was inspected in this pass. It weakens any claim that the brownfield migration problem is untouched, but does not close the wider operator-specific field-evidence question. The GSMA hybrid prototype [23] similarly narrows the claim. Security remains a constraint and potential research dimension of the same operator system, not an implementation mandate.
+
+The ETH router work [26] was rechecked against its primary text (section 8, PDF page 10) and the original paper opening page; the limited link-sleep saving is a model-based estimate using the production traces, not a measured intervention. SEASON D5.3 [29] pages 34–35 and Figure 3-10 were visually rechecked: the always-active baseline is hypothetical and the full radio shutdown curve represents unavailable hardware capability. ETSI [31] printed page 85 was visually rechecked: Gap24-8 and Gap24-10 are standardization gaps as of April, with existing IETF work explicitly noted. Treat subsequent IETF drafts as partial coverage, not proof of closure or remaining novelty. These corrections matter more than increasing publication counts.
 
 ## 4. Integrated eight-perspective research model
 
@@ -199,6 +252,61 @@ The research must reconcile the full-stack core focus of Telekom, the physical t
 
 The next joint review should identify a system-level question that is answerable within the competition, with an explicit physical mechanism and a measurable outcome. Candidate scientific methods can then be compared on the same operator service, energy and trust requirements. Only afterwards determine the necessary role of existing RustedDuck functionality, optional agents and n8n. The underlying confidential development technology remains excluded. No new network controller, digital-twin implementation, schema, crypto implementation, optimizer or database performance project is selected.
 
+### 5.2 Pilot evidence-and-gap map: from observed limitation to answerable question
+
+This pilot applies the methodological distinction between a gap's description and the reason evidence cannot resolve it. The engineering adaptation of PICOS from Robinson et al. [45] defines the system, intervention or proposed mechanism, comparator, outcomes, and setting/constraints. The following six records are *candidate evidence needs* rather than six work packages. They are derived from the eight established perspectives and the already recorded operator goals. Status categories are deliberately non-ordinal: established research/partial coverage (E), documented limitation in available evidence (D), ongoing standardization (S), operator-specific unknown (U), not substantiated as a research gap (N). More than one status can apply. A documented limitation in one study is not a globally open research problem. An unreviewed paper can close a candidate gap; it is not negative evidence.
+
+| ID and coupling | Closest prior evidence and disconfirming evidence | Exact remaining question / reason | Status |
+|---|---|---|---|
+| G01 Physics × network engineering: physical realizability of adaptation | [2] core scaling; [26] measured router characteristics with modeled link sleeping; [29] realized versus unavailable states | For heterogeneous existing equipment, which commanded state changes actually alter electrical input, and what service/transition cost is incurred? General mechanism exists; operator-specific capability and measurements missing | E/D/U |
+| G02 Physics × economics: attributable whole-service energy | [5] short/long-run causal model; [39] aggregated German operator data; [8,21,32,41] measurement and exposure frameworks | Can a specified change be compared over disjoint, aligned physical boundaries under equivalent delivered service? Public aggregates insufficient; incomplete coverage and confounding remain | D/U |
+| G03 Network engineering × dynamics: cross-domain service continuity | [2,12,16,17,29] existing core scaling, orchestration, conflict-aware and physics-gated control; [29] observed cross-domain sequence | Which interaction between existing domains is not already adequately handled, and how does actual transition order affect availability and net physical energy? Direct prior art; no proven new control principle | E/U |
+| G04 Information × informatics × AI: validity of decision information | [22] reference-based sensing; [30] telemetry DB and AI; [31,32] topology/energy and accuracy; [4] MINDR | What evidence granularity, provenance and freshness is sufficient for a particular operator decision? Need an actual decision and existing comparator, not a generic new database or agent | E/S/U |
+| G05 Security × dynamics × physical cost: transition assurance | [23–25,43,44] telecom migration and system-level tests, some rollback evidence | Under an approved security profile, does a specific resource or migration change preserve service and trust over the full transition, with measured overhead? Current field evidence limited according to review; later papers require full appraisal | E/D/U |
+| G06 Network engineering × informatics: interoperability | [31] explicitly documents April gaps; [32,33,40,41] ongoing drafts and current standardization | Which semantic/interface requirement, if any, remains unmet for the chosen operation after current standards and actual vendor capabilities are compared? Standard gap is not a research or procurement gap | S/U |
+
+Do not treat G01–G06 as independent claims of novelty. G01/G02/G03 describe a connected physical causal chain: actual capability -> actual state transition -> service delivered -> electrical input. G04 determines whether that chain is observable and assessable. G05 constrains allowable interventions; G06 constrains applicability in the existing infrastructure. These six records therefore express one investigation, not six solutions.
+
+#### 5.2.1 Worked extraction and critical appraisal of selected evidence
+
+The following six source families are purposively selected from the current manuscript and the actual new search. This is a pilot, not a count of all eligible studies. Entries with P are based on inspected passages; inherited details from previous revisions are identified rather than claimed as re-executed.
+
+| Evidence family | Type/access | Comparator/measurement and causal strength | Direct applicability and limitation |
+|---|---|---|---|
+| Telekom FSEE [2,3] | L/O; previous review | Controlled core lab configurations; detailed scope-specific evidence. Raw measurement series and the previously recorded table discrepancy remain unresolved | High operator relevance, limited to evaluated core configurations; not full-network effect |
+| Jacob et al. [26] | F/L/M; P | External calibration and production traces support equipment models; estimated link-sleep effect not an observed intervention | Directly relevant to wired transport, but Switch hardware and loads do not represent Telekom |
+| SEASON D5.3 [29] | L/field demonstration; P | Measured low/high state trace; hypothetical always-active baseline; no measured full-shutdown effect | Demonstrates coordinated radio/access/transport change and hardware constraints, not full carrier service or strongest adaptive baseline |
+| Schien et al. [5] | T/M with illustrative F data; P | Causal allocation model and one router example; no experimental counterfactual for an operator intervention | Useful for distinguishing present operation and future capacity, not a universally validated energy predictor |
+| Lange [39] | F reported aggregates/R secondary data analysis; P | Public annual reports, observational comparisons and heterogeneous boundaries; no intervention | Relevant to German integrated operators, but historical period and insufficient granularity for causal action assessment |
+| PQC migration synthesis [43] | R; P | Heterogeneous primary evidence, narrative synthesis and simplified appraisal; no transferable pooled estimate | Supports need to examine selected protocol and deployment, not a novel general PQC method |
+
+Sources [31,32] are normative/draft evidence, not additional intervention studies. Stanford [22] supplies task-level experimental methodology, with low-power sensing context and different outcomes. Neither can be pooled with carrier electrical measurements. No data reanalysis or independent replication performed. The source families are not all statistically independent, and this map makes no frequency-based claim.
+
+#### 5.2.2 Reject or downgrade apparent gaps before selecting a research question
+
+| Candidate assertion | Evidence against it | Decision |
+|---|---|---|
+| No current cross-domain network adaptation exists | SEASON field trial, current orchestration research and MINDR [4,12,14,29] | Reject general novelty claim |
+| A telemetry database with AI is new to network management | SEASON control-plane work [30] and operator platforms [4] | Reject generic combination as scientific novelty |
+| Topology-linked energy information has not been specified | ETSI gap analysis [31] itself points to IETF work; updated GREEN framework [32] addresses energy objects and measurement coverage | Downgrade to precise residual standardization and interoperability question |
+| Less traffic necessarily produces lower electrical energy | Production router measurements [26] and causal accounting [5] | Reject universal proportionality assumption |
+| PQC deployment in telecom is unexplored | GSMA prototype [23], 2026 review and later brownfield preprint [43,44] | Reject general claim; retain conditional field evidence and system interaction |
+| The absence of publicly available segment-level data proves that Telekom lacks operational knowledge | Lange [39] studies public reports, not internal operator systems | Reject inference; retain operator access/validation unknown |
+
+A research gap remains a candidate only if an explicit question persists after the closest prior approach and newer counterevidence are compared. It must not be presented as confirmed if material full texts are inaccessible or relevant operator capabilities are unknown. Search for closing evidence before proposing a new method, including studies with negative findings. Freeze a question and success criterion only after project-lead review.
+
+### 5.3 Scientific procedure for causal evaluation, conditional on question approval
+
+For any future selected intervention A, compare it with an admissible existing method B over a matched service, initial/terminal conditions and security policy. Define the causal quantity of interest as the expected difference in electrical energy under B and A for the same target operating conditions, not a difference between two uncontrolled observations. Demand, ambient conditions, equipment/firmware, topology, service mix, failures, concurrent controls and time can confound the relationship. A causal diagram in the later protocol should represent these relationships and identify which variables must be held fixed or measured. Actual effects are not identified by a directed graph alone.
+
+If controlled replay or a randomized paired experiment is possible, use matched starting states and equivalent workloads, independent run replications and a complete transition/recovery horizon. If only observational operator traces are available, define the identification assumptions and matched comparison explicitly; before/after differences without adequate controls are descriptive, not causal. A calibrated simulation is useful to study mechanism and bound applicability, not to manufacture field measurements. An estimate of long-run capacity or cost requires its own causal horizon and counterfactual.
+
+Define service and trust constraints before benefit measurement. Keep delivered service, latency distribution, failures and unmet demand explicit; equal offered load does not imply equal completed service. Include additional control, data-processing, security and facility energy only when inside the declared boundary, without double counting. Report uncertainty and missing coverage. In the absence of an approved workload, measured data, minimum practical effect or feasible comparison, no sample size, threshold or optimum is asserted. Do not select database benchmarks as research outcomes. Existing software feasibility is only a constraint. If an experiment cannot distinguish the candidate method from the existing solution, redesign the study or reject the claim rather than add technology.
+
+### 5.4 Evidence-to-decision gate
+
+The project-lead review can proceed using non-compensatory conditions: (i) direct relevance to existing competition requirements; (ii) exact remaining scientific question beyond established literature or a demonstrable transfer/evaluation need; (iii) observable physical and service outcome; (iv) credible comparator and available evidence; (v) security, rights and integration constraints respected; (vi) a feasible bounded study. A high score in one dimension cannot compensate for missing evidence or a prohibited disclosure. No arbitrary weighting, probability of winning or numerical rank is assigned. G01–G06 have not passed all gates. The most direct next *scientific investigation* is to examine the connection between physical state, service outcome and attributable energy (G01–G03), with G04–G06 as constraints and possible contributions; this is a proposed review order, not a decision on the final research question. RustedDuck's contribution remains conditional, n8n is a later presentation interface, and internal tooling is excluded.
+
 ## 6. Research procedure towards an optimal operator-compatible solution
 
 This is a research synthesis and evaluation plan, not an engineering schedule.
@@ -211,6 +319,8 @@ This is a research synthesis and evaluation plan, not an engineering schedule.
 6. Plan a controlled study with actual measured or calibrated physical quantities, stated uncertainty, comparable service and safety requirements, and a competent baseline. Separate measured, modeled and extrapolated outcomes. Record negative results and conditions where no benefit is available. The project lead approves the research question and experiment before any implementation.
 
 The intended paper will follow the structure of contemporary systems research: problem and prior art, operator system and physical model, precise research question, method, evaluation design, results, discussion and limitations. The Memento and Telekom papers are methodological references, not source material for a patchwork solution. The current manuscript has no results section because no new experiment has been conducted.
+
+The pilot method in section 2.3 and gap register in section 5.2 now control further literature work. The next review must record the complete selection process and examine close full texts (especially MITO, later optical orchestration, and recent brownfield PQC evaluation) before approving a scientific gap. A protocol draft is not proof of a completed systematic review. Do not expand the eight perspectives or initiate code changes.
 
 ## 7. Source quality, remaining work and limitations
 
@@ -288,6 +398,32 @@ No code, database optimization, network intervention, new architecture, new agen
 
 [33] IETF GREEN WG (December 2026). Power and Energy YANG Module. draft-ietf-green-power-and-energy-yang-07. https://datatracker.ietf.org/doc/html/draft-ietf-green-power-and-energy-yang-07 — work in progress, sections 1–3 and hardware relationship reviewed selectively.
 
+[34] Khalil, H., Welch, V., Grainger, M., and Campbell, F. (2025). Methodology for mapping reviews, evidence maps, and gap maps. Research Synthesis Methods 16, 786–796. https://doi.org/10.1017/rsm.2025.25 — open HTML introduction and methodological discussion; mapping rather than effectiveness estimation.
+
+[35] Dewidar, O., et al. (September 2026). Frameworks to identify research gaps, frame research needs, and derive research priorities from evidence syntheses: a scoping review. Journal of Clinical Epidemiology 197, 112342. https://www.sciencedirect.com/science/article/pii/S0895435626002179 — publisher preview/conclusions; clinical methodology adapted, not a validated telecom framework.
+
+[36] PRISMA Extension for Scoping Reviews (PRISMA-ScR). https://www.prisma-statement.org/scoping — official reporting checklist.
+
+[37] Rethlefsen, M. L., et al. (2021). PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. https://pmc.ncbi.nlm.nih.gov/articles/PMC7839230/ — reporting guidance, not an assessment of technical effectiveness.
+
+[38] Systematic Reviews in the Engineering Literature: A Scoping Review (2024). IEEE Access. https://doi.org/10.1109/ACCESS.2024.3394755 — indexed abstract.
+
+[39] Lange, C. (24 January 2026). Energy demand of major telecommunication network operators in Germany. Annals of Telecommunications. https://doi.org/10.1007/s12243-026-01146-z — open HTML methods and scope, sections 1–2.2; historical data 2009–2022.
+
+[40] ITU-T L.1395 (July 2025). Monitoring and control interface for power, cooling and building environment systems in telecommunication networks — Generic interface. https://www.itu.int/epublications/publication/itu-t-l-1395-2025-07-monitoring-and-control-interface-for-power-cooling-and-building-environment-systems-in-telecommunication-networks-generic-interfa — indexed summary; complete text unavailable in this pass.
+
+[41] ETSI ES 203 228 V1.5.1 (October 2026). Assessment of mobile network energy efficiency. https://portal.etsi.org/webapp/workprogram/Report_WorkItem.asp?WKI_ID=69477 — official work-item publication milestone; clauses not audited.
+
+[42] Clemm, A., et al. (October 2025). Challenges and Opportunities in Management for Green Networking. RFC 9845. https://www.rfc-editor.org/rfc/rfc9845.html — IRTF informational research-group document.
+
+[43] Post-Quantum Cryptography Migration in Communication Networks: A Systematic Review of Protocol Integration, Performance Trade-Offs, and Transition Readiness (2026). Electronics 15(20), 4652. https://www.mdpi.com/2079-9292/15/20/4652 — open HTML synthesis and limitations; no independent primary-study validation.
+
+[44] Post-Quantum Migration in Brownfield 5G Core Networks: Verified Hybrid Key Establishment, Performance, and Rollback (20 November 2026). https://arxiv.org/abs/2611.27735 — preprint abstract, no full evaluation adopted.
+
+[45] Robinson, K. A., Saldanha, I. J., and McKoy, N. A. (2011). Development of a framework to identify research gaps from systematic reviews. https://pubmed.ncbi.nlm.nih.gov/21937195/ — established gap-characterization method, adapted for engineering, not a contemporary telecom technology.
+
 Earlier literature and fundamental background: revision 0.3, commit bb2b257161cd79ba4e1e753577f4488b697900cf. Related project documents: REQUIREMENTS.md, OPERATOR-STRATEGY.md, HISTORICAL-CONTRIBUTIONS.md and COMPETITION-CONCEPT.md V7. None of those artifacts is a final research result.
 
 Revision 0.5: eight new reference entries, all contemporary carrier-network studies, public project deliverables or standards work. Selected primary-document pages and their evidence boundaries were checked; earlier bibliography not independently revalidated in this pass. MITO and several journal articles remain abstract-level evidence. The scientific synthesis extends existing scope; no research question, architecture, algorithm, benchmark, implementation or operator claim is newly approved. No data downloaded, experiments performed, or code modified.
+
+Revision 0.6: prospective review protocol, selected actual search log, six candidate gap records, six purposively appraised evidence families, counterevidence and conditional causal evaluation. Twelve new reference entries, including methodological sources. This is not a completed systematic review: no exhaustive database exports, independent dual screening, inclusion counts, raw-data analysis, or full-text audit of all studies. Earlier manuscript content retained; selected primary pages of ETSI F5G, SEASON D5.3 and Jacob et al. rechecked, other previous references not universally revalidated. No change to competition requirements, approved scope or implementation. No new code, benchmark, experiment or submission.
