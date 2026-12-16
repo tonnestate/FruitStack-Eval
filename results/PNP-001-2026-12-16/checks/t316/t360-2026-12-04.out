@@ -1,0 +1,24 @@
+# T360 — witness-free affine propagation on the product-of-affine residual (F2)
+# beta = residual branching dimension at the fixpoint = exact cost exponent of reconstruction
+# T_R = T_propagation(poly) + 2^beta · O(n^3);  beta=0 ⇒ unconditional poly inversion
+
+[constructed] forcing-complete cascades (expect beta=0: core solves alone):
+  cascade:8                  n=8    m=8    forced=8    sat=0    beta=0    free_dim=0    => T_R = 2^0·O(n^3)  [FORCING-COMPLETE: poly, 1 Gaussian elim]  (8 us)
+  cascade:32                 n=32   m=32   forced=32   sat=0    beta=0    free_dim=0    => T_R = 2^0·O(n^3)  [FORCING-COMPLETE: poly, 1 Gaussian elim]  (30 us)
+  cascade:128                n=128  m=128  forced=128  sat=0    beta=0    free_dim=0    => T_R = 2^0·O(n^3)  [FORCING-COMPLETE: poly, 1 Gaussian elim]  (246 us)
+
+[constructed] maximal-residual family x_2j·x_2j+1=0 (expect beta=m: core blind):
+  maximal:4                  n=8    m=4    forced=0    sat=0    beta=4    free_dim=8    => T_R = 2^4·O(n^3)  [residual branch needed]  (2 us)
+  maximal:16                 n=32   m=16   forced=0    sat=0    beta=16   free_dim=32   => T_R = 2^16·O(n^3)  [residual branch needed]  (7 us)
+  maximal:64                 n=128  m=64   forced=0    sat=0    beta=64   free_dim=128  => T_R = 2^64·O(n^3)  [residual branch needed]  (45 us)
+
+[random] product-of-affine, n=40 m=60, varying factor width w (beta vs w):
+  rand:w=1                   n=40   m=60   forced=0    sat=0    beta=60   free_dim=40   => T_R = 2^60·O(n^3)  [residual branch needed]  (28 us)
+  rand:w=2                   n=40   m=60   forced=0    sat=0    beta=60   free_dim=40   => T_R = 2^60·O(n^3)  [residual branch needed]  (25 us)
+  rand:w=4                   n=40   m=60   forced=0    sat=0    beta=60   free_dim=40   => T_R = 2^60·O(n^3)  [residual branch needed]  (23 us)
+  rand:w=8                   n=40   m=60   forced=0    sat=0    beta=60   free_dim=40   => T_R = 2^60·O(n^3)  [residual branch needed]  (21 us)
+
+[AES reference] local 20-bit-key SPN (4 rounds, 16-bit block); is the key residual affine?
+    1 pair: 19 consistent keys; residual affine (XOR-closed)? false
+    => affine propagation can represent/force ONLY an affine residual. Non-affine ⇒ it
+       forces 0 bits; beta = KEYBITS = 20; T_R = 2^20·O(n^3) (same non-affine wall).
