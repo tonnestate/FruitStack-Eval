@@ -12,8 +12,8 @@ Reuse the database's native observation and computation facilities and the exist
 
 | Record | Required fields | Ownership |
 |---|---|---|
-| Observation | resource_id, snapshot_id, sequence, observed_at, state, effective_capacity, health, eligibility, latency evidence, pending effect | Existing observation adapter; authoritative database snapshot |
-| Service policy | policy_id, version, demand, service limit, permitted resources, protected contingency set, minimum reserve, transition restrictions, validity interval | Operator-defined; versioned by database |
+| Observation | resource_id, snapshot_id, sequence, observed_at, offered demand and workload notices, state, effective_capacity, health, eligibility, latency evidence, pending effect | Existing observation adapter; authoritative database snapshot |
+| Service policy | policy_id, version, required service envelope, service limit, permitted resources, protected contingency set, minimum reserve, transition restrictions, validity interval | Operator-defined; versioned by database |
 | Decision request | request_id, snapshot_id, policy_version, horizon, deadline, information cutoff | Existing orchestration boundary |
 | Candidate | request_id, snapshot_id, policy_version, target resource IDs, typed actions, transition assumptions, objective and bound status, validity deadline | Existing database computation path |
 | Verification | candidate identity, verified observation/policy version, verdict, checked constraints, evidence and reason codes | Independent checker; no permission implied |
@@ -51,7 +51,7 @@ The first adapter is a deterministic local simulator, never a live network conne
 
 ## 5. Service and accounting obligations
 
-Use conservation of submitted work: submitted plus previously queued equals served plus rejected plus remaining queued, with duplicates handled explicitly. Track latency and throughput for served work and account for expired/dropped requests separately. No energy advantage is accepted at a materially worse service outcome. A startup delay, drain interval or failed action is part of the service trace, not excluded warm-up.
+Use conservation over a measurement interval: newly submitted plus initial queued and in-transit work equals served plus rejected plus expired plus lost plus terminal queued and in-transit work. Classify each request exactly once; duplicate IDs are input errors, not additional offered work. The initial local model uses integer requests and one-second ticks. Zero demand is valid and differs from unknown demand. Track latency and throughput for served work and account for expired/dropped requests separately. No energy advantage is accepted at a materially worse service outcome. A startup delay, drain interval or failed action is part of the service trace, not excluded warm-up.
 
 Record resource-state duration and transition energy without double-counting. Keep infrastructure model energy separate from measured decision-process resource consumption. Measure on the same trace and information horizon, including the independent checker and the adapter. A count-based offline optimum is a separate reference, not a controller with real-time readiness or a latency guarantee.
 
@@ -71,6 +71,6 @@ The first integrated acceptance run must exercise demand change, startup not yet
 
 ## 7. Status and limits
 
-The lifecycle and interface choices are proposed engineering decisions. No native compiler or database binary was available in the evaluation environment on recheck. The existing native test runner remains unexecuted, and the timed controller, lifecycle adapter, transactional admission and measured service guarantees are not implemented or validated. This revision closes a design ambiguity, not TC-06. No new code, CI, second production component, private source disclosure, live network operation or external application.
+The lifecycle and interface choices are proposed engineering decisions. No native compiler or database binary was available in the evaluation environment on recheck. The existing native test runner remains unexecuted. Test-only timed lifecycle, ingress, bounded batch witness checking and local freshness-bound dispatch exist in source; they are not compiled or validated here. The native database candidate, complete timed control loop, production transactional admission and measured service guarantees remain open. This revision closes a design ambiguity, not TC-06. No new code, CI, second production component, private source disclosure, live network operation or external application.
 
 References: [Competition concept](COMPETITION-CONCEPT.md), [native integration task](NATIVE-INTEGRATION-TASK.md), [candidate verification](workloads/decision-equivalence-v1/CANDIDATE-VALIDATION.md).

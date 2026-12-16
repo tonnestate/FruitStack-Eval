@@ -1,4 +1,4 @@
-# T Challenge 2027 — integrated foundation concept V2
+# T Challenge 2027 — integrated foundation concept V3 (scope closure)
 
 Date: 2026-12-16. Public non-confidential working concept. Revision replaces the earlier competition concept as the authoritative scope; historical V1–V12 and the validated reference workloads remain supporting evidence. Not an application or authorization to disclose.
 
@@ -29,13 +29,13 @@ The organizer welcomes proposals addressing one or more energy-adaptation capabi
 | Scale | Core evaluation | Existing scale reference, then measured resource and workload scaling; no extrapolated million-component claim |
 | Quantified value | Core | Equivalent service, modeled infrastructure energy, measured decision cost and explicit TCO assumptions |
 
-The primary area is network/compute orchestration and the closely related telco cloud use case. Adaptive core, radio access, 6G signaling, new hardware and distributed AI training are not independent deliverables. Collaboration with existing systems is part of the design, not proof of multi-vendor deployment. The other competition tracks are outside this entry; structured intent and autonomous adaptation support the selected energy track without requiring a second AI contribution.
+The primary area is network/compute orchestration and the closely related telco cloud use case. The official page separately identifies eight areas of particular interest: 1 and 6 are our direct targets; 5 and 7 are possible later application contexts (not deliverables); 2, 3, 4 and 8 remain outside this entry. The ten capability rows above are not eight additional projects or mandatory eligibility conditions. The organizer's success criterion is adaptive operation over changing demand, not merely a one-off efficiency percentage. Adaptive core, radio access, 6G signaling, new hardware and distributed AI training are not independent deliverables. Collaboration with existing systems is part of the design, not proof of multi-vendor deployment. The other competition tracks are outside this entry; structured intent and autonomous adaptation support the selected energy track without requiring a second AI contribution.
 
 ## 2. Concrete first deployment scenario
 
 Use a regional multi-access edge computing (MEC) environment with several local and shared compute sites hosting a latency-sensitive, horizontally scalable stateless service. The initial service has an explicit per-instance capacity and response-time budget; work can be allocated to eligible sites. A CPU-executable synthetic service/load replay is sufficient for the first demonstration. AI inference is a relevant later service class, not a mandatory GPU, external model, or a claim that inference has been tested. RAN radio control, transport routing configuration and complete OSS/BSS replacement are out of scope.
 
-The operator supplies structured service intent: permitted sites, minimum throughput, latency limit, availability and contingency requirements, minimum ready reserve, permitted resource transitions, cost priorities and operator overrides. The edge management system provides observed service demand, health, available capacity, measured or calibrated power, transition readiness, and network eligibility/latency. The proposed controller returns an admissible capacity and placement plan, not an unrestricted command to power off hardware.
+The operator supplies structured service intent: permitted sites, minimum throughput, latency limit, availability and contingency requirements, minimum ready reserve, permitted resource transitions, cost priorities and operator overrides. Observed offered demand and any workload notice are time-versioned observations, not mutable policy fields; policy may instead prescribe a minimum service envelope. The edge management system provides observed service demand, health, available capacity, measured or calibrated power, transition readiness, and network eligibility/latency. The proposed controller returns an admissible capacity and placement plan, not an unrestricted command to power off hardware.
 
 The existing four-site fixture (two local, two shared) is a deliberately simplified capacity and site-loss regression. It is not a real MEC deployment. Its one-hour steps, instantaneous transitions, pooled shared links and absence of latency distributions are unsuitable for demonstrating timed service guarantees. Extend that model only after the native correctness gate, with explicit latency, readiness, drain, boot and measured workload behavior rather than adding arbitrary larger toy cases.
 
@@ -56,7 +56,38 @@ The following sequence is the complete minimal operational story. It must use on
 
 Readiness, drain and sleep are distinct. A start acknowledgement is not proof of serving capacity; the full loop must observe the resulting state. The supplied forecast, if any, is not future truth. A sufficiently large unexpected load spike or a simultaneous fault can exceed available capacity; such cases are measured and reported instead of hidden behind a safety claim.
 
-## 2.2 Minimum mathematical specification
+## 2.2 Freeze the first complete operational acceptance case
+
+Reuse the existing timed adapter's three-resource fixture parameters; this section specifies the missing end-to-end acceptance story, not a new simulator or executable fixture. It is intentionally smaller than the existing four-site, 400-slot static regression. Both have separate roles. The static workload tests mathematical data correctness; the timed case tests closed-loop behavior.
+
+Synthetic parameters, taken from the existing batch checker test: three identical resources at distinct sites, one ingress region with one directed link to each site; two integer requests per resource and link per tick; one tick is one second; ingress delay two ticks, boot two ticks, drain at least one tick, minimum ready dwell one tick, minimum sleep dwell zero. Initial state is all READY at tick 0. State powers are SLEEPING 10 W, STARTING 80 W, READY 100 W, DRAINING 90 W, FAILED 0 W. No additional transport or transition energy is specified in this narrow model. No real network parameters or physical energy measurements are implied.
+
+Acceptance policy: preserve two confirmed ready sites in the healthy low-load state, and be able to serve the declared batch after any one site or ingress-link outage known before admission. Batch completion deadline is arrival tick plus three. With capacity two per site, a two-request batch needs two eligible ready sites under single failure, and a four-request batch needs three. All eligible links must satisfy ingress capacity and latency. A failure during flight is a distinct adverse outcome, not covered by the pre-admission capacity proof. After a fault the degraded policy explicitly states whether another fault is protected; the normal single-fault guarantee must not silently become a promise to withstand a second concurrent fault. At zero demand the policy still requires standby capacity; zero is a valid observation, not missing data.
+
+The replay exposes observations causally. At tick 6, both the conventional controller and candidate receive an identical, explicit notice that the four-request batch is due at tick 8. This is a declared workload notice for the test, not a perfect-forecast claim. A surprise without adequate boot lead time is an adverse case. The reference witness below is one feasible normal-operation trajectory, not a mandated output, optimality claim, or substitute for database-generated decisions.
+
+| Tick | Observation / offered work | Illustrative permitted behavior |
+|---|---|---|
+| 0 | Three ready resources; initialize | Observe inventory and policy; retain safe state |
+| 1 | Two requests arrive, due at 4 | Drain one resource after verified allocation; admit work to another eligible ready resource |
+| 4 | Low batch completes; no pending work | Observe service result; independently recheck and authorize SLEEP for drained resource |
+| 6 | Notice of four requests at tick 8 | Verify and authorize START; count starting capacity as zero |
+| 8 | Four requests arrive, due at 11 | Confirm third resource READY first; admit four using a checked allocation |
+| 11 | High batch completes; no offered work | Reassess, retain required two-site reserve, verify and authorize one drain |
+| 12 | Drain dwell elapsed, no outstanding work | Fresh verification and authorization for sleep |
+| 14 | End of declared observation interval | Report actual terminal state, work balance, energy and all decision results |
+
+Expected service for the fault-free reference witness: six submitted, six completed within three ticks of their submission, zero rejected, expired, lost or pending. A candidate may choose other admissible actions; it must not be forced to reproduce this witness to pass correctness. No terminal-state equality is imposed in this simple horizon; terminal state must be reported and transition costs accounted for in longer comparisons.
+
+For arithmetic orientation only: the illustrative state intervals consume 300 + 870 + 420 + 560 + 900 + 290 + 420 = 3,760 modeled J over 14 seconds; always-ready consumes 4,200 modeled J. The difference is 440 modeled J under the specified state powers. This is a hand-calculated feasibility example, not an executed result, an optimized decision, net physical energy saving, or competitive advantage. A conventional controller may do at least as well. F5 requires the actual fair comparison and full declared accounting.
+
+Replay checks: every action comes from the actual database path; independently check the full request/constraint binding and actual outcome, not just the predicted count. At the same healthy snapshot evaluate normal and all single site/link fault witnesses; replay known pre-admission faults separately using their respective allocation, with explicit policy and matched inputs. Negative cases are stale policy/snapshot, infeasible capacity, too-late activation, unexpected demand, mid-flight loss and ambiguous acknowledgement. For the latter cases report actual loss or unresolved effect instead of promising no loss. The reference witness is a design/acceptance case only; no new tests are claimed executed or authorized before the existing native gate.
+
+### Required gaps exposed by this concrete case
+
+The existing test adapter already expresses start/dwell/queue/transport and verifies a proposed drain for one nonempty ingress batch. It cannot yet serve as a full controller: zero-demand/no-change, a general verified allocation without a drain, start and sleep admission, pre-admission fault replay, and feedback-driven database decisions are not established. These are precisely scoped missing paths for F2–F4, not a request for a new production optimizer or unrelated features. Implement only after the native prerequisite and reuse audit. The control contract and the foundation gate remain authoritative.
+
+## 2.3 Minimum mathematical specification
 
 This section states the public operational model only. Proprietary execution, representations, optimizer internals and unpublished proofs are outside the public concept.
 
@@ -212,7 +243,7 @@ C-01 through C-04 and I-01 remain the separate submission and rights gates. The 
 
 | Work package | Exit condition | Status |
 |---|---|---|
-| TC-01 Concept | One coherent use case, product, loop, energy boundary and evaluation | Revised working baseline |
+| TC-01 Concept | One coherent use case, product, loop, energy boundary and evaluation | Complete bounded technical design for the initial proposal; native implementation and operator confirmation remain separate |
 | TC-02 Eligibility / IP | Owner review and written clarification as required before submission | Open |
 | TC-03 Reuse audit | Canonical existing operations and uncovered contracts identified privately | Partial |
 | TC-04 Reference correctness | Existing fixed and scale suites with original-domain checks | Auxiliary regression complete; native gate open |
@@ -234,4 +265,4 @@ The demonstration boundary is an owner-controlled executable and cleared synthet
 Official sources: https://t-challenge.com/ (focus reviewed 16 December 2026); https://t-challenge.com/rules/ ; https://www.etsi.org/technical-groups/mec/ (architectural context). 
 Internal references: [Application](APPLICATION-DRAFT.md), [native integration](NATIVE-INTEGRATION-TASK.md), [readiness](SUBMISSION-READINESS.md), [V11](CONCEPT-V11.md), [V12](CONCEPT-V12.md), [native test runner](workloads/decision-equivalence-v1/NATIVE-CHECK.md), [scale validation](workloads/decision-equivalence-v1/SCALE-VALIDATION.md).
 
-The selected service, single-contingency first model, scope mapping, functional sequence B01–B08, hard-constraint objective, accounting boundaries and pilot sequence are proposed engineering decisions, not additional organizer requirements or completed implementation. The scope is conceptually covered; technical acceptance is still open. SQLite is the documented auxiliary reference engine. No new test execution, private algorithm disclosure, code changes, CI, measured runtime, physical energy result or legal commitment in this revision.
+The selected service, single-contingency first model, scope mapping, functional sequence B01–B08, hard-constraint objective, accounting boundaries and pilot sequence are proposed engineering decisions, not additional organizer requirements or completed implementation. The scope is conceptually covered by a concrete acceptance case and mapped requirements; technical acceptance, actual application fields, organizer-approved disclosure conditions and real deployment parameters are still open. SQLite is the documented auxiliary reference engine. No new test execution, private algorithm disclosure, code changes, CI, measured runtime, physical energy result or legal commitment in this revision.
