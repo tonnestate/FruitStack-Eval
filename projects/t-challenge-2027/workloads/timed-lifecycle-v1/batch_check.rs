@@ -39,7 +39,46 @@ pub enum Verdict {
     DemandMismatch,
 }
 
+/// Opaque one-use local verification result. It cannot be constructed by a
+/// caller or reused on another simulator. Not a real effect authorization.
+#[derive(Debug)]
+pub struct VerifiedDrain {
+    generation: std::sync::Arc<()>,
+    target: u32,
+    policy_version: u64,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CommitError {
+    StaleObservation,
+    PolicyChanged,
+    Transition(super::Error),
+}
+
 impl Simulator {
+    /// The harness supplies demand, witnesses and the trusted policy revision
+    /// from the same observation. No allocation is generated here.
+    pub fn prepare_drain(&self, target:u32, policy_version:u64, demand:&[Demand],
+        witnesses:&[Witness]) -> Result<VerifiedDrain,Verdict> {
+        let verdict=self.verify_drain_batch(target,demand,witnesses);
+        if verdict!=Verdict::VerifiedBatch {return Err(verdict)}
+        Ok(VerifiedDrain {generation:self.generation.clone(),target,policy_version})
+    }
+
+    /// Check freshness and perform the simulated transition under one
+    /// exclusive borrow. The trusted harness owns policy version updates.
+    /// This does not grant authorization or dispatch a real external effect.
+    /// The certificate covers only the batch and assumptions of the checker.
+    pub fn commit_drain(&mut self, verified:VerifiedDrain,
+        current_policy_version:u64) -> Result<(),CommitError> {
+        if current_policy_version!=verified.policy_version {
+            return Err(CommitError::PolicyChanged);
+        }
+        if !std::sync::Arc::ptr_eq(&self.generation,&verified.generation) {
+            return Err(CommitError::StaleObservation);
+        }
+        self.apply(verified.target,super::Action::Drain).map_err(CommitError::Transition)
+    }
+
     /// All configured sites and ingress links are protected individually;
     /// each contingency occurs before admission of this batch. The proposed
     /// drain contributes no capacity. Fault witnesses may differ, assuming
@@ -156,8 +195,8 @@ mod tests {
     #[test]
     fn valid_witnesses_match_simulated_normal_batch() {
         let (mut s,d,w)=fixture();
-        assert_eq!(s.verify_drain_batch(1,&d,&w),Verdict::VerifiedBatch);
-        s.apply(1,Action::Drain).unwrap();
+        let verified=s.prepare_drain(1,1,&d,&w).unwrap();
+        s.commit_drain(verified,1).unwrap();
         for id in 1..=2 {
             assert!(s.submit_regional(10,2,Request{id,deadline:4}).unwrap());
         }
@@ -197,6 +236,54 @@ mod tests {
         d[0].max_ticks=3;
         assert!(s.submit_regional(10,2,Request{id:1,deadline:4}).unwrap());
         assert_eq!(s.verify_drain_batch(1,&d,&w),Verdict::UnknownPendingWork);
+    }
+    #[test]
+    fn state_change_invalidates_prepared_drain_even_within_tick() {
+        let (mut s,d,w)=fixture();
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        s.set_link_up(10,3,false).unwrap();
+        s.set_link_up(10,3,true).unwrap();
+        assert_eq!(s.commit_drain(token,7),Err(CommitError::StaleObservation));
+        assert_eq!(s.observe(1).unwrap().state,State::Ready);
+    }
+    #[test]
+    fn tick_and_submission_invalidate_prepared_drain() {
+        let (mut s,d,w)=fixture();
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        s.tick().unwrap();
+        assert_eq!(s.commit_drain(token,7),Err(CommitError::StaleObservation));
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        assert!(s.submit_regional(10,2,Request{id:1,deadline:5}).unwrap());
+        assert_eq!(s.commit_drain(token,7),Err(CommitError::StaleObservation));
+    }
+    #[test]
+    fn wrong_policy_and_cross_instance_token_fail() {
+        let (mut s,d,w)=fixture();
+        let token=s.prepare_drain(1,7,&d,&w).unwrap();
+        assert_eq!(s.commit_drain(token,8),Err(CommitError::PolicyChanged));
+        let (other,od,ow)=fixture();
+        let token=other.prepare_drain(1,7,&od,&ow).unwrap();
+        assert_eq!(s.commit_drain(token,7),Err(CommitError::StaleObservation));
+        assert_eq!(s.observe(1).unwrap().state,State::Ready);
+    }
+    #[test]
+    fn successful_commit_invalidates_other_prepared_results() {
+        let (mut s,d,w)=fixture();
+        let a=s.prepare_drain(1,7,&d,&w).unwrap();
+        let b=s.prepare_drain(1,7,&d,&w).unwrap();
+        s.commit_drain(a,7).unwrap();
+        assert_eq!(s.commit_drain(b,7),Err(CommitError::StaleObservation));
+        assert_eq!(s.observe(1).unwrap().state,State::Draining);
+    }
+    #[test]
+    fn rejected_witness_cannot_prepare_transition() {
+        let (mut s,d,mut w)=fixture();
+        w.pop();
+        assert!(matches!(s.prepare_drain(1,7,&d,&w),
+            Err(Verdict::MissingOrDuplicateFault)));
+        assert_eq!(s.observe(1).unwrap().state,State::Ready);
+        s.fail_site(3);
+        assert!(s.prepare_drain(1,7,&d,&w).is_err());
     }
     #[test]
     fn shared_link_budget_applies_across_resources() {

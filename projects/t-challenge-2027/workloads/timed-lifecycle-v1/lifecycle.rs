@@ -1,6 +1,7 @@
 //! Synthetic infrastructure adapter only. No planner, authority or database.
 //! rustc --edition=2021 --test lifecycle.rs -o lifecycle-test
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum State { Sleeping, Starting, Ready, Draining, Failed }
@@ -65,14 +66,17 @@ struct Resource {
 pub struct Simulator {
     now: u64, resources: BTreeMap<u32, Resource>, links: BTreeMap<(u32,u32), Link>,
     seen: BTreeSet<u64>, totals: Totals, latency: LatencyStats,
+    // In-process identity, not a persistent version or security credential.
+    generation: Arc<()>,
 }
 impl Default for Simulator {
     fn default() -> Self {
         Self { now:0, resources:BTreeMap::new(), links:BTreeMap::new(), seen:BTreeSet::new(),
-            totals:Totals::default(), latency:LatencyStats::default() }
+            totals:Totals::default(), latency:LatencyStats::default(), generation:Arc::new(()) }
     }
 }
 impl Simulator {
+    fn changed(&mut self) { self.generation=Arc::new(()); }
     pub fn now(&self) -> u64 { self.now }
     pub fn totals(&self) -> Totals { self.totals }
     pub fn latency(&self) -> LatencyStats { self.latency }
@@ -104,7 +108,7 @@ impl Simulator {
         if self.links.contains_key(&(region,site)) {return Err(Error::DuplicateLink)}
         self.links.insert((region,site),Link{capacity,delay,admitted:0,up:true,
             pending:VecDeque::new()});
-        Ok(())
+        self.changed(); Ok(())
     }
     pub fn link_observations(&self)->Vec<LinkObservation> {
         self.links.iter().map(|(&(region,site),l)|LinkObservation{
@@ -116,7 +120,7 @@ impl Simulator {
     pub fn set_link_up(&mut self,region:u32,site:u32,up:bool)->Result<(),Error> {
         let l=self.links.get_mut(&(region,site)).ok_or(Error::UnknownLink)?;
         if !up {self.totals.lost+=l.pending.len() as u128; l.pending.clear();}
-        l.up=up; Ok(())
+        l.up=up; self.changed(); Ok(())
     }
     pub fn add(&mut self, id:u32, site:u32, p:Params, ready:bool) -> Result<(),Error> {
         if p.capacity_per_tick==0 || p.boot_ticks==0 || p.drain_ticks==0 {
@@ -126,7 +130,7 @@ impl Simulator {
         self.resources.insert(id, Resource {params:p,site,
             state:if ready {State::Ready} else {State::Sleeping},
             since:self.now,queue:VecDeque::new()});
-        Ok(())
+        self.changed(); Ok(())
     }
     pub fn observe(&self,id:u32)->Result<Observation,Error> {
         let r=self.resources.get(&id).ok_or(Error::UnknownResource)?;
@@ -153,12 +157,13 @@ impl Simulator {
             },
             _=>return Err(Error::WrongState),
         };
-        r.state=next; r.since=self.now; Ok(())
+        r.state=next; r.since=self.now; self.changed(); Ok(())
     }
     // Duplicate request IDs are rejected as input errors, not counted twice.
     // A new submitted request that cannot be assigned counts as rejected.
     fn register(&mut self,job:Request)->Result<bool,Error> {
         if !self.seen.insert(job.id) {return Err(Error::DuplicateRequest)}
+        self.changed();
         self.totals.submitted+=1;
         if job.deadline<=self.now {
             self.totals.expired+=1; return Ok(false);
@@ -200,6 +205,7 @@ impl Simulator {
     }
     // Fault is an observed external event, not an authorized control action.
     pub fn fail_site(&mut self,site:u32) {
+        self.changed();
         for (&(_,target_site),l) in self.links.iter_mut() {
             if target_site==site {self.totals.lost+=l.pending.len() as u128; l.pending.clear();}
         }
@@ -257,7 +263,7 @@ impl Simulator {
                 }
             }
         }
-        self.now=end; Ok(())
+        self.now=end; self.changed(); Ok(())
     }
 }
 pub mod batch_check;
