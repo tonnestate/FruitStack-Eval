@@ -6,7 +6,7 @@ Official sources: https://t-challenge.com/rules/ ; https://t-challenge.com/ ; ht
 
 | Gate | Status | Required evidence |
 |---|---|---|
-| A1 Competition track and scope | Draft complete | Energy-Adaptable Networks; one telecom edge contribution |
+| A1 Competition track and scope | Draft updated; final selection open | AI-Native & Resilient Networks primary research alignment; Energy-Adaptable Networks complementary; standalone RustedDuck contribution |
 | A2 Non-confidential proposal | Draft complete | APPLICATION-DRAFT.md; applicant review and portal adaptation |
 | A3 Technical evidence | Reference evidence available | Clearly distinguish executed auxiliary tests, mathematical proof and untested native integration |
 | A4 Development deliverable | Draft complete; agreement open | Telekom/T-Mobile US-specific MVP, mentor work plan, pitch deck, live demonstration and exhibition; controlled executable format not yet agreed |
@@ -31,6 +31,8 @@ If rights or eligibility remain unresolved, do not submit merely to meet the dea
 Documents: [Application draft](APPLICATION-DRAFT.md), [Organizer clarification](ORGANIZER-CLARIFICATION.md), [competition concept](COMPETITION-CONCEPT.md), [native integration](NATIVE-INTEGRATION-TASK.md). No external transmission, portal account creation, personal declarations, source release, legal commitment or CI in this revision.
 
 ## Binding review checklist (no applicant declarations made)
+
+- Standalone architecture: apply [TC-004 network study section 7.7](TELEKOM-NETWORK-STUDY.md#77-economic-and-intelligent-network-optimization--consolidated-tc-004-research-direction) and [IP-PROTECTION.md](IP-PROTECTION.md). Exclude internal allocation, verification, authority and orchestration services, including indirect runtime dependencies. Verify actual dependency inventory before any demonstration; not yet validated. No implicit approval of external adapters or disclosure.
 
 - Participation form: individual or authorized entity/team; team leader distributes rules before work and obtains team acceptance/authority; any requested NDA reviewed. Confirm adult participants and presentation eligibility; government-role exception, Telekom-affiliate restrictions, 36-month role history and immediate family/household restrictions from Rules.
 - Rights and ethics: verify original work, indicated affected third-party patents, all ownership/licenses, employment obligations, eligibility to accept prize, no conflicts, no procurement authority involving organizers, applicable law and accounting; report inaccuracies immediately. No declaration inferred from technical work.
