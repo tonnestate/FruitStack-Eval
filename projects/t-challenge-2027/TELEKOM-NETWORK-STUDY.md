@@ -400,6 +400,56 @@ The next gate is a reproducible version-matched CPU and energy comparison with s
 
 **Evidence status:** third-party implementation and reported conformance documented; Telecom-specific compatibility, efficiency, economic benefit and scientific novelty OPEN. No code, benchmark results or proprietary implementation details are introduced by this extension.
 
+### 14.8 AI-assisted software re-engineering as an efficiency discipline
+
+The broader research thesis is that AI-assisted software engineering changes the economic role of software implementation. Where a system's external behavior and service constraints can be specified and verified, source code is increasingly a replaceable realization of those requirements rather than an immutable technological asset. Software generation, translation and refactoring become intermediate activities in a continuous optimization process. This is a research perspective, not a claim that software engineering, verification, maintenance or deployment has become costless.
+
+Consequently, the optimization boundary should include the programming language, execution model, algorithms, data structures, mathematical representations and state-transition mechanisms of the infrastructure itself, rather than only the workloads running on it. Historical implementation choices need not be treated as permanent constraints. A move from Go to Rust is one candidate transformation, not the final objective. The relevant objective is equivalent or improved service delivery with lower total resource expenditure.
+
+Rūsternetes provides a concrete starting point because a third-party native Rust reimplementation already exists. The proposed scientific contribution goes beyond language substitution: AI-assisted identification, mathematical transformation and independent verification of computationally expensive orchestration mechanisms. Profiling and equivalence testing, rather than the apparent simplicity of generated code, determine whether a transformation is retained.
+
+### 14.9 Mathematical compression and computational optimization of orchestration
+
+The following are candidate research directions, not findings about existing deficiencies in Rūsternetes. A source-code and runtime-profile audit must first establish whether the respective computations are present, costly and not already optimized.
+
+| Research target | Candidate mathematical transformation | Required preservation condition |
+|---|---|---|
+| Scheduling predicates and resource eligibility | Bitset/set-algebra filtering; indexed or incremental constraint evaluation | Identical admissible node set for the same scheduling snapshot |
+| Scheduling optimization | Sparse graph formulations, constrained matching or minimum-cost flow for applicable subproblems | Hard placement constraints; declared objective and solution-quality guarantees |
+| Controller reconciliation | Dependency graphs, incremental computation and change-local recomputation | Equivalent desired-state convergence, externally observable events and recovery behavior |
+| Repeated state representations | Dictionary encoding, structural sharing, sparse representations and exact delta encoding | Lossless reconstruction of required state and API semantics |
+| Event and watch processing | Shared intermediate computation and dependency-aware dispatch | Ordering, revision, delivery, authorization and watch semantics required by clients |
+| Repeated numerical operations | Algebraic factorization, fused operations, vectorization and incremental sufficient statistics where valid | Equivalent numerical results, or a formally specified and verified error bound for non-critical analytics |
+
+A compact internal representation q = C(x) of orchestration state x is only admissible for an exact behavioral optimization if the information it removes is irrelevant to all required behavior. For a state transition F, an optimized transition G must satisfy, on the declared reachable domain and admissible inputs a,
+
+    C(F(x,a)) = G(C(x),a).
+
+For every required observable O there must also exist an observable O_hat on the compressed representation such that
+
+    O(x) = O_hat(C(x)).
+
+The equations express a candidate behavioral abstraction criterion, not a proved property of Kubernetes or Rūsternetes. For nondeterministic and distributed execution, the corresponding conditions must account for permitted execution traces, concurrency, failures and liveness rather than only a deterministic single-step model. If the original state must be reconstructed, an appropriate decoder D must additionally satisfy D(C(x)) = x on that domain. No approximation may silently remove authorization, security, durability, audit or service-critical information.
+
+For a fixed workload trace W, compare three separately identified implementations:
+
+- K0: upstream Go Kubernetes.
+- K1: unmodified upstream Rūsternetes.
+- K2: Rūsternetes with individually verified mathematical optimizations.
+
+Let E_i(W) be the total measured electrical energy for implementation Ki delivering the same required service. For positive baselines define
+
+    eta_language_and_implementation = 1 - E_1(W) / E_0(W)
+    eta_mathematical = 1 - E_2(W) / E_1(W)
+    eta_total = 1 - E_2(W) / E_0(W)
+              = 1 - (1 - eta_language_and_implementation) * (1 - eta_mathematical).
+
+The first ratio measures the combined difference between the two upstream implementations, not the isolated causal effect of their languages. The second measures the incremental effect of our changes under controlled conditions. The total is multiplicative, not the sum of the two percentages. Apply the same decomposition to CPU time and other suitable positive resource metrics. Retain the service-equivalence and experimental gates specified in Sections 14.4–14.5.
+
+AI-assisted development and verification also have resource costs. Over a declared evaluation horizon H, net energy benefit is the cumulative measured operational saving minus incremental development, model-inference, verification, migration and maintenance energy within the same accounting boundary. Report that boundary and uncertainty; do not assume that cheaper software generation automatically produces a positive lifecycle energy balance.
+
+**Research hypothesis:** AI-assisted re-engineering combined with mathematically verified computational compression can reduce infrastructure overhead beyond a language-level reimplementation while preserving required network behavior. Rūsternetes is the first experimental vehicle. The proposed contribution is the reproducible optimization and verification method and any demonstrated gains, not ownership of the upstream Rust port. No specific optimization, compression ratio or energy saving has yet been established. A literature and implementation novelty audit remains necessary. Proprietary mathematical kernels are not disclosed here.
+
 ### Additional references
 
 [18] Kubernetes project. Upstream Kubernetes source repository, predominantly Go. https://github.com/kubernetes/kubernetes
