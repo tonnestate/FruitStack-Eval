@@ -43,6 +43,14 @@ carries_2(k+n) + 2.
 - So under (b), g_ij := gcd(r_i(m), r_j(n)) satisfies r_i(m) = ∏_j g_ij, r_j(n) = ∏_i g_ij and g_ij | d+i−j.
 - For each |t| < k: ∏_{i−j=t} g_ij divides rough(d+t). This uses d+t ≥ 1, which holds since d ≥ k.
 
+**L7 (both blocks are smooth; found by attempting route 2).** ∀ solutions: every prime factor of P_k(n)·P_k(m) is
+≤ max(k, d+k−1) ≤ max(k, 3(n+k)/k + k − 1).
+- Check: let p > k with p | n+j. Then p is odd, so v_p(P_k(m)) = v_p(P_k(n)) ≥ 1 gives some p | m+i.
+- Hence p | (m+i) − (n+j) = d+i−j ∈ [d−k+1, d+k−1], which is ≥ 1, so p ≤ d+k−1. The m-side is symmetric.
+- The bound d ≤ 3(n+k)/k comes from L1 (1 + kd/(n+k) ≤ 4).
+- Consequence: k consecutive integers near n, all y-smooth with y ≈ 3n/k + k.
+- Gives stronger *lower* bounds on n. Gives no upper bound: for n ≫ k^A, y = n^{1−o(1)} is not restrictive.
+
 **L5 (finite prime layers + any archimedean precision: always satisfiable).** ∀k≥2, ∀ finite sets of primes S, ∀ε>0:
 there are infinitely many (m,n) with m ≥ n+k such that
 - (Vb)_p = 2[p=2] for all p ∈ S, and
