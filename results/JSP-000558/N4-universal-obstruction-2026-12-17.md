@@ -159,3 +159,25 @@ The finitely many k < k₀ would then remain as separate curves (k ≤ 4 known; 
 - L6 expansion, n ≳ k^{3−o(1)}: heuristic.
 - Missing Lemma and the alternative lemma: OFFEN.
 - No novelty claim. Prior-art search was limited to the #686 thread and a web search (§4).
+
+## 6. Route 1 tested: Runge threshold for even k (2026-12-17)
+
+Script: `skripte/runge_even.py`. Output: `daten/runge_even_k4-60.txt`. Exact rational arithmetic; no search for solutions.
+
+**Congruence step.** For every even k from 4 to 60, D·G(X) mod M on odd X is constant c = M/2. So G(X) − 2G(Y) ≠ 0 and
+|G(X) − 2G(Y)| ≥ M/(2D). Status: verified for k ≤ 60; whether it holds for all even k is a conjecture (not proved).
+
+**Threshold.** The leading-term estimate (not rigorous) for the n above which Runge excludes solutions grows
+exponentially, roughly 10^{0.3k}. The lower bound from L1 grows only like k²/3. Examples:
+- k = 4: below 0
+- k = 8: about 0.15
+- k = 12: about 45 (lower bound 36)
+- k = 16: about 207
+- k = 20: about 1.9·10⁴
+- k = 40: about 3·10⁹
+- k = 60: about 5·10¹⁷
+For k ≡ 2 (mod 4) it is much worse, because D grows.
+
+**Verdict.** Route 1 (uniform Runge + L1) is **FALSIFIED** as a uniform proof strategy, which matches the forum remark.
+Per k it remains effective. For k = 4 and 8 it would close directly once the estimate is made rigorous; for k = 12 and 16
+only a small finite range remains.
